@@ -1,0 +1,1 @@
+The first envelope.py launch failed Python parsing before any arithmetic or imports: one missing parenthesis. Exact first bytes retained as FIRST_UNPARSED_ENVELOPE.py. Corrected before source freeze; compile passed, then one actual arithmetic readout. No source-conditional bound, inputs, cap or scientific criterion changed; not a closed-scope rerun.
