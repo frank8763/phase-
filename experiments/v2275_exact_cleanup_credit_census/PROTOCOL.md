@@ -1,0 +1,9 @@
+# Exact already-deleted transport credit census
+
+One new software provider, original900s precharge in S2152 LATEST, source<=65536 allocated bytes, shared S2152+S2181 unchanged2093056<2MiB. CPU0 preparation/CPU5 readonly filesystem/quota checks, nice19/thread1/GPUhidden; no numeric imports/model/Source/factory/physical/replay/audit. Original two locks and REVIEW exact. No new output root or evidence allocation. No old qualifier, remote archive readback or deletion repeated.
+
+Consume fixed raw-byte SHA-bound V2274 postdelete certificate and exact eligibility readout; preserve nanosecond integers in Python only. Validate old immutable C2226 ledger/barrier and old deleted paths through the unchanged original constructor, validate new three deleted paths remain absent and all eight retained part/anchor exact identities. Recompute inherited upper from old ledger minus unique43200512 once, then max with actual runs allocation. Never subtract from an already-maximized census, reset baseline, count system free space or modify old providers. Revalidate actual identities on every census call.
+
+Expose an explicit future namespace seam for the exact unchanged C2271 original quota modules. Test actual module binding and readonly measurement/admit equations on existing S2152, plus proof/cap/doublecredit rejection. These are software/resource-census checks only; no complete writer/error/init/capacity/source/data/ELF/replay-auditor admission is granted. Old context/entry DENY unchanged. Formal48/120/20/new8 unchanged.
+
+New code/protocol/report and necessary fixed proof inputs/full prior handoff are synced in one new Git/independent Release, every actual remote Gitblob/block/member/whole/index verified. RAM transport only, no raw/anchor deletion/new cleanup credit. Later terminal/CURRENT/research stay local without recursive sealing.
