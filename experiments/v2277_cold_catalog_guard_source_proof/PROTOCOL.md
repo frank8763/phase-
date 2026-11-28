@@ -1,0 +1,9 @@
+# Fixed-source proof of the existing catalog byte guard
+
+One original900s source proof, ownsource<=49152allocatedB, S2152+S2181 unchanged2093056. CPU0/nice19/thread1/GPUhidden; actual old once/completion/child boot-startticks and both idle locks/REVIEW checked. No old qualification/helper/model/Source/constructor/guard/runtime/replay/audit executed. No new generic AST interpreter or import graph. Only the explicitly listed existing functions and imports are parsed, with exact expected statements and source hashes retained.
+
+Avoid implementing a duplicate catalog wrapper: C2251 already measures the exact typed catalog and enforces plan.catalog_upper before self.attached=True. Prove the actual C2271->C2254->C2252->C2251->C2235 source inheritance, preattached assertion/exception-disable path, recorder/buffer constructor order, deep-copy/hash preservation, and source-only audit method. Check that the examined recorder/base constructors bind callbacks without calling original native/step. No old standalone module is imported or executed.
+
+This establishes a guarded source precondition for subsequent exposed native, CONDITIONAL on those exact runtime class/module bindings and normal single-owner setup. It is not an unconditional future catalog bound, a library/model identity proof, initialization capacity, a reachable-error bound, an independent scientific admission record, or executed formal task. Preserve C2276's constructed exception counterexample and the separate error/terminal/init/source/replay-auditor unknowns.
+
+New proof code/protocol/exact report, necessary source witnesses and full prior handoff are synced once in new Git/independent Release with actual everyblock/member/whole/indexSHA. RAMonly/no newSfile/no disk archive/no cleanup/newcredit; retain all original inputs and anchors. Later terminal/CURRENT/research stay LOCAL without recursive sealing.
