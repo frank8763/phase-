@@ -1,10 +1,10 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal full draft, updated 27 November 2026. Common-comparison snapshot: `runs/v2130_common_results_readout/RESULT.json` (72 closed tasks). Development evidence through V2144. Not submission ready.** This draft supersedes older manuscript progress statements for the explicitly reported snapshot only. Numerical results below are observations; planned confirmation is described separately. The project acronym RP-CCR is retained without inventing an English expansion. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal full draft, updated28November2026. Common-comparison snapshot: `runs/v2130_common_results_readout/RESULT.json` (72closed tasks); later source, mathematical, design and reporting boundaries are separately indexed through V2211, without adding formal results. Not submission ready.** This draft supersedes older manuscript progress statements for the explicitly reported snapshot only. Numerical results below are observations; planned confirmation is described separately. The project acronym RP-CCR is retained without inventing an English expansion. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
-Safe execution of a local motion does not establish that a vehicle can subsequently reach its goal. We investigate RP-CCR, an Ackermann navigation system that combines recovery-source proposals, execution checks, retained stopping trajectories and replanning from measured handoff states under partial obstacle observation. The evaluation distinguishes complete audited arrivals, finite functional refusals and technical or evidence failures. In a locked comparison involving twelve tasks per method, RP-CCR completed seven tasks, with two functional refusals and three technical failures. Declared adaptations of DWA, TEB, regulated pure pursuit and MPPI each completed twelve evaluations without an audited whole-task arrival; their refusals frequently occurred at command-domain or stopping checks. SVG-MPPI completed twelve evaluations, with eleven finite functional refusals and one technical failure. These outcomes characterize the evaluated systems under their disclosed interfaces and do not establish superiority over unmodified published methods. A separate twenty-assignment mechanism study produced eight complete arrivals. Successful qualified pairs examined for onward prechecking and temporal selection did not show a trajectory or arrival benefit, and temporal selection was inactive in the successful temporal pair. Earlier exposed fixed-course development achieved twenty-four audited arrivals and three exact repeats. Together, the results establish executable recovery examples and reproducible failure boundaries, while leaving mechanism benefit, independent generalization and online real-time performance unresolved.
+Safe execution of a local motion does not establish that a vehicle can subsequently reach its goal. We investigate RP-CCR, an Ackermann navigation system that combines recovery-source proposals, execution checks, retained stopping trajectories and replanning from measured handoff states under partial obstacle observation. The evaluation distinguishes complete audited arrivals, finite functional refusals and technical or evidence failures. In a locked comparison involving twelve tasks per method, RP-CCR completed seven tasks, with two functional refusals and three technical failures. Declared adaptations of DWA, TEB, regulated pure pursuit and MPPI each completed twelve evaluations without an audited whole-task arrival; their refusals frequently occurred at command-domain or stopping checks. SVG-MPPI completed twelve evaluations, with eleven finite functional refusals and one technical failure. These outcomes characterize the evaluated systems under their disclosed interfaces and do not establish superiority over unmodified published methods. A separate twenty-assignment mechanism study produced eight complete arrivals. Across its eight paired tasks, each arm had two qualified whole completions; the resulting zero descriptive composite difference does not establish equivalence or a causal effect. Full-arm branch entry was recorded in three pairs, bypassed in two and unknown in three; temporal selection was bypassed in the successful temporal pair. Earlier exposed fixed-course development achieved twenty-four audited arrivals and three exact repeats. Together, the results establish executable recovery examples and reproducible failure boundaries, while leaving mechanism benefit, independent generalization and online real-time performance unresolved.
 
 **Keywords:** Ackermann navigation; partial observation; recovery planning; predictive safety; reproducible evaluation.
 
@@ -48,7 +48,7 @@ The conceptual procedure is:
 6. At handoff, obtain the actual state and current observation record. Replan or revalidate onward motion from that state. A predicted handoff is not substituted for the measured one.
 7. At termination, retain actual state and control capture, perform the required replay and independent evaluation, and classify the outcome.
 
-The temporal branch evaluates the registered waiting candidates when that branch is entered. The `no_time` variant preserves candidate computation but removes nonzero waits from selection eligibility. The `no_onward` variant removes the pre-execution onward precheck while preserving current prefix checks, feedback, stopping evidence and replanning after measured handoff. Other parameters are held fixed. Inactive branches remain part of the outcome record.
+The temporal branch evaluates the registered waiting candidates only after the retained proposal sources have completely refused and the original time reserve permits entry. Its selection rule maximizes complete reserve slack, using shorter wait as a tie breaker. The `no_time` variant preserves candidate computation but removes nonzero waits from selection eligibility. The `no_onward` variant removes the pre-execution onward search and replaces composed-route feedback admission against the original goal with standalone-prefix feedback admission against the prefix endpoint. The actual task goal and measured-handoff replanning requirement remain unchanged. The latter is an intervention on continuation checking and its computation cost; shared prefix/composed acceptance sets are not established. Inactive, interrupted and unknown branches remain in the outcome record. Section7.1 specifies the contrast boundaries.
 
 ### 4.1 Conditional geometric interpretation
 
@@ -82,7 +82,7 @@ The common registry contains ten methods and twelve locked tasks, giving 120 slo
 
 Common task fields do not imply identical controller speeds, identical priors, identical search budgets or equal total computational work. The current experiment measures these declared systems under their interfaces. It is not an unmodified-native comparison of the original papers. In particular, forcing a shared stopping or command constraint on a controller can determine its outcome before its native avoidance behavior is observed. This influence must be discussed rather than attributed automatically to the underlying algorithm.
 
-The original common-input contract lacks channels required by full SCCR. A separate equal-camera/depth group has been authorized for all reference methods, with final tasks and versions still unregistered. Actual acquisition of24 rendered-depth features has now been validated through a disclosed camera binding; the complete186-dimensional observation, frozen policies and navigation remain unqualified. PRIEST's saved point-obstacle representation conflicts with its fixed initial state; this is an adapter applicability limitation, not a formal navigation failure. PSF and a declared PCBF variant passed short original-vehicle components; a longer PCBF component terminated on optimizer non-convergence. These components do not occupy the48 remaining formal slots or establish the original papers' theoretical assumptions.
+The original common-input contract lacks channels required by full SCCR. A separate equal-camera/depth group has been authorized for all reference methods, with final tasks and versions still unregistered. Actual acquisition of24 rendered-depth features was validated through a disclosed camera binding. Later components acquired complete186-input observations and evaluated the frozen policies in their registered limited scopes; ongoing live acquisition for all methods and whole navigation remain unqualified. PRIEST's saved point-obstacle representation conflicts with its fixed initial state; this is an adapter applicability limitation, not a formal navigation failure. PSF and a declared PCBF variant passed short original-vehicle components; a longer PCBF component terminated on optimizer non-convergence. These components do not occupy the48 remaining formal slots or establish the original papers' theoretical assumptions.
 
 ### 5.3 Outcome definitions and statistical scope
 
@@ -120,6 +120,42 @@ The separate locked study contains twenty assignments: WEST_EAST full/no-onward 
 
 The phase02 full/no-onward trajectories were identical and both failed to find a measured-handoff continuation. The successful phase04 onward pair also had identical trajectories. The successful phase12 time pair showed identical trajectories and did not enter the temporal selection branch. The observed pairs therefore do not establish an arrival gain from onward prechecking or waiting selection. Inactive branches do not establish that those mechanisms are generally unnecessary. Other pairs with incomplete evidence cannot be promoted to clean causal comparisons.
 
+**Table2.** Disposition of the eight locked pairs. Here1means an audited whole
+completion and0means that this composite endpoint was not established. A0
+retains both functional refusals and technical/evidence gaps; it does not impute
+physical infeasibility or a clean navigation failure. NORTH_SOUTH has no
+registered ablation and is excluded from this paired table.
+
+| Phase | Ablation | Full qualified whole | Ablated qualified whole | Full branch entered | Saved selection evidence |
+|---|---|---:|---:|---|---|
+|01|no_onward|0|0|Yes|Admission differs; choice and benefit unresolved|
+|02|no_onward|0|0|Yes|Same refuge; both noncomplete|
+|03|no_onward|0|0|Unknown|Evidence incomplete|
+|04|no_onward|1|1|Yes|Same refuge; both complete|
+|09|no_time|0|0|Unknown|Evidence incomplete|
+|10|no_time|0|0|No|Temporal selection bypassed; both noncomplete|
+|11|no_time|0|0|Unknown|Evidence incomplete|
+|12|no_time|1|1|No|Temporal selection bypassed; both complete|
+
+Each arm therefore has2/8qualified whole completions, giving a descriptive
+paired composite-endpoint difference of0/8. This is neither an equivalence
+test nor an identified causal effect: evidence gaps, inactive branches and the
+fixed exposed task population prevent those interpretations. The eight whole
+assignments in the twenty-assignment total decompose into four unpaired
+NORTH_SOUTH controls plus the four assignments in the two jointly successful
+pairs. They are not eight independent examples of a positive mechanism effect.
+
+Across the eight full arms, branch entry is recorded in three, bypassed in two,
+and unknown in three. The onward subset has three entered and one unknown;
+the temporal subset has two bypassed and two unknown, with no recorded temporal
+entry. Unknown evidence is retained as unknown rather than recoded as an
+inactive mechanism. Phase01 provides an admission-stage development lead: the
+full method rejects the available onward proposals while the ablation admits
+a prefix. Its incomplete evidence does not establish changed trajectory safety,
+saved total work or a whole-task benefit. Future attribution must record the
+intervention changing admission or selection and then its complete audited
+consequence; branch entry or jointly successful endpoints alone are insufficient.
+
 ### 6.3 Earlier evidence, kept separate
 
 Earlier static acceptance produced 23 strict arrivals in 24 tasks, with three same-version repeats and 27 physical audits. It was restricted to the registered known-map and initially unknown static-obstacle conditions. Dynamic fixed24 development subsequently completed all 24 exposed tasks and three exact repeats under its original contract. The development exposure prevents interpreting that 24/24 result as independent generalization.
@@ -138,7 +174,7 @@ These exposed development components do not constitute independent confirmation.
 
 The declared PCBF engineering variant retained strict optimizer status/residual and hard-body checks while using minimal-feasible slack initialization and permitting its intended soft prediction tightening. Its20-query component passed2300 actual/replay steps. The longer component's82nd auxiliary solve returned SLSQP status8 with success=false despite a small residual. Execution stopped after81 applied queries (405 normal steps), followed by200 error-stop steps. All605 actual/replay steps and the independent prefix audit matched. This numerical non-success is retained without retry or reinterpretation as convergence; it is not a collision or proof of global infeasibility.
 
-SCCR's inherited66-dimensional core contains24 rendered-depth patch features, additional to50 appended camera/depth features. The original camera lookup was absent from the current model. A separately disclosed binding to the existing camera acquired three real64x64 frames at native0,5,10; these were not all-ones fallback data. Original24-feature extraction matched independent recomputation, rendering preserved the measured integration state, and2210 actual/replay steps with complete stopping and independent audit passed. This qualifies acquisition of those24 features, not the other inputs or the full learned policy. Factory-internal model, renderer and policy counts remain unknown. A later component assembled the complete observation on three saved measured-state fixtures and evaluated the two frozen107/186-input actors against SB3 deterministic references. Maximum action differences were5.96e-8 and4.17e-7 under the preregistered1e-6 threshold; neither comparison was byte exact. This used six direct forwards and two three-row reference batches, with no new physical steps or training. The saved fixtures belong to one exposed case, and actual live union sensing, risk fusion and the complete inner control mapping remain unqualified. The first pre-inference import-binding failure remains separately recorded; its one entry correction did not change the policies or tolerances.
+SCCR's inherited66-dimensional core contains24 rendered-depth patch features, additional to50 appended camera/depth features. The original camera lookup was absent from the current model. A separately disclosed binding to the existing camera acquired three real64x64 frames at native0,5,10; these were not all-ones fallback data. Original24-feature extraction matched independent recomputation, rendering preserved the measured integration state, and2210 actual/replay steps with complete stopping and independent audit passed. This qualifies acquisition of those24 features, not the other inputs or the full learned policy. Factory-internal model, renderer and policy counts remain unknown. A later component assembled the complete observation on three saved measured-state fixtures and evaluated the two frozen107/186-input actors against SB3 deterministic references. Maximum action differences were5.96e-8 and4.17e-7 under the preregistered1e-6 threshold; neither comparison was byte exact. This used six direct forwards and two three-row reference batches, with no new physical steps or training. The saved fixtures belong to one exposed case. Subsequent V2170/V2176 components acquired complete measured186-input packets and evaluated the frozen actors in their limited registered scopes; V2171/V2173 separately checked risk and inner-controller arithmetic. Persistent live sensing/control for the proposed matched group and full SCCR navigation remain unqualified. The first pre-inference import-binding failure remains separately recorded; its one entry correction did not change the policies or tolerances.
 
 PRIEST's saved original input placed all50 inflated obstacle constraints in conflict with the fixedt0 state. A predeclared four-disc vehicle enclosure passed512-heading enclosure checks but still left two initial conflicts. No new optimizer or vehicle navigation was launched from this incompatible representation. This is an input applicability limitation, not an executed formal failure.
 
@@ -147,6 +183,27 @@ These findings motivate independent capability positive controls and a new froze
 The subsequent exposed PSF long-route attempt completed 999 numerical queries and 4,995 normal native steps before a byte-grant refusal, followed by the prescribed 200-step error stop. Its 5,195 actual steps and exact own replay were captured; all 1,998 saved prediction profiles passed the first independent prefix audit. Endpoint displacement was 3.835m, while the original goal remained 4.473m away and no actor return had been detected. This is an auditable technical censor with a nontrivial curved driving prefix, not a whole arrival or a dynamic-avoidance result.
 
 A separate PCBF development experiment applied fixed variable units to the same ideal nonlinear program. On four saved inputs and a synthetic open positive, both optimization stages converged with the original success and residual gates; a synthetic occupied negative remained inadmissible under the unchanged exact hard-geometry check. The known saved input that previously returned auxiliary status8 returned status0 after conditioning. The twelve new numerical returns passed a first arithmetic audit without another solve. This is exposed numerical-development evidence; physical validation of the conditioned implementation remains pending. The worker wrote all numerical evidence before a NumPy-boolean final-console serialization error; the outer pipeline remains recorded as failed.
+
+A subsequent fixed-input interface check(V2184) executed exactly one query
+with the newly declared signed-gear DWA integration and one with upstream raw
+RPP ABI2. On the same exposed historical causal measurement and0.6m nominal
+segment, they returned finite nonzero speeds of approximately0.01 and0.1m/s,
+respectively, and passed the same strict command predicate without output
+repair. No original plant, physical step, replay or formal task was executed.
+This checks native integration, not tracking, conservative stopping, navigation
+capability or fairness of the complete future comparison. It is excluded from
+Table1.
+
+The subsequent V2185 fixed-output stopping-prediction scope did not reach a
+Predictor. A strict dependency guard refused a legacy file missing from its
+frozen source inventory. All four planned prediction profiles remain
+unexecuted; source/runtime evidence recovery closed without retrying the
+controllers or changing the failure. This technical binding result is not a
+DWA/RPP stopping refusal. Source-catalogue/report preparations V2188–V2189
+also closed without numerical permission. Saved-data interface checks,
+including equal186context and measured-route progress, remain software data
+checks; they do not qualify live observation, cusp transitions or physical
+execution. All are excluded from the common and mechanism denominators.
 
 ### 6.6 Locked-task outcome disposition
 
@@ -158,9 +215,96 @@ A separate PCBF development experiment applied fixed variable units to the same 
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
 
-The comparison has substantial limits. Native baseline behavior is mediated by declared vehicle adapters and a shared execution contract. Some methods stop before observing the moving actor, so their failures cannot establish inferior dynamic-obstacle handling. Candidate priors, speed settings and computational budgets differ. The task population is narrow, and the current ablations do not show the mechanism benefit needed for a strong causal claim. Improving a baseline after observing its formal outcome would create a new development version; it cannot replace the old result.
+The comparison has substantial limits. Native baseline behavior is mediated by declared vehicle adapters and a common family of execution requirements, with method-specific query and candidate-prefix schedules. Some methods stop before observing the moving actor, so their failures cannot establish inferior dynamic-obstacle handling. Candidate priors, speed settings and computational budgets differ. The task population is narrow, and the current ablations do not show the mechanism benefit needed for a strong causal claim. Improving a baseline after observing its formal outcome would create a new development version; it cannot replace the old result.
+
+A source inspection additionally isolates differences between the DWA and RPP systems. Their response-checking files are byte-identical and three causal observation functions have identical syntax trees; this does not prove equivalence of their full runtime dependencies. DWA queries the goal directly using a forward-only admissibility mask, a0.08m/s acceptance cap and a10-native-tick query interval. RPP requires a planned path and gear segments, uses a signed-speed projection with a near-zero deadband and0.1m/s cap, and queries every5ticks. The old results therefore compare disclosed adapted systems, rather than controller modules with matched frontends, action transformations and query schedules. A new matched-module comparison remains unexecuted; no individual difference is identified here as the cause of the recorded refusals. Exact source witnesses are retained in `runs/v2182_fairness_mechanism_diagnosis/REAL_SOURCE_WITNESSES.json`.
 
 For a stronger method paper, the next evidence should connect a precisely defined recovery mechanism to an observed outcome difference under a credible matched comparison. Independent confirmation should then test a frozen final system on tasks not used for development, including new geometries where the proposal generator is applicable. A pure simulation contribution also needs a clear treatment of model error and timing assumptions. Hardware performance remains untested and is not inferred from the simulator.
+
+### 7.1 Target contrasts for the next evaluation
+
+A system comparison and a module comparison answer different questions. A
+module contrast must hold the available information, nominal route, frame and
+gear mapping, query cadence, response-profile checks and final evidence gates
+fixed. Merely using the same response predicate is insufficient. Preliminary
+source reads of four selected integrations show identical prove-function ASTs,
+but DWA uses a10-native query period with10+2200shadow and5+2200admission,
+RPP/MPPI use5-native queries with5+2200admission, and SVG uses5-native queries
+with both10+2200shadow and5+2200admission. These selected-version observations
+are not an all-assignment source-lineage audit or a cause of any individual
+refusal. The original system results remain valid records of their disclosed
+integrations; they do not become a matched-module comparison.
+
+The selected PSF/PCBF development sources already contain byte-identical
+geometric nominal-controller files, declaring0.08m/s speed and0.6m lookahead.
+This selected-source observation does not establish equal realized nominal
+inputs or an executed nominal-only control arm. Their navigation scopes differ:
+the PSF development attempts a whole route, while the selected PCBF progress
+source is a bounded250-cycle component. Those outcomes cannot identify the
+isolated contribution of either filter. A future module contrast must retain
+the same nominal inputs and external supervisor in the nominal-only arm as
+well as the filtered arms; it remains unexecuted.
+
+The SCCR-CP adapter adds a further identifiability constraint. All three saved
+inner-controller fixtures request4.2048m/s before the common0.1m/s projection.
+At those requests, the adapter's local Jacobian from virtual steering/wheel
+speed to body speed/yaw rate has rank1: steering sensitivity remains, but
+virtual-wheel perturbations within the same saturated regime cannot change
+either projected output. The saved wheel requests are identical, so this is
+not an observed suppression of a policy difference or a learned-versus-nominal
+effect estimate. A future residual-module contrast must freeze the same nominal
+controller and report raw, projected and admitted action separation before
+attributing complete outcomes. It must not tune the old mapping to create a
+favorable separation. This saved-data diagnosis neither causes nor resolves
+the component's predicted-clearance refusal; details and input hashes are in
+`docs/SCCR_ADAPTER_SENSITIVITY_V2206_20261128.md`.
+
+For the RP-CCR mechanism contrast, retain every locked phase and compare the
+complete and ablated variants within the same task. Record three distinct
+events: entry into the target branch, a change in the selected admissible
+candidate, and a change in the complete measured outcome. A different choice
+alone is not a navigation benefit. Classify activation from common
+pre-intervention evidence when defining a stratum; selecting only tasks solved
+by the complete method conditions on its outcome and cannot define independent
+confirmation. Report inactive, interrupted, refused and unexecuted tasks
+alongside any activated stratum. The existing eight newly designed development
+assignments have not executed and are not confirmation results.
+
+Their prospective analysis addendum retains all four tasks and the eight
+counterbalanced assignments, with two task pairs per mechanism. The primary
+descriptive endpoint is qualified whole-task completion, with technical gaps
+classified separately and unexecuted slots retained as unexecuted. For time
+selection, distinguish zero-wait refusal with positive-wait acceptance from
+zero-wait acceptance with a larger-slack wait selected: the original rule
+maximizes reserve slack before minimizing wait, and neither selection change
+alone proves faster arrival. Activation subsets are descriptive because branch
+entry can depend on the intervention. The complete analysis design is retained
+under `experiments/v2208_fixed_development_analysis_plan/`; it supplies no new
+execution authority, outcomes or independent confirmation evidence.
+
+The no_time contrast retains the registered candidate computations and changes
+selection eligibility only. The no_onward contrast removes the pre-execution
+continuation check while retaining the original prefix/stop checks and
+post-handoff replanning. Its removed computation is part of the intervention;
+equal total work cannot be assumed. Observational logging must not add model
+queries, and syntax equivalence after removing hooks does not establish equal
+wall-clock behavior under a deadline. New source/runtime and complete capture,
+replay and independent safety qualification remain prerequisites, rather than
+being waived to obtain a favorable pair.
+
+The onward acceptance predicates also differ. The full source checks feedback
+on the composed prefix-plus-continuation proposal against the original goal;
+the ablation checks the standalone prefix with its endpoint as the local
+terminal goal and still requires measured continuation afterward. A composed
+admission does not provide the unexecuted standalone-prefix result. Composition
+assertions and deadline breaks can terminate evaluation, and the visited
+candidate sets need not match. Thus this contrast includes continuation search,
+admission interpretation and computational cost; it is not a proven nested
+feasibility-set comparison. A two-flag synthetic selector cannot substitute for
+these actual predicates. Future evidence must bind candidate rows, origin,
+memory and time offset, retain unknown counterfactuals, and connect the observed
+divergence to a complete measured outcome. Exact static witnesses are in
+`docs/ONWARD_CONTRAST_SEMANTICS_V2207_20261128.md`.
 
 ## 8. Conclusion
 
@@ -168,7 +312,23 @@ RP-CCR integrates recovery proposals with measured-state execution and continuat
 
 ## Data and implementation availability — internal drafting note
 
-The canonical project is `https://github.com/frank8763/phase-`. Source and selected runtime evidence are retained with version and SHA256 recovery records. This new manuscript and its reporting readout are local additions after the V2109 source archive; they are not claimed to be included in that earlier commit or Release. A submission supplement must list the exact final code commit, licenses, runtime recovery indices and restoration instructions rather than linking only the repository landing page.
+The canonical project is `https://github.com/frank8763/phase-`. Source and selected runtime evidence are retained with version and SHA256 recovery records. The current manuscript, reporting readouts and later software preparations include local additions after commit d6dae and the sealed V2185 runtime archive; inclusion in those earlier artifacts is not claimed. A submission supplement must list the exact final code commit, licenses, runtime recovery indices and restoration instructions rather than linking only the repository landing page.
+
+The current claim boundary is maintained in `CLAIM_EVIDENCE_MATRIX_20261127.md`
+beside this draft; its28November update is indexed with exact local byte hashes
+in `runs/v2152_weekend_research_program/CLAIM_PROVENANCE_INDEX.json`. The index
+distinguishes a saved remote-closure record from local later analysis, design
+and failed preparation. It does not perform a new remote verification or a
+restoration test and supplies no new runtime authority.
+
+Structural source witnesses also require an identified parser. In a later
+source-only preparation, all fifteen original file SHA256 values were unchanged,
+but their raw Python AST-dump hashes differed under Python3.10 and matched the
+saved witnesses under Python3.12. The preparation stopped without executing
+an original class or controller. Consequently an AST hash is interpreted only
+with its parser version and serialization schema; it does not replace a byte
+hash or establish numerical equivalence across runtimes. Future reproducibility
+records must identify both the source parser and actual numerical interpreter.
 
 The historical64-row snapshot and mechanism readout remain under `runs/v2111_paper_parallel_readout/`. Current72-row classifications and input hashes are under `runs/v2130_common_results_readout/`. Canonical development results are separately under V2137(PSF), V2135/V2141(PCBF), and V2144(SCCR depth acquisition). This reporting update adds no model, optimizer, physics, replay or new independent physical audit. Its provenance records exact input SHA256 values; late edits are not claimed to be included in earlier sealed Releases.
 
@@ -190,3 +350,24 @@ Complete measured186-input/two-frozen-actor acquisition passed only as a log-onl
 
 
 SCCR control-adapter preparation (V2173/V2174): original inner-controller arithmetic, nonzero actuator-unit equations and recovery negatives passed on saved inputs only. Raw virtual requests exceed the shared speed domain. An explicitly labelled common-command projection passed software domain checks; it changes actuation interpretation and is not native environment equivalence or physical qualification. Any future shared-route controller-module comparison must be separated from full-system comparisons and disclose frontend/adapter policy uniformly. No new formal sample or navigation arrival. Details: `docs/SCCR_INNER_CONTROL_V2173_V2174_REPORT.md`.
+
+
+### SCCR-CP first common-plant component refusal (V2176)
+
+The explicitly identified controller-only/shared-route variant completed full measured sensor acquisition and two frozen actor forward calls at the initial state, but its first10+2200shadow proposal was refused by the unchanged predicted-geometry supervisor: minimum0.24300174789934914m against required0.24353421020226934m (0.0005324623029202m shortfall). Proposed common request wasv0.1m/s,w0.010887211727453862rad/s. No nonzero normal control was applied. The vehicle completed200error-stop steps with200-step exact fullstate/ctrl/mocap replay, zero contact mismatches, minactual0.31498918194116166m; the independent actual-prefix, one complete186-frame and one saved prediction-profile audit passed. This is a component-level predicted-clearance refusal, not observed collision, global infeasibility, native SCCR performance or whole navigation success. No safety threshold reduction or same-input retry follows; switch to the independent PRIEST applicability branch after evidence closure. Original120 is unchanged72closed/7whole/48unexecuted. Modelwork2210Python/0CPP is only the recovered q1159 subset; factory internal/Allocator/fullwork remain unknown. See `docs/SCCR_COMPONENT_V2176_REPORT.md` and canonical component/runtime closure records.
+
+PRIEST representation prerequisite (V2177, geometry only): a separately declared shared exact-vector map with orientation-coupled full rectangle admits the fixed initial pose with clearance0.24500009417533875m against the unchanged0.24353421020226934m floor. Fixed rotated/occupied negatives reject;3312derivative checks maxerror1.71e-9. This changes frontend representation for a proposed equal-input new group, does not modify the old raster buffer/failures, and is not native-author PRIEST optimizer, vehicle or navigation qualification. No new optimizer/model/formal execution.
+
+V2177 preparation additionally identified a necessary timing incompatibility in the captured common-scale PRIEST adapter request: selected endpoint1.003237m exceeds the10s/0.1m/s continuous speed bound1m and acceleration-from-rest bound0.95m. This does not replace old first refusals or imply published-method failure. A separately labelled orientation-state arc projection subsequently completed two fixed SLSQP mathematical cases, with a0.6m ideal endpoint and independent ideal-geometry readout. It is not native-author PRIEST/CEM. Its perturbed-reference output moved laterally only1.233micrometres, so it does not establish substantive turning or vehicle capability. Full physical and comparison gates remain unmet; the source-frozen preparation snapshot is superseded by `docs/ORIENTATION_PROJECTION_V2177_V2178_RESULT.md`.
+
+A later, separate ideal linear diagnostic helps interpret that limited positive.
+Using the saved straight speed schedule, fixed endpoints and the exact original
+position/heading/curvature objective scales, one equality-constrained quadratic
+calculation predicts1.232643micrometres of lateral response to the3.454131mm
+reference perturbation. The saved nonlinear result is1.232683micrometres;
+maximum lateral discrepancy is4.28e-11m. This fixed local result is consistent
+with attenuation by the declared regularization and endpoint constraints,
+rather than evidence of an inability of the published PRIEST method to turn.
+The diagnostic fixes speed and omits active geometry/acceleration constraints
+and nonlinear terms. It neither reruns the closed optimizer nor qualifies a
+new navigation method. A substantive turning capability test remains necessary.

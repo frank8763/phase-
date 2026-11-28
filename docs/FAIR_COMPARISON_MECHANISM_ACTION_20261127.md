@@ -30,6 +30,18 @@ the time-selection branch is bypassed. EW10 also saves this bypass, while
 several other failed cases lack a reached selection record. Missing does not
 mean inactive. The4NS cases are registered inactive-route controls.
 
+V2207 pins the onward contrast more precisely: full evaluates a composed
+prefix-plus-onward proposal against the original goal, while no_onward checks
+a standalone prefix with a local endpoint goal and retains measured onward
+replanning. Neither composed-to-prefix predicate equality nor acceptance-set
+inclusion is established. Composition assertions, first selection and unequal
+work before deadlines can censor later candidates. Keep omitted predicates
+unknown, bind candidate rows/origin/memory/time offset rather than ordinal
+alone, and interpret this as a system intervention with its computation cost.
+The ideal two-flag selector remains synthetic, without real runtime equivalence.
+See `docs/ONWARD_CONTRAST_SEMANTICS_V2207_20261128.md`; no new physical evidence
+or mechanism benefit is established.
+
 ## Fairness: separate method roles and establish positives first
 
 The old adapted-system comparison stays in its original table. A new shared
@@ -58,6 +70,18 @@ schedules can use0.12m/s; the old comparison must not be described as having
 identical action bounds. Final registrations need real source hashes, not the
 explicit dummy hashes used by the software tests. Every output projection or
 gear conversion must be uniform and disclosed; no selective command rescue.
+
+V2206 adds a saved-data identifiability check for SCCR-CP: all three recorded
+virtual wheel requests map from4.2048m/s to the0.1m/s cap. In this strict
+saturation regime the local virtual-command Jacobian has rank1; steering can
+affect yaw rate, while wheel-speed changes that stay in the same regime cannot
+affect either projected output. These identical saved wheel requests do not
+measure any learned-versus-nominal difference or explain the clearance refusal.
+A future residual-module contrast must freeze one nominal controller and log
+raw request, projection regime, projected difference, admitted difference and
+complete outcome separately. Do not rescale old requests to create activation.
+See `docs/SCCR_ADAPTER_SENSITIVITY_V2206_20261128.md`; physical and live-sensor
+qualification remain separate and unfulfilled for a new shared group.
 
 The28November real-source inspection now pins14actual local files and exact
 AST/line witnesses (`runs/v2182_fairness_mechanism_diagnosis/REAL_SOURCE_WITNESSES.json`).
@@ -108,10 +132,11 @@ check finds9forward and14reverse admissible samples on the installed NumPy;
 raw grids are retained, and no symmetry/equal-work claim is made. Only a
 declared signed-gear mask is inserted in the upstream candidate loop; exact
 mask removal reproduces every upstream function AST. These bodies were
-syntax-compiled only: no native DWA query, trajectory prediction or cost
-function was executed. Actual query binding, common route planner, live186
-producer and original physical gates remain unqualified. Old DWA results and
-parameters are unchanged.
+syntax-compiled only at that preparation stage. Subsequent V2184 executed one
+fixed mathematical DWA query, with9trajectories/549mathematical motion calls,
+and obtained a nonzero strict-domain output. That closed mathematical scope
+does not qualify the common route planner, ongoing live186 producer or original
+physical gates. Old DWA formal results and parameters remain unchanged.
 
 A separate raw RPP core bridge has now been implemented and compiled once on
 CPU4 (ABI2,208824bytes; `RPP_RAW_BUILD_RESULT.json`). Its reversible source
@@ -121,11 +146,15 @@ lifetime and once/poison behavior are retained. This removes the old inner
 Phase projection/deadband and projected-pair recheck; upstream native checks
 remain, and the same external strict command and original full-stop gates are
 still required. Static ELF tools observe the expected eight C exports and
-direct dependencies without loading the library. There has been NO DLL load,
-FFI call, controller construction or control-output query. Transitive runtime
-dependencies and actual map/TF/input compatibility remain unverified. This is
-an implementation/build milestone, not an RPP capability result or permission
-to reuse an old loader/window. The old ABI1 loader must reject this new ABI.
+direct dependencies without loading the library at the build stage. Subsequent
+V2184 loaded the raw ABI2 library once, constructed/queried/destroyed once and
+returned all8explicit FFI calls;125ELF/5nonexecuting data members were verified.
+Its fixed saved-input RPP output[0.1,0] passed the same strict domain as DWA's
+approximately[0.01,0], without clipping or retry. Internal total work remains
+unknown. This mathematical positive is fully remote closed, with zero original
+plant/replay/formal/new8; it establishes neither fullstop nor navigation or
+new-group qualification. Do not reload/requery/requalify that scope. See
+`docs/RAW_CONTROLLER_INTERFACE_V2184_20261128.md` and its closure checkpoint.
 
 One software check supplied the same saved receipt/path and an explicitly
 SYNTHETIC186 block to all10labels: envelope and candidate-output hashes were
@@ -351,3 +380,146 @@ identity, physical activation, equal work or mechanism benefit. Initial system
 Python lacked NumPy before any mock function ran; the test then used the
 existing Phase Python under read-only namespace with only S2182 writable.
 No package, source qualification or numerical experiment was added.
+
+## Measured common progress: software-only extension,28November
+
+V2187 now derives a single-segment arc cursor only from the original pure
+receipt verifier and measured body/rear pose. It never integrates proposed
+commands to invent progress. Every method keeps the same complete nominal
+feature path and receives a separate0.6m local window. Search crossings cannot
+skip to distant future edges; measured5-native order, source/episode/origin,
+motion envelopes and declared4cm/0.035rad frontend tracking checks constrain
+the cursor. These are NEW frontend refusal rules, not physical qualification.
+
+One actual archived initial receipt produced identical views for10method labels.
+The41later motion records and crossing/cusp cases were synthetic software data;
+16negative cases passed. Gear changes remain blocked: software state cannot
+substitute for native200stop, current geometry and the original full physical
+gates. No new model, controller, planner, geometry search, FFI, Source, plant,
+replay or audit executed. Live186, common driver/capture and independent safety
+qualification remain open; old120/20/new8counts and no-mechanism-benefit conclusion
+are unchanged. Evidence is S2152/CAUSAL_PROGRESS_SOFTWARE.json, local after d6dae
+and the sealed V2185 runtime archive. V2185's technical source-binding failure
+remains closed and is not relabelled or retried.
+
+## Predicate identity does not establish supervisor identity
+
+A preliminary static read of selected DWA,RPP,MPPI and SVG integration files
+finds the same normalized prove-function AST. Their surrounding query loops
+differ: DWA queries every10native ticks and checks10+2200shadow plus5+2200
+admissions; RPP/MPPI query every5 and check5+2200; SVG queries every5 while
+checking10+2200shadow and5+2200admission. Thus predicate identity does not
+establish identical candidate coverage or controller cadence. These differences
+may belong to a declared system comparison, but must not be concealed in a
+matched-module claim. They do not explain individual refusals without further
+evidence. No old outcome is reclassified and no threshold is changed.
+
+The finite V2189 report helper failed its8KiB serialized cap twice, so this is
+a selected-source observation with source hashes in FOUR_SYSTEM_GATE_AUDIT_CLOSED.json,
+not a completed all-trial lineage audit. Both failed helper versions are kept;
+no third report-layout attempt is authorized. The distinct V2188 definition
+catalogue likewise closed after two24KiB report refusals, without executing
+any original definitions or proving complete namespace/data/MRO closure. These
+preparation failures grant no numerical or physical permission.
+
+## Original response binding: preserved dormant import, software seam only
+
+V2195 adds a separate synthetic-only execution seam; V2193 and all frozen
+originals stay unchanged. The original Adapter856 class AST and its local
+CommandMap import are preserved and syntax compiled, without class creation.
+Four synthetic positives and nineteen negative cases pass: attempted imports
+are denied before either a missing-module finder or a cached-module attribute
+can run. Synthetic allocation through __new__, inheritance and super calls work
+without calling that constructor. This is a narrow development guard, not a
+Python sandbox, proof of actual constructor reachability or original numerical
+equivalence. Production execution unconditionally refuses.
+
+The complete real global/data/module-view/geometry/initializer graph remains
+open. No original response, full-stop capability, live186 producer, physical
+comparison or mechanism experiment is qualified by this software result. The
+new machine boot also requires fresh local inventory/owner checks before any
+future Source or numerical admission; historic device/inode credit evidence
+is not silently carried into that admission. Common120, mechanism20 and new8
+counts and the absence of demonstrated mechanism benefit remain unchanged.
+The result and new source are local after d6dae and the sealed V2185 runtime;
+they need exact future Release member coverage before a remote recovery claim.
+
+V2196's subsequent allocator namespace graph stopped on its sole AST-only
+attempt, before a complete namespace result. Independent parser diagnosis found
+all15 original byte hashes unchanged: the saved V2194 AST witnesses match
+Python3.12 while current PATH Python3.10 gives different raw AST dumps. This
+is a parser-schema discrepancy, not source corruption or controller failure.
+The graph stays closed and unqualified; it was not rerun under the other parser.
+Pin parser/schema and numerical-runtime identities in future qualification,
+retain old witnesses and never relax a source check to turn this refusal into
+capability evidence. The manuscript records the reproducibility limitation.
+
+## Whole-module source and runtime identity preparation,28November
+
+Fresh-boot inventory revalidation found no change in the original702 rows,
+five link texts or the closed V2184 inventory/proof SHA. No old credit was
+counted again. A complete conservative Python-domain archive forecast used
+actual source bytes, producing a1,257,484-byte prospective manifest and
+13,309,235-byte compressed stream. With archive/readback rounded separately
+and32MiB download allowance, its source IO stage fits the original272MiB;
+the conservative stage peak remains below15GiB. These are prospective sizes,
+not an active scope, frozen candidate or actual remote recovery. Later source
+additions need a complete fresh candidate and their own exact budget.
+
+The separate V2202 verifier now checks all canonical modules in a supplied
+cache mapping, declared historical mounts into canonical runtime paths,
+shared-versus-distinct module objects, function source/globals ownership and
+pinned JSON data. Six synthetic positive checks and seventeen negatives pass;
+six original parameter JSON owners were byte-verified and parsed only. Two
+synthetic module objects executed. No original module/class/function, allocator,
+Predictor, geometry, FFI, Source, plant, replay or independent audit executed.
+
+Checking a function filename/globals is not by itself bytecode equivalence;
+the intended future verified loader chain is still necessary. Actual production
+cache/alias environment, external native dependencies, parameter-read interception,
+scope metadata peak and owner/source/remote lifecycle remain unqualified.
+Production entry refuses unconditionally. This preparation does not change the
+common120, mechanism20 or locked new8 denominators or establish fairness/benefit.
+Source/helpers/results remain local afterd6dae and the sealed V2185 runtime.
+
+V2203 preparation now has a bounded owner-state design that fits the remaining
+36KiB parallel metadata allowance. An actual filesystem software fixture tested
+exclusive synthetic once markers, legal phase order, fsynced atomic state
+replacement, stale-snapshot rejection, pre-write4KiB refusal and preservation
+of first versus secondary errors (3positive/11negative checks). Peak fixture
+metadata including the swap was36KiB. The synthetic fixture is retained; it is
+not the actual V2203 root and grants no Source or numerical authority.
+
+Actual serialization of the prospective full-Python source manifest, per-member
+source index and a conservative full remote-Git proof map used3,919,872allocated
+bytes including64KiB other-source reserve, within the original4MiB preparation
+allowance. These objects remain in memory: no freeze, index, archive or remote
+proof is claimed to have been written. The measured size supports a viable
+lifecycle design; complete native/data binding, real owner and remote recovery
+remain prerequisites before the fixed original response component can execute.
+
+The V2203 installed-environment preflight now ran once in the original Phase
+read-only namespace on CPU0 using only fixed standard-library imports and three
+small constant-array NumPy checks. It recorded Python3.10.20/NumPy2.2.6, hashed
+210installed module/library files and41ELF mappings from its own process.
+NumPy native initialization/internal work is unknown; zero original model or
+physical work is a separate statement. No original experiment module ran.
+This snapshot is not a complete dependency closure or a portable library backup.
+For example numpy.polynomial was not loaded, although the original reference
+source uses it. The subsequent full static-domain attempt refused its report
+cap; the entire C2203 preparation is now CLOSED_UNQUALIFIED_PREPARATION. The
+earlier plan above is historical, not a current qualification queue. Do not
+rerun/reformat/enlarge/clone that branch or repeat the environment worker.
+The real original response remains unexecuted; see
+`docs/PREPARATION_STOP_DECISION_20261128.md`.
+
+The prospective V2208 analysis addendum now binds the existing four development
+tasks/eight ordered assignments without changing phases or variants:
+`experiments/v2208_fixed_development_analysis_plan/ANALYSIS_PLAN.json` and its
+`PROTOCOL.md`. It reports onward and temporal contrasts separately, retains
+unexecuted and technical outcomes explicitly, and separates branch entry,
+proposal/admission change, applied-command change and complete outcome.
+Time selection distinguishes zero-wait refusal/positive-wait acceptance from
+zero-wait acceptance/larger-slack selection. The latter is not inherently
+faster arrival. This is a design only, written after OLD outcomes and before
+NEW execution; no confirmation independence or runtime permission is claimed.

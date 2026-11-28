@@ -1,5 +1,7 @@
 # RP-CCR: execution-consistent recovery under partial observation
 
+**Current draft pointer,28November2026:** [full manuscript and current claim boundaries](working_20261126/MANUSCRIPT.md). Its72closed common slots and20closed mechanism assignments supersede the dated progress counts below. The remainder of this file is historical drafting material, including its older abstract; it must not be used as the current results summary.
+
 Current evidence update (23 November 2026): [current Methods/Results and claim boundaries](RESULTS_SCOPE_20261123.md). Historical whole-task comparisons remain separate from current author-baseline adaptations and the locked new-phase mechanism study. A genuine first TEB HCP query returned no selected optimized trajectory; it is not a whole-task comparison. The phase02 mechanism pair is closed without arrival in either variant, and the locked phase03 pair is closed with full-audit and pre-numerical admission gaps under the unchanged frozen source. This dated update takes precedence over older current-status descriptions below.
 
 Historical status note (18 November 2026): see [the current roadmap](ROADMAP_20261118.md) and [current claim/evidence map](CLAIM_EVIDENCE_20261118.json). V1281 exposed fixed24 and three repeats passed; final comparative, held-out, real-time and hardware claims remain pending. The dated development narrative below is retained as historical draft material, not a statement of the current run.

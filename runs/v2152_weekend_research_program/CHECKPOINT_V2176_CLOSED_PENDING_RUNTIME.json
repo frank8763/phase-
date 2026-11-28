@@ -1,0 +1,80 @@
+{
+  "closed": true,
+  "component_passed": false,
+  "whole_navigation_passed": false,
+  "formal_samples": 0,
+  "classification": "FIRST_ORIGINAL_PREDICTED_CLEARANCE_FUNCTIONAL_REFUSAL_BEFORE_NONZERO_ACTUATION",
+  "original_first_error": {
+    "stage": "normal",
+    "error": "AssertionError('SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED')",
+    "traceback": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/driver.py\", line 90, in execute\n    result['navigation']=navigator.run(v,binding,task,source,out,save,quota,refresh)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 22, in run\n    proof(r,[list(request)for _ in range(10)]+[[0.,0.,False]for _ in range(2200)],'shadow',cycle)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 11, in proof\n    p=r['packet'];cs=None if evidence.first is None else evidence.source(v);z,ss,uu,mm=response.prove(q,setup,p,requests,goal,cs);z.update(origin_packet_sha256=digest(p),receipt=r,executed_native=0,arrays=f'cycle_{cycle:06d}_{label}.npz');z['hybrid_evidence']=binding['predictive_arrays'].persist(z,dict(states=ss,controls=uu,memory=mm,requests=np.asarray(requests,float)));save(f'cycle_{cycle:06d}_{label}.json',z);assert z['passed'],'SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED';return ss\nAssertionError: SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED\n"
+  },
+  "secondary_errors": [],
+  "owner_first_error": null,
+  "failed_checks": [
+    "full_raw_geometry",
+    "terminal_full_cycle_hold"
+  ],
+  "predicted_minimum_clearance_m": 0.24300174789934914,
+  "predicted_terminal_full_cycle_clearance_m": 0.24300174804016372,
+  "original_required_clearance_m": 0.24353421020226934,
+  "predicted_margin_shortfall_m": 0.0005324623029202002,
+  "request": [
+    0.1,
+    0.010887211727453862,
+    false
+  ],
+  "risk_at_origin": 0.0,
+  "shield_reason": "none",
+  "actual_nonzero_normal_steps": 0,
+  "actual_error_stop_native": 200,
+  "total_actual_native": 200,
+  "own_replay_native": 200,
+  "maximum_replay_state_ctrl_mocap_error": 0.0,
+  "contact_mismatch": 0,
+  "actual_minimum_clearance_m": 0.31498918194116166,
+  "independent_prefix_audit_passed": true,
+  "independent_actual_sensor_frames": 1,
+  "independent_saved_prediction_profiles": 1,
+  "whole_planned_2200_stop_component_NOT_executed": true,
+  "full200_error_stop_completed": true,
+  "actual_collision_or_global_infeasibility_NOT_established": true,
+  "canonical_factory_initializations": 1,
+  "internal_factory_constructions": null,
+  "learned_actor_accounting": {
+    "actor_constructor_attempts": 2,
+    "actor_constructor_returns": 2,
+    "weight_deserializations_completed": 2,
+    "forward_attempts": 2,
+    "forward_returns": 2,
+    "inflight": null,
+    "internal_factory_policy_and_renderer_counts": null,
+    "internal_torch_work": null,
+    "explicit_renderer_constructor_attempts": 1,
+    "explicit_renderer_constructor_returns": 1
+  },
+  "q1159_recovered_subset": {
+    "cpp_native": 0,
+    "python_native": 2210,
+    "cpp_completed_native": 0,
+    "python_completed_native": 2210,
+    "inflight": null,
+    "cpp_calls": 0,
+    "python_calls": 2210,
+    "cpp_constructor_returns": 0,
+    "python_constructor_returns": 2,
+    "internal_Allocator_constructions": null,
+    "poisoned": false
+  },
+  "full_modelwork_and_internal_allocator": null,
+  "no_relaunch_requal_replay_audit_or_frozen_source_edits": true,
+  "next_branch": "PRIEST explicit shared exact-vector/orientation applicability; do not tune SCCR same-input thresholds or retry this refusal",
+  "input_sha256": {
+    "runs/v2176_sccr_common_plant_component/components/SCCR/COMPLETION.json": "d8f57163f0a407c8ad8d1a6297573196acd1c9caff2429c7324a8e5a1f655945",
+    "runs/v2176_sccr_common_plant_component/components/SCCR/actual/RESULT.json": "c01dbcee3c5d6a451d5ebcc0018770dc1a0804a46ab277b340f70d212457934c",
+    "runs/v2176_sccr_common_plant_component/components/SCCR/actual/cycle_000000_shadow.json": "c5769a39de3f251e5e1e9b30250ad8b205644f93edd8dde45a762761faea1384",
+    "runs/v2176_sccr_common_plant_component/components/SCCR/actual/SCCR_CP_000000_PROPOSAL.json": "077b3838b02baccb30674ff3aea410da35853bb583606e5ee2e6fc1ecf353b6e",
+    "runs/v2176_sccr_common_plant_component/components/SCCR/actual/FINAL_INDEPENDENT_AUDIT.json": "8a756445cb6a811f17bf77c479cf1a2df59eb29e518cca6aa87c71a9f4c1b7af"
+  },
+  "recorded_at": "2026-11-27T20:39:58.432556+08:00"
+}

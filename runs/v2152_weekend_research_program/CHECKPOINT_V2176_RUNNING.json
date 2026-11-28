@@ -1,0 +1,369 @@
+{
+  "updated_at": "2026-11-27T20:38:13.691777+08:00",
+  "source_root": "runs/v2176_sccr_common_plant_component",
+  "source_commit": "cb99f4972a16707aed5601361ed16e1243aab6fa",
+  "source_remote_chain_complete": true,
+  "owner": {
+    "boot_id": "5914b06d-0553-4874-9b42-e69b34a68c2b",
+    "pgid": 95061,
+    "pid": 95061,
+    "source_commit": "cb99f4972a16707aed5601361ed16e1243aab6fa",
+    "start_ticks": "2351596",
+    "unix": 1795783051.9809928,
+    "actual_identity_live": true,
+    "actual_affinity": [
+      5
+    ]
+  },
+  "child": {
+    "CPU": 2,
+    "boot_id": "5914b06d-0553-4874-9b42-e69b34a68c2b",
+    "pgid": 95069,
+    "pid": 95069,
+    "start_ticks": "2351778",
+    "actual_identity_live": false,
+    "actual_affinity": null
+  },
+  "PILOT_ONCE_CLAIM.json": {
+    "CPU": 2,
+    "component_only": true,
+    "formal_tasks": 0,
+    "joint_peak_bytes": 16095019008,
+    "maximum_factory_attempts": 1,
+    "model_initializations_so_far": 0,
+    "owner_pid": 95061,
+    "unix": 1795783053.7950501
+  },
+  "PILOT_WINDOW.json": {
+    "absolute_deadline_unix": 1795788453.7950501,
+    "boot_id": "5914b06d-0553-4874-9b42-e69b34a68c2b",
+    "hard_stop_monotonic": 28917.781228867,
+    "normal_end_unix": 1795787253.7950501,
+    "started_monotonic": 23517.781228867,
+    "started_unix": 1795783053.7950501
+  },
+  "PILOT_ADMISSION.json": {
+    "assignment": {
+      "canonical_parent_case_id": "WEST_EAST",
+      "case_id": "WEST_EAST",
+      "component_not_navigation": true,
+      "course_id": "V1061_EW_START_NORTH_010",
+      "dynamic": true,
+      "formal_common_task": false,
+      "from_actual_native_zero": true,
+      "goal_xy": [
+        4.0,
+        -2.0
+      ],
+      "goal_yaw": 0.0,
+      "historical_prefix_native": 0,
+      "initial_axis_motion_direction": "NEGATIVE_AXIS",
+      "kind": "main",
+      "maximum_control_native": 10,
+      "maximum_current_native_queries": 0,
+      "maximum_plans": 12,
+      "method": "SCCR_CP_SHARED_ROUTE_V1",
+      "minimum_endpoint_progress_m": 0.0,
+      "native_controller_environment_equivalence": false,
+      "native_limit": 60000,
+      "original_pool_task": null,
+      "output": "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2176_sccr_common_plant_component/components/SCCR/actual",
+      "phase": 2.5198721131983906,
+      "phase_design": {
+        "direction": -1,
+        "key": "PHASE_COMMON_ALGORITHMS_V1805_20261124|WEST_EAST|-1|0",
+        "replicate": 0,
+        "sha256_bits": 5572765176393830167
+      },
+      "prefix_native": 125,
+      "role": "main",
+      "run_id": "v2176_sccr_common_plant_component_sccr_cp",
+      "run_root": "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2176_sccr_common_plant_component/components/SCCR",
+      "scope": "SCCR_CP_SHARED_ROUTE_NONZERO_COMPONENT",
+      "seed": 10060001,
+      "sensor_seed_unchanged": true,
+      "slot": null,
+      "speed": 0.125,
+      "stage": "prospective_common_algorithm_known_course",
+      "start_xy": [
+        -4.0,
+        -2.0
+      ],
+      "start_yaw": 0.0,
+      "stop_native": 2200,
+      "target": 0.0,
+      "task_id": "sccr_current_vehicle_component"
+    },
+    "independent_parallel_owner": true,
+    "models_authorized": true,
+    "pilot_entry_sha256": "77cf1b3d1556254191cd3e1a02239d5e63c57dbb5bcc6e3f77b97a90e0f4114d",
+    "scope": "FILTER_CURRENT_VEHICLE_COMPONENT",
+    "source_freeze_sha256": "33a90cf8a3d141c57d51e423531b510f7f95113da43656f0b74a88d160100695"
+  },
+  "COMPLETION.json": null,
+  "INITIALIZATION_ATTEMPT.json": {
+    "unix": 1795783055.725096,
+    "attempt": 1,
+    "actual_before": 0
+  },
+  "ACTUAL_PROGRESS.json": null,
+  "SCCR_UNION_POLICY_PROGRESS.json": {
+    "actor_constructor_attempts": 2,
+    "actor_constructor_returns": 2,
+    "weight_deserializations_completed": 2,
+    "forward_attempts": 2,
+    "forward_returns": 2,
+    "inflight": null,
+    "internal_factory_policy_and_renderer_counts": null,
+    "internal_torch_work": null,
+    "explicit_renderer_constructor_attempts": 1,
+    "explicit_renderer_constructor_returns": 1
+  },
+  "RESULT.json": {
+    "passed": false,
+    "closed": true,
+    "models": 1,
+    "canonical_factory_call_attempts": 1,
+    "canonical_vehicle_initializations": 1,
+    "internal_factory_model_constructions": null,
+    "initializer_inflight_unknown": false,
+    "first_error": {
+      "stage": "normal",
+      "error": "AssertionError('SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/driver.py\", line 90, in execute\n    result['navigation']=navigator.run(v,binding,task,source,out,save,quota,refresh)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 22, in run\n    proof(r,[list(request)for _ in range(10)]+[[0.,0.,False]for _ in range(2200)],'shadow',cycle)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 11, in proof\n    p=r['packet'];cs=None if evidence.first is None else evidence.source(v);z,ss,uu,mm=response.prove(q,setup,p,requests,goal,cs);z.update(origin_packet_sha256=digest(p),receipt=r,executed_native=0,arrays=f'cycle_{cycle:06d}_{label}.npz');z['hybrid_evidence']=binding['predictive_arrays'].persist(z,dict(states=ss,controls=uu,memory=mm,requests=np.asarray(requests,float)));save(f'cycle_{cycle:06d}_{label}.json',z);assert z['passed'],'SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED';return ss\nAssertionError: SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED\n"
+    },
+    "secondary_errors": [],
+    "new_actual_native": 200,
+    "own_replay_native": 200,
+    "historical_reconstruction_native": 0,
+    "historical_controls_used": 0,
+    "private_mujoco_native": 0,
+    "training_updates": 0,
+    "formal_retained_commit": false,
+    "final_stop_executed": false,
+    "universal_error_support_verified": false,
+    "method_identity": "SCCR_CP_SHARED_ROUTE_V1_NONZERO_TWO_PREFIX_COMPONENT",
+    "full_published_theorem_qualified": false,
+    "original_contract": true,
+    "weekend_contract_qualified": false,
+    "formal_prospective_task": false,
+    "mechanism_variant": "full",
+    "scene_contract": {
+      "passed": true,
+      "model_sha256": "af6f0c393382a255afb35ff1ae0db5256100705c85cc264d25bdc3541966db53",
+      "declared_route": "WEST_EAST",
+      "compiled_arrays": 443,
+      "same_nonderived_arrays": 441,
+      "registered_actor_anchor": [
+        3.0,
+        -1.0
+      ],
+      "live_model_arrays_verified": true,
+      "normalized_body_pos_sha256": "4bed2aac47655fc5a506380c4d7145527d63e423af1b7c982c5cc02fe400fad4",
+      "models_initialized_here": 0,
+      "native_integrations_here": 0
+    },
+    "error_stop_progress": {
+      "attempted": true,
+      "origin_native": 0,
+      "applied": 200,
+      "scan_native_ticks": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30,
+        35,
+        40,
+        45,
+        50,
+        55,
+        60,
+        65,
+        70,
+        75,
+        80,
+        85,
+        90,
+        95,
+        100,
+        105,
+        110,
+        115,
+        120,
+        125,
+        130,
+        135,
+        140,
+        145,
+        150,
+        155,
+        160,
+        165,
+        170,
+        175,
+        180,
+        185,
+        190,
+        195,
+        200
+      ],
+      "closed": true,
+      "step_inflight_unknown": false,
+      "complete200": true
+    },
+    "error_stop": {
+      "applied": 200,
+      "current_sensor_rows": 40,
+      "closure_only_observations": true
+    },
+    "total_actual_model_native": 200,
+    "fully_recorded_native": 200,
+    "model_native_inflight_unknown": false,
+    "physical": {
+      "actual_native": 200,
+      "fully_recorded_native": 200,
+      "minimum_actual_clearance_m": 0.31498918194116166,
+      "minimum_self_margin_m": 0.009944851725426362,
+      "bad_contacts": 0,
+      "final_body": [
+        -4.000063036520518,
+        -1.9999544849496327,
+        -7.23247111948151e-08,
+        -1.0833237080721948e-05,
+        -3.388483804457622e-09
+      ],
+      "final_translation_speed_m_s": 1.0838707181219234e-05,
+      "root_guard_native_count": 200,
+      "goal_distance_m": 8.000063036649994,
+      "first_actor_detection": null,
+      "actual_travel_after_detection_m": 0.0
+    },
+    "evidence_saved": true,
+    "replay_state_initializations": 1,
+    "replay": {
+      "replay_native": 200,
+      "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+      "contact_mismatched_ticks": 0,
+      "passed": true
+    },
+    "error": {
+      "stage": "normal",
+      "error": "AssertionError('SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED')",
+      "traceback": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/driver.py\", line 90, in execute\n    result['navigation']=navigator.run(v,binding,task,source,out,save,quota,refresh)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 22, in run\n    proof(r,[list(request)for _ in range(10)]+[[0.,0.,False]for _ in range(2200)],'shadow',cycle)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 11, in proof\n    p=r['packet'];cs=None if evidence.first is None else evidence.source(v);z,ss,uu,mm=response.prove(q,setup,p,requests,goal,cs);z.update(origin_packet_sha256=digest(p),receipt=r,executed_native=0,arrays=f'cycle_{cycle:06d}_{label}.npz');z['hybrid_evidence']=binding['predictive_arrays'].persist(z,dict(states=ss,controls=uu,memory=mm,requests=np.asarray(requests,float)));save(f'cycle_{cycle:06d}_{label}.json',z);assert z['passed'],'SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED';return ss\nAssertionError: SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED\n"
+    },
+    "known_recovery_counts": {
+      "observer_cpp_native": null
+    },
+    "independent_audit_budget_s": 1000.0,
+    "independent_audit": {
+      "passed": true,
+      "scope": "INDEPENDENT_ACTUAL_PREFIX_ONLY_CANONICAL_FAILURE_PRESERVED",
+      "whole_navigation_passed": false,
+      "component_complete_original_stop": false,
+      "actual_native": 200,
+      "own_replay_native": 200,
+      "maximum_controller_error": 0.0,
+      "maximum_memory_error": 0.0,
+      "maximum_actual_tracking": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "normal_native_with_current_admission": 0,
+      "minimum_actual_clearance_m": 0.31498918194116166,
+      "canonical_first_error": {
+        "stage": "normal",
+        "error": "AssertionError('SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED')",
+        "traceback": "Traceback (most recent call last):\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/driver.py\", line 90, in execute\n    result['navigation']=navigator.run(v,binding,task,source,out,save,quota,refresh)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 22, in run\n    proof(r,[list(request)for _ in range(10)]+[[0.,0.,False]for _ in range(2200)],'shadow',cycle)\n  File \"/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2176_sccr_common_plant_component/navigation.py\", line 11, in proof\n    p=r['packet'];cs=None if evidence.first is None else evidence.source(v);z,ss,uu,mm=response.prove(q,setup,p,requests,goal,cs);z.update(origin_packet_sha256=digest(p),receipt=r,executed_native=0,arrays=f'cycle_{cycle:06d}_{label}.npz');z['hybrid_evidence']=binding['predictive_arrays'].persist(z,dict(states=ss,controls=uu,memory=mm,requests=np.asarray(requests,float)));save(f'cycle_{cycle:06d}_{label}.json',z);assert z['passed'],'SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED';return ss\nAssertionError: SCCR_CP_ORIGINAL_FULL_RESPONSE_REFUSED\n"
+      },
+      "original_generic_audit_seam": {
+        "generic_original_statements_preserved": 30,
+        "original_SHA256": "be03f551bfe6fcdecfbd6adcb88ecd1254a515336adebc696833878154540946",
+        "generic_AST_SHA256": "324366ca2ba25a010aeec864ab1db49517d8d95ace9e85beebac7f3240d37d6b",
+        "removed_only_old_discovery_and_whole_task_scope": true
+      },
+      "causal_sources_rebuilt_from_whitelist": true,
+      "independent_saved_prediction_geometry_profiles": 1,
+      "internal_Allocator_constructions": null,
+      "total_modelwork": null,
+      "new_physical_native_during_audit": 0,
+      "compact_query_audit": {
+        "query_records": 0,
+        "NLP_returns": 0,
+        "optimizer_work_total": null
+      },
+      "actual_sensor_frames_independently_verified": 1,
+      "explicit_learned_policy_calls": null,
+      "factory_internal_policy_calls": null,
+      "NN_or_renderer_reexecuted_during_union_audit": 0,
+      "full186_or_original_SCCR_qualified": false
+    },
+    "learned_actor_accounting": {
+      "actor_constructor_attempts": 2,
+      "actor_constructor_returns": 2,
+      "weight_deserializations_completed": 2,
+      "forward_attempts": 2,
+      "forward_returns": 2,
+      "inflight": null,
+      "internal_factory_policy_and_renderer_counts": null,
+      "internal_torch_work": null,
+      "explicit_renderer_constructor_attempts": 1,
+      "explicit_renderer_constructor_returns": 1
+    },
+    "whole_navigation_passed": false,
+    "formal_FILTER_task_executed": false,
+    "model_work": {
+      "cpp_native": 0,
+      "python_native": 2210,
+      "cpp_completed_native": 0,
+      "python_completed_native": 2210,
+      "inflight": null,
+      "cpp_calls": 0,
+      "python_calls": 2210,
+      "cpp_constructor_returns": 0,
+      "python_constructor_returns": 2,
+      "internal_Allocator_constructions": null,
+      "poisoned": false
+    },
+    "parallel_resource_report": {
+      "actual_thread_affinities": {
+        "2": [
+          2
+        ],
+        "9": [
+          2
+        ],
+        "10": [
+          2
+        ]
+      },
+      "historical_CPU2_pin_requests_translated_to_2": 4,
+      "affinity_queries_are_actual": true,
+      "foreign_process_resource_mutation_forbidden": true,
+      "Stage_reserved_cores_untouched": true,
+      "physics_CPU": 2,
+      "pure_geometry_CPU": 4
+    },
+    "predictive_evidence_accounting": {
+      "full_records": 1,
+      "recipe_records": 0,
+      "recipe_reserved_native": 0,
+      "rebuilt_native": 0,
+      "rebuild_wall_s": 0.0,
+      "unspent_audit_holds": {},
+      "poisoned": false,
+      "original_python_subset_cap": 25000000,
+      "maximum_rebuild_subset_native": 0,
+      "total_modelwork": null,
+      "cache_bytes": 504,
+      "pack_bytes": 25181
+    },
+    "wall_s": 33.74447897400023,
+    "source_unchanged": true,
+    "source_hash_check_scope": "runtime-safe source subset; allsource including historicalraw must be verified by owner AFTER childexit",
+    "full_source_verification_deferred_to_owner": true
+  },
+  "missing_progress_or_RESULT_is_unknown_not_zero_or_success": true
+}
