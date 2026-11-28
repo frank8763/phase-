@@ -1,2 +1,2 @@
-# V2275 concrete implementation/checkpoint; no physical admission
-V2275_BOOTSTRAP {"t":1795908516.8984191,"j":2093056,"c":"S","prep_v22_before":3960832,"source_upper":65536,"checkpoint_unix":1795908696.4326906,"concrete":"New source-bound credit census implemented; actual readonly original quota binding passed;7negative refusals;charged15114493952;0newcredit/physical/formal48;publishing within same900"}
+# V2276 concrete original exception writer refusal; no plant admission
+V2276_BOOTSTRAP {"t":1795909003.7818558,"j":2093056,"c":"S","prep_v22_before":3997696,"source_upper":65536,"scope":"One source-bound arbitrary-exception metadata counterexample and exact-size preflight, no native","checkpoint_unix":1795909074.5930493,"concrete":"Original emit counterexample56456312>56455888 metadata bytes by424;exact stream preflight matched;0native/formal48;publication underway"}
