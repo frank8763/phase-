@@ -1,3 +1,40 @@
+# AUTHORITATIVE 2026-11-28T23:19:21.287822+08:00: V2223 shared producer source integration, REMOTE CLOSURE PENDING
+
+New source experiments/v2223_common_union_producer/union_sampler.py accepts common route/history, separates shared107 base actor from controller186 residual. One real saved V2176 t0 sensor packet joins exactly;13 fixed mismatches refused. Original sensor/waypoint/state-preservation AST matched. New sampler syntax compiled ONLY, not imported/instantiated. Inherited depth still limits0/5/10; no long-run live186 qualification. New driver/context, rawvirtual mapping authentication and complete original evidence lifecycle remain missing. Source/model/NN/renderer/physics/replay/audit0; nooriginaljob;12072closed7whole53valid12technical48unexecuted/20-new8 unchanged.
+
+Check interval is7minutes. Prior chat incorrectly implied all formal trials have500normal:500 is short capability design only, not a universal formal normal count. All old windows and complete2200/200 gates unchanged. V2223 selected independent remote reporting closure pending; no next physical owner before proof. V2222 remains closed, no reseal.
+NEXT Bind a genuinely new complete capture/driver/source lifecycle before physical work; inherited depth tick0/5/10 gate remains, typed raw-virtual forward-map provenance is unqualified. V2223 refactors shared sensor/base107 source only; not a new native trial or live186 qualification. Continue finite implementation, no closed-codec or loader retry.
+
+# AUTHORITATIVE 2026-11-28T21:26:31.274792+08:00: V2222 latest Git+Release sync CLOSED
+
+Latesthuman requires each completedround organize/upload/actualverify/eligible
+cleanup toprevent localdisk accumulation. ActualautomationpromptupdatedACTIVE
+retainsMonday30Nov09finish/neworiginal07. ReportingGit5845e89c6a5e9e443a14c8466868ed51ad05829b
+unique30spush+5sref done;319selectedmembers actualremoteGitblobbytes SHA256
+verified. Initial GraphQLtext512000B truncation of CURRENT/RESEARCH caused
+assertion, preserved V2222_SYNC_REMOTE_CLOSURE.json. Read-only diagnosis and
+RESTbase64completeblobreadback recovered SAMEoriginal900sIOwindow;no2ndcommit/push.
+
+NewRelease461576721/tagphase-v2222-latest-results-20261128:320members,archive
+1035984B,index77413B actualremote block/member/whole/indexSHA allverified.
+Late recover_transport.py is aRelease member NOTearlierGit. Canonicalbarrier
+V2222_RECOVERED_REMOTE_CLOSURE.json; compressedlocalindex V2222_SYNC_INDEX.json.gz.
+Ownarchive+index exactSHA-size-mtime-device-inode removed1114112allocatedB,NO
+newglobalcredit. No scientificraw/currentinput/source/anchor deleted. No old
+V2212 or closedSource archive resealed/reuploaded/requalified.
+
+Thisclosure/checkpoint/lateCURRENT-LATEST edits created AFTERarchive remain
+LOCAL, do not recurse into secondseal. Mainnewcode/results selectedthrough
+V2221 are remotely backed. Not completeexecutabledependency restoration.
+Systemdisk available~169GB/MemAvailable~22GiB, Phase runs15226880000B~14.18GiB
+nearoriginal15GiB cap; systemfree doesnot expandbudget. Historicallarge raw
+cleanup eligibility still needs proof, thisbatch onlycleared itsnewtransport.
+NEXT Resume source-bound live186/common frontend-history integration after this verified reporting closure. Each completed new round must organize required materials, upload and actually verify remote bytes, then exact-manifest cleanup of eligible local duplicates before another qualified original round. Do not reseal V2222 or delete current inputs/anchors/unverified raw. Historical large-record cleanup needs its own verified eligibility and no repeated old credits. Physical recording/contact/source/audit gates remain unqualified; keep120/20/new8 separate and paper-next-stage false.
+
+0newSource/model/physics/replay/audit/formalcounts/gain/nooriginaljob;120-20-new8
+unchanged. REVIEWexact/doubleidle/64KiBexistingparentprecharge/joint2MiB/
+8KiBnewtransportrootmetadata prechargedparallel1MiB/originalbaselineunchanged.
+
 # AUTHORITATIVE 2026-11-28T21:14:15.710080+08:00: V2221 real saved-prefix history binding implementation
 
 Newcommon AppliedHistory code commits proposed5body requests ONLY against all5
