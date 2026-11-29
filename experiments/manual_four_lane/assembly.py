@@ -113,3 +113,90 @@ def run(v,binding,task,source,out,save,quota,refresh):
     from experiments.manual_four_lane.navigation import run as navigate
     provider = make_provider(v,binding,task,source,out,save,quota)
     return navigate(v,binding,task,source,out,save,quota,refresh,provider=provider)
+
+
+def require_driver_entry():
+    import context
+    return require_owner(context.read(context.O/'PILOT_TASK.json'),
+                         context.ACTIVE_EXEC_GUARD.source if context.ACTIVE_EXEC_GUARD else {})
+
+
+def make_quota(output, limits, source):
+    """Use all four reserved slices and full 8 MiB preparation allowance.
+
+    The frozen reservation must be backed by a fresh actual inventory/census
+    prerequisite. This function neither manufactures that proof nor frees
+    unspent preparation/other-lane reservations.
+    """
+    import context
+    context,guard=require_owner(context.read(context.O/'PILOT_TASK.json'),source)
+    from experiments.v2333_manual_four_cpu.budget import GroupBudget, TASK
+    from experiments.v2333_manual_four_cpu.quota import build
+    import subprocess
+    record=context.frozen(context.SOURCE/'GROUP_RESERVATION.json',source)
+    if (record.get('scope')!='FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'
+            or record.get('actual_original702_and5linktext_verified')is not True
+            or record.get('preparation_cap_bytes')!=8388608
+            or record.get('shared_metadata_cap_bytes')!=8388608
+            or record.get('original_baseline')!=14873092096
+            or record.get('boot_id')!=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
+            or record.get('cpu_by_method')!=LANES):
+        raise ValueError('NEW_GROUP_FRESH_CENSUS_AND_FIXED_BUDGET_REQUIRED')
+    # The measured-credit upper is inherited ONCE. No system free-space or
+    # old preparation4MiB credit can replace this lower charged bound.
+    if record.get('charged_before_group',0)<15011893248+8388608+8388608:
+        raise ValueError('GROUP_PREPARATION_OR_INHERITED_CREDIT_UNDERCHARGED')
+    budget=GroupBudget(record['charged_before_group'])
+    if Path(output).absolute()!=context.O/'actual':
+        raise ValueError('FOREIGN_LANE_QUOTA_OUTPUT')
+    def allocated(path):
+        return int(subprocess.check_output(['du','-sx','-B1',str(path)],text=True,timeout=20).split()[0])
+    parent,receipt=build(context.METHOD,budget,output,measure_own=lambda _:allocated(context.O))
+    base=parent.prepare_grant.__globals__['base']
+    def measure(path,actual_limits):
+        if Path(path).absolute()!=Path(output).absolute()or actual_limits!=limits:
+            raise ValueError('QUOTA_OUTPUT_OR_LIMITS_CHANGED')
+        own=allocated(context.O)
+        return own,max(budget.charged_before_group+3*TASK+own,allocated(R/'runs'))
+    base.measure=measure
+    from experiments.v2302_integrated_psf_capability.capacity import NORMAL_POOL,RESERVED_KEYS
+    class Quota(parent):
+        def __init__(self,*args,**kwargs):
+            super().__init__(*args,**kwargs)
+            if limits['maximum_actual_native']!=60000:
+                raise ValueError('ORIGINAL60000_NATIVE_CEILING_REQUIRED')
+            self.normal_debited=0
+        def charge_write(self,path,size):
+            reserved=bool(self.spending.intersection(RESERVED_KEYS))
+            if not reserved and (size<0 or self.normal_debited+size>NORMAL_POOL):
+                raise ValueError('ORIGINAL80MIB_OTHER_IO_POOL_EXHAUSTED')
+            super().charge_write(path,size)
+            if not reserved:self.normal_debited+=size
+    if 'quota'in sys.modules:raise ValueError('STALE_LEGACY_QUOTA_ALIAS')
+    alias=types.ModuleType('quota');alias.__file__=str(Path(__file__).absolute())
+    alias.base,alias.EvidenceQuota=base,Quota
+    sys.modules['quota']=alias
+    return Quota(output,limits)
+
+
+def reserve_independent_audit(quota):
+    require_driver_entry()
+    from experiments.v2279_joined_independent_auditor_binding.joined import reserve_cold
+    reserve_cold(quota)
+
+
+def physical_binding(output):
+    require_driver_entry()
+    import context
+    # Use the corrected original scene constructor, not a snapshot of another
+    # actor phase. Its loader must select this source-pinned lane's factory.
+    binding=context.load('manual_original_physical_binding',FILTER/'physical_binding.py')
+    return binding.physical_binding(output)
+
+
+def independent_audit(task,result,source,*,predictive_arrays,quota,save_byte_proof):
+    context,guard=require_owner(task,source)
+    module=context.load('manual_original_byte_and_scientific_auditor',
+        R/'experiments/v2279_joined_independent_auditor_binding/joined.py')
+    return module.audit(task,result,source,predictive_arrays=predictive_arrays,
+        quota=quota,save_byte_proof=save_byte_proof,global_lock_fds=context.GLOBAL_LOCK_FDS)

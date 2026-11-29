@@ -86,3 +86,44 @@ At this integration round's close, publish necessary code/results once to new
 Git and an independent Release, actually verify Git blobs plus every archive
 block/member/whole/index SHA, then remove only eligible exact transport
 duplicates. Late local checkpoints do not trigger recursive resealing.
+
+## Subsequent production source join and correction
+
+The later production owner source is partial and unqualified. `entry.py`
+checks fresh actual prerequisites before accepting group locks or importing
+numerics. `production_source.py` selects absolute paths only, derives the
+full original joined driver, joins the online original-format journal and
+cold console hold, and retains complete capture, replay and independent
+audit. The short 500-step V2302 capability body is no longer its driver.
+Assigned CPU predicates are changed only at actual affinity comparisons;
+the real getter is never replaced. A new 16 GiB quota binding reserves the
+other three full slices, full preparation8MiB/shared8MiB and actual assignment
+metadata, and demands a fresh frozen original702+5/capacity proof. Those
+proofs and full live execution are absent; the quota has not run on a vehicle.
+Per-native runtime/callback checks remain before actual steps and replay.
+
+The unpublished finite15 acceleration/yaw-rate candidate search incorrectly
+called PRIEST was rejected. It did not implement the author method, used the
+wrong footprint, tested only corners and returned the wrong command units.
+Its exact original bytes are in REJECTED_UNPUBLISHED_INTEGRATION.json.gz;
+its two files immediately raise and no provider selects it. The earlier
+claim of an applicable orientation-coupled PRIEST solver is withdrawn. Its
+software fixture is not safety/applicability evidence. PRIEST stays unresolved.
+
+The new four-owner CLI diagnostic harness initially lost per-lane stdout by
+asserting that FileNotFoundError repr contained the filename. Only a subsequent
+PSF diagnostic explicitly recovered CPU0, empty numerical imports and the
+missing SOURCE_FREEZE traceback before source admission. Do not extrapolate
+that to a four-owner qualified run. Its first harness failure is preserved.
+The source seam checker also found two scene kernel.load imports, in constructor
+and replay; both are explicitly rerouted. Source compilation is the extent
+of validation for the live driver join. No Source/model/runtime/optimizer once,
+plant step, replay or scientific audit was consumed. The coordinator, complete
+runtime aliases/recipes, equal information producer and original scientific
+prerequisites are incomplete. All formal tasks remain unexecuted.
+
+Earlier explicit py_compile created local .pyc files despite -B. These new
+inactive reconstructible caches are excluded from the production source;
+archive and actually read their exact bytes back before SHA-size-mtime-device-
+inode cleanup under idle locks. No historic raw, current input or anchor is
+eligible. This cleanup returns no new global ledger credit.

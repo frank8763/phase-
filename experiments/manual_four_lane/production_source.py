@@ -1,0 +1,113 @@
+"""Exact-path full driver integration; source generation grants no authority.
+
+No inherited short500 capability is selected. The full joined recording driver
+keeps its original response/capture/replay/audit lifetime. Provider dispatch,
+original-format online journal and console reservation are explicitly joined.
+"""
+from pathlib import Path
+from functools import lru_cache
+from experiments.v2286_applied_journal_reservation.journal import driver_source
+from experiments.manual_four_lane.auditor_source import all_bodies
+from experiments.manual_four_lane.lane_source import derive
+from experiments.manual_four_lane.sccr_source import bodies as sccr_bodies
+
+R=Path(__file__).resolve().parents[2]
+HERE=Path(__file__).resolve().parent
+BASE=R/'experiments/v2271_joined_initializer_recording_driver'
+SPARSE=R/'experiments/v2282_sparse_execution_binding'
+SCCR=R/'experiments/v2176_sccr_common_plant_component'
+
+
+def replace_once(raw,old,new):
+    if raw.count(old)!=1:raise ValueError('PRODUCTION_DRIVER_SEAM_CHANGED:'+old[:80].decode())
+    return raw.replace(old,new,1)
+
+
+def driver():
+    raw=driver_source((SPARSE/'driver.py').read_bytes(),'v2286_applied_journal_reservation')
+    raw=replace_once(raw,
+        b' from experiments.v2286_applied_journal_reservation.journal import AppliedJournal',
+        b' from experiments.manual_four_lane.journal import AppliedJournal')
+    raw=replace_once(raw,
+        b'from experiments.v2271_joined_initializer_recording_driver.driver_binding import RecordingGate, plan',
+        b'from experiments.manual_four_lane.lifecycle import RecordingGate, plan')
+    for name in ('require_driver_entry','make_quota,reserve_independent_audit','physical_binding','independent_audit'):
+        old=('from assembly import '+name).encode()
+        raw=replace_once(raw,old,('from experiments.manual_four_lane.assembly import '+name).encode())
+    raw=replace_once(raw,
+        b' reserve_independent_audit(quota)\n',
+        b' reserve_independent_audit(quota)\n'
+        b' from experiments.manual_four_lane.assembly import cold_reservations\n'
+        b' cold_reservations(METHOD,quota)\n')
+    raw=replace_once(raw,
+        b"    navigator=load('v1691_current_DWA_navigation',C/'navigation.py')\n"
+        b"    result['navigation']=navigator.run(v,binding,task,source,out,save,quota,refresh)",
+        b'    from experiments.manual_four_lane.assembly import run as navigate\n'
+        b"    result['navigation']=navigate(v,binding,task,source,out,save,quota,refresh)")
+    raw=replace_once(raw,
+        b"resources=load('v1639_evidence_stage_resources',C/'resources.py');resources.reserve_terminal(quota)",
+        b"resources=load('v1639_evidence_stage_resources',C/'resources.py')\n"
+        b' from experiments.v2302_integrated_psf_capability.terminal_budget import reserve_terminal\n'
+        b' reserve_terminal(quota)')
+    raw=replace_once(raw,b"if v.count%500==0:save('ACTUAL_PROGRESS.json',",
+        b"if phase=='normal' and getattr(v,'_chain_phase','')=='FILTER_RECEDING_CURRENT' and v.count%500==0:save('ACTUAL_PROGRESS.json',")
+    raw=replace_once(raw,b'      gate.allow_original_replay(counted,actual)',
+        b'      from experiments.manual_four_lane.lifecycle import validate\n'
+        b'      import context,sys\n'
+        b"      validate(sys.modules['numpy'],sys.modules['mujoco'],context.ACTIVE_EXEC_GUARD)\n"
+        b'      gate.allow_original_replay(counted,actual)')
+    raw=replace_once(raw,
+        b"method_identity=METHOD+'_IDEAL_KINEMATIC_PSF_PCBF_SHARED_PP_0P6_SPEED_0P08_ORIGINAL_PHYSICAL_GATE'",
+        b"method_identity=METHOD+'_DECLARED_MODULE_UNDER_ORIGINAL_PHYSICAL_GATE'")
+    compile(raw,str(BASE/'driver.py'),'exec',dont_inherit=True)
+    return raw
+
+
+@lru_cache(maxsize=4)
+def bodies(method):
+    if method not in ('PSF','PCBF','SCCR'):
+        raise ValueError('PRIEST_AUTHOR_APPLICABILITY_UNRESOLVED_NO_SUBSTITUTE')
+    out={BASE/'driver.py':driver()}
+    out.update(all_bodies(method))
+    if method=='SCCR':
+        out.update({SCCR/name:raw for name,raw in sccr_bodies().items()})
+        # The common driver's independent-audit dispatcher selects this exact
+        # absolute path. Bind the SCCR scientific body there explicitly.
+        out[BASE/'audit_component.py']=out[SCCR/'audit_component.py']
+    scene=BASE/'scene_binding.py'
+    raw=scene.read_bytes()
+    raw=replace_once(raw,
+        b"C=Path(__file__).resolve().parent;R=C.parents[1];O=R/'runs/v2271_joined_initializer_recording_driver'",
+        b"R=Path(__file__).resolve().parents[2];C=R/'experiments/v2280_full_initializer_guard_lifetime';O=R/'runs/manual_four_lane_production'")
+    # Constructor and replay each declare this import; route both through
+    # the source-pinned context loader, with an exact two-site seam check.
+    if raw.count(b' from kernel import load\n')!=2:
+        raise ValueError('SCENE_CONSTRUCTOR_AND_REPLAY_LOAD_SITES_CHANGED')
+    raw=raw.replace(b' from kernel import load\n',b' from context import load\n')
+    out[scene]=raw
+    # Only the explicit listed original modules receive affinity-predicate
+    # derivations. No basename dispatch and no sched_getaffinity replacement.
+    sites=[BASE/'work.py',BASE/'exec_guard.py',
+        R/'experiments/v2280_full_initializer_guard_lifetime/factory.py',
+        R/'experiments/v2302_integrated_psf_capability/runtime_domain.py',
+        R/'experiments/v2302_integrated_psf_capability/native_callbacks.py',
+        R/'experiments/v2279_joined_independent_auditor_binding/joined.py']
+    for path in sites:
+        result=derive(path.read_bytes(),str(path),method)
+        if result['changed']:out[path]=result['raw']
+    for path,raw in out.items():
+        compile(raw,str(path),'exec',dont_inherit=True)
+    return out
+
+
+def descriptor(method):
+    """Real complete-module source digests, not executable qualification."""
+    import hashlib
+    result=[]
+    for path,raw in sorted(bodies(method).items()):
+        origin=SCCR/'audit_component.py'if method=='SCCR'and path==BASE/'audit_component.py'else path
+        result.append(dict(path=str(path.relative_to(R)),origin=str(origin.relative_to(R)),
+            origin_sha256=hashlib.sha256(origin.read_bytes()).hexdigest(),
+            derived_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),
+            producer='experiments/manual_four_lane/production_source.py'))
+    return result
