@@ -25063,7 +25063,7 @@
     "retention": "Keep allcurrentinputs/code/once/failures/candidates/canonicalanchors; primarysource andlicensevirtualReleaseonly, no newlocalfiles; RAMtransportno temporarydiskcopies/globalcredit."
   },
   "V2332_console_fragment_budget": {
-    "state": "CONCRETE_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY",
+    "state": "V2332_REMOTE_CLOSED_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY",
     "started_unix": 1795951297.623823,
     "initial_CURRENT_allocated": 1421312,
     "protocol": "Inspect exact selected future PSF client, unchanged metadata pack and original output boundary/quota. Pure CPU0 integer proof: test whether 32MiB aggregate-console cap implies 80MiB cumulative otherIO cap under all source-accepted read fragment lengths. No data/record/compressor/solver/model/import/runtime/Source/qualification/window/once trials; no codec/layout/cap change. Preserve distinction between admitted transport-shape counterexample and actual scientific worker reachability. Existing CURRENT results/RAM code only, rootstatus128KiB precharged; zero new preparation/S/case/runroot allocation, joint2MiB unchanged. NewGit+independentRelease actualSHA once; all anchors retained.",
@@ -25192,9 +25192,589 @@
       "source_after": 4120576,
       "joint_after": 2097152
     },
-    "latest_checkpoint_unix": 1795951339.4630606,
+    "latest_checkpoint_unix": 1795951570.9830542,
     "RAM_prepare_code": "import ast,hashlib,json,os,time,fcntl\nfrom pathlib import Path\nR=Path('/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-')\nos.chdir(R);os.sched_setaffinity(0,{0});os.nice(19)\nP=R/'CURRENT_EXPERIMENT.json';H=R/'runs/v2152_weekend_research_program/LATEST_HANDOFF.md'\nv=json.loads(P.read_bytes());key='V2332_console_fragment_budget'\nassert key not in v\nassert hashlib.sha256((R/'REVIEW_PENDING').read_bytes()).hexdigest()=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\nlocks=[]\nfor n in ('runs/v648_static_unknown/execution.lock','runs/v1643_formal_parent_metadata/OWNER.lock'):\n f=(R/n).open();fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)\nq=dict(state='DECLARED_SOURCE_INTEGER_BUDGET_ANALYSIS_NO_RUNTIME',started_unix=time.time(),initial_CURRENT_allocated=P.stat().st_blocks*512,\n protocol='Inspect exact selected future PSF client, unchanged metadata pack and original output boundary/quota. Pure CPU0 integer proof: test whether 32MiB aggregate-console cap implies 80MiB cumulative otherIO cap under all source-accepted read fragment lengths. No data/record/compressor/solver/model/import/runtime/Source/qualification/window/once trials; no codec/layout/cap change. Preserve distinction between admitted transport-shape counterexample and actual scientific worker reachability. Existing CURRENT results/RAM code only, rootstatus128KiB precharged; zero new preparation/S/case/runroot allocation, joint2MiB unchanged. NewGit+independentRelease actualSHA once; all anchors retained.',\n source_after=4120576,source_cap=4194304,joint_after=2097152,root_status_growth_precharge=131072,formal48=0,\n common120=[72,7,53,12,48],mechanism20=[8,8,2,2],new8=0,new_global_credit=0,model_native_replay_scientific_audit=0,\n prior_handoff=H.read_text())\nv[key]=q\nraw=(json.dumps(v,ensure_ascii=False,indent=2)+'\\n').encode()\nassert max(0,((len(raw)+4095)//4096)*4096-q['initial_CURRENT_allocated'])<=131072\nwith P.open('r+b') as f:f.write(raw);f.truncate();f.flush();os.fsync(f.fileno())\nh=('# V2332 exact console fragment budget analysis declared\\n\\n'+json.dumps({n:q[n]for n in ('state','started_unix','formal48','source_after','joint_after','model_native_replay_scientific_audit')})+'\\n').encode();assert len(h)<=4096\nwith H.open('r+b') as f:f.write(h);f.truncate();f.flush();os.fsync(f.fileno())\nfor f in locks:f.close()\nprint(json.dumps(dict(scope=key,declared=True,new_source_allocation=0,old_qualification_retry=False,formal48=0)))\n",
     "RAM_analysis_code": "import ast,hashlib,json,os,time\nfrom pathlib import Path\nR=Path('/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-')\nos.chdir(R);os.sched_setaffinity(0,{0});os.nice(19)\npaths=['experiments/v2271_joined_initializer_recording_driver/native_client.py','experiments/v2271_joined_initializer_recording_driver/metadata_pack.py','experiments/v2271_joined_initializer_recording_driver/compact_json.py','experiments/v1436_pathlib_control_rename/bounded_io.py','experiments/v2302_integrated_psf_capability/capacity.py','experiments/v2302_integrated_psf_capability/peer.py','experiments/v2302_integrated_psf_capability/peer_overlay.py','experiments/v2302_integrated_psf_capability/closure_route.py','experiments/v2271_joined_initializer_recording_driver/driver_binding.py','experiments/v2302_integrated_psf_capability/source_evidence.py','experiments/v2302_integrated_psf_capability/launch.py']\nraw={n:(R/n).read_bytes()for n in paths}\ntrees={n:ast.parse(b)for n,b in raw.items()}\nclient=raw[paths[0]].decode();pack=raw[paths[1]].decode();boundary=raw[paths[3]].decode();capacity=raw[paths[4]].decode()\nassert 'data=os.read(key.fileobj.fileno(),16384)'in client\nassert \"self.log_bytes<=32*1024**2\"in client\nassert \"self.save(f'FILTER_CONSOLE_CHUNK_{self.log_chunks:06d}.json'\"in client\nassert \"dict(hex=data.hex(),stream_fd=key.fileobj.fileno())\"in client\nassert 'NORMAL_POOL = 80 * 1024**2'in capacity\nassert 'self.normal_debited + size > NORMAL_POOL'in capacity\nassert 'self.normal_debited += size'in capacity\nassert 'FILTER_CONSOLE_CHUNK' not in capacity\nassert 'boundary.charge(path,8192)'in boundary\n# Count precisely the three writable context-managed opens in Writer.append.\nwriter=next(n for n in trees[paths[1]].body if isinstance(n,ast.ClassDef)and n.name=='Writer')\nappend=next(n for n in writer.body if isinstance(n,ast.FunctionDef)and n.name=='append')\nopens=[]\nfor node in ast.walk(append):\n if isinstance(node,ast.With):\n  for item in node.items:\n   call=item.context_expr\n   assert isinstance(call,ast.Call)and isinstance(call.func,ast.Attribute)and call.func.attr=='open'\n   opens.append(ast.unparse(call))\nassert sorted(opens)==sorted([\"self.pack.open('ab')\",\"self.index.open('ab')\",\"path.open('xb')\"])\nassert \"if metadata().eligible(path):return metadata().write(path,value)\"in raw[paths[2]].decode()\nassert 'getattr' not in client # no optional read-fragment budget\n# Integer-only proof; no wire payload, JSON record, compressor, pipe or quota object is executed.\npool=80*1024**2;stream=32*1024**2;per_open=8192;per_record=len(opens)*per_open\nfirst_forced=pool//per_record+1\nresult=dict(scope='V2332_SOURCE_ACCEPTED_TRANSPORT_FRAGMENT_HEADER_DEBIT_COUNTEREXAMPLE',\n normal_pool_bytes=pool,aggregate_console_stream_cap=stream,maximum_read_bytes=16384,\n positive_minimum_read_size_enforced_by_client=False,\n writable_opens_per_console_record=opens,minimum_open_debit_per_record=per_record,\n first_record_count_whose_open_debits_alone_exceed_empty_pool=first_forced,\n open_debits_at_previous_record=(first_forced-1)*per_record,\n open_debits_at_forced_record=first_forced*per_record,\n excess_ignoring_all_data_index_and_other_IO=first_forced*per_record-pool,\n example_source_accepted_positive_read_lengths=dict(count=first_forced,each_bytes=1,total_bytes=first_forced,under_aggregate_cap=first_forced<=stream,largest_logical_record_index=first_forced-1,within_existing_six_digit_name=True),\n no_compression_credit_needed_for_header_counterexample=True,\n pure_integer_sufficient_plan_at_16384_reads=dict(records=stream//16384,open_debits=(stream//16384)*per_record,hex_payload_bytes=2*stream,combined_no_credit_bytes=(stream//16384)*per_record+2*stream,normal_pool_shortfall=(stream//16384)*per_record+2*stream-pool),\n conclusion='32MiB aggregate console cap does not establish 80MiB cumulative otherIO bound. Existing counter safely refuses; complete admitted diagnostic retention is not certified by that cap. Header-only negative is independent of compression.',\n consequence='Do not consume a new Source/physical once on the current claim that aggregate console bytes alone establish complete normal-pool capacity.',\n reachability_limits=['This is a source-accepted read-shape counterexample, not an actual generated PSF console trace or proof that the pinned worker can realize that segmentation before its other limits.','No assertion that all possible source-specific successful runs exceed quota; actual worker message-domain and fragmentation bounds remain unknown.','The 112MiB full-read figure is a conservative no-positive-compression-credit sufficient plan, not a compressed-size lower bound.'],\n possible_resolution_within_unchanged_caps='Establish an actual source-specific upper on BOTH chunk count and cumulative compressed/index writes plus other IO for the unchanged reader/record layout. Aggregate stream cap and successful-counter invariant alone are insufficient.',\n excluded_actions=['no codec/layout/record deletion/truncation','no quota cap expansion or credit','no new renamed cold-runtime or closed qualification retry'],\n scientific_execution=dict(model=0,native=0,optimizer=0,replay=0,independent_audit=0,formal48=0),\n actual_stream_record_encoder_compressor_quota_trials=0,source_after=4120576,joint_after=2097152)\nassert first_forced==3414 and result['excess_ignoring_all_data_index_and_other_IO']==16384\nassert result['pure_integer_sufficient_plan_at_16384_reads']['combined_no_credit_bytes']==112*1024**2\nP=R/'CURRENT_EXPERIMENT.json';v=json.loads(P.read_bytes());q=v['V2332_console_fragment_budget']\nassert q['state']=='DECLARED_SOURCE_INTEGER_BUDGET_ANALYSIS_NO_RUNTIME'\nq.update(state='CONCRETE_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY',source_witness={n:dict(bytes=len(b),sha256=hashlib.sha256(b).hexdigest())for n,b in raw.items()},result=result,latest_checkpoint_unix=time.time())\ndata=(json.dumps(v,ensure_ascii=False,indent=2)+'\\n').encode()\nassert max(0,((len(data)+4095)//4096)*4096-q['initial_CURRENT_allocated'])<=q['root_status_growth_precharge']\nwith P.open('r+b')as f:f.write(data);f.truncate();f.flush();os.fsync(f.fileno())\nassert not any(n in __import__('sys').modules for n in ('numpy','mujoco','scipy'))\nprint(json.dumps(result))\n",
-    "RAM_delivery_code": "import base64,fcntl,gzip,hashlib,io,json,os,ssl,subprocess,tarfile,time,urllib.request,urllib.error\nfrom pathlib import Path\nR=Path('/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-');os.chdir(R);os.sched_setaffinity(0,{5});os.nice(19)\nP=R/'CURRENT_EXPERIMENT.json';H=R/'runs/v2152_weekend_research_program/LATEST_HANDOFF.md';RE=R/'RESEARCH_STATUS.md'\nKEY='V2332_console_fragment_budget';TAG='phase-v2332-console-fragment-budget-20261129';REPO='frank8763/phase-'\nGH=R/'tools/phase_storage_20261107/vendor/gh';EXPECTED='60f38cccff59cd755f7e524d1a04c027764ad225'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nq=json.loads(P.read_bytes())[KEY];START=time.time();DEADLINE=START+900\nclaims='S';head=None;release=None;assets=[];locks=[]\nassert sha(GH.read_bytes())=='b768184570b12536be4ac1528893f6340d1c6a7b40b56ad45bca9cd0e87ad34d'\ndef budget():assert time.time()<DEADLINE,'ORIGINAL_IO_DEADLINE'\ndef rewrite(path,raw,limit=None):\n if limit is not None:assert len(raw)<=limit\n with path.open('r+b')as f:f.write(raw);f.truncate();f.flush();os.fsync(f.fileno())\ndef handoff(state,error=None):\n d=dict(state=state,original_start=START,original_deadline=DEADLINE,claims=claims,parent=EXPECTED,commit=head,release_id=release['id']if release else None,assets=assets,formal48=0,model_native_replay_scientific_audit=0,source_after=4120576,joint_after=2097152,no_old_qualification_retry=True,new_global_credit=0)\n if error:d['error']=error\n rewrite(H,('# V2332 console fragment budget\\n\\n'+json.dumps(d,separators=(',',':'))+'\\n').encode(),4096)\ndef run(args,timeout=60,input=None):\n budget()\n p=subprocess.run(args,input=input,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=R,env=dict(os.environ,GODEBUG='http2client=0'),timeout=timeout)\n if p.returncode:raise RuntimeError('IO_RC:'+str(p.returncode)+':'+p.stderr.decode(errors='replace')[-400:])\n return p.stdout\ntoken=run([str(GH),'auth','token'],timeout=10).decode().strip()\nctx=ssl.create_default_context();ctx.set_alpn_protocols(['http/1.1']);ctx.maximum_version=ssl.TLSVersion.TLSv1_2\nopener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=ctx))\ndef api(path,method='GET',data=None,accept='application/vnd.github+json',ctype='application/json',absent=False):\n budget();url=path if path.startswith('https://')else 'https://api.github.com/'+path\n if method=='GET':url+=('&'if'?'in url else'?')+'phase_v2332_read='+str(time.time_ns())\n hdr={'Authorization':'Bearer '+token,'Accept':accept,'X-GitHub-Api-Version':'2022-11-28','User-Agent':'Phase-v2332-closure','Content-Type':ctype}\n req=urllib.request.Request(url,data=data,method=method,headers=hdr)\n try:\n  with opener.open(req,timeout=45)as f:b=f.read(33554433);assert len(b)<=33554432;return b\n except urllib.error.HTTPError as e:\n  if absent and e.code==404:return None\n  raise RuntimeError('HTTP_STATUS:'+str(e.code))\ndef verify_archive(blob,rows):\n expected={x['path']:x for x in rows};seen=set()\n with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz')as t:\n  for m in t:\n   assert m.isfile()and m.name in expected and m.name not in seen\n   b=t.extractfile(m).read();row=expected[m.name]\n   assert len(b)==m.size==row['bytes']and sha(b)==row['sha256'];seen.add(m.name)\n assert seen==set(expected)\ntry:\n assert q['state']=='CONCRETE_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY'\n assert sha((R/'REVIEW_PENDING').read_bytes())=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\n for n in ('runs/v648_static_unknown/execution.lock','runs/v1643_formal_parent_metadata/OWNER.lock'):\n  f=(R/n).open();fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)\n assert run(['git','rev-parse','HEAD']).decode().strip()==EXPECTED\n assert not run(['git','diff','--cached','--name-only']).strip()\n assert api('repos/'+REPO+'/releases/tags/'+TAG,absent=True)is None,'NEW_TAG_ALREADY_EXISTS'\n handoff('SOURCE_INTEGER_RESULT_READY_STAGE_CLAIMED')\n names=['CURRENT_EXPERIMENT.json','RESEARCH_STATUS.md','runs/v2152_weekend_research_program/LATEST_HANDOFF.md']\n frozen={n:(R/n).read_bytes()for n in names}\n run(['git','add','-f','--',*names])\n claims+='C';handoff('COMMIT_CLAIMED')\n run(['git','-c','gc.auto=0','commit','-m','Refute aggregate-console-only capacity claim with exact fragment debit bound'])\n head=run(['git','rev-parse','HEAD']).decode().strip()\n claims+='P';handoff('UNIQUE_PUSH_CLAIMED')\n run(['git','push','origin','HEAD:refs/heads/main'],timeout=30)\n assert run(['git','ls-remote','origin','refs/heads/main'],timeout=5).decode().split()[0]==head\n gitrows=[]\n for n,b in frozen.items():\n  oid=run(['git','rev-parse',head+':'+n]).decode().strip()\n  obj=json.loads(api('repos/'+REPO+'/git/blobs/'+oid))\n  assert obj['encoding']=='base64'and obj['sha']==oid\n  remote=base64.b64decode(obj['content']);assert len(remote)==obj['size']==len(b)and sha(remote)==sha(b)\n  gitrows.append(dict(path=n,bytes=len(b),sha256=sha(b),actual_remote_git_blob_oid=oid))\n archive_data=dict(frozen)\n for n,row in q['source_witness'].items():\n  b=(R/n).read_bytes();assert len(b)==row['bytes']and sha(b)==row['sha256'];archive_data[n]=b\n for n in ('RAM_prepare_code','RAM_analysis_code','RAM_delivery_code'):\n  archive_data['V2332/'+n+'.py']=q[n].encode()\n rows=[dict(path=n,bytes=len(b),sha256=sha(b))for n,b in sorted(archive_data.items())]\n buff=io.BytesIO()\n with gzip.GzipFile(fileobj=buff,mode='wb',mtime=0)as gz:\n  with tarfile.open(fileobj=gz,mode='w|')as t:\n   for row in rows:\n    m=tarfile.TarInfo(row['path']);m.size=row['bytes'];m.mode=0o644;m.mtime=0;t.addfile(m,io.BytesIO(archive_data[row['path']]))\n archive=buff.getvalue();verify_archive(archive,rows)\n blocks=[dict(offset=a,bytes=len(archive[a:a+1048576]),sha256=sha(archive[a:a+1048576]))for a in range(0,len(archive),1048576)]\n index=dict(scope='V2332_SOURCE_SHAPE_BUDGET_COUNTEREXAMPLE_NOT_PHYSICAL_QUALIFICATION',commit=head,parent=EXPECTED,files=rows,actual_remote_git_blobs=gitrows,archive=dict(name='CONSOLE_FRAGMENT_BUDGET.tar.gz',bytes=len(archive),sha256=sha(archive)),blocks=blocks,formal48=0,new_global_credit=0)\n rawindex=(json.dumps(index,separators=(',',':'))+'\\n').encode()\n assert len(archive)+len(rawindex)<=2097152\n assert api('repos/'+REPO+'/releases/tags/'+TAG,absent=True)is None,'NEW_TAG_RACED'\n claims+='R';handoff('SOLE_RELEASE_CREATE_CLAIMED')\n body=dict(tag_name=TAG,target_commitish=head,name='Phase V2332 console fragment debit capacity counterexample',body='Exact source and pure integer analysis: 32MiB aggregate console bytes alone cannot certify the 80MiB cumulative otherIO budget. Three 8192-byte writable opens per unchanged packed record; 3414 source-accepted positive one-byte read fragments exceed the pool on opens alone. This is not an actual PSF trace, physical failure, or all-path impossibility proof. No model, optimizer, native, replay, audit or formal task executed. All original limits and recording layout unchanged.',draft=False,prerelease=False,make_latest='false')\n release=json.loads(api('repos/'+REPO+'/releases','POST',json.dumps(body).encode()))\n for mark,name,data,ctype in [('A','CONSOLE_FRAGMENT_BUDGET.tar.gz',archive,'application/gzip'),('I','CONSOLE_FRAGMENT_BUDGET.INDEX.json',rawindex,'application/json')]:\n  claims+=mark;handoff('SOLE_ASSET_UPLOAD_CLAIMED:'+name)\n  asset=json.loads(api(release['upload_url'].split('{')[0]+'?name='+name,'POST',data,ctype=ctype))\n  assert asset['name']==name and asset['size']==len(data)\n  remote=api('repos/'+REPO+'/releases/assets/'+str(asset['id']),accept='application/octet-stream')\n  assert len(remote)==len(data)and sha(remote)==sha(data)\n  if mark=='A':\n   for block in blocks:\n    b=remote[block['offset']:block['offset']+block['bytes']];assert len(b)==block['bytes']and sha(b)==block['sha256']\n   verify_archive(remote,rows)\n  else:assert json.loads(remote)==index\n  assets.append(dict(name=name,id=asset['id'],bytes=len(remote),sha256=sha(remote)))\n assert sha((R/'REVIEW_PENDING').read_bytes())=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\n assert not(R/'runs/v2302_integrated_psf_capability').exists()\n closure=dict(state='V2332_REMOTE_CLOSED_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY',commit=head,parent=EXPECTED,release_id=release['id'],release_url=release['html_url'],claims=claims,original_start=START,original_deadline=DEADLINE,closed_unix=time.time(),actual_remote_Git_blobs=len(gitrows),release_members=len(rows),actual_remote_archive_blocks=len(blocks),all_actual_remote_Git_blob_block_member_whole_index_SHA=True,assets=assets,archive_sha256=sha(archive),index_sha256=sha(rawindex),header_only_forced_records=3414,header_minimum_total=83902464,normal_pool=83886080,stream_bytes_in_source_shape_counterexample=3414,actual_worker_segmentation_reachability_unknown=True,full_successful_run_impossibility_not_proved=True,source_after=4120576,source_cap=4194304,joint_after=2097152,formal48=0,common120=[72,7,53,12,48],mechanism20=[8,8,2,2],new8=0,model_native_optimizer_replay_scientific_audit=0,new_global_credit=0,source_case_runroot_files_created=0,temporary_disk_transport_copies=0,eligible_cleanup_bytes=0,all_inputs_anchors_retained=True,REVIEW_exact=True,late_checkpoint_LOCAL_not_recursive=True)\n v=json.loads(P.read_bytes());a=v[KEY];a.update(state=closure['state'],remote_closure=closure,latest_checkpoint_unix=time.time())\n final=(json.dumps(v,ensure_ascii=False,indent=2)+'\\n').encode()\n assert max(0,((len(final)+4095)//4096)*4096-a['initial_CURRENT_allocated'])<=a['root_status_growth_precharge']\n rewrite(P,final)\n text='\\nV2332 REMOTE CLOSED: Git'+head+' actual3Gitblobs/Release'+str(release['id'])+' actual'+str(len(rows))+'members/'+str(len(blocks))+'block/member/whole/indexSHA; archive'+str(len(archive))+'B SHA'+sha(archive)+' index'+str(len(rawindex))+'B SHA'+sha(rawindex)+'. Actualselectedclient acceptsanypositive read<=16384 andaggregate32MiB, unchangedpack opens3writablefiles perchunk/original8192opencharge, unreservednormalpool80MiB. Pureinteger3414one-byte source-acceptedfragments require>=83902464open-debitB>83886080 by16384, evenignoringallpayload/index/otherIO andcompression. NOTactualPSFtrace/OSsegmentationreachabilityproof orallsuccessfulrunsimpossible. Aggregateconsolecapalone cannotcertifycompleteotherIO; doNOTconsumeanotheronceonthatclaim. Needactualworker/chunk-count+cumulativewriterboundunderunchangedformat; codec/layout/cap/truncation/oldqualificationretry unchanged.0model/native/optimizer/replay/scientificaudit/formal48/common12072-7-53-12-48/mechanism20/new8unchanged. Source4120576/joint2097152/root128KiBprecharged/newSource-S-case-runroot0/globalcredit0/RAMtransport0diskcopies0cleanup/allanchorsretained/REVIEWexact/twolocksidleafterclose. LateCURRENT/H/researchLOCALnotrecursive.\\n'\n with RE.open('ab')as f:f.write(text.encode());f.flush();os.fsync(f.fileno())\n rewrite(H,('# V2332 console fragment budget REMOTE CLOSED\\n\\n'+json.dumps(closure,separators=(',',':'))+'\\n').encode(),4096)\n print(json.dumps(closure))\nexcept BaseException as e:\n handoff('V2332_PUBLICATION_STOP_REQUIRES_READONLY_RECONCILIATION',repr(e))\n print(json.dumps(dict(passed=False,claims=claims,commit=head,release_id=release['id']if release else None,assets=assets,error=repr(e),original_start=START,original_deadline=DEADLINE)))\n raise\nfinally:\n for f in reversed(locks):f.close()\n"
+    "RAM_delivery_code": "import base64,fcntl,gzip,hashlib,io,json,os,ssl,subprocess,tarfile,time,urllib.request,urllib.error\nfrom pathlib import Path\nR=Path('/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-');os.chdir(R);os.sched_setaffinity(0,{5});os.nice(19)\nP=R/'CURRENT_EXPERIMENT.json';H=R/'runs/v2152_weekend_research_program/LATEST_HANDOFF.md';RE=R/'RESEARCH_STATUS.md'\nKEY='V2332_console_fragment_budget';TAG='phase-v2332-console-fragment-budget-20261129';REPO='frank8763/phase-'\nGH=R/'tools/phase_storage_20261107/vendor/gh';EXPECTED='60f38cccff59cd755f7e524d1a04c027764ad225'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nq=json.loads(P.read_bytes())[KEY];START=time.time();DEADLINE=START+900\nclaims='S';head=None;release=None;assets=[];locks=[]\nassert sha(GH.read_bytes())=='b768184570b12536be4ac1528893f6340d1c6a7b40b56ad45bca9cd0e87ad34d'\ndef budget():assert time.time()<DEADLINE,'ORIGINAL_IO_DEADLINE'\ndef rewrite(path,raw,limit=None):\n if limit is not None:assert len(raw)<=limit\n with path.open('r+b')as f:f.write(raw);f.truncate();f.flush();os.fsync(f.fileno())\ndef handoff(state,error=None):\n d=dict(state=state,original_start=START,original_deadline=DEADLINE,claims=claims,parent=EXPECTED,commit=head,release_id=release['id']if release else None,assets=assets,formal48=0,model_native_replay_scientific_audit=0,source_after=4120576,joint_after=2097152,no_old_qualification_retry=True,new_global_credit=0)\n if error:d['error']=error\n rewrite(H,('# V2332 console fragment budget\\n\\n'+json.dumps(d,separators=(',',':'))+'\\n').encode(),4096)\ndef run(args,timeout=60,input=None):\n budget()\n p=subprocess.run(args,input=input,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=R,env=dict(os.environ,GODEBUG='http2client=0'),timeout=timeout)\n if p.returncode:raise RuntimeError('IO_RC:'+str(p.returncode)+':'+p.stderr.decode(errors='replace')[-400:])\n return p.stdout\ntoken=run([str(GH),'auth','token'],timeout=10).decode().strip()\nctx=ssl.create_default_context();ctx.set_alpn_protocols(['http/1.1']);ctx.maximum_version=ssl.TLSVersion.TLSv1_2\nopener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=ctx))\ndef api(path,method='GET',data=None,accept='application/vnd.github+json',ctype='application/json',absent=False):\n budget();url=path if path.startswith('https://')else 'https://api.github.com/'+path\n if method=='GET':url+=('&'if'?'in url else'?')+'phase_v2332_read='+str(time.time_ns())\n hdr={'Authorization':'Bearer '+token,'Accept':accept,'X-GitHub-Api-Version':'2022-11-28','User-Agent':'Phase-v2332-closure','Content-Type':ctype}\n req=urllib.request.Request(url,data=data,method=method,headers=hdr)\n try:\n  with opener.open(req,timeout=45)as f:b=f.read(33554433);assert len(b)<=33554432;return b\n except urllib.error.HTTPError as e:\n  if absent and e.code==404:return None\n  raise RuntimeError('HTTP_STATUS:'+str(e.code))\ndef verify_archive(blob,rows):\n expected={x['path']:x for x in rows};seen=set()\n with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz')as t:\n  for m in t:\n   assert m.isfile()and m.name in expected and m.name not in seen\n   b=t.extractfile(m).read();row=expected[m.name]\n   assert len(b)==m.size==row['bytes']and sha(b)==row['sha256'];seen.add(m.name)\n assert seen==set(expected)\ntry:\n assert q['state']=='CONCRETE_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY'\n assert sha((R/'REVIEW_PENDING').read_bytes())=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\n for n in ('runs/v648_static_unknown/execution.lock','runs/v1643_formal_parent_metadata/OWNER.lock'):\n  f=(R/n).open();fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)\n assert run(['git','rev-parse','HEAD']).decode().strip()==EXPECTED\n assert not run(['git','diff','--cached','--name-only']).strip()\n assert api('repos/'+REPO+'/releases/tags/'+TAG,absent=True)is None,'NEW_TAG_ALREADY_EXISTS'\n handoff('SOURCE_INTEGER_RESULT_READY_STAGE_CLAIMED')\n names=['CURRENT_EXPERIMENT.json','RESEARCH_STATUS.md','runs/v2152_weekend_research_program/LATEST_HANDOFF.md']\n frozen={n:(R/n).read_bytes()for n in names}\n run(['git','add','-f','--',*names])\n claims+='C';handoff('COMMIT_CLAIMED')\n run(['git','-c','gc.auto=0','commit','-m','Refute aggregate-console-only capacity claim with exact fragment debit bound'])\n head=run(['git','rev-parse','HEAD']).decode().strip()\n claims+='P';handoff('UNIQUE_PUSH_CLAIMED')\n run(['git','push','origin','HEAD:refs/heads/main'],timeout=30)\n assert run(['git','ls-remote','origin','refs/heads/main'],timeout=5).decode().split()[0]==head\n gitrows=[]\n for n,b in frozen.items():\n  oid=run(['git','rev-parse',head+':'+n]).decode().strip()\n  obj=json.loads(api('repos/'+REPO+'/git/blobs/'+oid))\n  assert obj['encoding']=='base64'and obj['sha']==oid\n  remote=base64.b64decode(obj['content']);assert len(remote)==obj['size']==len(b)and sha(remote)==sha(b)\n  gitrows.append(dict(path=n,bytes=len(b),sha256=sha(b),actual_remote_git_blob_oid=oid))\n archive_data=dict(frozen)\n for n,row in q['source_witness'].items():\n  b=(R/n).read_bytes();assert len(b)==row['bytes']and sha(b)==row['sha256'];archive_data[n]=b\n for n in ('RAM_prepare_code','RAM_analysis_code','RAM_delivery_code'):\n  archive_data['V2332/'+n+'.py']=q[n].encode()\n rows=[dict(path=n,bytes=len(b),sha256=sha(b))for n,b in sorted(archive_data.items())]\n buff=io.BytesIO()\n with gzip.GzipFile(fileobj=buff,mode='wb',mtime=0)as gz:\n  with tarfile.open(fileobj=gz,mode='w|')as t:\n   for row in rows:\n    m=tarfile.TarInfo(row['path']);m.size=row['bytes'];m.mode=0o644;m.mtime=0;t.addfile(m,io.BytesIO(archive_data[row['path']]))\n archive=buff.getvalue();verify_archive(archive,rows)\n blocks=[dict(offset=a,bytes=len(archive[a:a+1048576]),sha256=sha(archive[a:a+1048576]))for a in range(0,len(archive),1048576)]\n index=dict(scope='V2332_SOURCE_SHAPE_BUDGET_COUNTEREXAMPLE_NOT_PHYSICAL_QUALIFICATION',commit=head,parent=EXPECTED,files=rows,actual_remote_git_blobs=gitrows,archive=dict(name='CONSOLE_FRAGMENT_BUDGET.tar.gz',bytes=len(archive),sha256=sha(archive)),blocks=blocks,formal48=0,new_global_credit=0)\n rawindex=(json.dumps(index,separators=(',',':'))+'\\n').encode()\n assert len(archive)+len(rawindex)<=2097152\n assert api('repos/'+REPO+'/releases/tags/'+TAG,absent=True)is None,'NEW_TAG_RACED'\n claims+='R';handoff('SOLE_RELEASE_CREATE_CLAIMED')\n body=dict(tag_name=TAG,target_commitish=head,name='Phase V2332 console fragment debit capacity counterexample',body='Exact source and pure integer analysis: 32MiB aggregate console bytes alone cannot certify the 80MiB cumulative otherIO budget. Three 8192-byte writable opens per unchanged packed record; 3414 source-accepted positive one-byte read fragments exceed the pool on opens alone. This is not an actual PSF trace, physical failure, or all-path impossibility proof. No model, optimizer, native, replay, audit or formal task executed. All original limits and recording layout unchanged.',draft=False,prerelease=False,make_latest='false')\n release=json.loads(api('repos/'+REPO+'/releases','POST',json.dumps(body).encode()))\n for mark,name,data,ctype in [('A','CONSOLE_FRAGMENT_BUDGET.tar.gz',archive,'application/gzip'),('I','CONSOLE_FRAGMENT_BUDGET.INDEX.json',rawindex,'application/json')]:\n  claims+=mark;handoff('SOLE_ASSET_UPLOAD_CLAIMED:'+name)\n  asset=json.loads(api(release['upload_url'].split('{')[0]+'?name='+name,'POST',data,ctype=ctype))\n  assert asset['name']==name and asset['size']==len(data)\n  remote=api('repos/'+REPO+'/releases/assets/'+str(asset['id']),accept='application/octet-stream')\n  assert len(remote)==len(data)and sha(remote)==sha(data)\n  if mark=='A':\n   for block in blocks:\n    b=remote[block['offset']:block['offset']+block['bytes']];assert len(b)==block['bytes']and sha(b)==block['sha256']\n   verify_archive(remote,rows)\n  else:assert json.loads(remote)==index\n  assets.append(dict(name=name,id=asset['id'],bytes=len(remote),sha256=sha(remote)))\n assert sha((R/'REVIEW_PENDING').read_bytes())=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\n assert not(R/'runs/v2302_integrated_psf_capability').exists()\n closure=dict(state='V2332_REMOTE_CLOSED_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY',commit=head,parent=EXPECTED,release_id=release['id'],release_url=release['html_url'],claims=claims,original_start=START,original_deadline=DEADLINE,closed_unix=time.time(),actual_remote_Git_blobs=len(gitrows),release_members=len(rows),actual_remote_archive_blocks=len(blocks),all_actual_remote_Git_blob_block_member_whole_index_SHA=True,assets=assets,archive_sha256=sha(archive),index_sha256=sha(rawindex),header_only_forced_records=3414,header_minimum_total=83902464,normal_pool=83886080,stream_bytes_in_source_shape_counterexample=3414,actual_worker_segmentation_reachability_unknown=True,full_successful_run_impossibility_not_proved=True,source_after=4120576,source_cap=4194304,joint_after=2097152,formal48=0,common120=[72,7,53,12,48],mechanism20=[8,8,2,2],new8=0,model_native_optimizer_replay_scientific_audit=0,new_global_credit=0,source_case_runroot_files_created=0,temporary_disk_transport_copies=0,eligible_cleanup_bytes=0,all_inputs_anchors_retained=True,REVIEW_exact=True,late_checkpoint_LOCAL_not_recursive=True)\n v=json.loads(P.read_bytes());a=v[KEY];a.update(state=closure['state'],remote_closure=closure,latest_checkpoint_unix=time.time())\n final=(json.dumps(v,ensure_ascii=False,indent=2)+'\\n').encode()\n assert max(0,((len(final)+4095)//4096)*4096-a['initial_CURRENT_allocated'])<=a['root_status_growth_precharge']\n rewrite(P,final)\n text='\\nV2332 REMOTE CLOSED: Git'+head+' actual3Gitblobs/Release'+str(release['id'])+' actual'+str(len(rows))+'members/'+str(len(blocks))+'block/member/whole/indexSHA; archive'+str(len(archive))+'B SHA'+sha(archive)+' index'+str(len(rawindex))+'B SHA'+sha(rawindex)+'. Actualselectedclient acceptsanypositive read<=16384 andaggregate32MiB, unchangedpack opens3writablefiles perchunk/original8192opencharge, unreservednormalpool80MiB. Pureinteger3414one-byte source-acceptedfragments require>=83902464open-debitB>83886080 by16384, evenignoringallpayload/index/otherIO andcompression. NOTactualPSFtrace/OSsegmentationreachabilityproof orallsuccessfulrunsimpossible. Aggregateconsolecapalone cannotcertifycompleteotherIO; doNOTconsumeanotheronceonthatclaim. Needactualworker/chunk-count+cumulativewriterboundunderunchangedformat; codec/layout/cap/truncation/oldqualificationretry unchanged.0model/native/optimizer/replay/scientificaudit/formal48/common12072-7-53-12-48/mechanism20/new8unchanged. Source4120576/joint2097152/root128KiBprecharged/newSource-S-case-runroot0/globalcredit0/RAMtransport0diskcopies0cleanup/allanchorsretained/REVIEWexact/twolocksidleafterclose. LateCURRENT/H/researchLOCALnotrecursive.\\n'\n with RE.open('ab')as f:f.write(text.encode());f.flush();os.fsync(f.fileno())\n rewrite(H,('# V2332 console fragment budget REMOTE CLOSED\\n\\n'+json.dumps(closure,separators=(',',':'))+'\\n').encode(),4096)\n print(json.dumps(closure))\nexcept BaseException as e:\n handoff('V2332_PUBLICATION_STOP_REQUIRES_READONLY_RECONCILIATION',repr(e))\n print(json.dumps(dict(passed=False,claims=claims,commit=head,release_id=release['id']if release else None,assets=assets,error=repr(e),original_start=START,original_deadline=DEADLINE)))\n raise\nfinally:\n for f in reversed(locks):f.close()\n",
+    "first_publication_failure": {
+      "stage": "READ_ONLY_GIT_BLOB_AFTER_UNIQUE_COMMIT_PUSH_REF",
+      "claims": "SCP",
+      "commit": "1764923317a70475cbbd9a935ce59066cad007f1",
+      "release_created": false,
+      "assets_uploaded": false,
+      "error": "mkPython TLS SSLEOF on Git blob read",
+      "original_start": 1795951450.321657,
+      "original_deadline": 1795952350.321657
+    },
+    "actual_new_tag_readonly_reconciled_404": true,
+    "RAM_recovery_code": "import base64,fcntl,gzip,hashlib,io,json,os,ssl,subprocess,tarfile,time,urllib.request,urllib.error\nfrom pathlib import Path\nR=Path('/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-');os.chdir(R);os.sched_setaffinity(0,{5});os.nice(19)\nP=R/'CURRENT_EXPERIMENT.json';H=R/'runs/v2152_weekend_research_program/LATEST_HANDOFF.md';RE=R/'RESEARCH_STATUS.md'\nKEY='V2332_console_fragment_budget';TAG='phase-v2332-console-fragment-budget-20261129';REPO='frank8763/phase-'\nGH=R/'tools/phase_storage_20261107/vendor/gh';EXPECTED='60f38cccff59cd755f7e524d1a04c027764ad225'\nsha=lambda b:hashlib.sha256(b).hexdigest()\nq=json.loads(P.read_bytes())[KEY];prior_h=json.loads(H.read_text().split('\\n\\n',1)[1]);START=prior_h['original_start'];DEADLINE=prior_h['original_deadline']\nclaims='SCP';head='1764923317a70475cbbd9a935ce59066cad007f1';release=None;assets=[];locks=[]\nassert sha(GH.read_bytes())=='b768184570b12536be4ac1528893f6340d1c6a7b40b56ad45bca9cd0e87ad34d'\ndef budget():assert time.time()<DEADLINE,'ORIGINAL_IO_DEADLINE'\ndef rewrite(path,raw,limit=None):\n if limit is not None:assert len(raw)<=limit\n with path.open('r+b')as f:f.write(raw);f.truncate();f.flush();os.fsync(f.fileno())\ndef handoff(state,error=None):\n d=dict(state=state,original_start=START,original_deadline=DEADLINE,claims=claims,parent=EXPECTED,commit=head,release_id=release['id']if release else None,assets=assets,formal48=0,model_native_replay_scientific_audit=0,source_after=4120576,joint_after=2097152,no_old_qualification_retry=True,new_global_credit=0)\n if error:d['error']=error\n rewrite(H,('# V2332 console fragment budget\\n\\n'+json.dumps(d,separators=(',',':'))+'\\n').encode(),4096)\ndef run(args,timeout=60,input=None):\n budget()\n p=subprocess.run(args,input=input,stdout=subprocess.PIPE,stderr=subprocess.PIPE,cwd=R,env=dict(os.environ,GODEBUG='http2client=0'),timeout=timeout)\n if p.returncode:raise RuntimeError('IO_RC:'+str(p.returncode)+':'+p.stderr.decode(errors='replace')[-400:])\n return p.stdout\ntoken=run([str(GH),'auth','token'],timeout=10).decode().strip()\nctx=ssl.create_default_context();ctx.set_alpn_protocols(['http/1.1']);ctx.maximum_version=ssl.TLSVersion.TLSv1_2\nopener=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=ctx))\ndef api(path,method='GET',data=None,accept='application/vnd.github+json',ctype='application/json',absent=False):\n budget();url=path if path.startswith('https://')else 'https://api.github.com/'+path\n if method=='GET':url+=('&'if'?'in url else'?')+'phase_v2332_read='+str(time.time_ns())\n hdr={'Authorization':'Bearer '+token,'Accept':accept,'X-GitHub-Api-Version':'2022-11-28','User-Agent':'Phase-v2332-closure','Content-Type':ctype}\n req=urllib.request.Request(url,data=data,method=method,headers=hdr)\n try:\n  with opener.open(req,timeout=45)as f:b=f.read(33554433);assert len(b)<=33554432;return b\n except urllib.error.HTTPError as e:\n  if absent and e.code==404:return None\n  raise RuntimeError('HTTP_STATUS:'+str(e.code))\ndef verify_archive(blob,rows):\n expected={x['path']:x for x in rows};seen=set()\n with tarfile.open(fileobj=io.BytesIO(blob),mode='r:gz')as t:\n  for m in t:\n   assert m.isfile()and m.name in expected and m.name not in seen\n   b=t.extractfile(m).read();row=expected[m.name]\n   assert len(b)==m.size==row['bytes']and sha(b)==row['sha256'];seen.add(m.name)\n assert seen==set(expected)\ntry:\n assert q['state']=='CONCRETE_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY'\n assert sha((R/'REVIEW_PENDING').read_bytes())=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\n for n in ('runs/v648_static_unknown/execution.lock','runs/v1643_formal_parent_metadata/OWNER.lock'):\n  f=(R/n).open();fcntl.flock(f,fcntl.LOCK_EX|fcntl.LOCK_NB);locks.append(f)\n assert run(['git','rev-parse','HEAD']).decode().strip()==head\n assert prior_h['claims']=='SCP' and prior_h['release_id'] is None and not prior_h['assets']\n assert api('repos/'+REPO+'/releases/tags/'+TAG,absent=True)is None,'RECONCILE_TAG_NOT_ABSENT'\n names=['CURRENT_EXPERIMENT.json','RESEARCH_STATUS.md','runs/v2152_weekend_research_program/LATEST_HANDOFF.md']\n frozen={n:run(['git','show',head+':'+n])for n in names}\n handoff('READONLY_404_RECONCILED_CONTINUE_COMMITTED_SOURCE_NO_SECOND_PUSH')\n gitrows=[]\n for n,b in frozen.items():\n  oid=run(['git','rev-parse',head+':'+n]).decode().strip()\n  obj=json.loads(api('repos/'+REPO+'/git/blobs/'+oid))\n  assert obj['encoding']=='base64'and obj['sha']==oid\n  remote=base64.b64decode(obj['content']);assert len(remote)==obj['size']==len(b)and sha(remote)==sha(b)\n  gitrows.append(dict(path=n,bytes=len(b),sha256=sha(b),actual_remote_git_blob_oid=oid))\n archive_data=dict(frozen)\n for n,row in q['source_witness'].items():\n  b=(R/n).read_bytes();assert len(b)==row['bytes']and sha(b)==row['sha256'];archive_data[n]=b\n for n in ('RAM_prepare_code','RAM_analysis_code','RAM_delivery_code','RAM_recovery_code','RAM_readonly_reconcile_code'):\n  archive_data['V2332/'+n+'.py']=q[n].encode()\n rows=[dict(path=n,bytes=len(b),sha256=sha(b))for n,b in sorted(archive_data.items())]\n buff=io.BytesIO()\n with gzip.GzipFile(fileobj=buff,mode='wb',mtime=0)as gz:\n  with tarfile.open(fileobj=gz,mode='w|')as t:\n   for row in rows:\n    m=tarfile.TarInfo(row['path']);m.size=row['bytes'];m.mode=0o644;m.mtime=0;t.addfile(m,io.BytesIO(archive_data[row['path']]))\n archive=buff.getvalue();verify_archive(archive,rows)\n blocks=[dict(offset=a,bytes=len(archive[a:a+1048576]),sha256=sha(archive[a:a+1048576]))for a in range(0,len(archive),1048576)]\n index=dict(scope='V2332_SOURCE_SHAPE_BUDGET_COUNTEREXAMPLE_NOT_PHYSICAL_QUALIFICATION',commit=head,parent=EXPECTED,files=rows,actual_remote_git_blobs=gitrows,archive=dict(name='CONSOLE_FRAGMENT_BUDGET.tar.gz',bytes=len(archive),sha256=sha(archive)),blocks=blocks,formal48=0,new_global_credit=0)\n rawindex=(json.dumps(index,separators=(',',':'))+'\\n').encode()\n assert len(archive)+len(rawindex)<=2097152\n assert api('repos/'+REPO+'/releases/tags/'+TAG,absent=True)is None,'NEW_TAG_RACED'\n claims+='R';handoff('SOLE_RELEASE_CREATE_CLAIMED')\n body=dict(tag_name=TAG,target_commitish=head,name='Phase V2332 console fragment debit capacity counterexample',body='Exact source and pure integer analysis: 32MiB aggregate console bytes alone cannot certify the 80MiB cumulative otherIO budget. Three 8192-byte writable opens per unchanged packed record; 3414 source-accepted positive one-byte read fragments exceed the pool on opens alone. This is not an actual PSF trace, physical failure, or all-path impossibility proof. No model, optimizer, native, replay, audit or formal task executed. All original limits and recording layout unchanged.',draft=False,prerelease=False,make_latest='false')\n release=json.loads(api('repos/'+REPO+'/releases','POST',json.dumps(body).encode()))\n for mark,name,data,ctype in [('A','CONSOLE_FRAGMENT_BUDGET.tar.gz',archive,'application/gzip'),('I','CONSOLE_FRAGMENT_BUDGET.INDEX.json',rawindex,'application/json')]:\n  claims+=mark;handoff('SOLE_ASSET_UPLOAD_CLAIMED:'+name)\n  asset=json.loads(api(release['upload_url'].split('{')[0]+'?name='+name,'POST',data,ctype=ctype))\n  assert asset['name']==name and asset['size']==len(data)\n  remote=api('repos/'+REPO+'/releases/assets/'+str(asset['id']),accept='application/octet-stream')\n  assert len(remote)==len(data)and sha(remote)==sha(data)\n  if mark=='A':\n   for block in blocks:\n    b=remote[block['offset']:block['offset']+block['bytes']];assert len(b)==block['bytes']and sha(b)==block['sha256']\n   verify_archive(remote,rows)\n  else:assert json.loads(remote)==index\n  assets.append(dict(name=name,id=asset['id'],bytes=len(remote),sha256=sha(remote)))\n assert sha((R/'REVIEW_PENDING').read_bytes())=='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'\n assert not(R/'runs/v2302_integrated_psf_capability').exists()\n closure=dict(state='V2332_REMOTE_CLOSED_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY',commit=head,parent=EXPECTED,release_id=release['id'],release_url=release['html_url'],claims=claims,original_start=START,original_deadline=DEADLINE,closed_unix=time.time(),actual_remote_Git_blobs=len(gitrows),release_members=len(rows),actual_remote_archive_blocks=len(blocks),all_actual_remote_Git_blob_block_member_whole_index_SHA=True,assets=assets,archive_sha256=sha(archive),index_sha256=sha(rawindex),header_only_forced_records=3414,header_minimum_total=83902464,normal_pool=83886080,stream_bytes_in_source_shape_counterexample=3414,actual_worker_segmentation_reachability_unknown=True,full_successful_run_impossibility_not_proved=True,source_after=4120576,source_cap=4194304,joint_after=2097152,formal48=0,common120=[72,7,53,12,48],mechanism20=[8,8,2,2],new8=0,model_native_optimizer_replay_scientific_audit=0,new_global_credit=0,source_case_runroot_files_created=0,temporary_disk_transport_copies=0,eligible_cleanup_bytes=0,all_inputs_anchors_retained=True,REVIEW_exact=True,late_checkpoint_LOCAL_not_recursive=True)\n closure['publication_recovery']='Original SCP Git/ref succeeded, mkPython TLS EOF on read-only Git blob before Release/create/upload; actual newtag404 reconciled, systemPython TLS1.2 continued only actual byte reads and original sole Release/assets within same900s; no math/Source/runtime retry or second commit/push/ref.'\n v=json.loads(P.read_bytes());a=v[KEY];a.update(state=closure['state'],remote_closure=closure,latest_checkpoint_unix=time.time())\n final=(json.dumps(v,ensure_ascii=False,indent=2)+'\\n').encode()\n assert max(0,((len(final)+4095)//4096)*4096-a['initial_CURRENT_allocated'])<=a['root_status_growth_precharge']\n rewrite(P,final)\n text='\\nV2332 REMOTE CLOSED: Git'+head+' actual3Gitblobs/Release'+str(release['id'])+' actual'+str(len(rows))+'members/'+str(len(blocks))+'block/member/whole/indexSHA; archive'+str(len(archive))+'B SHA'+sha(archive)+' index'+str(len(rawindex))+'B SHA'+sha(rawindex)+'. Actualselectedclient acceptsanypositive read<=16384 andaggregate32MiB, unchangedpack opens3writablefiles perchunk/original8192opencharge, unreservednormalpool80MiB. Pureinteger3414one-byte source-acceptedfragments require>=83902464open-debitB>83886080 by16384, evenignoringallpayload/index/otherIO andcompression. NOTactualPSFtrace/OSsegmentationreachabilityproof orallsuccessfulrunsimpossible. Aggregateconsolecapalone cannotcertifycompleteotherIO; doNOTconsumeanotheronceonthatclaim. Needactualworker/chunk-count+cumulativewriterboundunderunchangedformat; codec/layout/cap/truncation/oldqualificationretry unchanged.0model/native/optimizer/replay/scientificaudit/formal48/common12072-7-53-12-48/mechanism20/new8unchanged. Source4120576/joint2097152/root128KiBprecharged/newSource-S-case-runroot0/globalcredit0/RAMtransport0diskcopies0cleanup/allanchorsretained/REVIEWexact/twolocksidleafterclose. LateCURRENT/H/researchLOCALnotrecursive.\\n'\n with RE.open('ab')as f:f.write(text.encode());f.flush();os.fsync(f.fileno())\n rewrite(H,('# V2332 console fragment budget REMOTE CLOSED\\n\\n'+json.dumps(closure,separators=(',',':'))+'\\n').encode(),4096)\n print(json.dumps(closure))\nexcept BaseException as e:\n handoff('V2332_PUBLICATION_STOP_REQUIRES_READONLY_RECONCILIATION',repr(e))\n print(json.dumps(dict(passed=False,claims=claims,commit=head,release_id=release['id']if release else None,assets=assets,error=repr(e),original_start=START,original_deadline=DEADLINE)))\n raise\nfinally:\n for f in reversed(locks):f.close()\n",
+    "RAM_readonly_reconcile_code": "import json,os,ssl,subprocess,urllib.request,urllib.error,time\nfrom pathlib import Path\nos.sched_setaffinity(0,{5});os.nice(19)\nr=Path('/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-');gh=r/'tools/phase_storage_20261107/vendor/gh'\ntoken=subprocess.check_output([str(gh),'auth','token'],cwd=r,timeout=10).decode().strip()\nc=ssl.create_default_context();c.set_alpn_protocols(['http/1.1']);c.maximum_version=ssl.TLSVersion.TLSv1_2\no=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPSHandler(context=c))\nu='https://api.github.com/repos/frank8763/phase-/releases/tags/phase-v2332-console-fragment-budget-20261129?reconcile='+str(time.time_ns())\nq=urllib.request.Request(u,headers={'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json','User-Agent':'Phase-v2332-readonly-reconcile','X-GitHub-Api-Version':'2022-11-28'})\ntry:\n with o.open(q,timeout=45)as f:x=json.load(f)\n print(json.dumps(dict(exists=True,id=x['id'],assets=[{'id':a['id'],'name':a['name'],'size':a['size']}for a in x['assets']])))\nexcept urllib.error.HTTPError as e:\n if e.code!=404:raise\n print(json.dumps(dict(exists=False,actual_HTTP_status=404,mutations=0)))\n",
+    "remote_closure": {
+      "state": "V2332_REMOTE_CLOSED_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY",
+      "commit": "1764923317a70475cbbd9a935ce59066cad007f1",
+      "parent": "60f38cccff59cd755f7e524d1a04c027764ad225",
+      "release_id": 462296314,
+      "release_url": "https://github.com/frank8763/phase-/releases/tag/phase-v2332-console-fragment-budget-20261129",
+      "claims": "SCPRAI",
+      "original_start": 1795951450.321657,
+      "original_deadline": 1795952350.321657,
+      "closed_unix": 1795951529.9666467,
+      "actual_remote_Git_blobs": 3,
+      "release_members": 19,
+      "actual_remote_archive_blocks": 1,
+      "all_actual_remote_Git_blob_block_member_whole_index_SHA": true,
+      "assets": [
+        {
+          "name": "CONSOLE_FRAGMENT_BUDGET.tar.gz",
+          "id": 808134715,
+          "bytes": 844407,
+          "sha256": "f55836bd7521c8c881630b7313ab00aab9c4b954bd67447d62b90fc38703e362"
+        },
+        {
+          "name": "CONSOLE_FRAGMENT_BUDGET.INDEX.json",
+          "id": 808134933,
+          "bytes": 3965,
+          "sha256": "182974aed8975dbc2742fa51d90c35406601dd7cc1bd33dbdb48740eea0fdc9c"
+        }
+      ],
+      "archive_sha256": "f55836bd7521c8c881630b7313ab00aab9c4b954bd67447d62b90fc38703e362",
+      "index_sha256": "182974aed8975dbc2742fa51d90c35406601dd7cc1bd33dbdb48740eea0fdc9c",
+      "header_only_forced_records": 3414,
+      "header_minimum_total": 83902464,
+      "normal_pool": 83886080,
+      "stream_bytes_in_source_shape_counterexample": 3414,
+      "actual_worker_segmentation_reachability_unknown": true,
+      "full_successful_run_impossibility_not_proved": true,
+      "source_after": 4120576,
+      "source_cap": 4194304,
+      "joint_after": 2097152,
+      "formal48": 0,
+      "common120": [
+        72,
+        7,
+        53,
+        12,
+        48
+      ],
+      "mechanism20": [
+        8,
+        8,
+        2,
+        2
+      ],
+      "new8": 0,
+      "model_native_optimizer_replay_scientific_audit": 0,
+      "new_global_credit": 0,
+      "source_case_runroot_files_created": 0,
+      "temporary_disk_transport_copies": 0,
+      "eligible_cleanup_bytes": 0,
+      "all_inputs_anchors_retained": true,
+      "REVIEW_exact": true,
+      "late_checkpoint_LOCAL_not_recursive": true,
+      "publication_recovery": "Original SCP Git/ref succeeded, mkPython TLS EOF on read-only Git blob before Release/create/upload; actual newtag404 reconciled, systemPython TLS1.2 continued only actual byte reads and original sole Release/assets within same900s; no math/Source/runtime retry or second commit/push/ref."
+    },
+    "barrier": {
+      "boot_exact": true,
+      "REVIEW_exact": true,
+      "two_locks_idle": true,
+      "old_once_RESULT_exact": true,
+      "old_COMPLETION_OWNED_CHILD_absent": true,
+      "old_hosts_gone": true,
+      "production_newcache_roots_absent": true,
+      "all_11_inspected_source_SHA_unchanged": true,
+      "joint_actual_bytes": 2097152,
+      "source_after_conservative": 4120576,
+      "new_Source_model_native_replay_scientific_audit": 0,
+      "formal48": 0,
+      "temporary_disk_transport_copies": 0,
+      "eligible_cleanup_bytes": 0,
+      "all_inputs_anchors_retained": true
+    },
+    "late_checkpoint_LOCAL_not_recursive": true,
+    "next": "Source-specific worker output/chunk-count and all-otherIO upper under unchanged record layout, plus actual Source/runtime/initializer/replay/independent-auditor prerequisites. Aggregate console cap alone refuted. No model admission from this analysis."
+  },
+  "V2333_manual_four_cpu": {
+    "state": "MANUAL_FOUR_CPU_AND_16GIB_QUOTA_IMPLEMENTED_NOT_ALGORITHM_LAUNCH",
+    "user_authorization": {
+      "automation_cancelled": true,
+      "automation_recreate": false,
+      "global_cap_bytes": 17179869184,
+      "cpu_by_method": {
+        "PSF": 0,
+        "PCBF": 1,
+        "SCCR": 2,
+        "PRIEST": 3
+      },
+      "other_caps_and_evidence_gates_unchanged": true,
+      "old_closed_windows_not_reopened": true
+    },
+    "source_files": {
+      "experiments/v2333_manual_four_cpu/PROTOCOL.md": {
+        "bytes": 2438,
+        "sha256": "de69cb4167d5ea33524a0395245e3fbfbc7bfecd9052ed07ac9d076f91656546"
+      },
+      "experiments/v2333_manual_four_cpu/budget.py": {
+        "bytes": 2200,
+        "sha256": "b73d4211ca713262b3b243d2f640003713942625a46b503060a1ee6deb5c0b6d"
+      },
+      "experiments/v2333_manual_four_cpu/check.py": {
+        "bytes": 4968,
+        "sha256": "2e395fac14da9ae6cc48987db2085996ebaf9aa5e9ff6f61eb739d91bd6f7a9e"
+      },
+      "experiments/v2333_manual_four_cpu/quota.py": {
+        "bytes": 4045,
+        "sha256": "08b427338f3c6374ec9ff38045d821835447d67a6ee53066b0256e114b2a6a8b"
+      },
+      "experiments/v2333_manual_four_cpu/resource_policy.py": {
+        "bytes": 3368,
+        "sha256": "cc33504dcf9dcf20d06fa2354d20e9150039248e2f859ec49562c6a7f123bc8f"
+      }
+    },
+    "source_precharge_bytes": 49152,
+    "prior_preparation_charge": 4120576,
+    "preparation_cap": 4194304,
+    "root_status_precharge_bytes": 131072,
+    "prior_handoff": "# V2332 console fragment budget REMOTE CLOSED\n\n{\"state\":\"V2332_REMOTE_CLOSED_OTHERIO_SUFFICIENCY_REFUTED_SOURCE_SHAPE_ONLY\",\"commit\":\"1764923317a70475cbbd9a935ce59066cad007f1\",\"parent\":\"60f38cccff59cd755f7e524d1a04c027764ad225\",\"release_id\":462296314,\"release_url\":\"https://github.com/frank8763/phase-/releases/tag/phase-v2332-console-fragment-budget-20261129\",\"claims\":\"SCPRAI\",\"original_start\":1795951450.321657,\"original_deadline\":1795952350.321657,\"closed_unix\":1795951529.9666467,\"actual_remote_Git_blobs\":3,\"release_members\":19,\"actual_remote_archive_blocks\":1,\"all_actual_remote_Git_blob_block_member_whole_index_SHA\":true,\"assets\":[{\"name\":\"CONSOLE_FRAGMENT_BUDGET.tar.gz\",\"id\":808134715,\"bytes\":844407,\"sha256\":\"f55836bd7521c8c881630b7313ab00aab9c4b954bd67447d62b90fc38703e362\"},{\"name\":\"CONSOLE_FRAGMENT_BUDGET.INDEX.json\",\"id\":808134933,\"bytes\":3965,\"sha256\":\"182974aed8975dbc2742fa51d90c35406601dd7cc1bd33dbdb48740eea0fdc9c\"}],\"archive_sha256\":\"f55836bd7521c8c881630b7313ab00aab9c4b954bd67447d62b90fc38703e362\",\"index_sha256\":\"182974aed8975dbc2742fa51d90c35406601dd7cc1bd33dbdb48740eea0fdc9c\",\"header_only_forced_records\":3414,\"header_minimum_total\":83902464,\"normal_pool\":83886080,\"stream_bytes_in_source_shape_counterexample\":3414,\"actual_worker_segmentation_reachability_unknown\":true,\"full_successful_run_impossibility_not_proved\":true,\"source_after\":4120576,\"source_cap\":4194304,\"joint_after\":2097152,\"formal48\":0,\"common120\":[72,7,53,12,48],\"mechanism20\":[8,8,2,2],\"new8\":0,\"model_native_optimizer_replay_scientific_audit\":0,\"new_global_credit\":0,\"source_case_runroot_files_created\":0,\"temporary_disk_transport_copies\":0,\"eligible_cleanup_bytes\":0,\"all_inputs_anchors_retained\":true,\"REVIEW_exact\":true,\"late_checkpoint_LOCAL_not_recursive\":true,\"publication_recovery\":\"Original SCP Git/ref succeeded, mkPython TLS EOF on read-only Git blob before Release/create/upload; actual newtag404 reconciled, systemPython TLS1.2 continued only actual byte reads and original sole Release/assets within same900s; no math/Source/runtime retry or second commit/push/ref.\",\"barrier\":{\"boot_exact\":true,\"REVIEW_exact\":true,\"two_locks_idle\":true,\"old_once_RESULT_exact\":true,\"old_COMPLETION_OWNED_CHILD_absent\":true,\"old_hosts_gone\":true,\"production_newcache_roots_absent\":true,\"all_11_inspected_source_SHA_unchanged\":true,\"joint_actual_bytes\":2097152,\"source_after_conservative\":4120576,\"new_Source_model_native_replay_scientific_audit\":0,\"formal48\":0,\"temporary_disk_transport_copies\":0,\"eligible_cleanup_bytes\":0,\"all_inputs_anchors_retained\":true},\"latest_checkpoint_unix\":1795951570.9830542}\n",
+    "checkpoints": [
+      {
+        "unix": 1795952922.7509298,
+        "algorithm_starts": 0,
+        "formal48": 0
+      }
+    ],
+    "cpu_check": {
+      "actual_algorithm_starts": 0,
+      "all_check_processes_exited": true,
+      "all_four_observed_alive": true,
+      "budget": {
+        "charged_before_group": 15024476160,
+        "cpu_by_method": {
+          "PCBF": 1,
+          "PRIEST": 3,
+          "PSF": 0,
+          "SCCR": 2
+        },
+        "each_task_cap": 234881024,
+        "global_cap": 17179869184,
+        "joint_peak": 16786083840,
+        "margin": 393785344,
+        "model_admission": false,
+        "one_serial_transport_reserve": 285212672,
+        "root_reserve": 536870912,
+        "total_task_reservation": 939524096
+      },
+      "formal_tasks": 0,
+      "processes": [
+        {
+          "actual_affinity_queries_unchanged": true,
+          "actual_thread_affinities": {
+            "444007": [
+              0
+            ],
+            "444017": [
+              0
+            ]
+          },
+          "assigned_cpu": 0,
+          "boot_id": "b2a50ca4-e1e4-4c31-acb5-1066234fbfca",
+          "method": "PSF",
+          "models_started": 0,
+          "nice": 19,
+          "numerical_imports": false,
+          "pid": 444007,
+          "process_kind": "STDLIB_CPU_POLICY_CHECK_NOT_ALGORITHM",
+          "refused": [
+            "foreign_pid",
+            "foreign_cpu",
+            "second_install"
+          ],
+          "scheduler": 5,
+          "start_ticks": "12382536",
+          "thread_role_requests": [
+            [
+              0
+            ],
+            [
+              0
+            ],
+            [
+              0
+            ]
+          ]
+        },
+        {
+          "actual_affinity_queries_unchanged": true,
+          "actual_thread_affinities": {
+            "444008": [
+              1
+            ],
+            "444016": [
+              1
+            ]
+          },
+          "assigned_cpu": 1,
+          "boot_id": "b2a50ca4-e1e4-4c31-acb5-1066234fbfca",
+          "method": "PCBF",
+          "models_started": 0,
+          "nice": 19,
+          "numerical_imports": false,
+          "pid": 444008,
+          "process_kind": "STDLIB_CPU_POLICY_CHECK_NOT_ALGORITHM",
+          "refused": [
+            "foreign_pid",
+            "foreign_cpu",
+            "second_install"
+          ],
+          "scheduler": 5,
+          "start_ticks": "12382536",
+          "thread_role_requests": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ]
+        },
+        {
+          "actual_affinity_queries_unchanged": true,
+          "actual_thread_affinities": {
+            "444009": [
+              2
+            ],
+            "444015": [
+              2
+            ]
+          },
+          "assigned_cpu": 2,
+          "boot_id": "b2a50ca4-e1e4-4c31-acb5-1066234fbfca",
+          "method": "SCCR",
+          "models_started": 0,
+          "nice": 19,
+          "numerical_imports": false,
+          "pid": 444009,
+          "process_kind": "STDLIB_CPU_POLICY_CHECK_NOT_ALGORITHM",
+          "refused": [
+            "foreign_pid",
+            "foreign_cpu",
+            "second_install"
+          ],
+          "scheduler": 5,
+          "start_ticks": "12382537",
+          "thread_role_requests": [
+            [
+              2
+            ],
+            [
+              2
+            ],
+            [
+              2
+            ]
+          ]
+        },
+        {
+          "actual_affinity_queries_unchanged": true,
+          "actual_thread_affinities": {
+            "444010": [
+              3
+            ],
+            "444018": [
+              3
+            ]
+          },
+          "assigned_cpu": 3,
+          "boot_id": "b2a50ca4-e1e4-4c31-acb5-1066234fbfca",
+          "method": "PRIEST",
+          "models_started": 0,
+          "nice": 19,
+          "numerical_imports": false,
+          "pid": 444010,
+          "process_kind": "STDLIB_CPU_POLICY_CHECK_NOT_ALGORITHM",
+          "refused": [
+            "foreign_pid",
+            "foreign_cpu",
+            "second_install"
+          ],
+          "scheduler": 5,
+          "start_ticks": "12382537",
+          "thread_role_requests": [
+            [
+              3
+            ],
+            [
+              3
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      ],
+      "scope": "FOUR_CPU_OS_CHECK_ONLY"
+    },
+    "quota_check": {
+      "algorithm_starts": 0,
+      "formal_tasks": 0,
+      "rows": [
+        {
+          "actual_CPU": [
+            0
+          ],
+          "actual_own_allocated": 1744896,
+          "boundary_proof": {
+            "all_runs_allocated_bytes": 15730864128,
+            "checked_monotonic": 123984.008979914,
+            "requested_pending_bytes": 233070592,
+            "root_peak_limit_bytes": 17179869184,
+            "rounded_pending_and_error_reserve_bytes": 233136128,
+            "stage": "NEW_CONCURRENT_QUOTA_ZERO_WRITE_BOUNDARY",
+            "task_allocated_bytes": 1744896,
+            "task_limit_bytes": 234881024,
+            "unwritten_holds_bytes": 0
+          },
+          "bytes_written": 0,
+          "checks": {
+            "global_oversubscription": true,
+            "holds_counted": true,
+            "old_15GiB_limits": true,
+            "over_task": true
+          },
+          "method": "PSF",
+          "model_native_replay_audit": 0,
+          "receipt": {
+            "assigned_cpu": 0,
+            "derived_sha256": {
+              "base_quota.py": "b0bc99c03b36eec82923c5d70a15a7faf765159d77479c028bccf7c5945cc2ac",
+              "granted_quota.py": "b82d417325db5a8c4742e72ae4f3411bdf122b65ced63ec7e7a6cf469cd93bd7"
+            },
+            "group_reservation": {
+              "charged_before_group": 15024476160,
+              "cpu_by_method": {
+                "PCBF": 1,
+                "PRIEST": 3,
+                "PSF": 0,
+                "SCCR": 2
+              },
+              "each_task_cap": 234881024,
+              "global_cap": 17179869184,
+              "joint_peak": 16786083840,
+              "margin": 393785344,
+              "model_admission": false,
+              "one_serial_transport_reserve": 285212672,
+              "root_reserve": 536870912,
+              "total_task_reservation": 939524096
+            },
+            "method": "PSF",
+            "original_sha256": {
+              "base_quota.py": "d7c43d78c4b07aa65f9a5254b855329eadd831e4c924515dbb168ae39aeb68b1",
+              "granted_quota.py": "a304a9ef868c9a5f7f344fe9e085c96c07a34ca086567e13c9e8b46df79991e2"
+            },
+            "runtime_source_admitted": false
+          }
+        },
+        {
+          "actual_CPU": [
+            1
+          ],
+          "actual_own_allocated": 1744896,
+          "boundary_proof": {
+            "all_runs_allocated_bytes": 15730864128,
+            "checked_monotonic": 123984.00797186,
+            "requested_pending_bytes": 233070592,
+            "root_peak_limit_bytes": 17179869184,
+            "rounded_pending_and_error_reserve_bytes": 233136128,
+            "stage": "NEW_CONCURRENT_QUOTA_ZERO_WRITE_BOUNDARY",
+            "task_allocated_bytes": 1744896,
+            "task_limit_bytes": 234881024,
+            "unwritten_holds_bytes": 0
+          },
+          "bytes_written": 0,
+          "checks": {
+            "global_oversubscription": true,
+            "holds_counted": true,
+            "old_15GiB_limits": true,
+            "over_task": true
+          },
+          "method": "PCBF",
+          "model_native_replay_audit": 0,
+          "receipt": {
+            "assigned_cpu": 1,
+            "derived_sha256": {
+              "base_quota.py": "b0bc99c03b36eec82923c5d70a15a7faf765159d77479c028bccf7c5945cc2ac",
+              "granted_quota.py": "c2d1b126ef1e60455ead2b6d35a8a26a1a9394b16dad50c3bf44556aa791b23d"
+            },
+            "group_reservation": {
+              "charged_before_group": 15024476160,
+              "cpu_by_method": {
+                "PCBF": 1,
+                "PRIEST": 3,
+                "PSF": 0,
+                "SCCR": 2
+              },
+              "each_task_cap": 234881024,
+              "global_cap": 17179869184,
+              "joint_peak": 16786083840,
+              "margin": 393785344,
+              "model_admission": false,
+              "one_serial_transport_reserve": 285212672,
+              "root_reserve": 536870912,
+              "total_task_reservation": 939524096
+            },
+            "method": "PCBF",
+            "original_sha256": {
+              "base_quota.py": "d7c43d78c4b07aa65f9a5254b855329eadd831e4c924515dbb168ae39aeb68b1",
+              "granted_quota.py": "a304a9ef868c9a5f7f344fe9e085c96c07a34ca086567e13c9e8b46df79991e2"
+            },
+            "runtime_source_admitted": false
+          }
+        },
+        {
+          "actual_CPU": [
+            2
+          ],
+          "actual_own_allocated": 1744896,
+          "boundary_proof": {
+            "all_runs_allocated_bytes": 15730864128,
+            "checked_monotonic": 123984.007946926,
+            "requested_pending_bytes": 233070592,
+            "root_peak_limit_bytes": 17179869184,
+            "rounded_pending_and_error_reserve_bytes": 233136128,
+            "stage": "NEW_CONCURRENT_QUOTA_ZERO_WRITE_BOUNDARY",
+            "task_allocated_bytes": 1744896,
+            "task_limit_bytes": 234881024,
+            "unwritten_holds_bytes": 0
+          },
+          "bytes_written": 0,
+          "checks": {
+            "global_oversubscription": true,
+            "holds_counted": true,
+            "old_15GiB_limits": true,
+            "over_task": true
+          },
+          "method": "SCCR",
+          "model_native_replay_audit": 0,
+          "receipt": {
+            "assigned_cpu": 2,
+            "derived_sha256": {
+              "base_quota.py": "b0bc99c03b36eec82923c5d70a15a7faf765159d77479c028bccf7c5945cc2ac",
+              "granted_quota.py": "ff0f28a7aa48178839607f9c38b64d1fe2d69b4bf84e7f351720af93259a875e"
+            },
+            "group_reservation": {
+              "charged_before_group": 15024476160,
+              "cpu_by_method": {
+                "PCBF": 1,
+                "PRIEST": 3,
+                "PSF": 0,
+                "SCCR": 2
+              },
+              "each_task_cap": 234881024,
+              "global_cap": 17179869184,
+              "joint_peak": 16786083840,
+              "margin": 393785344,
+              "model_admission": false,
+              "one_serial_transport_reserve": 285212672,
+              "root_reserve": 536870912,
+              "total_task_reservation": 939524096
+            },
+            "method": "SCCR",
+            "original_sha256": {
+              "base_quota.py": "d7c43d78c4b07aa65f9a5254b855329eadd831e4c924515dbb168ae39aeb68b1",
+              "granted_quota.py": "a304a9ef868c9a5f7f344fe9e085c96c07a34ca086567e13c9e8b46df79991e2"
+            },
+            "runtime_source_admitted": false
+          }
+        },
+        {
+          "actual_CPU": [
+            3
+          ],
+          "actual_own_allocated": 1744896,
+          "boundary_proof": {
+            "all_runs_allocated_bytes": 15730864128,
+            "checked_monotonic": 123984.008022916,
+            "requested_pending_bytes": 233070592,
+            "root_peak_limit_bytes": 17179869184,
+            "rounded_pending_and_error_reserve_bytes": 233136128,
+            "stage": "NEW_CONCURRENT_QUOTA_ZERO_WRITE_BOUNDARY",
+            "task_allocated_bytes": 1744896,
+            "task_limit_bytes": 234881024,
+            "unwritten_holds_bytes": 0
+          },
+          "bytes_written": 0,
+          "checks": {
+            "global_oversubscription": true,
+            "holds_counted": true,
+            "old_15GiB_limits": true,
+            "over_task": true
+          },
+          "method": "PRIEST",
+          "model_native_replay_audit": 0,
+          "receipt": {
+            "assigned_cpu": 3,
+            "derived_sha256": {
+              "base_quota.py": "b0bc99c03b36eec82923c5d70a15a7faf765159d77479c028bccf7c5945cc2ac",
+              "granted_quota.py": "65dd37e7f2fed5f6f6229397589a19d47f88c80c0f0d0df9a3a5e3b4e5714297"
+            },
+            "group_reservation": {
+              "charged_before_group": 15024476160,
+              "cpu_by_method": {
+                "PCBF": 1,
+                "PRIEST": 3,
+                "PSF": 0,
+                "SCCR": 2
+              },
+              "each_task_cap": 234881024,
+              "global_cap": 17179869184,
+              "joint_peak": 16786083840,
+              "margin": 393785344,
+              "model_admission": false,
+              "one_serial_transport_reserve": 285212672,
+              "root_reserve": 536870912,
+              "total_task_reservation": 939524096
+            },
+            "method": "PRIEST",
+            "original_sha256": {
+              "base_quota.py": "d7c43d78c4b07aa65f9a5254b855329eadd831e4c924515dbb168ae39aeb68b1",
+              "granted_quota.py": "a304a9ef868c9a5f7f344fe9e085c96c07a34ca086567e13c9e8b46df79991e2"
+            },
+            "runtime_source_admitted": false
+          }
+        }
+      ],
+      "scope": "NEW_FOUR_LANE_QUOTA_CHECK_ZERO_WRITES"
+    },
+    "quota_check_RAM_source": "from pathlib import Path\nimport concurrent.futures,json,os,subprocess,sys\nR=Path.cwd()\nchild = r\"\"\"\nfrom pathlib import Path\nimport hashlib,json,os,subprocess,sys\nfrom experiments.v2333_manual_four_cpu.quota import build\nfrom experiments.v2333_manual_four_cpu.budget import GroupBudget, GLOBAL, TASK, TRANSPORT, ROOT_RESERVE\nmethod=sys.argv[1]; output=Path.cwd()/'runs/v2152_weekend_research_program'\ndef actual_own(p):\n return int(subprocess.check_output(['du','-sx','-B1',str(p)],text=True,timeout=5).split()[0])\ncls,receipt=build(method,GroupBudget(15024476160),output,measure_own=actual_own)\nlimits=dict(storage_limit_bytes=GLOBAL,maximum_task_evidence_bytes=TASK,remaining_archive_download_reserve_bytes=TRANSPORT,root_reserve_bytes=ROOT_RESERVE)\nq=cls(output,limits); own=actual_own(output)\nproof=q.admit(TASK-own-65536,'NEW_CONCURRENT_QUOTA_ZERO_WRITE_BOUNDARY')\nchecks={}\nfor name,fn in [\n ('over_task',lambda:q.admit(TASK-own-65536+1,'ONE_BYTE_OVER')),\n ('old_15GiB_limits',lambda:cls(output,dict(limits,storage_limit_bytes=15*1024**3))),\n ('global_oversubscription',lambda:GroupBudget(GLOBAL-4*TASK-TRANSPORT-ROOT_RESERVE+1))]:\n try:fn()\n except (AssertionError,ValueError):checks[name]=True\n else:raise AssertionError('NEGATIVE_DID_NOT_REFUSE:'+name)\nq.hold('one-reserved-stop',65536)\ntry:q.admit(TASK-own-65536,'HELD_BYTES_STILL_CHARGED')\nexcept AssertionError:checks['holds_counted']=True\nelse:raise AssertionError('HOLD_IGNORED')\nq.release('one-reserved-stop')\nprint(json.dumps(dict(method=method,actual_CPU=sorted(os.sched_getaffinity(0)),actual_own_allocated=own,receipt=receipt,boundary_proof=proof,checks=checks,bytes_written=0,model_native_replay_audit=0)))\n\"\"\"\ndef one(item):\n method,cpu=item\n r=subprocess.run(['taskset','-c',str(cpu),sys.executable,'-B','-c',child,method],cwd=R,text=True,capture_output=True,timeout=20)\n if r.returncode:raise RuntimeError((method,r.returncode,r.stdout,r.stderr))\n return json.loads(r.stdout)\nwith concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:\n rows=list(pool.map(one,[('PSF',0),('PCBF',1),('SCCR',2),('PRIEST',3)]))\nprint(json.dumps(dict(scope='NEW_FOUR_LANE_QUOTA_CHECK_ZERO_WRITES',rows=rows,algorithm_starts=0,formal_tasks=0),sort_keys=True))\n",
+    "after_check_reporting_change": "Moved test-only numerical_imports/model_started fields from reusable resource policy report into check.py; OS-affinity logic unchanged. Prechange test sources retained in Release.",
+    "remaining": [
+      "actual four-method owner/namespace and CPU guard bindings",
+      "complete original writer/error/normal-output capacity",
+      "fresh actual source recovery and replay/independent-auditor prerequisites",
+      "SCCR/PRIEST complete-response applicability; no old failed case rerun"
+    ],
+    "common120": [
+      72,
+      7,
+      53,
+      12,
+      48
+    ],
+    "mechanism20": {
+      "whole": 8,
+      "pairs": 8,
+      "full_whole": 2,
+      "ablation_whole": 2,
+      "proven_benefit": false
+    },
+    "new8": 0,
+    "algorithm_starts": 0,
+    "formal48": 0,
+    "new_model_native_replay_scientific_audit": 0,
+    "publication": "PENDING_NEW_GIT_RELEASE",
+    "temporary_disk_transport_copies": 0,
+    "cleanup_credit": 0
   }
 }
