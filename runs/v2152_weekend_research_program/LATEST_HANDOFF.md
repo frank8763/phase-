@@ -1,3 +1,3 @@
-# V2316 installed-error interceptor static evidence; NO original execution
+# V2317 installed-error interceptor static evidence; NO original execution
 
-V2316_BOOTSTRAP {"scope":"V2316_FULL_SOURCE_PINNED_HOST_OWNER_CONTEXT_GUARD_CLIENT_ROUTE_METADATA_ONLY","started_unix":1795940762.6289055,"deadline_unix":1795941662.6289055,"claims":"S","source_before":4186112,"source_precharge":8192,"source_cap":4194304,"formal48":0,"no_new_runroot_or_S_allocation":true}
+V2317_BOOTSTRAP {"scope":"V2317_ORIGINAL_FULL_60000_HORIZON_SAME_FORMAT_CAPACITY_REAL_ZERO_WRITE_REFUSAL","started_unix":1795941173.5624652,"deadline_unix":1795942073.5624652,"claims":"S","source_before":4194304,"source_precharge":0,"source_cap":4194304,"root_status_growth_precharge":32768,"formal48":0,"new_source_files_or_runroot":0}
