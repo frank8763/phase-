@@ -46,7 +46,7 @@ def core(external, evidence=None, inputs=None):
  for (n, h) in deps.items():
   if n in old and old[n] != h:
    raise ValueError('INHERITED_DEPENDENCY_CHANGED:' + n)
- own = dict(deps, **{str(p.relative_to(R)): sha(p.read_bytes()) for p in sorted(D.iterdir()) if p.is_file() and (not p.is_symlink())})
+ own = dict({n:h for n,h in deps.items() if n not in old}, **{str(p.relative_to(R)): sha(p.read_bytes()) for p in sorted(D.iterdir()) if p.is_file() and (not p.is_symlink())})
  for (n, b) in (inputs or {}).items():
   if not (R / n).is_relative_to(S) or '..' in Path(n).parts or Path(n).name in {'SOURCE_FREEZE.json', 'SOURCE_QUALIFICATION.json', 'REMOTE_READY_RECEIPT.json'}:
    raise ValueError('INPUT_SCOPE')
@@ -90,61 +90,60 @@ def verify_late(qualification_raw, receipt_raw, core_raw, scientific_sha):
  return q
 
 def dependency_files():
- import ast, re
- pending = list(D.glob('*.py')) + [R / 'experiments/v2271_joined_initializer_recording_driver']
- seen = set()
- files = {}
-
- def add(p):
-  p = Path(p).absolute()
-  if not p.is_relative_to(R) or not p.resolve().is_relative_to(R):
-   raise ValueError('DEP_SCOPE')
-  if p.is_dir():
-   for q in p.iterdir():
-    if q.is_file() and q.suffix in {'.py', '.json', '.gz', '.xml', '.npz', '.cpp', '.h', '.so'} and (not q.name.startswith(('deliver', 'recover_transport', 'resume_remote', 'finish_transport'))):
-     pending.append(q)
-  elif p.is_file():
-   pending.append(p)
+ import ast,re
+ pending=list(D.glob('*.py'))+list((R/'experiments/v2271_joined_initializer_recording_driver').glob('*.py'))
+ folders={D,R/'experiments/v2271_joined_initializer_recording_driver'}
+ names=set()
+ files={}
+ registered=inherited()[2]
+ queued=set()
+ pairs=set()
+ def enqueue(p):
+  p=Path(p).absolute()
+  if not p.is_relative_to(R)or not p.resolve().is_relative_to(R):raise ValueError('DEP_SCOPE')
+  n=str(p.relative_to(R))
+  if n in files or n in queued:return
+  if p.is_file()and not p.name.startswith(('deliver','recover_transport','resume_remote','finish_transport')):queued.add(n);pending.append(p)
+ def resolve():
+  for directory in folders:
+   for name in names:
+    pair=(directory,name)
+    if pair in pairs:continue
+    pairs.add(pair)
+    enqueue(directory/name)
+    if name.endswith('.py'):enqueue(directory/name[:-3]/'__init__.py')
  while pending:
-  p = pending.pop()
-  if p.is_dir():
-   key = str(p)
-   if key in seen:
-    continue
-   seen.add(key)
-   add(p)
-   continue
-  n = str(p.relative_to(R))
-  if n in files:
-   continue
-  raw = p.read_bytes()
-  if len(raw) > 2097152:
-   raise ValueError('DEP_BYTES')
-  files[n] = sha(raw)
-  if len(files) > 2048:
-   raise ValueError('DEPENDENCY_COUNT_LIMIT')
-  if p.suffix != '.py':
-   continue
-  tree = ast.parse(raw)
-  for node in ast.walk(tree):
-   modules = []
-   if isinstance(node, ast.ImportFrom) and node.module:
-    modules = [node.module]
-   elif isinstance(node, ast.Import):
-    modules = [x.name for x in node.names]
+  p=pending.pop();n=str(p.relative_to(R))
+  if n in files:continue
+  if n in registered and p.suffix!='.py':
+   files[n]=registered[n];continue
+  raw=p.read_bytes()
+  if len(raw)>2097152:raise ValueError('DEP_BYTES:'+n)
+  files[n]=sha(raw)
+  if len(files)>2048:raise ValueError('DEPENDENCY_COUNT_LIMIT')
+  if p.suffix!='.py':continue
+  changed=False
+  for node in ast.walk(ast.parse(raw)):
+   modules=[]
+   if isinstance(node,ast.ImportFrom)and node.module:modules=[node.module]
+   elif isinstance(node,ast.Import):modules=[x.name for x in node.names]
    for name in modules:
     if name.startswith('experiments.'):
-     q = R / Path(*name.split('.'))
-     if q.with_suffix('.py').is_file():
-      add(q.with_suffix('.py'))
-     elif q.is_dir():
-      add(q)
-   if isinstance(node, ast.Constant) and isinstance(node.value, str):
-    value = node.value
-    if re.fullmatch('experiments/v(?:22|23)\\d[^ \\n]*', value):
-     q = R / value
-     if q.is_file() or q.is_dir():
-      add(q)
+     q=R/Path(*name.split('.'))
+     if q.with_suffix('.py').is_file():enqueue(q.with_suffix('.py'))
+     elif q.is_dir()and q not in folders:folders.add(q);changed=True
+    elif '.'not in name:
+     fn=name+'.py'
+     if fn not in names:names.add(fn);changed=True
+   if isinstance(node,ast.Constant)and isinstance(node.value,str):
+    value=node.value
+    if re.fullmatch(r'experiments/v\d[^ \n]*',value):
+     q=R/value
+     if q.is_file():enqueue(q)
+     elif q.is_dir()and q not in folders:folders.add(q);changed=True
+    elif re.fullmatch(r'[A-Za-z_][A-Za-z_0-9]*\.py',value)and value not in names:
+     names.add(value);changed=True
+  if changed:resolve()
  return files
 
 def restored_inputs():
