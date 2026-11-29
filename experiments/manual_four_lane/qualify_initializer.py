@@ -87,11 +87,31 @@ def main(method):
         source_snapshot_sha256=sha(raw),actual_recovery=recovery,
         actual_cpu=sorted(os.sched_getaffinity(0)),namespace_identity=ack,
         forbidden_integration_attempts=[],all_six_gates_required_before_algorithm=True)
+    result['offline_constructor_geometry_calls']=0
     guard=None;instance=None;quota=None;stack=ExitStack();io=None
     start=time.monotonic()
     def alarm(*_):raise TimeoutError('ONCE180S_INITIALIZER_QUALIFICATION_DEADLINE')
     signal.signal(signal.SIGALRM,alarm);signal.setitimer(signal.ITIMER_REAL,window['absolute_deadline_unix']-time.time())
     blocked_names={'mj_step','mj_step1','mj_step2'}
+    import types
+    from experiments.v2264_derived_runtime_code_binding.code_identity import code_sha
+    def original_function(path,name):
+        b=path.read_bytes()
+        if files[str(path.relative_to(R))]!=sha(b):raise ValueError('OFFLINE_CONSTRUCTOR_SOURCE_CHANGED')
+        return next(x for x in compile(b,str(path),'exec',dont_inherit=True).co_consts if isinstance(x,types.CodeType)and x.co_name==name)
+    geometric=R/'experiments/v855_renewal_worker/task_planner.py'
+    certificate=R/'experiments/v855_renewal_worker/task_preflight.py'
+    construction=R/'experiments/v855_renewal_worker/dynamic_scene.py'
+    exact_geometry=[code_sha(original_function(p,n))for p,n in [(geometric,'search'),(certificate,'certify'),(construction,'setup')]]
+    def constructor_geometry(frame):
+        caller=frame.f_back;parent=caller.f_back if caller else None
+        if caller is None or parent is None or [code_sha(x.f_code)for x in (frame,caller,parent)]!=exact_geometry:
+            return False
+        fields={'guard':.17,'budget':8.,'resolution':.05,'heading_bins':144,'dense_requested_guard':False,'work_limit':16000}
+        if any(frame.f_locals.get(k)!=v for k,v in fields.items())or result['initializer_attempts']!=1 or result['offline_constructor_geometry_calls']!=0:
+            raise BaseException('EXACT_OFFLINE_CONSTRUCTOR_GEOMETRY_LIMITS_REQUIRED')
+        verify(fds);result['offline_constructor_geometry_calls']+=1
+        return True
     def profile(frame,event,arg):
         if event=='c_call'and getattr(arg,'__name__','')in blocked_names:
             result['forbidden_integration_attempts'].append(getattr(arg,'__name__',''))
@@ -103,7 +123,8 @@ def main(method):
             if filename.startswith(str(HERE)+'/')and name in {'propose','run','make_provider'}:
                 raise BaseException('INITIALIZER_ONLY_FORBIDS_ALGORITHM_BODY')
             if filename.startswith(str(R)+'/')and name in {'minimize','solve','predict','expand','search','replay','audit'}:
-                raise BaseException('INITIALIZER_ONLY_FORBIDS_METHOD_OR_REPLAY:'+name)
+                if name!='search'or filename!=str(geometric)or not constructor_geometry(frame):
+                    raise BaseException('INITIALIZER_ONLY_FORBIDS_METHOD_OR_REPLAY:'+name)
             if '/torch/optim/'in filename and name=='step':
                 raise BaseException('NO_TRAINING_UPDATE_IN_QUALIFICATION')
     try:

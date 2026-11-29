@@ -88,6 +88,7 @@ def main():
             scope='FRESH_SOURCE_INITIALIZER_QUALIFICATION_ONLY',development_gate_order_exception_approved=False))
         order=sorted(selected,key=lambda m:m!='SCCR')if BOOTSTRAP_FIRST else list(selected)
         for method in order:
+            if time.time()+190>1795993200:break
             cpu=METHODS[method]
             own=ROOT/'qualification'/method
             if snapshot.get('task_metadata_generated_from_frozen_registry')is True:
