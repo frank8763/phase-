@@ -12,11 +12,23 @@ import sys
 import time
 import traceback
 
+R = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
 
 def main():
     # A production-bound context must be installed by the new namespace entry
     # BEFORE this body. An ambiguous inherited context is not accepted.
+    # tools/isolate.py deliberately sets PYTHONPATH to the frozen legacy root.
+    # A directly executed worker otherwise sees this directory but cannot
+    # import the canonical experiments package. Set the same explicit roots
+    # as the isolated owner before loading its source-bound context.
+    sys.path[:0] = [str(HERE), str(R/'experiments/v2271_joined_initializer_recording_driver'), str(R)]
     import context
+    if Path(context.__file__).absolute() != HERE/'context.py':
+        raise ValueError('EXACT_MANUAL_PEER_CONTEXT_REQUIRED')
+    from experiments.v2333_manual_four_cpu.resource_policy import install
+    install(context.METHOD)
     from experiments.manual_four_lane.peer import cpu
     if Path(context.__file__).absolute().parent != Path(__file__).absolute().parent:
         raise ValueError('NEW_FOUR_LANE_CONTEXT_REQUIRED')

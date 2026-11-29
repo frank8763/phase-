@@ -11,8 +11,9 @@ BASE=R/'experiments/v2271_joined_initializer_recording_driver'
 def install(context,authority,window,source):
     if context.ACTIVE_EXEC_GUARD is not None or authority.get('runtime_exec_binding_admitted')is not True:
         raise ValueError('EXACT_NEW_RUNTIME_AUTHORITY_REQUIRED')
-    recipes=context.frozen(context.SOURCE/'DERIVED_CODE_RECIPES.json',source)
-    from experiments.manual_four_lane.production_source import bodies,descriptor
+    recipes=context.frozen(context.METHOD_SOURCE/'DERIVED_CODE_RECIPES.json',source)
+    from experiments.manual_four_lane.production_source import bodies
+    from experiments.manual_four_lane.method_artifacts import body_binding
     from experiments.manual_four_lane.lane_source import derive
     raw=(BASE/'exec_guard.py').read_bytes()
     raw=derive(raw,str(BASE/'exec_guard.py'),context.METHOD)['raw']
@@ -36,8 +37,8 @@ def install(context,authority,window,source):
                 origin=str(origin.relative_to(R)),origin_sha256=hashlib.sha256(o).hexdigest(),
                 transform_source=str(transform.relative_to(R)),transform_source_sha256=hashlib.sha256(t).hexdigest())
     guard=Guard(R,source,recipes)
-    records=context.frozen(context.SOURCE/'MANUAL_BODY_BINDING.json',source)
-    if records.get('method')!=context.METHOD or records.get('bodies')!=descriptor(context.METHOD):
+    records=context.frozen(context.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',source)
+    if records!=body_binding(context.METHOD):
         raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')
     selected=bodies(context.METHOD)
     for row in records['bodies']:
@@ -48,6 +49,10 @@ def install(context,authority,window,source):
     if context.METHOD in ('PSF','PCBF'):
         guard.add_body('manual_full_filter_client',body(),str(HERE/'client_source.py')+':client',
                        BASE/'native_client.py',HERE/'client_source.py')
+    elif context.METHOD=='SCCR':
+        from experiments.manual_four_lane.sccr_policy import actor_body, ACTOR
+        guard.add_body('manual_full_route_frozen_actor',actor_body(),str(ACTOR),
+                       ACTOR,HERE/'sccr_policy.py')
     def admitted(actual_source,actual_recipes):
         a,w,s=context.admission(context.read(context.O/'PILOT_TASK.json'))
         if a!=authority or w!=window or s!=source or actual_recipes!=recipes:

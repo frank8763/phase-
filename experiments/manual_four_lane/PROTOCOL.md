@@ -155,3 +155,42 @@ verified current repair archive; no original raw/anchor deletion or credit.
 This new repair has its own64KiB preparation precharge, totaling4653056 under
 the authorized8MiB. It is neither a repeat of an old Source qualification nor
 a new method experiment. All formal tasks remain unexecuted.
+
+
+## Method-specific source binding and SCCR lifetime
+
+The source remains a shared immutable scientific core. Qualification, actual
+remote-ready receipt, exact body records, eleven original derived recipes and
+native callback ELF bindings live under methods/PSF, methods/PCBF, methods/SCCR
+and methods/PRIEST. Each real gate, late receipt and source-recovery record must
+name its own method. The prior single MANUAL_BODY_BINDING could match only one
+method and could incorrectly share a qualification between methods. All six
+real prerequisites remain mandatory. No such source or gate files exist yet.
+
+The isolated readonly PSF/PCBF worker explicitly installs canonical source roots
+and its real assigned CPU/resource policy before owner authority and numerical
+imports. The unchanged isolation command sets PYTHONPATH to the frozen legacy
+root, which alone cannot import experiments. No package import is numerical
+qualification and no old worker main is invoked.
+
+SCCR policy authority previously demanded the closed10-native task and its
+inherited actor allowed only3inferences. New source checks the registered SCCR
+method/native60000/stop2200 contract; the context still verifies every original
+registered scientific task field. The actor fragment changes exactly the one
+calls<3 predicate to calls<11520. A whole extracted-actor AST erasure and exact
+policy source erasure were observed on CPU0; weights, architecture, inference,
+duplicate/poison/episode and controller arithmetic are unchanged. The derived
+actor fragment has its own exact source/producer/compiled-body guard record.
+Dependency hashing keeps general Phase sha restricted to Phase. A policy host
+dependency must belong to the recovered interpreter package binding or an exact
+recovered system ELF under /usr/lib; arbitrary host roots are refused. The late
+system-ELF path adjustment is source-only and has not run on actual libraries.
+
+This128KiBprecharge brings preparation to4784128/8388608; it does not change16GiB
+or224MiB/task. Source/initializer/fullwriter/replay/independent scientific audit,
+fair-information producer, group coordinator and recurrent stop transitions
+remain incomplete. PRIEST still has no applicable provider; no substitute search
+is run or accepted. Source checks are not a vehicle experiment or gate PASS.
+Formal0/48 and original120/20/new8 denominators remain unchanged. Keep all source,
+reports, current inputs and anchors; verify the new narrow Git/Release scope
+before removing its own exact transport duplicates. No recursive late seal.

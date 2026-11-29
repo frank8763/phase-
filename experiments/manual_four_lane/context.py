@@ -20,6 +20,7 @@ LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
 if METHOD not in LANES or not re.fullmatch(r'common_(0[1-9]|1[0-2])',TASK_ID):
     raise ValueError('NEW_REGISTERED_METHOD_AND_TASK_REQUIRED')
 O=SOURCE/'assignments'/METHOD/TASK_ID
+METHOD_SOURCE=SOURCE/'methods'/METHOD
 RID=TASK_ID
 PRODUCTION_QUALIFIED=False
 ACTIVE_EXEC_GUARD=None
@@ -98,17 +99,20 @@ def source_prerequisites():
     """Actual evidence is required; this function never creates passed gates."""
     core_raw=(SOURCE/'SOURCE_FREEZE.json').read_bytes()
     core=read(SOURCE/'SOURCE_FREEZE.json')
-    qraw=(SOURCE/'SOURCE_QUALIFICATION.json').read_bytes();q=json.loads(qraw)
-    rraw=(SOURCE/'REMOTE_READY_RECEIPT.json').read_bytes();r=json.loads(rraw)
+    qraw=(METHOD_SOURCE/'SOURCE_QUALIFICATION.json').read_bytes();q=json.loads(qraw)
+    rraw=(METHOD_SOURCE/'REMOTE_READY_RECEIPT.json').read_bytes();r=json.loads(rraw)
     if (core.get('scope')!='MANUAL_FOUR_LANE_COMPLETE_SOURCE'
+            or METHOD not in core.get('methods',[])
             or q.get('scope')!='MANUAL_FOUR_LANE_ACTUAL_SCIENTIFIC_PREREQUISITES'
             or q.get('passed')is not True or q.get('synthetic_only')is not False
+            or q.get('method')!=METHOD or r.get('method')!=METHOD
             or q.get('core_sha256')!=raw_sha(core_raw)
             or q.get('scientific_source_sha256')!=core['scientific_source_sha256']
             or set(q.get('gates',{}))!=GATES):
         raise ValueError('FRESH_ACTUAL_PRODUCTION_PREREQUISITES_MISSING')
     for kind,row in q['gates'].items():
         if (row.get('passed')is not True or row.get('synthetic_only')is not False
+                or row.get('method')!=METHOD
                 or row.get('gate_kind')!=kind
                 or row.get('actual_source_sha256')!=core['scientific_source_sha256']
                 or core['files'].get(row.get('evidence_path'))!=row.get('evidence_sha256')
@@ -116,6 +120,7 @@ def source_prerequisites():
             raise ValueError('UNQUALIFIED_PRODUCTION_GATE:'+kind)
     recovery=q['remote_source_recovery']
     if (recovery.get('core_sha256')!=raw_sha(core_raw)
+            or recovery.get('method')!=METHOD
             or recovery.get('all_actual_remote_block_member_whole_index_SHA')is not True
             or not recovery.get('actual_remote_git_blob_bytes')or not recovery.get('commit')
             or not recovery.get('release_id')or r.get('qualification_sha256')!=raw_sha(qraw)
@@ -148,8 +153,8 @@ def binding(*, purpose='normal'):
     if (a.get('scope')!='MANUAL_FOUR_LANE_SCIENTIFIC_RUN'
             or a.get('models_authorized')is not True or a.get('runtime_exec_binding_admitted')is not True
             or a.get('assignment')!=task or a.get('source_freeze_sha256')!=sha(SOURCE/'SOURCE_FREEZE.json')
-            or a.get('qualification_sha256')!=sha(SOURCE/'SOURCE_QUALIFICATION.json')
-            or a.get('ready_receipt_sha256')!=sha(SOURCE/'REMOTE_READY_RECEIPT.json')
+            or a.get('qualification_sha256')!=sha(METHOD_SOURCE/'SOURCE_QUALIFICATION.json')
+            or a.get('ready_receipt_sha256')!=sha(METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')
             or not (O/'PILOT_ONCE_CLAIM.json').is_file()):
         raise ValueError('NEW_ONCE_SOURCE_OR_BOUNDED_OWNER_NOT_ADMITTED')
     from experiments.manual_four_lane.admission_clock import require_window

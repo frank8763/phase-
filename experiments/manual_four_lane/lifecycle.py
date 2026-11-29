@@ -23,7 +23,7 @@ def validate(np,mj,guard):
     old=sys.modules.get(alias);old_attr=getattr(package,'runtime_domain',None)
     sys.modules[alias]=runtime;package.runtime_domain=runtime
     try:
-        return callback.validate(np,mj,guard,context.SOURCE/'NATIVE_CALLBACK_ELF_BINDING.json',
+        return callback.validate(np,mj,guard,context.METHOD_SOURCE/'NATIVE_CALLBACK_ELF_BINDING.json',
                                  context.GLOBAL_LOCK_FDS)
     finally:
         if old is None:sys.modules.pop(alias,None)

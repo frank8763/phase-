@@ -38,8 +38,9 @@ def bodies():
     if private.count(b"C/'private_snapshot.py'")!=2:
         raise ValueError('EXACT_SCCR_PRIVATE_PRODUCER_PIN_SITES_CHANGED')
     private=private.replace(b"C/'private_snapshot.py'",b'Path(__file__).absolute()')
+    from experiments.manual_four_lane.sccr_policy import policy_body
     result = {'union_sampler.py': union, 'depth.py': depth,
-              'private_snapshot.py':private}
+              'private_snapshot.py':private, 'policy.py':policy_body()}
     for name, raw in result.items():
         compile(raw, str(PARENT/name), 'exec', dont_inherit=True)
     return result
