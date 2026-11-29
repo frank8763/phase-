@@ -46,7 +46,13 @@ def main(method):
         raise ValueError('ACTUAL_COMPLETE_INPUT_RECOVERY_REQUIRED_BEFORE_PACKAGE_IMPORTS')
     for name,h in files.items():
         if sha((R/name).read_bytes())!=h:raise ValueError('FROZEN_INPUT_CHANGED:'+name)
-    c.SOURCE=ROOT;c.METHOD_SOURCE=ROOT/'methods'/method;c.O=ROOT/'qualification'/method
+    c.SOURCE=ROOT;c.O=ROOT/'qualification'/method
+    # Reuse immutable source metadata by explicit hash-pinned index reference;
+    # never inherit a passed scientific gate or an old run's authority.
+    binding_root=snapshot.get('method_binding_roots',{}).get(method)
+    c.METHOD_SOURCE=(R/binding_root)if binding_root else ROOT/'methods'/method
+    if not c.METHOD_SOURCE.is_relative_to(R/'runs')or '..'in c.METHOD_SOURCE.parts:
+        raise ValueError('CANONICAL_REFERENCED_METHOD_BINDING_ROOT')
     out=c.O/'actual';task=json.loads((c.O/'PILOT_TASK.json').read_bytes())
     window=json.loads((c.O/'WINDOW.json').read_bytes())
     if (window['boot_id']!=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
@@ -128,7 +134,8 @@ def main(method):
         from experiments.v2333_manual_four_cpu.budget import GroupBudget
         import subprocess
         reservation=c.frozen(ROOT/'GROUP_RESERVATION.json',files)
-        limits=c.frozen(c.O/'LIMITS_DRAFT.json',files)
+        limit_path=snapshot.get('qualification_limits_paths',{}).get(method)
+        limits=c.frozen(R/limit_path if limit_path else c.O/'LIMITS_DRAFT.json',files)
         def allocated(path):
             return int(subprocess.check_output(['du','-sx','-B1',str(path)],text=True,timeout=20).split()[0])
         cls,quota_proof=build_quota(method,GroupBudget(reservation['charged_before_group']),out,

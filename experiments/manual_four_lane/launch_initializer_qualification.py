@@ -16,6 +16,7 @@ HERE=Path(__file__).resolve().parent
 ROOT=R/'runs/manual_overnight_source_scope'
 METHODS={'PSF':0,'PCBF':1,'SCCR':2}
 BOOTSTRAP_FIRST=False
+SELECTED_METHODS=None
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
 
@@ -51,7 +52,8 @@ def main():
     for n,h in snapshot['files'].items():
         if sha((R/n).read_bytes())!=h:raise ValueError('INPUT_CHANGED_BEFORE_ONCE:'+n)
     if(ROOT/'INITIALIZER_GROUP_ONCE.json').exists():raise ValueError('NO_DUPLICATE_INITIALIZER_SOURCE_BATCH')
-    for method in METHODS:
+    selected=METHODS if SELECTED_METHODS is None else {m:METHODS[m]for m in SELECTED_METHODS}
+    for method in selected:
         own=ROOT/'qualification'/method
         if any((own/n).exists()for n in ('ONCE.json','OWNED_CHILD.json','COMPLETION.json','actual')):
             raise ValueError('QUALIFICATION_OWNER_ALREADY_EXISTS:'+method)
@@ -74,7 +76,7 @@ def main():
         save(ROOT/'INITIALIZER_GROUP_ONCE.json',dict(**identity(os.getpid()),created_unix=now,
             attempts=1,snapshot_sha256=sha(raw),algorithm_starts=0,native_allowed=0,
             scope='FRESH_SOURCE_INITIALIZER_QUALIFICATION_ONLY',development_gate_order_exception_approved=False))
-        order=sorted(METHODS,key=lambda m:m!='SCCR')if BOOTSTRAP_FIRST else list(METHODS)
+        order=sorted(selected,key=lambda m:m!='SCCR')if BOOTSTRAP_FIRST else list(selected)
         for method in order:
             cpu=METHODS[method]
             own=ROOT/'qualification'/method;out=own/'actual';out.mkdir()
@@ -143,7 +145,10 @@ def main():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT)
-    p.add_argument('--bootstrap-first',action='store_true');a=p.parse_args();ROOT=a.source_root.absolute();BOOTSTRAP_FIRST=a.bootstrap_first
+    p.add_argument('--bootstrap-first',action='store_true');p.add_argument('--methods',nargs='+',choices=METHODS)
+    a=p.parse_args();ROOT=a.source_root.absolute();BOOTSTRAP_FIRST=a.bootstrap_first;SELECTED_METHODS=a.methods
+    if SELECTED_METHODS is not None and len(set(SELECTED_METHODS))!=len(SELECTED_METHODS):
+        raise ValueError('NO_DUPLICATE_SELECTED_QUALIFICATION_METHOD')
     if ROOT.is_symlink()or not ROOT.is_relative_to(R/'runs')or '..'in ROOT.parts:
         raise ValueError('FRESH_PHASE_SOURCE_ROOT_ONLY')
     raise SystemExit(main())

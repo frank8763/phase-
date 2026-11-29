@@ -8,6 +8,24 @@ HERE=Path(__file__).resolve().parent
 BASE=R/'experiments/v2271_joined_initializer_recording_driver'
 
 
+def canonical_runtime(path):
+    """The two exact readonly namespace binds in tools/isolate.py only."""
+    p=Path(path).absolute()
+    for virtual,canonical in (
+        (Path('/home/linghu/catkin_ws/src/mk-mini'),R/'runtime/mk-mini'),
+        (Path('/home/linghu/mkmini_g11b_budget162_confirmatory_v1_1'),
+         R/'runtime/home/mkmini_g11b_budget162_confirmatory_v1_1')):
+        if p.is_relative_to(virtual):
+            q=canonical/p.relative_to(virtual)
+            # Called on legacy spellings only INSIDE the isolated namespace.
+            # A mere same-looking filename cannot stand in for the bind.
+            a,b=p.stat(),q.stat()
+            if (a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)!=(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns):
+                raise ValueError('LEGACY_VIEW_NOT_ACTUAL_CANONICAL_PHASE_BIND')
+            return q
+    return p
+
+
 def build(context,source):
     """Construct an INACTIVE checker; this never admits an algorithm/model."""
     if context.ACTIVE_EXEC_GUARD is not None:
@@ -26,12 +44,21 @@ def build(context,source):
     exec(compile(raw,module.__file__,'exec',dont_inherit=True),vars(module))
     class Guard(module.ExecGuard):
         def pinned(self,path):
-            p=context.safe_path(path);value=p.read_bytes()
+            p=context.safe_path(canonical_runtime(path));value=p.read_bytes()
             name=str(p.relative_to(R));expected=source.get(name)
             if expected is None:raise ValueError('UNREGISTERED_ACTUAL_SOURCE:'+name)
             if expected!=hashlib.sha256(value).hexdigest():
                 raise ValueError('ACTUAL_PINNED_SOURCE_CHANGED:'+name)
             return p,value
+        def check_code(self,code):
+            filename=Path(code.co_filename)
+            if filename.is_absolute()and canonical_runtime(filename)!=filename:
+                p,raw=self.pinned(filename)
+                if module.code_sha(code)!=module.code_sha(compile(raw,str(filename),'exec',dont_inherit=True)):
+                    raise ValueError('LEGACY_VIEW_CODE_NOT_EXACT_CANONICAL_MODULE')
+                return dict(kind='exact_full_module',path=str(p.relative_to(R)),
+                    virtual_filename=str(filename),code_sha256=module.code_sha(code))
+            return super().check_code(code)
         def add_body(self,role,raw,filename,origin,transform):
             _,o=self.pinned(origin);_,t=self.pinned(transform)
             code=compile(raw,filename,'exec',dont_inherit=True)
@@ -41,17 +68,35 @@ def build(context,source):
                 origin=str(origin.relative_to(R)),origin_sha256=hashlib.sha256(o).hexdigest(),
                 transform_source=str(transform.relative_to(R)),transform_source_sha256=hashlib.sha256(t).hexdigest())
         def install(self,*,admission):
+            self.initial_admission=admission
             super().install(admission=admission)
             self.original_get_code=importlib.machinery.SourceFileLoader.get_code
             guard=self
             def get_code(loader,fullname):
-                path=context.safe_path(loader.path)if Path(loader.path).absolute().is_relative_to(R)else None
+                actual=Path(loader.path).absolute();mapped=canonical_runtime(actual)
+                path=context.safe_path(mapped)if mapped.is_relative_to(R)else None
+                if path is not None:guard.pinned(actual)
                 if path in guard.import_bodies:
                     guard.pinned(path)
                     return compile(guard.import_bodies[path],str(path),'exec',dont_inherit=True)
                 return guard.original_get_code(loader,fullname)
             self.get_code=get_code
             importlib.machinery.SourceFileLoader.get_code=get_code
+            base_execute=self.execute
+            from experiments.manual_four_lane.dataclass_binding import approve
+            import builtins,sys,types
+            def execute(value,globals=None,locals=None):
+                frame=sys._getframe(1)
+                if type(value)is str:value=approve(guard,value,globals,locals,frame)
+                elif isinstance(value,types.CodeType):
+                    filename=Path(value.co_filename)
+                    if filename.is_absolute()and canonical_runtime(filename)!=filename:
+                        guard.receipts.append(guard.check_code(value))
+                if globals is None:
+                    globals=frame.f_globals
+                    if locals is None:locals=frame.f_locals
+                return base_execute(value,globals,locals)
+            self.execute=execute;builtins.exec=execute
             return self
         def restore(self):
             if importlib.machinery.SourceFileLoader.get_code is not self.get_code:
@@ -95,6 +140,13 @@ def build(context,source):
         from experiments.manual_four_lane.sccr_policy import actor_body, ACTOR
         guard.add_body('manual_full_route_frozen_actor',actor_body(),str(ACTOR),
                        ACTOR,HERE/'sccr_policy.py')
+    from experiments.manual_four_lane.dataclass_binding import prepare,ORIGIN
+    binding=context.frozen(HERE/'DATACLASS_CONFIG_BINDING.json',source)
+    if binding!=prepare():raise ValueError('ACTUAL_RECOVERED_CONFIG_GENERATOR_BINDING_REQUIRED')
+    guard.dataclass_binding=binding
+    for row in binding['templates']:
+        guard.add_body('exact_frozen_Config_'+row['name'],row['text'].encode(),row['filename'],
+                       ORIGIN,HERE/'dataclass_binding.py')
     return guard
 
 
