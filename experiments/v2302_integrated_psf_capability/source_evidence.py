@@ -40,13 +40,17 @@ def alias_map(files):
     rows[key] = row
  return rows
 
-def core(external, evidence=None):
+def core(external, evidence=None, inputs=None):
  (parent, raw, old) = inherited()
  deps = dependency_files()
  for (n, h) in deps.items():
   if n in old and old[n] != h:
    raise ValueError('INHERITED_DEPENDENCY_CHANGED:' + n)
  own = dict(deps, **{str(p.relative_to(R)): sha(p.read_bytes()) for p in sorted(D.iterdir()) if p.is_file() and (not p.is_symlink())})
+ for (n, b) in (inputs or {}).items():
+  if not (R / n).is_relative_to(S) or '..' in Path(n).parts or Path(n).name in {'SOURCE_FREEZE.json', 'SOURCE_QUALIFICATION.json', 'REMOTE_READY_RECEIPT.json'}:
+   raise ValueError('INPUT_SCOPE')
+  own[n] = sha(b)
  aliases = alias_map(dict(old, **own))
  alias_path = str((S / 'SOURCE_ALIASES.json').relative_to(R))
  external_path = str((S / 'EXTERNAL_BINDING.json').relative_to(R))
@@ -94,7 +98,7 @@ def dependency_files():
  def add(p):
   p = Path(p).absolute()
   if not p.is_relative_to(R) or not p.resolve().is_relative_to(R):
-   raise ValueError('DEPENDENCY_OUTSIDE_PHASE')
+   raise ValueError('DEP_SCOPE')
   if p.is_dir():
    for q in p.iterdir():
     if q.is_file() and q.suffix in {'.py', '.json', '.gz', '.xml', '.npz', '.cpp', '.h', '.so'} and (not q.name.startswith(('deliver', 'recover_transport', 'resume_remote', 'finish_transport'))):
@@ -115,7 +119,7 @@ def dependency_files():
    continue
   raw = p.read_bytes()
   if len(raw) > 2097152:
-   raise ValueError('DEPENDENCY_FILE_LIMIT')
+   raise ValueError('DEP_BYTES')
   files[n] = sha(raw)
   if len(files) > 2048:
    raise ValueError('DEPENDENCY_COUNT_LIMIT')
@@ -143,23 +147,26 @@ def dependency_files():
       add(q)
  return files
 
-def dependency_review():
- import sys, types
- if os.sched_getaffinity(0) != {0}:
-  raise ValueError('DEPENDENCY_REVIEW_CPU0')
- os.environ['PHASE_FILTER_METHOD'] = 'PSF'
- os.environ['PHASE_REPO'] = str(R)
- base = R / 'experiments/v2271_joined_initializer_recording_driver'
- sys.path[:0] = [str(D), str(base), str(R)]
- from experiments.v2302_integrated_psf_capability.guard import ExecGuard
- c = core({})
- p = base / 'driver.py'
- (pin, raw) = ExecGuard.pinned(types.SimpleNamespace(source=c['merged_files']), p)
- if sha(raw) != c['merged_files'][str(p.relative_to(R))]:
-  raise ValueError('PIN_NOT_BYTE_BOUND')
- changed = core({'controlled_fingerprint_difference': True})
- if json.loads(c['freeze'])['scientific_source_sha256'] == json.loads(changed['freeze'])['scientific_source_sha256']:
-  raise ValueError('UNBOUND_EXTERNAL_ID')
- return dict(scope='V2304_REAL_SOURCE_PIN_CLOSURE_REPAIR', dependencies=dependency_files(), core_delta_files=len(json.loads(c['freeze'])['files']), core_merged_files=len(c['merged_files']), actual_driver_pin_byte_match=True, external_fingerprint_changes_scientific_identity=True, aliases=len(c['aliases']), source_qualification=False, model_authority=False, Source_model_native_replay_scientific_audit=0, formal48=0, limitations=['Static pins only; assignment/recipe/proof data, Python errors and live runtime still unqualified'])
-if __name__ == '__main__':
- print(encoded(dependency_review()).decode(), end='')
+def restored_inputs():
+ import gzip
+ p = R / 'runs/v2152_weekend_research_program/V2306_IMMUTABLE_INPUT_REFERENCES.json.gz'
+ raw = p.read_bytes()
+ if sha(raw) != 'ecee454acf31379592565c48974f61f1cbe16e8a69351f9758548a5b3e3614ce':
+  raise ValueError('INPUT_PACK_SHA')
+ record = json.loads(gzip.decompress(raw))
+ recipe = record['recipe_manifest']
+ if len(recipe['recipes']) != 11 or recipe['guard_installed'] or recipe['full_runtime_closure_qualified']:
+  raise ValueError('RECIPE_FLAGS')
+ from experiments.v2302_integrated_psf_capability.package_probe import blueprint
+ draft = blueprint()
+ o = S / 'assignments/PSF/psf_500_normal_complete_stop'
+ data = {str((S / 'DERIVED_CODE_RECIPES.json').relative_to(R)): encoded(recipe), str((o / 'PILOT_TASK.json').relative_to(R)): encoded(draft['task']), str((o / 'LIMITS_DRAFT.json').relative_to(R)): encoded(draft['limits'])}
+ for row in record['certificate_input_refs']:
+  q = R / row['path']
+  if not q.is_relative_to(R) or q.is_symlink() or '..' in q.parts:
+   raise ValueError('INPUT_PATH')
+  b = q.read_bytes()
+  if len(b) != row['bytes'] or sha(b) != row['sha256']:
+   raise ValueError('CERT_SHA')
+  data[str((S / 'inputs' / row['name']).relative_to(R))] = b
+ return data
