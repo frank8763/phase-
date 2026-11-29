@@ -42,6 +42,12 @@ def derived_driver():
                         '      import context,sys\n'
                         "      validate(sys.modules['numpy'],sys.modules['mujoco'],context.ACTIVE_EXEC_GUARD)\n"
                         '      gate.allow_original_replay(counted,actual)')
+    text = replace_once(
+        text,
+        "resources=load('v1639_evidence_stage_resources',C/'resources.py');resources.reserve_terminal(quota)",
+        "resources=load('v1639_evidence_stage_resources',C/'resources.py')\n"
+        " from experiments.v2302_integrated_psf_capability.terminal_budget import reserve_terminal\n"
+        " reserve_terminal(quota)")
     return text.encode()
 
 

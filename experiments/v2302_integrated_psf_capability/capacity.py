@@ -1,5 +1,6 @@
 """Bounded case budget and immutable source metadata; no admission."""
 from pathlib import Path
+from experiments.v2302_integrated_psf_capability.terminal_budget import BYTES as TERMINAL_BYTES
 from experiments.v2254_normal_support_capture.normal_contract import (
     Envelope, prefix_and_closure_bytes)
 from experiments.v2247_planned_exception_channel.channel import plan
@@ -21,7 +22,7 @@ def estimate():
         physical_capture_Nplus1_and_failed_frame=physical['sufficient_total'],
         complete_native_exception_channel=exceptional.reservation,
         original_journal=journal_bound(2900),
-        original_terminal=1048576,
+        original_terminal=TERMINAL_BYTES,
         independent_byte_audit=16384,
         original_error_reserve=65536,
         all_other_writer_debits=NORMAL_POOL)
