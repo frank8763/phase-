@@ -1,3 +1,3 @@
-# V2329 installed-error interceptor static evidence; NO original execution
+# V2330 installed-error interceptor static evidence; NO original execution
 
-V2329_BOOTSTRAP {"scope":"V2329_PRODUCTION_VS_DIAGNOSTIC_ACTIVATION_AND_NORMAL_POOL_SOURCE_PROOF","started_unix":1795949312.8083818,"deadline_unix":1795950212.8083818,"claims":"S","source_precharge":4096,"source_after":4116480,"source_cap":4194304,"root_status_growth_precharge":131072,"models_authorized":false,"source_amendment":"Beforeanynewfile: add one <=4KiB future-only drivertransform for optionalprogresswrites to avoidinterrupting200errorstop; no newcodec/layout/policyalgorithm/clock/oldqualification orruntime retry."}
+V2330_BOOTSTRAP {"scope":"V2330_PRODUCTION_QUIESCENT_PROGRESS_OWNER_GUARD_HOST_SOURCE_INTEGRATION","started_unix":1795949743.406224,"deadline_unix":1795950643.406224,"claims":"S","source_before":4116480,"source_precharge":4096,"source_after_upper":4120576,"source_cap":4194304,"root_status_growth_precharge":131072,"models_authorized":false}
