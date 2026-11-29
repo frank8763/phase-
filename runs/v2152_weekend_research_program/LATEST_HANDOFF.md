@@ -1,3 +1,3 @@
-# V2283 bounded independent eligibility for retired static-data duplicate copies; NO deletion/credit before actual remote proofs
+# V2284 original writer allocation bounds and actual grant examination
 
-V2283_BOOTSTRAP {"t":1795913446.301589,"j":2093056,"c":"S","scope":"V2283_INDEPENDENT_STATIC_DUPLICATE_ELIGIBILITY","source_upper":0,"prep_v22_before":4182016,"prior_SHA256":"3a3ba0cb89d36e708cfece15ddef24b98d5d9ea4bd193c602150c6c09fa6ec81","formal48":0,"credit":0}
+V2284_BOOTSTRAP {"scope":"V2284_EXISTING_SERIALIZER_CAPACITY","t":1795914139.1525736,"monotonic":85358.14118577,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","j":2093056,"c":"S","source_upper":12288,"prep_v22_before":4182016,"prior_SHA256":"86604b08e81fcc7767f94b18abc01b7ac4293e82e708b519f04bb2d99f86143e"}
