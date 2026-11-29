@@ -1,3 +1,3 @@
-# V2315 installed-error interceptor static evidence; NO original execution
+# V2316 installed-error interceptor static evidence; NO original execution
 
-V2315_BOOTSTRAP {"scope":"V2315_BOUND_PEER_CONTEXT_ENTRY_AND_ONE_VERIFIED_DUPLICATE_SOURCE_RECLAIM","started_unix":1795940295.555885,"deadline_unix":1795941195.555885,"claims":"S","source_before":4194304,"source_precharge_before_cleanup":0,"source_precharge_after_verified_cleanup":4096,"target_allocated":12288,"source_cap":4194304,"formal48":0}
+V2316_BOOTSTRAP {"scope":"V2316_FULL_SOURCE_PINNED_HOST_OWNER_CONTEXT_GUARD_CLIENT_ROUTE_METADATA_ONLY","started_unix":1795940762.6289055,"deadline_unix":1795941662.6289055,"claims":"S","source_before":4186112,"source_precharge":8192,"source_cap":4194304,"formal48":0,"no_new_runroot_or_S_allocation":true}
