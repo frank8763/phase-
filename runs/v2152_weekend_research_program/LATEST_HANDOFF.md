@@ -1,3 +1,3 @@
-# V2282 precharged: wire corrected factory, exact census and independent auditor into one sparse driver; UNADMITTED
+# V2283 bounded independent eligibility for retired static-data duplicate copies; NO deletion/credit before actual remote proofs
 
-V2282_BOOTSTRAP {"t":1795912901.4244552,"j":2093056,"c":"S","source_upper":73728,"prep_v22_before":4120576,"prior_preimage_SHA256":"f348fb06b3a38dddaa43d8757d39565cb1e4328c3dad5ad77618c68db9ebeff8","scope":"V2282_SPARSE_EXECUTION_BINDING","models":0,"Source":0,"formal48":0}
+V2283_BOOTSTRAP {"t":1795913446.301589,"j":2093056,"c":"S","scope":"V2283_INDEPENDENT_STATIC_DUPLICATE_ELIGIBILITY","source_upper":0,"prep_v22_before":4182016,"prior_SHA256":"3a3ba0cb89d36e708cfece15ddef24b98d5d9ea4bd193c602150c6c09fa6ec81","formal48":0,"credit":0}
