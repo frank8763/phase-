@@ -111,3 +111,27 @@ def descriptor(method):
             derived_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),
             producer='experiments/manual_four_lane/production_source.py'))
     return result
+
+def timer_callback_body(method):
+    import ast
+    path=R/'experiments/v2302_integrated_psf_capability/native_callbacks.py'
+    raw=bodies(method).get(path,path.read_bytes())
+    tree=ast.parse(raw);sites=[]
+    for n in ast.walk(tree):
+        if isinstance(n,ast.Expr)and isinstance(n.value,ast.Call)and isinstance(n.value.func,ast.Name)and n.value.func.id=='require_zero'and ast.unparse(n.value)=='require_zero(words)':
+            sites.append(n)
+    if len(sites)!=1:raise ValueError('EXACT_DEFAULT_TIMER_CALL_SITE')
+    sites[0].value=ast.parse('timer_words(words,mj,guard)',mode='eval').body
+    tree.body.insert(0,ast.parse('from experiments.manual_four_lane.lifecycle import timer_words').body[0])
+    for n in ast.walk(tree):
+        if isinstance(n,ast.keyword)and n.arg=='native_callback_slots_null':
+            n.value=ast.Constant(False)
+    return(ast.unparse(ast.fix_missing_locations(tree))+'\n').encode()
+
+def install_timer(c,guard,method):
+    path=R/'experiments/v2302_integrated_psf_capability/native_callbacks.py'
+    raw=timer_callback_body(method)
+    guard.add_body('exact_native_default_timer',raw,str(path),path,HERE/'production_source.py')
+    old=c.derived
+    def selected(p):return raw if Path(p).absolute()==path else old(p)
+    c.derived=selected
