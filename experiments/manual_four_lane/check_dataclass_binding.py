@@ -7,6 +7,7 @@ initialization, full runtime closure and scientific gates stay unqualified.
 import builtins
 import hashlib
 import json
+import gzip
 import os
 from pathlib import Path
 import sys
@@ -72,8 +73,10 @@ def check(mode,record):
 
 
 def main():
-    binding=json.loads((d.HERE/'DATACLASS_CONFIG_BINDING.json').read_bytes())
-    if binding!=d.prepare():raise ValueError('ACTUAL_PREPARED_BINDING_DIFFERS')
+    all_bindings=d.prepare_all()
+    frozen=json.loads(gzip.decompress((d.HERE/'DATACLASS_DECLARATION_BINDINGS.json.gz').read_bytes()))
+    if frozen!=d.descriptor(all_bindings):raise ValueError('ACTUAL_PREPARED_BINDINGS_DIFFER')
+    binding=next(r for r in all_bindings['classes']if r['module_name']=='hybrid_planner')
     rows=[check(m,binding)for m in ['positive','bad_text','bad_default','wrong_globals']]
     if any(m in sys.modules for m in ['numpy','torch','mujoco','scipy']):raise ValueError('NUMERIC_MODULE_LOADED')
     result=dict(scope='SOFTWARE_ONLY_CONFIG_GENERATOR_BINDING_TEST_WITH_EXPLICIT_DOUBLES',
@@ -81,7 +84,8 @@ def main():
         numerical_imports=0,models=0,actual_native=0,actual_source_or_initializer_once=0,
         algorithm_starts=0,formal48=0,full_runtime_qualified=False,experimental_result=False,
         actual_owner_and_numpy_test_doubles_used=True)
-    path=d.HERE/'DATACLASS_SOFTWARE_CHECKS.json'
+    result.update(declared_classes=len(all_bindings['classes']),generated_functions=sum(len(r['templates'])for r in all_bindings['classes']))
+    path=d.R/'runs/manual_config_generator_source/qualification/SCCR/DATACLASS_DECLARATION_SOFTWARE_CHECKS.json'
     if path.exists():raise ValueError('PRESERVE_FIRST_SOFTWARE_CHECK_RECORD')
     path.write_text(json.dumps(result,sort_keys=True,separators=(',',':'))+'\n')
     print(json.dumps(result,sort_keys=True))

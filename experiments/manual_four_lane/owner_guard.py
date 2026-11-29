@@ -140,13 +140,16 @@ def build(context,source):
         from experiments.manual_four_lane.sccr_policy import actor_body, ACTOR
         guard.add_body('manual_full_route_frozen_actor',actor_body(),str(ACTOR),
                        ACTOR,HERE/'sccr_policy.py')
-    from experiments.manual_four_lane.dataclass_binding import prepare,ORIGIN
-    binding=context.frozen(HERE/'DATACLASS_CONFIG_BINDING.json',source)
-    if binding!=prepare():raise ValueError('ACTUAL_RECOVERED_CONFIG_GENERATOR_BINDING_REQUIRED')
-    guard.dataclass_binding=binding
-    for row in binding['templates']:
-        guard.add_body('exact_frozen_Config_'+row['name'],row['text'].encode(),row['filename'],
-                       ORIGIN,HERE/'dataclass_binding.py')
+    from experiments.manual_four_lane.dataclass_binding import prepare_all,descriptor
+    import gzip,json
+    p=HERE/'DATACLASS_DECLARATION_BINDINGS.json.gz';guard.pinned(p)
+    binding=json.loads(gzip.decompress(p.read_bytes()));prepared=prepare_all()
+    if binding!=descriptor(prepared):raise ValueError('ACTUAL_RECOVERED_DECLARED_GENERATOR_BINDINGS_REQUIRED')
+    guard.dataclass_binding=prepared
+    for record in prepared['classes']:
+        for row in record['templates']:
+            guard.add_body('exact_declared_'+record['class_name']+'_'+row['name'],row['text'].encode(),row['filename'],
+                           R/record['origin'],HERE/'dataclass_binding.py')
     return guard
 
 

@@ -1,4 +1,4 @@
-"""Exact generated-code recipes for ONE frozen, literal Config declaration.
+"""Exact generated-code recipes for eight frozen startup declarations.
 
 No arbitrary raw exec is admitted. Construction uses only stdlib and the
 unchanged class AST; live admission additionally checks owner/clock/locks,
@@ -10,6 +10,7 @@ import builtins
 import copy
 import dataclasses as dc
 import hashlib
+import gzip
 import json
 import os
 from pathlib import Path
@@ -34,6 +35,8 @@ def encode_value(value,cls):
     if value is dc.FrozenInstanceError:return dict(identity='stdlib.FrozenInstanceError')
     if value is dc._HAS_DEFAULT_FACTORY:return dict(identity='stdlib.HAS_DEFAULT_FACTORY')
     if value is dc.MISSING:return dict(identity='stdlib.MISSING')
+    if value in (dict,list,set,tuple)and isinstance(value,type):return dict(identity='builtins.'+value.__name__)
+    if type(value)is tuple:return dict(type='tuple',items=[encode_value(x,cls)for x in value])
     if value is None:return dict(type='NoneType',value=None)
     if type(value)in (str,int,bool):return dict(type=type(value).__name__,value=value)
     if type(value)is float:return dict(type='float',hex=value.hex())
@@ -41,15 +44,16 @@ def encode_value(value,cls):
 
 
 def class_spec(cls):
-    if type(cls)is not type or cls.__name__!='Config'or cls.__qualname__!='Config'or cls.__bases__!=(object,):
-        raise ValueError('EXACT_DECLARED_CONFIG_CLASS_REQUIRED')
+    if type(cls)is not type or cls.__qualname__!=cls.__name__ or cls.__bases__!=(object,):
+        raise ValueError('EXACT_DECLARED_TOPLEVEL_CLASS_REQUIRED')
     p=cls.__dataclass_params__
     flags={n:getattr(p,n)for n in ['init','repr','eq','order','unsafe_hash','frozen']}
     rows=[]
     for name,f in cls.__dataclass_fields__.items():
-        if type(f)is not dc.Field or f.default_factory is not dc.MISSING:
+        if type(f)is not dc.Field or f.default_factory not in (dc.MISSING,dict,list,set,tuple):
             raise ValueError('EXACT_LITERAL_DATACLASS_FIELDS_ONLY')
         rows.append(dict(name=name,type=encode_value(f.type,cls),default=encode_value(f.default,cls),
+            default_factory=encode_value(f.default_factory,cls),
             init=f.init,repr=f.repr,hash=f.hash,compare=f.compare,kw_only=f.kw_only,
             metadata=dict(f.metadata)))
     return dict(flags=flags,fields=rows)
@@ -62,20 +66,28 @@ def process_class(frame):
     raise ValueError('ACTUAL_STDLIB_DATACLASS_CLASS_FRAME_REQUIRED')
 
 
-def prepare():
+def prepare_one(origin=ORIGIN,module_name='hybrid_planner',class_name='Config'):
     """Pure stdlib recipe construction, no selected-module/numerical import."""
-    raw=ORIGIN.read_bytes();tree=ast.parse(raw,filename=str(ORIGIN))
-    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef)and n.name=='Config')
-    expected=ast.parse('@dataclass(frozen=True)\nclass Config: pass').body[0].decorator_list
-    if cls.bases or cls.keywords or ast.dump(ast.Module(body=cls.decorator_list,type_ignores=[]),include_attributes=False)!=ast.dump(ast.Module(body=expected,type_ignores=[]),include_attributes=False):
-        raise ValueError('UNCHANGED_FROZEN_CONFIG_DECLARATION_REQUIRED')
+    raw=origin.read_bytes();tree=ast.parse(raw,filename=str(origin))
+    cls=next(n for n in tree.body if isinstance(n,ast.ClassDef)and n.name==class_name)
+    if cls.bases or cls.keywords or len(cls.decorator_list)!=1:raise ValueError('EXACT_SIMPLE_DECLARED_DATACLASS')
+    decorator=cls.decorator_list[0];callee=decorator.func if isinstance(decorator,ast.Call)else decorator
+    if not isinstance(callee,ast.Name)or callee.id!='dataclass':raise ValueError('EXACT_STDLIB_DATACLASS_DECORATOR')
+    if isinstance(decorator,ast.Call)and(decorator.args or any(k.arg not in {'frozen','slots','kw_only','init','repr','eq','order','unsafe_hash'}or not isinstance(k.value,ast.Constant)or type(k.value.value)is not bool for k in decorator.keywords)):
+        raise ValueError('ONLY_LITERAL_DATACLASS_FLAGS')
     for node in cls.body:
-        if not(isinstance(node,ast.AnnAssign)and isinstance(node.target,ast.Name)
-               and isinstance(node.annotation,ast.Name)and node.annotation.id in {'float','int'}
-               and isinstance(ast.literal_eval(node.value),(int,float))):
-            raise ValueError('CONFIG_RECIPE_ONLY_LITERAL_NUMERIC_FIELDS')
-    module=types.ModuleType('hybrid_planner');module.__file__=str(ORIGIN);module.dataclass=dc.dataclass
-    if 'hybrid_planner'in sys.modules:raise ValueError('FRESH_CONFIG_RECIPE_MODULE_REQUIRED')
+        if isinstance(node,(ast.FunctionDef,ast.AsyncFunctionDef))or(isinstance(node,ast.Expr)and isinstance(node.value,ast.Constant)and isinstance(node.value.value,str)):continue
+        if not isinstance(node,ast.AnnAssign)or not isinstance(node.target,ast.Name):raise ValueError('ONLY_DECLARED_FIELDS_AND_METHODS')
+        if node.value is None:continue
+        try:ast.literal_eval(node.value);continue
+        except(ValueError,TypeError):pass
+        v=node.value
+        if isinstance(v,ast.Call)and isinstance(v.func,ast.Name):
+            if v.func.id=='float'and not v.keywords and len(v.args)==1 and isinstance(v.args[0],ast.Constant)and v.args[0].value in {'inf','-inf'}:continue
+            if v.func.id=='field'and not v.args and len(v.keywords)==1 and v.keywords[0].arg=='default_factory'and isinstance(v.keywords[0].value,ast.Name)and v.keywords[0].value.id in {'dict','list','set','tuple'}:continue
+        raise ValueError('UNSUPPORTED_DECLARED_DEFAULT_EXPRESSION')
+    module=types.ModuleType(module_name);module.__file__=str(origin);module.dataclass=dc.dataclass;module.field=dc.field
+    if module_name in sys.modules:raise ValueError('FRESH_DATACLASS_RECIPE_MODULE_REQUIRED')
     original=builtins.exec;records={};captured=[]
     def execute(code,globals=None,locals=None):
         frame=sys._getframe(1)
@@ -84,7 +96,7 @@ def prepare():
             actual=process_class(frame);name=frame.f_locals['name']
             if globals is not vars(module)or type(locals)is not dict or locals:
                 raise ValueError('RECIPE_GENERATOR_NAMESPACE_CHANGED')
-            filename=str(ORIGIN)+'::dataclass:'+name
+            filename=str(origin)+'::dataclass:'+class_name+':'+name
             records[name]=dict(name=name,text=code,text_sha256=sha(code.encode()),filename=filename,
                 code_sha256=code_sha(compile(code,filename,'exec',dont_inherit=True)),
                 namespace={k:encode_value(v,actual)for k,v in frame.f_locals['locals'].items()})
@@ -95,16 +107,17 @@ def prepare():
         return original(code,globals,locals)
     syntax=ast.Module(body=[ast.ImportFrom(module='__future__',names=[ast.alias(name='annotations')],level=0),copy.deepcopy(cls)],type_ignores=[])
     try:
-        sys.modules['hybrid_planner']=module;builtins.exec=execute
-        exec(compile(ast.fix_missing_locations(syntax),str(ORIGIN),'exec',dont_inherit=True),vars(module))
+        sys.modules[module_name]=module;builtins.exec=execute
+        exec(compile(ast.fix_missing_locations(syntax),str(origin),'exec',dont_inherit=True),vars(module))
     finally:
-        builtins.exec=original;sys.modules.pop('hybrid_planner',None)
-    if set(records)!={'__init__','__repr__','__eq__','__setattr__','__delattr__','__hash__'}:
-        raise ValueError('EXACT_SIX_CONFIG_GENERATED_FUNCTIONS_REQUIRED')
-    spec=class_spec(module.Config)
+        builtins.exec=original;sys.modules.pop(module_name,None)
+    expected_names={'__init__','__repr__','__eq__'}
+    if class_spec(getattr(module,class_name))['flags']['frozen']:expected_names.update({'__setattr__','__delattr__','__hash__'})
+    if set(records)!=expected_names:raise ValueError('EXACT_DECLARED_GENERATED_FUNCTION_SET')
+    spec=class_spec(getattr(module,class_name))
     if any(v!=spec for v in captured):raise ValueError('CONFIG_FIELD_SPEC_CHANGED_DURING_GENERATION')
     binding=dict(scope='EXACT_FROZEN_HYBRID_CONFIG_DATACLASS_SOURCE_BINDING_ONLY',
-        origin=str(ORIGIN.relative_to(R)),origin_sha256=sha(raw),class_name='Config',module_name='hybrid_planner',
+        origin=str(origin.relative_to(R)),origin_sha256=sha(raw),class_name=class_name,module_name=module_name,
         class_spec=spec,stdlib_path=dc.__file__,stdlib_sha256=sha(Path(dc.__file__).read_bytes()),
         stdlib_create_fn_code_sha256=code_sha(dc._create_fn.__code__),
         stdlib_process_class_code_sha256=code_sha(dc._process_class.__code__),
@@ -113,23 +126,57 @@ def prepare():
     return binding
 
 
+def prepare():return prepare_one()
+
+
+def prepare_all():
+    paths=[(ORIGIN,'hybrid_planner'),
+        (R/'runtime/mk-mini/navigation/phase21/interfaces.py','navigation.phase21.interfaces'),
+        (R/'runtime/mk-mini/envs/phase21/mkmini_phase21_v4_shadow_compare_env.py','envs.phase21.mkmini_phase21_v4_shadow_compare_env'),
+        (R/'runtime/mk-mini/navigation/phase22/continuous_corridor_planner.py','navigation.phase22.continuous_corridor_planner'),
+        (R/'runtime/mk-mini/navigation/phase21/local_planners/phase21_v4_config.py','navigation.phase21.local_planners.phase21_v4_config')]
+    rows=[]
+    for path,name in paths:
+        for node in ast.parse(path.read_bytes()).body:
+            if isinstance(node,ast.ClassDef)and node.decorator_list and any('dataclass'in ast.unparse(d)for d in node.decorator_list):rows.append(prepare_one(path,name,node.name))
+    return dict(scope='EXACT_EIGHT_DECLARED_STARTUP_DATACLASS_BINDINGS_ONLY',classes=rows,
+        numerical_imports=0,models=0,full_runtime_qualified=False)
+
+
+def descriptor(record):
+    # The frozen class/source/stdlib/producer determine namespace and code.
+    # Bind those exact inputs and raw emitted text; full values are rebuilt
+    # and compared live, avoiding duplicate namespace arrays on local disk.
+    encoded=lambda v:json.dumps(v,sort_keys=True,separators=(',',':')).encode()
+    first=record['classes'][0]
+    return dict(scope=record['scope'],stdlib={k:first[k]for k in [
+        'stdlib_path','stdlib_sha256','stdlib_create_fn_code_sha256','stdlib_process_class_code_sha256']},
+        classes=[dict(origin=r['origin'],origin_sha256=r['origin_sha256'],
+            class_name=r['class_name'],module_name=r['module_name'],
+            class_spec_sha256=sha(encoded(r['class_spec'])),
+            templates=[dict(name=t['name'],filename=t['filename'],text_sha256=t['text_sha256'])for t in r['templates']])for r in record['classes']],
+        numerical_imports=0,models=0,full_runtime_qualified=False)
+
+
 def approve(guard,text,globals_,locals_,frame):
     if not guard.active or guard.owner!=(os.getpid(),threading.get_ident()):
         raise ValueError('GENERATED_CODE_REQUIRES_ACTIVE_OWNED_SOURCE_LEASE')
-    record=guard.dataclass_binding
+    container=guard.dataclass_binding;cls=process_class(frame)
+    record=next((r for r in container.get('classes',[container])if r['module_name']==cls.__module__ and r['class_name']==cls.__name__),None)
+    if record is None:raise ValueError('UNREGISTERED_DECLARED_DATACLASS')
     if type(frame)is not types.FrameType or frame.f_code is not dc._create_fn.__code__ or frame.f_globals is not vars(dc):
         raise ValueError('RAW_EXEC_REQUIRES_EXACT_STDLIB_GENERATOR_FRAME')
     if (sha(Path(dc.__file__).read_bytes())!=record['stdlib_sha256']
             or code_sha(dc._create_fn.__code__)!=record['stdlib_create_fn_code_sha256']
             or code_sha(dc._process_class.__code__)!=record['stdlib_process_class_code_sha256']):
         raise ValueError('DATACLASS_STDLIB_CHANGED')
-    cls=process_class(frame);module=sys.modules.get(cls.__module__)
-    if (cls.__module__!='hybrid_planner'or type(module)is not types.ModuleType
+    module=sys.modules.get(cls.__module__)
+    if (cls.__module__!=record['module_name']or cls.__name__!=record['class_name']or type(module)is not types.ModuleType
             or globals_ is not vars(module)or frame.f_locals['globals']is not globals_
             or type(locals_)is not dict or locals_ or class_spec(cls)!=record['class_spec']):
         raise ValueError('GENERATED_SOURCE_CLASS_FIELDS_OR_GLOBALS_CHANGED')
     origin,raw=guard.pinned(Path(module.__file__))
-    if origin!=ORIGIN or sha(raw)!=record['origin_sha256']:
+    if origin!=R/record['origin']or sha(raw)!=record['origin_sha256']:
         raise ValueError('EXACT_CANONICAL_CONFIG_MODULE_REQUIRED')
     caller=frame.f_back;found=False
     while caller is not None:
