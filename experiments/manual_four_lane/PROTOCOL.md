@@ -127,3 +127,31 @@ inactive reconstructible caches are excluded from the production source;
 archive and actually read their exact bytes back before SHA-size-mtime-device-
 inode cleanup under idle locks. No historic raw, current input or anchor is
 eligible. This cleanup returns no new global ledger credit.
+
+## Audit-close clock and producer identity repair
+
+The actual full driver permits starting the independent auditor with more
+than600 seconds left. The shared owner admission previously required more
+than1200 seconds for every caller, so it refused that audit in the600..1200
+interval. A named independent-audit role now uses the original600-second
+cutoff. Normal plant/optimizer admission keeps1200. Both original clocks,
+boot, source, task, once, locks and all qualification requirements remain.
+The window is never changed. Eighteen actual pure clock-predicate cases and
+whole-module AST erasure against commit7f89 demonstrate this narrow repair.
+No scientific auditor, replay, model or source qualification is run.
+
+The SCCR private current-sensor producer imported context.C, now the common
+filter directory, when pinning its own source. That target file does not exist.
+Its two pin expressions now use its own actual absolute source file. Whole
+module AST erasure preserves every live state read and geometry formula;
+exact path selection rejects a same-basename common path. This repairs source
+dispatch only and does not qualify the live sensor/actor or shared information.
+
+The earlier owner code's18actual remote Gitblobs are now fully byte/SHA
+verified through the connected GitHub GET interface. Its original900-second
+Release window is not renewed, and its failed local TLS attempts did not
+create a Release. Retain all22old new-cache candidates pending a separately
+verified current repair archive; no original raw/anchor deletion or credit.
+This new repair has its own64KiB preparation precharge, totaling4653056 under
+the authorized8MiB. It is neither a repeat of an old Source qualification nor
+a new method experiment. All formal tasks remain unexecuted.

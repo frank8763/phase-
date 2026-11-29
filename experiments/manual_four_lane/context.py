@@ -141,7 +141,7 @@ def registered_task(task):
         raise ValueError('NEW_TASK_OWNERSHIP_OR_ORIGINAL_LIMITS')
 
 
-def binding():
+def binding(*, purpose='normal'):
     task=read(O/'PILOT_TASK.json');registered_task(task)
     a=read(O/'PILOT_ADMISSION.json');w=read(O/'PILOT_WINDOW.json')
     core,q,r=source_prerequisites()
@@ -150,15 +150,17 @@ def binding():
             or a.get('assignment')!=task or a.get('source_freeze_sha256')!=sha(SOURCE/'SOURCE_FREEZE.json')
             or a.get('qualification_sha256')!=sha(SOURCE/'SOURCE_QUALIFICATION.json')
             or a.get('ready_receipt_sha256')!=sha(SOURCE/'REMOTE_READY_RECEIPT.json')
-            or not (O/'PILOT_ONCE_CLAIM.json').is_file()or remaining(w)<=1200):
+            or not (O/'PILOT_ONCE_CLAIM.json').is_file()):
         raise ValueError('NEW_ONCE_SOURCE_OR_BOUNDED_OWNER_NOT_ADMITTED')
+    from experiments.manual_four_lane.admission_clock import require_window
+    require_window(w,purpose=purpose)
     return a,w,core['files']
 
 
-def admission(task):
+def admission(task, *, purpose='normal'):
     if os.sched_getaffinity(0)!={LANES[METHOD]}or os.environ.get('PHASE_REPO')!=str(R):
         raise ValueError('REAL_ASSIGNED_ORIGINAL_OWNER_CPU')
-    value=binding()
+    value=binding(purpose=purpose)
     if value[0]['assignment']!=task:raise ValueError('FOREIGN_ASSIGNMENT')
     return value
 

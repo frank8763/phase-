@@ -22,13 +22,13 @@ FILTER = R/'experiments/v2271_joined_initializer_recording_driver'
 SCCR = R/'experiments/v2176_sccr_common_plant_component'
 
 
-def require_owner(task, source):
+def require_owner(task, source, *, purpose='normal'):
     import context
     method = context.METHOD
     if (method not in LANES or os.sched_getaffinity(0) != {LANES[method]}
             or Path(context.__file__).absolute() != HERE/'context.py'):
         raise ValueError('NEW_COMMON_OWNER_CONTEXT_CPU_REQUIRED')
-    checked, window, actual_source = context.admission(task)
+    checked, window, actual_source = context.admission(task,purpose=purpose)
     if actual_source != source or checked['assignment'] != task:
         raise ValueError('NEW_COMMON_ASSIGNMENT_OR_SOURCE_CHANGED')
     guard = context.ACTIVE_EXEC_GUARD
@@ -195,7 +195,7 @@ def physical_binding(output):
 
 
 def independent_audit(task,result,source,*,predictive_arrays,quota,save_byte_proof):
-    context,guard=require_owner(task,source)
+    context,guard=require_owner(task,source,purpose='independent_audit')
     module=context.load('manual_original_byte_and_scientific_auditor',
         R/'experiments/v2279_joined_independent_auditor_binding/joined.py')
     return module.audit(task,result,source,predictive_arrays=predictive_arrays,

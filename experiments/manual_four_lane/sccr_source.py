@@ -34,7 +34,12 @@ def bodies():
                    b'assert type(k)is int and 0<=k<=57600 and k%5==0 and k>self.last')
     # Both live constructors still assert CPU2. SCCR's admitted new lane is
     # CPU2, so no affinity assertion or sensor scope assertion is erased.
-    result = {'union_sampler.py': union, 'depth.py': depth}
+    private=(PARENT/'private_snapshot.py').read_bytes()
+    if private.count(b"C/'private_snapshot.py'")!=2:
+        raise ValueError('EXACT_SCCR_PRIVATE_PRODUCER_PIN_SITES_CHANGED')
+    private=private.replace(b"C/'private_snapshot.py'",b'Path(__file__).absolute()')
+    result = {'union_sampler.py': union, 'depth.py': depth,
+              'private_snapshot.py':private}
     for name, raw in result.items():
         compile(raw, str(PARENT/name), 'exec', dont_inherit=True)
     return result
