@@ -59,6 +59,9 @@ def driver():
     raw=replace_once(raw,
         b"method_identity=METHOD+'_IDEAL_KINEMATIC_PSF_PCBF_SHARED_PP_0P6_SPEED_0P08_ORIGINAL_PHYSICAL_GATE'",
         b"method_identity=METHOD+'_DECLARED_MODULE_UNDER_ORIGINAL_PHYSICAL_GATE'")
+
+    raw=replace_once(raw,b"result['parallel_resource_report']=__import__('cpu_policy').report()",
+        b"result['parallel_resource_report']=__import__('experiments.v2333_manual_four_cpu.resource_policy',fromlist=['report']).report()")
     compile(raw,str(BASE/'driver.py'),'exec',dont_inherit=True)
     return raw
 
