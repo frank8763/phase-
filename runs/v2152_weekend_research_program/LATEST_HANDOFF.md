@@ -1,3 +1,3 @@
-# V2286 precharged for the original applied journal closure and binding
+# V2287 precharged for static external dependency and ELF closure
 
-V2286_BOOTSTRAP {"scope":"V2286_ORIGINAL_APPLIED_JOURNAL_COLD_RESERVATION","wall":1795915471.6190631,"mono":86690.607675279,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","joint":2093056,"claims":"S","prep_before":4177920,"prep_new_cap":12288,"previous_sha256":"ef0e1f359a804d42d8b7e3fdbfab676c526525a2a129555f7d76b0763a51692c","one_fixed_saved_input":"V2151_APPLIED_JOURNAL","max_probe_rows":60000}
+V2287_BOOTSTRAP {"scope":"V2287_STATIC_EXTERNAL_SOURCE_ELF_CLOSURE","wall":1795916517.0312822,"mono":87736.019894321,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","joint":2093056,"claims":"S","prep_before":4190208,"prep_new_cap":4096,"prior_sha256":"eb05889e019dea02dfacd0ba14f0e1964364ee3eafede75f831a4ec5b7e4ee4f"}
