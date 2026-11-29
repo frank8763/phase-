@@ -202,6 +202,7 @@ def main(method):
         raw=(json.dumps(result,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
         try:
             if len(raw)>262144:raise ValueError('COMPLETE_INITIALIZER_REPORT_EXCEEDS256KIB')
+            print('INITIALIZER_COMPLETE_REPORT='+raw.decode().rstrip(),flush=True)
             if quota is not None:
                 quota.retire_grant();quota.prepare_grant(1024**2,
                     phase='COMPLETE_ZERO_TAIL_OR_CLOSURE',valid_for_s=30,external_writers=[])

@@ -132,6 +132,7 @@ def build(context,source):
             super().install(admission=admission)
             self.original_get_code=importlib.machinery.SourceFileLoader.get_code
             guard=self
+            self.output_callers=set();self.output_modules=[]
             def get_code(loader,fullname):
                 actual=Path(loader.path).absolute();mapped=canonical_runtime(actual)
                 path=context.safe_path(mapped)if mapped.is_relative_to(R)else None
@@ -145,11 +146,41 @@ def build(context,source):
             base_execute=self.execute
             from experiments.manual_four_lane.dataclass_binding import approve
             import builtins,sys,types
+            previous_loader=self.loader
+            output_root=context.O/'actual'
+            pilot=R/'runtime/mk-mini/experiments/phase_rpccr_p0b3_v1/pilot.py'
+            class OwnedPilot(types.ModuleType):
+                def __setattr__(self,name,value):
+                    if name=='OUT':
+                        frame=sys._getframe(1)
+                        if module.code_sha(frame.f_code)not in guard.output_callers:
+                            raise ValueError('PILOT_OUTPUT_REQUIRES_EXACT_SOURCE_CALLER')
+                        if Path(value)not in {output_root/'physics/paired',R/'runs/v858_nav2_verified'}:
+                            raise ValueError('UNREGISTERED_LEGACY_OUTPUT_ASSIGNMENT')
+                        if guard.initial_admission(guard.source,guard.recipes)!='NEW_SCIENTIFIC_SOURCE_AND_RUNTIME_EXEC_ADMITTED':
+                            raise ValueError('LIVE_OUTPUT_OWNER_REQUIRED')
+                        value=output_root
+                    return types.ModuleType.__setattr__(self,name,value)
+            def loader(instance,loaded):
+                value=previous_loader(instance,loaded)
+                if canonical_runtime(Path(instance.path).absolute())==pilot:
+                    guard.pinned(pilot)
+                    guard.output_modules.append((loaded,type(loaded)))
+                    loaded.__class__=OwnedPilot
+                return value
+            self.loader=loader;importlib.machinery.SourceFileLoader.exec_module=loader
             def execute(value,globals=None,locals=None):
                 frame=sys._getframe(1)
                 if type(value)is str:value=approve(guard,value,globals,locals,frame)
                 elif isinstance(value,types.CodeType):
                     row=guard.derived.get(module.code_sha(value),{})
+                    if row.get('role','').startswith('factory_runner_seed_'):
+                        guard.check_code(value)
+                        guard.output_callers.update(module.code_sha(x)for x in value.co_consts if isinstance(x,types.CodeType)and x.co_name=='main')
+                    if value.co_filename==str(R/'experiments/v858_nav2_verified/vehicle.py')and value.co_name=='<module>':
+                        guard.check_code(value)
+                        cls=next(x for x in value.co_consts if isinstance(x,types.CodeType)and x.co_name=='Vehicle')
+                        guard.output_callers.update(module.code_sha(x)for x in cls.co_consts if isinstance(x,types.CodeType)and x.co_name=='__init__')
                     if row.get('role')=='exact_shift_functions':
                         if module.code_sha(frame.f_code)!=row['caller_code_sha256']:
                             raise ValueError('SHIFT_FRAGMENT_REQUIRES_EXACT_SOURCE_CALLER')
@@ -166,6 +197,7 @@ def build(context,source):
             if importlib.machinery.SourceFileLoader.get_code is not self.get_code:
                 raise ValueError('SOURCE_IMPORT_CODE_LOADER_CHANGED')
             importlib.machinery.SourceFileLoader.get_code=self.original_get_code
+            for loaded,original in self.output_modules:loaded.__class__=original
             return super().restore()
     guard=Guard(R,source,recipes)
     shift_recipe(guard)
