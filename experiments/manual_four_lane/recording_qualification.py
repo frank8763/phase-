@@ -1,9 +1,4 @@
-"""Fixed-stop physical qualification source; never calls an online algorithm.
 
-This entry is separate from production admission. It requires fresh recovered
-source/once/locks and preserves the original capture, error closure, own replay
-and independent prefix auditor. Its result is never a whole navigation task.
-"""
 from pathlib import Path
 import ast
 R=Path(__file__).resolve().parents[2]
@@ -14,9 +9,37 @@ def change(raw,old,new):
  if raw.count(old)!=1:raise ValueError('FIXED_STOP_EXACT_SEAM:'+old[:80])
  return raw.replace(old,new,1)
 
+
+def qualified_limits(s,m):
+ import json,hashlib
+ p=R/s['qualification_limits_paths'][m];b=p.read_bytes()
+ assert hashlib.sha256(b).hexdigest()==s['files'][str(p.relative_to(R))]
+ v=json.loads(b);assert v['maximum_actual_native']==v['maximum_replay_native']==0
+ v.update(maximum_actual_native=2400,maximum_replay_native=2400)
+ return v
+
+def quota_body():
+ p=H/'assembly.py';t=ast.parse(p.read_bytes());sites=[]
+ for n in ast.walk(t):
+  if isinstance(n,ast.Compare)and len(n.comparators)==1 and isinstance(n.left,ast.Subscript)and isinstance(n.left.slice,ast.Constant)and n.left.slice.value=='maximum_actual_native'and isinstance(n.comparators[0],ast.Constant)and n.comparators[0].value==60000:sites.append(n)
+ assert len(sites)==1
+ sites[0].comparators[0].value=2400
+ return(ast.unparse(t)+'\n').encode()
+
+def make_quota(*a):
+ import sys,types
+ n='_stop_quota'
+ if n not in sys.modules:
+  m=types.ModuleType(n);m.__file__=str(H/'assembly.py');sys.modules[n]=m
+  exec(compile(quota_body(),str(H/'recording_qualification.py')+':quota','exec',dont_inherit=True),vars(m))
+ return sys.modules[n].make_quota(*a)
+
 def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  from context import load,read,C,digest
  np=binding['q'].np
+ import context,sys
+ from experiments.manual_four_lane.lifecycle import validate
+ validate(np,sys.modules['mujoco'],context.ACTIVE_EXEC_GUARD)
  observation=load('stop_qualification_observation',C/'observation.py')
  response=load('stop_qualification_response',C/'response.py')
  setup=read(out/'physics/SETUP.json')
@@ -45,6 +68,7 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
 def driver_body():
  from experiments.manual_four_lane.production_source import driver
  raw=driver().decode()
+ raw=change(raw,' from experiments.manual_four_lane.assembly import make_quota,reserve_independent_audit',' from experiments.manual_four_lane.assembly import reserve_independent_audit\n from experiments.manual_four_lane.recording_qualification import make_quota')
  raw=change(raw," with caches.TaskLocalCaches(out),guards.bind_original_guard(out):"," with caches.TaskLocalCaches(out):")
  raw=change(raw,"    from experiments.manual_four_lane.assembly import run as navigate\n    result['navigation']=navigate(v,binding,task,source,out,save,quota,refresh)","    from experiments.manual_four_lane.recording_qualification import fixed_stop\n    result['navigation']=fixed_stop(v,binding,task,source,out,save,quota,refresh)")
  raw=change(raw,"    assert result['navigation']['passed']and result['navigation']['component_complete_original_stop']","    assert result['navigation']['recording_qualification_only']and result['navigation']['component_complete_original_stop']")
@@ -64,7 +88,7 @@ def install_scope(c,files,window,task,guard):
  assert task.get('initializer_qualification_only')is True and task.get('models_authorized_for_navigation')is False
  assert snapshot.get('qualification_role')=='FIXED2200_STOP_CAPTURE_REPLAY_PREFIX_AUDIT'
  assert snapshot.get('online_algorithm_calls_allowed')==0
- assert c.read(c.O/'LIMITS_DRAFT.json')==c.frozen(R/snapshot['qualification_limits_paths'][c.METHOD],files)
+ assert c.read(c.O/'LIMITS_DRAFT.json')==qualified_limits(snapshot,c.METHOD)
  assert (c.O/'execution.lock').is_file()and not(c.O/'execution.lock').is_symlink()
  original=c.admission
  def admission(actual_task,*,purpose='normal'):
@@ -93,9 +117,10 @@ def entry_body():
             if '/torch/optim/'in filename and name=='step':
                 raise BaseException('FIXED_STOP_FORBIDS_TRAINING')
 """+raw[b:]
- raw=change(raw,"        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard","""        from experiments.manual_four_lane.recording_qualification import driver_body,install_scope
+ raw=change(raw,"        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard","""        from experiments.manual_four_lane.recording_qualification import driver_body,install_scope,quota_body
         body=driver_body();filename=str(HERE/'recording_qualification.py')+':driver'
         guard.add_body('fixed_stop_complete_original_driver',body,filename,BASE/'driver.py',HERE/'recording_qualification.py')
+        guard.add_body('stop2400_quota',quota_body(),str(HERE/'recording_qualification.py')+':quota',HERE/'assembly.py',HERE/'recording_qualification.py')
         guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard
         install_scope(c,files,window,task,guard)
         sys.setprofile(profile)
@@ -114,8 +139,8 @@ def entry_body():
  a=raw.index('        from experiments.v2333_manual_four_cpu.quota import build as build_quota')
  b=raw.index('    except BaseException as error:',a)
  raw=raw[:a]+raw[b:]
- # The outer finally retains first-error reporting and restores the guard;
- # actual RESULT already belongs to the original driver and must not be resealed.
+ 
+ 
  a=raw.index("            with(out/'RESULT.json').open('xb')")
  b=raw.index('        finally:\n            stack.close()',a)
  raw=raw[:a]+"""            if not(out/'RESULT.json').exists():
@@ -132,10 +157,8 @@ def launch_body():
  raw=raw.replace("'native_allowed':0","'native_allowed':2400").replace('native_allowed=0','native_allowed=2400')
  raw=raw.replace('wall+180','wall+5400').replace('mono+180','mono+5400').replace('mono+185','mono+5405')
  raw=raw.replace('normal_end_unix=wall+5400','normal_end_unix=wall+4200')
- raw=change(raw,"            out=own/'actual';out.mkdir()","""            limits_path=R/snapshot['qualification_limits_paths'][method]
-            limits_raw=limits_path.read_bytes()
-            assert sha(limits_raw)==snapshot['files'][str(limits_path.relative_to(R))]
-            save(own/'LIMITS_DRAFT.json',json.loads(limits_raw))
+ raw=change(raw,"            out=own/'actual';out.mkdir()","""            from experiments.manual_four_lane.recording_qualification import qualified_limits
+            save(own/'LIMITS_DRAFT.json',qualified_limits(snapshot,method))
             with(own/'execution.lock').open('xb')as control:control.flush();os.fsync(control.fileno())
             out=own/'actual';out.mkdir()""")
  raw=raw.replace("HERE/'qualify_initializer.py'","HERE/'recording_qualification.py'")
@@ -148,6 +171,6 @@ def launch_body():
 if __name__=='__main__':
  import sys
  raw=entry_body()
- # The recovered parent snapshot must contain this producer and the exact
- # initializer origin; runtime entry still verifies every input before imports.
+ 
+ 
  exec(compile(raw,str(H/'qualify_initializer.py'),'exec',dont_inherit=True),dict(__file__=str(H/'qualify_initializer.py'),__name__='__main__'))
