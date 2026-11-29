@@ -1,3 +1,3 @@
-# V2284 original writer allocation bounds and actual grant examination
+# V2285 precharge for exact V2283 credit binding and actual quota checks
 
-V2284_BOOTSTRAP {"scope":"V2284_EXISTING_SERIALIZER_CAPACITY","t":1795914139.1525736,"monotonic":85358.14118577,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","j":2093056,"c":"S","source_upper":12288,"prep_v22_before":4182016,"prior_SHA256":"86604b08e81fcc7767f94b18abc01b7ac4293e82e708b519f04bb2d99f86143e"}
+V2285_BOOTSTRAP {"scope":"V2285_ADOPT_ACTUAL_CREDIT_IN_ORIGINAL_QUOTA","t":1795914635.814147,"mono":85854.802760348,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","j":2093056,"c":"S","prep_before":4194304,"source_max_after_exact_retirement":12288,"prior_SHA256":"96683cb3ebd8eef358e85b5483d1f94e56da56b19371f0863e5a610f4d3a71d0"}
