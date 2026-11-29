@@ -88,7 +88,8 @@ def build(context,source):
     """Construct an INACTIVE checker; this never admits an algorithm/model."""
     if context.ACTIVE_EXEC_GUARD is not None:
         raise ValueError('FRESH_SOURCE_CHECKER_REQUIRED')
-    recipes=context.frozen(context.METHOD_SOURCE/'DERIVED_CODE_RECIPES.json',source)
+    canonical=R/'runs/manual_overnight_source_scope/methods'/context.METHOD
+    recipes=context.frozen(canonical/'DERIVED_CODE_RECIPES.json',source)
     recipes=initializer_recipe(context,source,recipes)
     from experiments.manual_four_lane.production_source import bodies
     from experiments.manual_four_lane.method_artifacts import body_binding
@@ -159,13 +160,25 @@ def build(context,source):
                             raise ValueError('UNREGISTERED_LEGACY_OUTPUT_ASSIGNMENT')
                         if guard.initial_admission(guard.source,guard.recipes)!='NEW_SCIENTIFIC_SOURCE_AND_RUNTIME_EXEC_ADMITTED':
                             raise ValueError('LIVE_OUTPUT_OWNER_REQUIRED')
-                        value=output_root
+                        if Path(value)==R/'runs/v858_nav2_verified':value=output_root/'physics/paired'
                     return types.ModuleType.__setattr__(self,name,value)
             def loader(instance,loaded):
                 value=previous_loader(instance,loaded)
                 if canonical_runtime(Path(instance.path).absolute())==pilot:
-                    guard.pinned(pilot)
-                    guard.output_modules.append((loaded,type(loaded)))
+                    _,raw=guard.pinned(pilot)
+                    original=loaded.write_guard
+                    expected=next(x for x in compile(raw,str(instance.path),'exec',dont_inherit=True).co_consts if isinstance(x,types.CodeType)and x.co_name=='write_guard')
+                    if original.__globals__ is not vars(loaded)or module.code_sha(original.__code__)!=module.code_sha(expected)or original.__closure__ is not None:
+                        raise ValueError('EXACT_ORIGINAL_WRITE_GUARD_REQUIRED')
+                    namespace={k:original.__globals__[k]for k in original.__code__.co_names if k in original.__globals__}
+                    namespace.update(OUT=output_root,__builtins__=original.__globals__['__builtins__'],__name__=loaded.__name__)
+                    bounded=types.FunctionType(original.__code__,namespace,original.__name__,original.__defaults__)
+                    def write_guard(event,args):
+                        if namespace['OUT']!=output_root or namespace['Path']is not Path or namespace['os']is not os:
+                            raise ValueError('OWNED_WRITE_GUARD_GLOBALS_CHANGED')
+                        return bounded(event,args)
+                    guard.output_modules.append((loaded,type(loaded),original))
+                    loaded.write_guard=write_guard
                     loaded.__class__=OwnedPilot
                 return value
             self.loader=loader;importlib.machinery.SourceFileLoader.exec_module=loader
@@ -197,11 +210,12 @@ def build(context,source):
             if importlib.machinery.SourceFileLoader.get_code is not self.get_code:
                 raise ValueError('SOURCE_IMPORT_CODE_LOADER_CHANGED')
             importlib.machinery.SourceFileLoader.get_code=self.original_get_code
-            for loaded,original in self.output_modules:loaded.__class__=original
+            for loaded,original,hook in self.output_modules:
+                loaded.__class__=original;loaded.write_guard=hook
             return super().restore()
     guard=Guard(R,source,recipes)
     shift_recipe(guard)
-    records=context.frozen(context.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',source)
+    records=context.frozen(canonical/'MANUAL_BODY_BINDING.json',source)
     if records!=body_binding(context.METHOD):
         raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')
     selected=bodies(context.METHOD)

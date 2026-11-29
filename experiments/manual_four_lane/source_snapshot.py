@@ -28,7 +28,8 @@ def load_snapshot(path,depth=0):
         def retired(n):
             p=Path(n)
             limits=n.startswith('runs/manual_resource_pipe_source/qualification/')and len(p.parts)==5 and p.parts[3]in {'PSF','PCBF','SCCR'}and p.name=='LIMITS_DRAFT.json'
-            return limits or(n.startswith('runs/manual_literal_closure_source/')and n.endswith('.json'))or(len(p.parts)==3 and p.parts[0]=='runs'and p.parts[1]in roots and p.name in views)
+            artifact=n.startswith('runs/manual_resource_pipe_source/methods/')and len(p.parts)==5 and p.parts[3]in {'PSF','PCBF','SCCR'}and p.name in {'DERIVED_CODE_RECIPES.json','MANUAL_BODY_BINDING.json'}
+            return artifact or limits or(n.startswith('runs/manual_literal_closure_source/')and n.endswith('.json'))or(len(p.parts)==3 and p.parts[0]=='runs'and p.parts[1]in roots and p.name in views)
         if len(removed)!=len(set(removed))or not all(retired(n)for n in removed):
             raise ValueError('ONLY_EXPLICIT_RETIRED_GENERATED_METADATA_VIEWS')
         if any(n not in old['aliases']for n in removed):
