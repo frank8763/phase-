@@ -1,3 +1,3 @@
-# V2333 manual four-CPU preparation; no algorithm launched
+# V2334 new manual four-lane IO publication
 
-{"state":"MANUAL_FOUR_CPU_AND_16GIB_QUOTA_IMPLEMENTED_NOT_ALGORITHM_LAUNCH","claims":"S","created_unix":1795952922.7689419,"cpu_by_method":{"PSF":0,"PCBF":1,"SCCR":2,"PRIEST":3},"global_cap_bytes":17179869184,"per_task_bytes":234881024,"shared_serial_IO_bytes":285212672,"root_reserve_bytes":536870912,"charged_upper":15024476160,"joint_peak":16786083840,"remaining_margin":393785344,"algorithm_starts":0,"formal48":0,"new_model_native_replay_scientific_audit":0,"automation_deleted":true,"preparation_charge_with_prehold":4169728,"source_precharge":49152,"source_cap":4194304,"old_closed_scopes_not_reopened":true,"publication":"PENDING","temporary_disk_transport_copies":0,"cleanup_credit":0,"original_IO_start":1795952980.865422,"original_IO_deadline":1795953880.865422}
+{"scope":"V2334_NEW_MANUAL_IO_ONLY","claims":"S","original_IO_start":1795954773.1631644,"original_IO_deadline":1795955673.1631644,"algorithm_starts":0,"formal48":0,"initial_stage_nonzero_reconciled":true}
