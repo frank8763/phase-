@@ -66,6 +66,24 @@ def select():
     # inputs. Reading them does not repeat their closed qualification scopes.
     for name in ['ENVIRONMENT_READINESS.json','ENVIRONMENT_LAZY_DEPENDENCIES.json','LAZY_IMPORT_READINESS.json']:
         names.add('runs/v2165_sccr_dual_actor_component/'+name)
+    from experiments.manual_four_lane.source_dependencies import literal_closure
+    # Expand from the actual new entry/runtime and its observed legacy import
+    # chain. Traversing every retired experiment's optional data references
+    # would add unrelated historical corpora to a runtime input closure.
+    seeds={n for n in names if n.endswith('.py')and n.startswith((
+        'experiments/manual_four_lane/','experiments/v2271_joined_initializer_recording_driver/',
+        'experiments/v2280_full_initializer_guard_lifetime/','experiments/v2302_integrated_psf_capability/'))}
+    seeds.update(n for n in names if n in {
+        'current/runner.py','experiments/v1281_partial_reconnection_fixed24/worker_context.py',
+        'experiments/v1180_fresh_recovery_chain/chain_tools.py',
+        'experiments/v1179_frozen_recovery_native/recovery_tools.py',
+        'experiments/v1160_safe_terminal_connection/search.py',
+        'experiments/v1121_coupled_route_night/bindings.py',
+        'experiments/v1067_causal_replan_brake_reserve/kernel.py',
+        'experiments/v1046_retreat_entry_timed_route/geometry_model.py',
+        'experiments/v1023_dense_input_route/geometry_model.py',
+        'experiments/v1022_full_route_planner/full_route.py'})
+    names,dependency_graph=literal_closure(names,seeds=seeds)
     files={};aliases={};total=0;changed_from_parent=[]
     for name in sorted(names):
         path=R/name;raw=stable(path);total+=len(raw)
@@ -90,6 +108,7 @@ def select():
         inherited_index_files=len(old),changed_inputs_from_parent=changed_from_parent,
         candidate_contains_historical_run_journals=False,complete_runtime_closure_qualified=False,
         external_package_and_ELF_closure_qualified=False,actual_source_recovery=False,
+        literal_dependency_graph=dependency_graph,
         all_six_real_prerequisites_required=True,algorithm_starts=0,formal48=0)
 
 

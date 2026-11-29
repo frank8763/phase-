@@ -27,8 +27,10 @@ def build(context,source):
     class Guard(module.ExecGuard):
         def pinned(self,path):
             p=context.safe_path(path);value=p.read_bytes()
-            if source.get(str(p.relative_to(R)))!=hashlib.sha256(value).hexdigest():
-                raise ValueError('ACTUAL_PINNED_SOURCE_CHANGED')
+            name=str(p.relative_to(R));expected=source.get(name)
+            if expected is None:raise ValueError('UNREGISTERED_ACTUAL_SOURCE:'+name)
+            if expected!=hashlib.sha256(value).hexdigest():
+                raise ValueError('ACTUAL_PINNED_SOURCE_CHANGED:'+name)
             return p,value
         def add_body(self,role,raw,filename,origin,transform):
             _,o=self.pinned(origin);_,t=self.pinned(transform)

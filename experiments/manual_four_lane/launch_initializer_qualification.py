@@ -15,6 +15,7 @@ R=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 ROOT=R/'runs/manual_overnight_source_scope'
 METHODS={'PSF':0,'PCBF':1,'SCCR':2}
+BOOTSTRAP_FIRST=False
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
 
@@ -57,11 +58,25 @@ def main():
     from experiments.v2334_four_lane_io.entry_support import Group
     from experiments.v2302_integrated_psf_capability.assembly import namespace
     group=Group();children={};logs={};sel=selectors.DefaultSelector();error=None
+    def drain():
+        while sel.get_map():
+            for row in children.values():
+                if time.monotonic()>row['deadline']and row['process'].poll()is None:
+                    row['hard_timeout']=True;stop(row['process'])
+            for key,_ in sel.select(.25):
+                row=children[key.data];remaining=1024**2-row['bytes']
+                if remaining<=0:
+                    row['console_cap_hit']=True;stop(row['process']);sel.unregister(key.fileobj);continue
+                b=os.read(key.fileobj.fileno(),min(16384,remaining))
+                if not b:sel.unregister(key.fileobj);continue
+                logs[key.data].write(b);row['bytes']+=len(b)
     try:
         save(ROOT/'INITIALIZER_GROUP_ONCE.json',dict(**identity(os.getpid()),created_unix=now,
             attempts=1,snapshot_sha256=sha(raw),algorithm_starts=0,native_allowed=0,
             scope='FRESH_SOURCE_INITIALIZER_QUALIFICATION_ONLY',development_gate_order_exception_approved=False))
-        for method,cpu in METHODS.items():
+        order=sorted(METHODS,key=lambda m:m!='SCCR')if BOOTSTRAP_FIRST else list(METHODS)
+        for method in order:
+            cpu=METHODS[method]
             own=ROOT/'qualification'/method;out=own/'actual';out.mkdir()
             wall=time.time();mono=time.monotonic();window=dict(started_unix=wall,started_monotonic=mono,
                 normal_end_unix=wall+180,absolute_deadline_unix=wall+180,
@@ -86,17 +101,15 @@ def main():
             group.attach(method,process)
             logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')
             sel.register(process.stdout,selectors.EVENT_READ,method)
-        while sel.get_map():
-            for row in children.values():
-                if time.monotonic()>row['deadline']and row['process'].poll()is None:
-                    row['hard_timeout']=True;stop(row['process'])
-            for key,_ in sel.select(.25):
-                row=children[key.data];remaining=1024**2-row['bytes']
-                if remaining<=0:
-                    row['console_cap_hit']=True;stop(row['process']);sel.unregister(key.fileobj);continue
-                b=os.read(key.fileobj.fileno(),min(16384,remaining))
-                if not b:sel.unregister(key.fileobj);continue
-                logs[key.data].write(b);row['bytes']+=len(b)
+            if BOOTSTRAP_FIRST and method=='SCCR':
+                # Two observed common-bootstrap failures justify checking the
+                # common import/factory first. No other method's once/window
+                # is consumed if it fails; no gate is inherited as passed.
+                drain();process.wait(timeout=5)
+                result_path=out/'RESULT.json'
+                common=json.loads(result_path.read_bytes())if result_path.is_file()else None
+                if process.returncode or not common or not common.get('passed'):break
+        drain()
         for row in children.values():row['process'].wait(timeout=5)
     except BaseException as e:
         error=repr(e)
@@ -123,13 +136,14 @@ def main():
             group.close()
     print(json.dumps(dict(scope='ZERO_NATIVE_INITIALIZER_BATCH_CLOSED',
         methods={m:dict(returncode=r['process'].returncode,console_bytes=r['bytes'])for m,r in children.items()},
+        unexecuted_methods=sorted(set(METHODS)-set(children)),
         algorithm_starts=0,formal48=0,all_real_gates_still_required_before_algorithms=True)),flush=True)
     return int(any(r['process'].returncode for r in children.values()))
 
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT)
-    ROOT=p.parse_args().source_root.absolute()
+    p.add_argument('--bootstrap-first',action='store_true');a=p.parse_args();ROOT=a.source_root.absolute();BOOTSTRAP_FIRST=a.bootstrap_first
     if ROOT.is_symlink()or not ROOT.is_relative_to(R/'runs')or '..'in ROOT.parts:
         raise ValueError('FRESH_PHASE_SOURCE_ROOT_ONLY')
     raise SystemExit(main())

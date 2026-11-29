@@ -28,6 +28,7 @@ TAG='phase-manual-initializer-source-20261129'
 H=R/'runs/v2152_weekend_research_program/LATEST_HANDOFF.md'
 ARCHIVE='INITIALIZER_SOURCE_INPUTS.tar.gz'
 INDEX='INITIALIZER_SOURCE_INPUTS.INDEX.json'
+EXTRA_EVIDENCE=[]
 sha=lambda b:hashlib.sha256(b).hexdigest()
 enc=lambda d:(json.dumps(d,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
 
@@ -106,6 +107,10 @@ def main():
     if any(not p.is_file()or p.parent!=HERE for p in code):raise ValueError('EXPLICIT_NEW_CODE_FILES_ONLY')
     if sum(p.stat().st_blocks*512 for p in code)>c['source_precharge_bytes']:raise ValueError('SOURCE_CODE_PREHOLD')
     metadata=[p for p in ROOT.rglob('*')if p.is_file()]
+    for p in EXTRA_EVIDENCE:
+        if p.is_symlink()or '..'in p.parts or not p.resolve().is_relative_to(R/'runs'):
+            raise ValueError('PHASE_ONLY_EXPLICIT_EVIDENCE')
+        metadata.extend([p]if p.is_file()else(q for q in p.rglob('*')if q.is_file()))
     # Actual first-failure rows are causal inputs to this repair, not a
     # recursive reseal of the previously closed input publication.
     if ROOT.name=='manual_resource_pipe_source':
@@ -206,7 +211,8 @@ def main():
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT);p.add_argument('--sync-root',type=Path,default=OUT);p.add_argument('--tag',default=TAG);p.add_argument('--parent',default='6bf14fc45882c124c39907adaf514e68213f222c')
-    a=p.parse_args();ROOT=a.source_root.absolute();OUT=a.sync_root.absolute();TAG=a.tag;EXPECTED_PARENT=a.parent
+    p.add_argument('--include-evidence',type=Path,action='append',default=[])
+    a=p.parse_args();ROOT=a.source_root.absolute();OUT=a.sync_root.absolute();TAG=a.tag;EXPECTED_PARENT=a.parent;EXTRA_EVIDENCE=[q.absolute()for q in a.include_evidence]
     if any(x.is_symlink()or '..'in x.parts or not x.is_relative_to(R/'runs')for x in [ROOT,OUT])or not TAG.startswith('phase-manual-'):
         raise ValueError('NEW_PHASE_SOURCE_PUBLICATION_ONLY')
     main()
