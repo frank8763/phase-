@@ -105,7 +105,10 @@ def entry_body():
         actual_result=driver.run()
         result.update(actual_result,scope='ACTUAL_FIXED2200_STOP_RECORD_REPLAY_PREFIX_AUDIT_ONLY',
             algorithm_starts=0,formal48=0,actual_native=actual_result.get('new_actual_native'),
-            replay_native=actual_result.get('own_replay_native'),model_initializer_component_passed=False,
+            replay_native=actual_result.get('own_replay_native'),
+            initializer_attempts=actual_result.get('canonical_factory_call_attempts'),
+            initializer_returned=actual_result.get('canonical_vehicle_initializations')==1,
+            model_initializer_component_passed=False,
             source_qualified=False,scientific_method_gate_qualified=False)
         return 0 if result.get('recording_qualification_passed')else 1""")
  a=raw.index('        from experiments.v2333_manual_four_cpu.quota import build as build_quota')
