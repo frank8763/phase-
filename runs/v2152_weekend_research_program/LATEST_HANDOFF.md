@@ -1,3 +1,3 @@
-# V2287 precharged for static external dependency and ELF closure
+# V2300 precharge for technical incident preservation and launcher withdrawal
 
-V2287_BOOTSTRAP {"scope":"V2287_STATIC_EXTERNAL_SOURCE_ELF_CLOSURE","wall":1795916517.0312822,"mono":87736.019894321,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","joint":2093056,"claims":"S","prep_before":4190208,"prep_new_cap":4096,"prior_sha256":"eb05889e019dea02dfacd0ba14f0e1964364ee3eafede75f831a4ec5b7e4ee4f"}
+V2300_BOOTSTRAP {"added_allocated":0,"boot":"b2a50ca4-e1e4-4c31-acb5-1066234fbfca","claims":"S","joint":2093056,"mono":92250.910742706,"prior_sha256":"31f0cfaf0fce289cf057565d468ed93bf380a064be908eb2216a8e93786f684c","scope":"V2300_PSF_STARTUP_INCIDENT_PRESERVATION","wall":1795921031.4339676}

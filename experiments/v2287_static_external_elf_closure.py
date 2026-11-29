@@ -1,19 +1,44 @@
-import hashlib,importlib.util,json,os,sys,time,types
+import ast,hashlib,importlib.util,json,os,subprocess,sys
 from pathlib import Path
-R=Path(os.environ['PHASE_REPO']).resolve(); OLD=R/'experiments/v2151_psf_wrapper_identity_binding'; N=R/'runs/v2288_psf_runtime_repair'; O=N/'components/PSF'; IN=N/'inputs'
-REVIEW='4ce7a8b33615619b40355b52f612b43dabf50344324eeba758969ab13e3eed66'; M=R/'runs/v2151_psf_wrapper_identity_binding/components/PSF'
-def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def put(p,x):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False,default=lambda a:a.tolist()).encode()+b'\n')
-def mod(name,path):s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);sys.modules[name]=m;s.loader.exec_module(m);return m
+R=Path(__file__).resolve().parents[1]
+FILES=[R/p for p in('experiments/v2282_sparse_execution_binding/driver.py','experiments/v2282_sparse_execution_binding/assembly.py','experiments/v2271_joined_initializer_recording_driver/context.py','experiments/v2271_joined_initializer_recording_driver/runtime_binding.py','experiments/v2271_joined_initializer_recording_driver/physical_binding.py','experiments/v2280_full_initializer_guard_lifetime/factory.py','experiments/v2280_full_initializer_guard_lifetime/scene_binding.py','experiments/v2280_full_initializer_guard_lifetime/arena.py','experiments/v2271_joined_initializer_recording_driver/navigation.py','experiments/v2271_joined_initializer_recording_driver/audit_component.py')]
+STDLIB=set(getattr(sys,'stdlib_module_names',()))|{'__future__'}
+sha=lambda b:hashlib.sha256(b).hexdigest()
+def imports(p):
+ n=set()
+ for x in ast.walk(ast.parse(p.read_bytes(),str(p))):
+  if isinstance(x,ast.Import):n|={a.name.split('.')[0]for a in x.names}
+  elif isinstance(x,ast.ImportFrom)and x.module and x.level==0:n.add(x.module.split('.')[0])
+ return n
+def origin(n):
+ s=importlib.util.find_spec(n);return None if s is None else s.origin
+def ldd(p):
+ q=subprocess.run(['ldd',str(p)],capture_output=True,text=True,timeout=12);assert q.returncode==0
+ out=[];missing=[]
+ for line in q.stdout.splitlines():
+  t=line.strip()
+  if '=>'in t:
+   z=t.split('=>',1)[1].strip().split(' ',1)[0]
+   if z=='not':missing.append(t)
+   elif z.startswith('/'):out.append(z)
+  elif t.startswith('/')and' ('in t:out.append(t.split(' ',1)[0])
+ return dict(resolved=sorted(set(out)),missing=sorted(set(missing)))
 def main():
- assert os.sched_getaffinity(0)=={2} and sha(R/'REVIEW_PENDING')==REVIEW and not O.exists();O.mkdir(parents=True);(O/'actual').mkdir();IN.mkdir(parents=True,exist_ok=True)
- for n in ('v2274_certificate','v2274_eligibility','v2283_certificate','v2283_eligibility'):assert (IN/n).is_file()
- for n in ('SOURCE_FREEZE.json','SOURCE_QUALIFICATION.json','POST_SOURCE_STORAGE_BARRIER.json','CURRENT_SOURCE_REMOTE_RECOVERY.json','BASELINE_DRAFT.json'): (N/n).write_bytes((R/'runs/v2151_psf_wrapper_identity_binding'/n).read_bytes());(O/'LIMITS_DRAFT.json').write_bytes((M/'LIMITS_DRAFT.json').read_bytes())
- task=json.loads((M/'PILOT_TASK.json').read_text());task.update(output=str(O/'actual'),run_id='v2288_psf_runtime_repair_psf');put(O/'PILOT_TASK.json',task)
- now=time.time();boot=Path('/proc/sys/kernel/random/boot_id').read_text().strip();w=dict(started_unix=now,started_monotonic=time.monotonic(),absolute_deadline_unix=now+5400,hard_stop_monotonic=time.monotonic()+5400,normal_end_unix=now+4200,boot_id=boot);put(O/'PILOT_WINDOW.json',w);put(O/'PILOT_ONCE_CLAIM.json',dict(owner_pid=os.getpid(),unix=now,maximum_factory_attempts=1,model_initializations_so_far=0,CPU=2,component_only=True,formal_tasks=0));a=json.loads((M/'PILOT_ADMISSION.json').read_text());a.update(assignment=task,source_freeze_sha256=sha(N/'SOURCE_FREEZE.json'));put(O/'PILOT_ADMISSION.json',a);put(O/'APPROVAL.json',dict(models_authorized=True,allowed_task_ids=[task['task_id']],absolute_deadline_unix=w['absolute_deadline_unix']));put(O/'actual'/'APPROVAL.json',dict(models_authorized=True,allowed_task_ids=[task['task_id']],absolute_deadline_unix=w['absolute_deadline_unix'])); 
- ctx=mod('context',OLD/'context.py');ctx.SOURCE=N;ctx.O=O;sys.path[:0]=[str(R),str(OLD)];
- cert=(IN/'v2283_certificate').read_bytes();elig=(IN/'v2283_eligibility').read_bytes();prior_cert=(IN/'v2274_certificate').read_bytes();prior_elig=(IN/'v2274_eligibility').read_bytes();mc=mod('v2285_credit',R/'experiments/v2285_measured_quota_credit/census.py');cls,census=mc.bind(O/'actual',certificate_raw=cert,eligibility_raw=elig,prior_certificate_raw=prior_cert,prior_eligibility_raw=prior_elig);qmod=types.ModuleType('quota');qmod.EvidenceQuota=cls;qmod.base=cls.prepare_grant.__globals__['base'];sys.modules['quota']=qmod
- muj=Path('/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco');assert muj.is_dir();
- for so in sorted((muj/'plugin').glob('*.so')):assert 'not found' not in __import__('subprocess').run(['ldd',str(so)],env=dict(os.environ,LD_LIBRARY_PATH=str(muj)),capture_output=True,text=True,check=True).stdout
- os.environ['LD_LIBRARY_PATH']=os.environ.get('LD_LIBRARY_PATH','')+':'+str(muj);mod('cpu_policy',OLD/'cpu_policy.py').install();(O/'execution.lock').touch();__import__('ctypes').CDLL(str(Path(__file__).resolve().parents[1]/'runs/v1063_entry_preparation_20261111/mesa_runtime/usr/lib/x86_64-linux-gnu/libOSMesa.so.8.0.0'),mode=__import__('ctypes').RTLD_GLOBAL);__import__('OpenGL.GL');drv=mod('v2288_driver',OLD/'driver.py');result=drv.run();put(O/'COMPLETION.json',dict(closed=True,passed=bool(result.get('passed')),formal_tasks=0,source='V2288_RUNTIME_BINDING',actual_native=result.get('new_actual_native'),own_replay_native=result.get('own_replay_native'),whole_navigation_passed=result.get('whole_navigation_passed'),first_error=result.get('first_error'),loader_path=str(muj),quota_upper=census.new_upper));return 0 if result.get('passed') else 1
-if __name__=='__main__':raise SystemExit(main())
+ assert os.sched_getaffinity(0)=={0}and os.environ.get('CUDA_VISIBLE_DEVICES','')==''and os.environ.get('MUJOCO_GL','osmesa')=='osmesa'
+ assert all(p.is_file()and not p.is_symlink()for p in FILES)
+ names=set().union(*(imports(p)for p in FILES));project={};external={};missing={}
+ for n in sorted(names):
+  if n in STDLIB or n=='experiments':continue
+  ps=[R/'experiments'/n,R/'current'/n,R/'runtime'/n]
+  hits=[p for p in ps if p.exists()]+list((R/'experiments').rglob(n+'.py'))
+  if hits:project[n]=sorted({str(p.relative_to(R))for p in hits});continue
+  o=origin(n)
+  if o is None:missing[n]='NO_IMPORT_SPEC'
+  else:external[n]=o
+ assert not missing,repr(missing)
+ roots=sorted({Path(o).parent for o in external.values()if o and Path(o).exists()});libs={}
+ for root in roots:
+  for so in sorted(root.rglob('*.so*')):
+   if so.is_file()and not so.is_symlink():libs[str(so)]=ldd(so)
+ print(json.dumps(dict(scope='V2287_STATIC_EXTERNAL_SOURCE_AND_ELF_CLOSURE',python=sys.version,executable=sys.executable,stdlib_imports=sorted(names&STDLIB),project_imports=project,external_origins=external,external_roots=[str(x)for x in roots],elf_dependencies=libs,source_sha256={str(p.relative_to(R)):sha(p.read_bytes())for p in FILES},actual_imports=0,model_native_replay_audit=0,runtime_qualified=not any(v['missing'] for v in libs.values()),unresolved_elf=sorted({m for v in libs.values() for m in v['missing']}),remaining=['fresh source lease','actual initializer/global data','whole writer/error capacity','replay and independent auditor']),separators=(',',':')))
+if __name__=='__main__':main()
