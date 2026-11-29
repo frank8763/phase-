@@ -22,5 +22,12 @@ def load_snapshot(path,depth=0):
         if hashlib.sha256(b).hexdigest()!=v['inherit_snapshot_sha256']:
             raise ValueError('INHERITED_SOURCE_INDEX_BYTES_CHANGED')
         old=load_snapshot(parent,depth+1)
-        v=dict(v,files=dict(old['files'],**v['files']),aliases=dict(old['aliases'],**v['aliases']))
+        removed=v.get('retired_generated_metadata_views',[])
+        if len(removed)!=len(set(removed))or any(not n.startswith('runs/manual_literal_closure_source/')or not n.endswith('.json')for n in removed):
+            raise ValueError('ONLY_EXPLICIT_RETIRED_GENERATED_METADATA_VIEWS')
+        if any(n not in old['aliases']for n in removed):
+            raise ValueError('ONLY_GENERATED_ALIAS_VIEWS_CAN_BE_RETIRED')
+        files={n:h for n,h in old['files'].items()if n not in removed}
+        aliases={n:h for n,h in old['aliases'].items()if n not in removed}
+        v=dict(v,files=dict(files,**v['files']),aliases=dict(aliases,**v['aliases']))
     return v

@@ -115,6 +115,12 @@ def main(method):
         # installation of the strict canonical-source code checker.
         import torch
         torch.set_num_threads(1)
+        # Pinned ambient package imports only, before the repository guard.
+        # SAC optimizer construction imports this lazily; it is not a model,
+        # optimizer invocation, training update or a raw-exec exemption.
+        import pstats
+        import torch._dynamo
+        import torch._dynamo.aot_compile
         import stable_baselines3
         import gymnasium
         import matplotlib
