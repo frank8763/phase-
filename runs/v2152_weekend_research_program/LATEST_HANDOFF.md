@@ -1,3 +1,3 @@
-# V2334 new manual four-lane IO publication
+# Manual four-lane implementation publication
 
-{"scope":"V2334_NEW_MANUAL_IO_ONLY","claims":"S","original_IO_start":1795954773.1631644,"original_IO_deadline":1795955673.1631644,"algorithm_starts":0,"formal48":0,"initial_stage_nonzero_reconciled":true}
+{"algorithm_starts":0,"claims":"","formal48":0,"new_global_credit":0,"original_IO_deadline":1795957882.4263005,"original_IO_start":1795956982.4263005,"scope":"NEW_MANUAL_FOUR_LANE_IMPLEMENTATION_ONLY","temporary_disk_transport_copies":0}
