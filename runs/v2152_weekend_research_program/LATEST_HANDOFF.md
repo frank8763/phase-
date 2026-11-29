@@ -1,3 +1,3 @@
-# V2328 installed-error interceptor static evidence; NO original execution
+# V2329 installed-error interceptor static evidence; NO original execution
 
-V2328_BOOTSTRAP {"scope":"V2328_SOURCE_PINNED_PROCESS_HANDLE_IMPORT_POLICY_IMPLEMENTATION_ONLY","started_unix":1795948895.445985,"deadline_unix":1795949795.445985,"claims":"S","source_before":4108288,"source_precharge":4096,"source_upper":4112384,"source_cap":4194304,"root_status_growth_precharge":131072,"models_authorized":false}
+V2329_BOOTSTRAP {"scope":"V2329_PRODUCTION_VS_DIAGNOSTIC_ACTIVATION_AND_NORMAL_POOL_SOURCE_PROOF","started_unix":1795949312.8083818,"deadline_unix":1795950212.8083818,"claims":"S","source_precharge":4096,"source_after":4116480,"source_cap":4194304,"root_status_growth_precharge":131072,"models_authorized":false,"source_amendment":"Beforeanynewfile: add one <=4KiB future-only drivertransform for optionalprogresswrites to avoidinterrupting200errorstop; no newcodec/layout/policyalgorithm/clock/oldqualification orruntime retry."}
