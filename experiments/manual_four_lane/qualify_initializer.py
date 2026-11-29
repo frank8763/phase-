@@ -37,7 +37,8 @@ def main(method):
     spec=importlib.util.spec_from_file_location('context',HERE/'context.py')
     c=importlib.util.module_from_spec(spec);sys.modules['context']=c;spec.loader.exec_module(c)
     raw=(ROOT/'FROZEN_SOURCE_INPUTS.json.gz').read_bytes()
-    snapshot=json.loads(gzip.decompress(raw));files=snapshot['files']
+    from experiments.manual_four_lane.source_snapshot import load_snapshot
+    snapshot=load_snapshot(ROOT/'FROZEN_SOURCE_INPUTS.json.gz');files=snapshot['files']
     recovery=json.loads((ROOT/'ACTUAL_INPUT_RECOVERY.json').read_bytes())
     if (recovery.get('snapshot_sha256')!=sha(raw)
             or recovery.get('every_actual_remote_block_member_whole_index_SHA')is not True
@@ -201,4 +202,8 @@ def main(method):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('--method',required=True,choices=LANES)
-    raise SystemExit(main(parser.parse_args().method))
+    parser.add_argument('--source-root',type=Path,default=ROOT)
+    args=parser.parse_args();ROOT=args.source_root.absolute()
+    if ROOT.is_symlink()or not ROOT.is_relative_to(R/'runs')or '..'in ROOT.parts:
+        raise ValueError('FRESH_PHASE_SOURCE_ROOT_ONLY')
+    raise SystemExit(main(args.method))

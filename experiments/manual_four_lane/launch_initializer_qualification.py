@@ -1,5 +1,6 @@
 """One parallel batch of zero-native startup qualification, no algorithms."""
 import gzip
+import argparse
 import hashlib
 import json
 import os
@@ -41,7 +42,8 @@ def main():
     if os.sched_getaffinity(0)!={5}:raise ValueError('CPU5_QUALIFICATION_GROUP_OWNER')
     now=time.time()
     if now+200>1795993200:raise ValueError('NO_INITIALIZER_ADMISSION_AT_OR_AFTER_MONDAY07')
-    raw=(ROOT/'FROZEN_SOURCE_INPUTS.json.gz').read_bytes();snapshot=json.loads(gzip.decompress(raw))
+    from experiments.manual_four_lane.source_snapshot import load_snapshot
+    raw=(ROOT/'FROZEN_SOURCE_INPUTS.json.gz').read_bytes();snapshot=load_snapshot(ROOT/'FROZEN_SOURCE_INPUTS.json.gz')
     recovery=json.loads((ROOT/'ACTUAL_INPUT_RECOVERY.json').read_bytes())
     if recovery.get('snapshot_sha256')!=sha(raw)or recovery.get('every_actual_remote_block_member_whole_index_SHA')is not True:
         raise ValueError('REAL_SOURCE_RECOVERY_BEFORE_ANY_QUALIFICATION_ONCE')
@@ -72,7 +74,7 @@ def main():
                 absolute_deadline_unix=wall+180,normal_algorithm_authority=False))
             endpoint=group.endpoint(method)
             cmd=['taskset','-c',str(cpu),'nice','-n','19',
-                 *namespace(R,HERE/'qualify_initializer.py',out),'--method',method]
+                 *namespace(R,HERE/'qualify_initializer.py',out),'--method',method,'--source-root',str(ROOT)]
             env=dict(os.environ,PHASE_FILTER_METHOD=method,PHASE_REPO=str(R),PYTHONDONTWRITEBYTECODE='1',
                 CUDA_VISIBLE_DEVICES='',MUJOCO_GL='osmesa',OMP_NUM_THREADS='1',
                 OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1')
@@ -125,4 +127,9 @@ def main():
     return int(any(r['process'].returncode for r in children.values()))
 
 
-if __name__=='__main__':raise SystemExit(main())
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT)
+    ROOT=p.parse_args().source_root.absolute()
+    if ROOT.is_symlink()or not ROOT.is_relative_to(R/'runs')or '..'in ROOT.parts:
+        raise ValueError('FRESH_PHASE_SOURCE_ROOT_ONLY')
+    raise SystemExit(main())

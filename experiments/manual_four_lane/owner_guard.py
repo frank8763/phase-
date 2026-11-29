@@ -75,8 +75,10 @@ def build(context,source):
         if path in selected:
             if raw!=selected[path]:raise ValueError('AMBIGUOUS_RESOURCE_AND_SCIENTIFIC_DERIVATION')
             continue
+        from experiments.manual_four_lane.import_sources import RESOURCE
+        producer='import_sources.py'if str(path.relative_to(R))==RESOURCE else 'lane_source.py'
         guard.add_body('manual_affinity_import_'+str(path.relative_to(R)),raw,str(path),
-                       path,HERE/'lane_source.py')
+                       path,HERE/producer)
     guard.import_bodies=imports
     from experiments.v2333_manual_four_cpu.quota import bodies as quota_bodies,ORIGINAL
     for name,raw in quota_bodies(context.METHOD).items():

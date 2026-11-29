@@ -6,6 +6,7 @@ inputs/anchors and rejected preflight records stay local. Only transport
 copies can be removed, after exact actual remote recovery.
 """
 import base64
+import argparse
 import gzip
 import hashlib
 import io
@@ -86,10 +87,11 @@ def main():
         raise ValueError('ALL_CHEAP_METHOD_GUARD_BUILDS_BEFORE_PUBLICATION')
     if run(['git','diff','--cached','--name-only']).stdout.strip():raise ValueError('FOREIGN_STAGED_INDEX')
     parent=run(['git','rev-parse','HEAD']).stdout.decode().strip()
-    if parent!='6bf14fc45882c124c39907adaf514e68213f222c':raise ValueError('HEAD_CHANGED')
+    if parent!=EXPECTED_PARENT:raise ValueError('HEAD_CHANGED')
     absent=run([str(GH),'api','repos/'+REPO+'/releases/tags/'+TAG],check=False)
     if absent.returncode==0 or json.loads(absent.stdout).get('status')!='404':raise ValueError('NEW_RELEASE_NOT_ABSENT')
-    raw=(ROOT/'FROZEN_SOURCE_INPUTS.json.gz').read_bytes();snapshot=json.loads(gzip.decompress(raw))
+    from experiments.manual_four_lane.source_snapshot import load_snapshot
+    raw=(ROOT/'FROZEN_SOURCE_INPUTS.json.gz').read_bytes();snapshot=load_snapshot(ROOT/'FROZEN_SOURCE_INPUTS.json.gz')
     members={}
     for n,h in snapshot['files'].items():
         b=(R/n).read_bytes()
@@ -104,6 +106,11 @@ def main():
     if any(not p.is_file()or p.parent!=HERE for p in code):raise ValueError('EXPLICIT_NEW_CODE_FILES_ONLY')
     if sum(p.stat().st_blocks*512 for p in code)>c['source_precharge_bytes']:raise ValueError('SOURCE_CODE_PREHOLD')
     metadata=[p for p in ROOT.rglob('*')if p.is_file()]
+    # Actual first-failure rows are causal inputs to this repair, not a
+    # recursive reseal of the previously closed input publication.
+    if ROOT.name=='manual_resource_pipe_source':
+        metadata.extend(p for p in (R/'runs/manual_overnight_source_scope/qualification').rglob('*')if p.is_file())
+        metadata.extend(p for p in (R/'runs/manual_resource_console_io').rglob('*')if p.is_file())
     if sum(p.lstat().st_blocks*512 for p in [ROOT,*ROOT.rglob('*')])>c['source_metadata_precharge_bytes']:
         raise ValueError('SOURCE_METADATA_PREHOLD')
     started=time.time();proof=dict(scope='NEW_ACTUAL_INITIALIZER_INPUT_RECOVERY_ONLY',claims='',
@@ -111,6 +118,7 @@ def main():
         snapshot_sha256=sha(raw),algorithm_starts=0,formal48=0,source_qualified=False,new_global_credit=0)
     OUT.mkdir();save(OUT/'PUBLICATION_ONCE.json',enc(proof));handoff(proof)
     selected=sorted(set(code+metadata+[R/'CURRENT_EXPERIMENT.json',R/'RESEARCH_STATUS.md',H]))
+    git_expected={str(p.relative_to(R)):(os.readlink(p).encode()if p.is_symlink()else p.read_bytes())for p in selected}
     for p in selected:members[str(p.relative_to(R))]=p.read_bytes()
     archive=io.BytesIO()
     with gzip.GzipFile(fileobj=archive,mode='wb',mtime=0)as gz:
@@ -124,8 +132,12 @@ def main():
     if 2*(len(ab)+len(index))+1048576>272*1024**2:raise ValueError('SERIAL_IO272MIB_EXCEEDED')
     save(OUT/ARCHIVE,ab);save(OUT/INDEX,index)
     names=[str(p.relative_to(R))for p in selected]
+    expected_changes=set()
+    for n in names:
+        previous=run(['git','show','HEAD:'+n],check=False)
+        if previous.returncode or previous.stdout!=git_expected[n]:expected_changes.add(n)
     run(['git','add','-f','--',*names])
-    if set(run(['git','diff','--cached','--name-only']).stdout.decode().splitlines())!=set(names):raise ValueError('EXPLICIT_GIT_INDEX')
+    if set(run(['git','diff','--cached','--name-only']).stdout.decode().splitlines())!=expected_changes:raise ValueError('EXPLICIT_GIT_INDEX')
     run(['git','commit','-m','Freeze recovered complete candidate inputs for zero-native initializer qualification'])
     commit=run(['git','rev-parse','HEAD']).stdout.decode().strip();proof.update(commit=commit,claims='SC');handoff(proof)
     branch=run(['git','symbolic-ref','--short','HEAD']).stdout.decode().strip()
@@ -136,7 +148,7 @@ def main():
     for n in names:
         oid=run(['git','rev-parse',commit+':'+n]).stdout.decode().strip()
         v=api('repos/'+REPO+'/git/blobs/'+oid);b=base64.b64decode(v['content'])
-        if v['encoding']!='base64'or v['size']!=len(members[n])or b!=members[n]:raise ValueError('REMOTE_GIT_BYTES:'+n)
+        if v['encoding']!='base64'or v['size']!=len(git_expected[n])or b!=git_expected[n]:raise ValueError('REMOTE_GIT_BYTES:'+n)
         gitrows.append(dict(path=n,oid=oid,bytes=len(b),sha256=sha(b)))
     proof.update(actual_remote_Git_blobs=len(gitrows));handoff(proof)
     if time.time()>=started+900:raise TimeoutError('ORIGINAL_IO_DEADLINE')
@@ -192,4 +204,9 @@ def main():
     print(json.dumps(proof,sort_keys=True))
 
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    p=argparse.ArgumentParser();p.add_argument('--source-root',type=Path,default=ROOT);p.add_argument('--sync-root',type=Path,default=OUT);p.add_argument('--tag',default=TAG);p.add_argument('--parent',default='6bf14fc45882c124c39907adaf514e68213f222c')
+    a=p.parse_args();ROOT=a.source_root.absolute();OUT=a.sync_root.absolute();TAG=a.tag;EXPECTED_PARENT=a.parent
+    if any(x.is_symlink()or '..'in x.parts or not x.is_relative_to(R/'runs')for x in [ROOT,OUT])or not TAG.startswith('phase-manual-'):
+        raise ValueError('NEW_PHASE_SOURCE_PUBLICATION_ONLY')
+    main()
