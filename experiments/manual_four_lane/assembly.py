@@ -66,6 +66,8 @@ def cold_reservations(method, quota):
         reserve_before_model(quota)
     elif method not in LANES:
         raise ValueError('UNREGISTERED_METHOD')
+    from experiments.manual_four_lane.owner_budget import KEY,OWNER_HOLD
+    quota.hold(KEY,OWNER_HOLD)
 
 
 def make_provider(v, binding, task, source, out, save, quota):
@@ -160,6 +162,7 @@ def make_quota(output, limits, source):
         return own,max(budget.charged_before_group+3*TASK+own,allocated(R/'runs'))
     base.measure=measure
     from experiments.v2302_integrated_psf_capability.capacity import NORMAL_POOL,RESERVED_KEYS
+    from experiments.manual_four_lane.owner_budget import OWNER_HOLD
     class Quota(parent):
         def __init__(self,*args,**kwargs):
             super().__init__(*args,**kwargs)
@@ -168,7 +171,7 @@ def make_quota(output, limits, source):
             self.normal_debited=0
         def charge_write(self,path,size):
             reserved=bool(self.spending.intersection(RESERVED_KEYS))
-            if not reserved and (size<0 or self.normal_debited+size>NORMAL_POOL):
+            if not reserved and (size<0 or self.normal_debited+size>NORMAL_POOL-OWNER_HOLD):
                 raise ValueError('ORIGINAL80MIB_OTHER_IO_POOL_EXHAUSTED')
             super().charge_write(path,size)
             if not reserved:self.normal_debited+=size
