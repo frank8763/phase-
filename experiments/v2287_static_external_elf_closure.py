@@ -6,7 +6,7 @@ def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def put(p,x):p=Path(p);p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False,default=lambda a:a.tolist()).encode()+b'\n')
 def mod(name,path):s=importlib.util.spec_from_file_location(name,path);m=importlib.util.module_from_spec(s);sys.modules[name]=m;s.loader.exec_module(m);return m
 def main():
- assert os.sched_getaffinity(0)=={2} and sha(R/'REVIEW_PENDING')==REVIEW and not O.exists();O.mkdir(parents=True);(O/'actual').mkdir();IN.mkdir(parents=True)
+ assert os.sched_getaffinity(0)=={2} and sha(R/'REVIEW_PENDING')==REVIEW and not O.exists();O.mkdir(parents=True);(O/'actual').mkdir();IN.mkdir(parents=True,exist_ok=True)
  for n in ('v2274_certificate','v2274_eligibility','v2283_certificate','v2283_eligibility'):assert (IN/n).is_file()
  for n in ('SOURCE_FREEZE.json','SOURCE_QUALIFICATION.json','POST_SOURCE_STORAGE_BARRIER.json','CURRENT_SOURCE_REMOTE_RECOVERY.json','BASELINE_DRAFT.json','LIMITS_DRAFT.json'): (N/n).write_bytes((R/'runs/v2151_psf_wrapper_identity_binding'/n).read_bytes())
  task=json.loads((M/'PILOT_TASK.json').read_text());task.update(output=str(O/'actual'),run_root=str(O),run_id='v2288_psf_runtime_repair_psf');put(O/'PILOT_TASK.json',task)
