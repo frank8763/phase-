@@ -20,6 +20,16 @@ SELECTED_METHODS=None
 sha=lambda b:hashlib.sha256(b).hexdigest()
 
 
+def qualification_task(root,method):
+    registry=json.loads((R/'runs/v1805_common_algorithm_registry/TASKS_METHODS_LOCKED.json').read_bytes())
+    task=dict(next(x['task']for x in registry['tasks']if x['task']['task_id']=='common_01'))
+    own=Path(root)/'qualification'/method
+    task.update(method=method,run_root=str(own),output=str(own/'actual'),
+        run_id='initializer-'+Path(root).name+'-'+method+'-common01',
+        initializer_qualification_only=True,models_authorized_for_navigation=False)
+    return task
+
+
 def save(path,value):
     raw=(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
     if len(raw)>262144:raise ValueError('QUALIFICATION_CONTROL_METADATA256KIB')
@@ -79,7 +89,11 @@ def main():
         order=sorted(selected,key=lambda m:m!='SCCR')if BOOTSTRAP_FIRST else list(selected)
         for method in order:
             cpu=METHODS[method]
-            own=ROOT/'qualification'/method;out=own/'actual';out.mkdir()
+            own=ROOT/'qualification'/method
+            if snapshot.get('task_metadata_generated_from_frozen_registry')is True:
+                own.mkdir(parents=True)
+                save(own/'PILOT_TASK.json',qualification_task(ROOT,method))
+            out=own/'actual';out.mkdir()
             wall=time.time();mono=time.monotonic();window=dict(started_unix=wall,started_monotonic=mono,
                 normal_end_unix=wall+180,absolute_deadline_unix=wall+180,
                 hard_stop_monotonic=mono+180,boot_id=identity(os.getpid())['boot_id'])

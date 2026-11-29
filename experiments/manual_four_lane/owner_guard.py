@@ -61,6 +61,29 @@ def canonical_runtime(path):
     return p
 
 
+def shift_recipe(guard):
+    import ast,types,__future__
+    from experiments.v2264_derived_runtime_code_binding.code_identity import code_sha
+    origin=R/'runtime/home/mkmini_g11b_budget162_confirmatory_v1_1/g11b_budget162_confirmatory_v1.py'
+    producer=R/'runtime/mk-mini/experiments/phase_rpccr_p0b3_v1/pilot.py'
+    _,raw=guard.pinned(origin);_,pr=guard.pinned(producer)
+    virtual='/home/linghu/mkmini_g11b_budget162_confirmatory_v1_1/g11b_budget162_confirmatory_v1.py'
+    caller='/home/linghu/catkin_ws/src/mk-mini/experiments/phase_rpccr_p0b3_v1/pilot.py'
+    names={'stable_seed','arrhash','install_shift_patch'}
+    functions=[n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)and n.name in names]
+    if len(functions)!=3:raise ValueError('EXACT_THREE_SHIFT_FUNCTIONS_REQUIRED')
+    whole=compile(pr,caller,'exec',dont_inherit=True)
+    flags=whole.co_flags&__future__.annotations.compiler_flag
+    loader=next(x for x in whole.co_consts if isinstance(x,types.CodeType)and x.co_name=='load_shift')
+    code=compile(ast.Module(body=functions,type_ignores=[]),virtual,'exec',flags=flags,dont_inherit=True)
+    row=dict(role='exact_shift_functions',filename=virtual,code_sha256=code_sha(code),
+        origin=str(origin.relative_to(R)),origin_sha256=hashlib.sha256(raw).hexdigest(),
+        transform_source=str(producer.relative_to(R)),transform_source_sha256=hashlib.sha256(pr).hexdigest(),
+        caller_code_sha256=code_sha(loader))
+    guard.derived[row['code_sha256']]=row
+    return code
+
+
 def build(context,source):
     """Construct an INACTIVE checker; this never admits an algorithm/model."""
     if context.ACTIVE_EXEC_GUARD is not None:
@@ -90,6 +113,7 @@ def build(context,source):
             filename=Path(code.co_filename)
             if filename.is_absolute()and canonical_runtime(filename)!=filename:
                 p,raw=self.pinned(filename)
+                if module.code_sha(code)in self.derived:return super().check_code(code)
                 if module.code_sha(code)!=module.code_sha(compile(raw,str(filename),'exec',dont_inherit=True)):
                     raise ValueError('LEGACY_VIEW_CODE_NOT_EXACT_CANONICAL_MODULE')
                 return dict(kind='exact_full_module',path=str(p.relative_to(R)),
@@ -125,6 +149,10 @@ def build(context,source):
                 frame=sys._getframe(1)
                 if type(value)is str:value=approve(guard,value,globals,locals,frame)
                 elif isinstance(value,types.CodeType):
+                    row=guard.derived.get(module.code_sha(value),{})
+                    if row.get('role')=='exact_shift_functions':
+                        if module.code_sha(frame.f_code)!=row['caller_code_sha256']:
+                            raise ValueError('SHIFT_FRAGMENT_REQUIRES_EXACT_SOURCE_CALLER')
                     filename=Path(value.co_filename)
                     if filename.is_absolute()and canonical_runtime(filename)!=filename:
                         guard.receipts.append(guard.check_code(value))
@@ -140,6 +168,7 @@ def build(context,source):
             importlib.machinery.SourceFileLoader.get_code=self.original_get_code
             return super().restore()
     guard=Guard(R,source,recipes)
+    shift_recipe(guard)
     records=context.frozen(context.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',source)
     if records!=body_binding(context.METHOD):
         raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')

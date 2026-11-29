@@ -54,6 +54,9 @@ def main(method):
     if not c.METHOD_SOURCE.is_relative_to(R/'runs')or '..'in c.METHOD_SOURCE.parts:
         raise ValueError('CANONICAL_REFERENCED_METHOD_BINDING_ROOT')
     out=c.O/'actual';task=json.loads((c.O/'PILOT_TASK.json').read_bytes())
+    if snapshot.get('task_metadata_generated_from_frozen_registry')is True:
+        from experiments.manual_four_lane.launch_initializer_qualification import qualification_task
+        if task!=qualification_task(ROOT,method):raise ValueError('EXACT_FROZEN_REGISTRY_INITIALIZER_TASK_REQUIRED')
     window=json.loads((c.O/'WINDOW.json').read_bytes())
     if (window['boot_id']!=Path('/proc/sys/kernel/random/boot_id').read_text().strip()
             or not 0<window['absolute_deadline_unix']-time.time()<=180

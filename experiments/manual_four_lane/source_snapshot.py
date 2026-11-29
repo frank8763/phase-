@@ -23,7 +23,12 @@ def load_snapshot(path,depth=0):
             raise ValueError('INHERITED_SOURCE_INDEX_BYTES_CHANGED')
         old=load_snapshot(parent,depth+1)
         removed=v.get('retired_generated_metadata_views',[])
-        if len(removed)!=len(set(removed))or any(not n.startswith('runs/manual_literal_closure_source/')or not n.endswith('.json')for n in removed):
+        roots={'manual_literal_closure_source','manual_config_generator_source','manual_startup_dataclasses_source','manual_ambient_preload_source','manual_compiler_flags_source'}
+        views={'EXTERNAL_BINDING.json','GROUP_RESERVATION.json','PARENT_SOURCE_RECOVERY.json','PARENT_ACTUAL_INPUT_RECOVERY.json','STATIC_LITERAL_DEPENDENCY_CLOSURE.json.gz'}
+        def retired(n):
+            p=Path(n)
+            return (n.startswith('runs/manual_literal_closure_source/')and n.endswith('.json'))or(len(p.parts)==3 and p.parts[0]=='runs'and p.parts[1]in roots and p.name in views)
+        if len(removed)!=len(set(removed))or not all(retired(n)for n in removed):
             raise ValueError('ONLY_EXPLICIT_RETIRED_GENERATED_METADATA_VIEWS')
         if any(n not in old['aliases']for n in removed):
             raise ValueError('ONLY_GENERATED_ALIAS_VIEWS_CAN_BE_RETIRED')
