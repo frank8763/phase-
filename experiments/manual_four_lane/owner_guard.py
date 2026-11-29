@@ -8,8 +8,43 @@ HERE=Path(__file__).resolve().parent
 BASE=R/'experiments/v2271_joined_initializer_recording_driver'
 
 
+def initializer_recipe(context,source,recipes):
+    import ast,copy,inspect,io,contextlib,types,__future__
+    from experiments.v2264_derived_runtime_code_binding.code_identity import code_sha
+    result=copy.deepcopy(recipes)
+    row=next(x for x in result['recipes']if x['role']=='initializer_planner_FunctionType_code')
+    def read(name):
+        p=context.safe_path(R/name);raw=p.read_bytes()
+        if hashlib.sha256(raw).hexdigest()!=source[name]:raise ValueError('INITIALIZER_RECIPE_SOURCE_CHANGED')
+        return p,raw
+    origin,raw=read(row['origin']);runner,rr=read(row['transform_source'])
+    if hashlib.sha256(raw).hexdigest()!=row['origin_sha256']or hashlib.sha256(rr).hexdigest()!=row['transform_source_sha256']:
+        raise ValueError('INITIALIZER_RECIPE_ORIGIN_CHANGED')
+    module=compile(rr,str(runner),'exec',dont_inherit=True)
+    flags=module.co_flags&__future__.annotations.compiler_flag
+    if flags!=__future__.annotations.compiler_flag:raise ValueError('EXACT_RUNNER_ANNOTATIONS_REQUIRED')
+    plan=next(n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef)and n.name=='plan')
+    text=''.join(inspect.getblock(raw.decode().splitlines(keepends=True)[plan.lineno-1:]))
+    main=next(n for n in ast.parse(rr).body if isinstance(n,ast.FunctionDef)and n.name=='main')
+    a=next(i for i,n in enumerate(main.body)if isinstance(n,ast.Import)and any(x.name=='re'and x.asname=='_v26_re'for x in n.names))
+    b=next(i for i,n in enumerate(main.body)if isinstance(n,ast.Assign)and any(isinstance(t,ast.Name)and t.id=='_v23_compiled'for t in n.targets))
+    tree=ast.fix_missing_locations(ast.Module(body=copy.deepcopy(main.body[a:b+1]),type_ignores=[]))
+    if hashlib.sha256(ast.dump(tree).encode()).hexdigest()!=row['source_rewrite_statement_AST_sha256']:
+        raise ValueError('INITIALIZER_COMPILER_SLICE_CHANGED')
+    codes=[]
+    for flag in (0,flags):
+        scope=dict(_v23_plan_source=text,_v23_original_plan=types.SimpleNamespace(__code__=types.SimpleNamespace(co_filename=str(origin))))
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(tree,str(runner),'exec',flags=flag,dont_inherit=True),scope)
+        if hashlib.sha256(scope['_v23_plan_source'].encode()).hexdigest()!=row['derived_source_sha256']:
+            raise ValueError('INITIALIZER_STRING_EDITS_CHANGED')
+        codes.append(next(c for c in scope['_v23_compiled'].co_consts if isinstance(c,types.CodeType)and c.co_name=='plan'))
+    if code_sha(codes[0])!=row['code_sha256']:raise ValueError('INITIALIZER_OLD_RECIPE_NOT_REPRODUCED')
+    row.update(inherited_code_sha256=row['code_sha256'],code_sha256=code_sha(codes[1]),caller_future_flags=flags)
+    return result
+
+
 def canonical_runtime(path):
-    """The two exact readonly namespace binds in tools/isolate.py only."""
     p=Path(path).absolute()
     for virtual,canonical in (
         (Path('/home/linghu/catkin_ws/src/mk-mini'),R/'runtime/mk-mini'),
@@ -31,6 +66,7 @@ def build(context,source):
     if context.ACTIVE_EXEC_GUARD is not None:
         raise ValueError('FRESH_SOURCE_CHECKER_REQUIRED')
     recipes=context.frozen(context.METHOD_SOURCE/'DERIVED_CODE_RECIPES.json',source)
+    recipes=initializer_recipe(context,source,recipes)
     from experiments.manual_four_lane.production_source import bodies
     from experiments.manual_four_lane.method_artifacts import body_binding
     from experiments.manual_four_lane.lane_source import derive
