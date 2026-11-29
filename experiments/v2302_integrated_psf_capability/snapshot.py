@@ -31,6 +31,8 @@ def create_vehicle(out, task):
     v = object.__new__(module.Vehicle)
     v.out = Path(out);v.out.mkdir(exist_ok=False)
     setup = context.read(P/'SETUP.json')
+    from experiments.v2302_integrated_psf_capability.runtime_domain import validate
+    validate(np,mj,context.ACTIVE_EXEC_GUARD)
     v.m = mj.MjModel.from_binary_path(str(paths[0]))
     v.d = mj.MjData(v.m);v.native = mj.mj_step
     v.spec = mj.mjtState.mjSTATE_INTEGRATION

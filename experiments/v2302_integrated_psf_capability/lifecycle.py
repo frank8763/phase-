@@ -19,6 +19,9 @@ class RecordingGate(ParentGate):
             raise ValueError('V2302_INITIALIZER_ADVANCED_PLANT')
 
     def before_actual(self):
+        import context,sys
+        from experiments.v2302_integrated_psf_capability.runtime_domain import validate
+        validate(sys.modules['numpy'],sys.modules['mujoco'],context.ACTIVE_EXEC_GUARD)
         if self.vehicle.count >= 2900:
             raise ValueError('V2302_MAXIMUM_ACTUAL_NATIVE')
         phase = self.driver_phase()

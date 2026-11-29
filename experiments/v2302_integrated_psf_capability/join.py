@@ -37,6 +37,11 @@ def derived_driver():
     old = "    result.update(full_fresh_t0_navigation=True,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=True,actual_original_goal_reached=True,exposed_development_not_independent_benchmark=True,common_prospective_task=False)"
     new = "    result.update(full_fresh_t0_navigation=False,current_interface_component=True,final_stop_executed=True,whole_navigation_passed=False,actual_original_goal_reached=False,exposed_development_not_independent_benchmark=True,common_prospective_task=False,short_capability_not_formal=True)"
     text = replace_once(text, old, new)
+    text = replace_once(text, '      gate.allow_original_replay(counted,actual)',
+                        '      from experiments.v2302_integrated_psf_capability.runtime_domain import validate\n'
+                        '      import context,sys\n'
+                        "      validate(sys.modules['numpy'],sys.modules['mujoco'],context.ACTIVE_EXEC_GUARD)\n"
+                        '      gate.allow_original_replay(counted,actual)')
     return text.encode()
 
 
