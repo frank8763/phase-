@@ -77,7 +77,7 @@ def driver_body():
  raw=change(raw,"and (result.get('independent_audit')or{}).get('component_complete_original_stop'))","and (result.get('navigation')or{}).get('complete_zero_stop_native')==2200 and actual==2200)")
  raw=change(raw,"     assert v.count<limits['maximum_actual_native']-(200 if phase=='normal'else 0)","     assert v.count<2400-(200 if phase=='normal'else 0)")
  raw=change(raw,"    result['whole_navigation_passed']=bool(","    result['recording_qualification_passed']=result['passed'];result['qualification_only']=True\n    result['whole_navigation_passed']=bool(")
- compile(raw,str(H/'recording_qualification.py')+':driver','exec',dont_inherit=True)
+ compile(raw,str(B/'driver.py'),'exec',dont_inherit=True)
  return raw.encode()
 
 def install_scope(c,files,window,task,guard):
@@ -118,7 +118,7 @@ def entry_body():
                 raise BaseException('FIXED_STOP_FORBIDS_TRAINING')
 """+raw[b:]
  raw=change(raw,"        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard","""        from experiments.manual_four_lane.recording_qualification import driver_body,install_scope,quota_body
-        body=driver_body();filename=str(HERE/'recording_qualification.py')+':driver'
+        body=driver_body();filename=str(BASE/'driver.py')
         guard.add_body('fixed_stop_complete_original_driver',body,filename,BASE/'driver.py',HERE/'recording_qualification.py')
         guard.add_body('stop2400_quota',quota_body(),str(HERE/'recording_qualification.py')+':quota',HERE/'assembly.py',HERE/'recording_qualification.py')
         guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard

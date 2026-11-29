@@ -1,200 +1,183 @@
-"""Bounded concurrent original owners, one real CPU per registered method.
-
-This is an actual launcher, not a source-qualification generator. Each method
-must independently present its real source/gates/recovery before its once is
-claimed. A missing method cannot prevent other genuinely ready methods from
-running. All four full224MiB slices remain reserved, including skipped lanes.
-No retry, old source window, scheduler automation or substitute PRIEST exists.
-"""
-import argparse
-import importlib.util
-import json
-import os
-from pathlib import Path
-import selectors
-import signal
-import subprocess
-import sys
-import time
+import argparse as T,importlib.util,json as U,os as V
+from pathlib import Path as W
+import selectors as X,signal as Y,subprocess as Z,sys,time
 from experiments.manual_four_lane.owner_budget import CONSOLE_CAP
-
-R=Path(__file__).resolve().parents[2]
-HERE=Path(__file__).resolve().parent
+R=W(__file__).resolve().parents[2]
+HERE=W(__file__).resolve().parent
 LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
 SOURCE=R/'runs/manual_four_lane_production'
 NEW_VEHICLE_CUTOFF=1795993200.0
 OVERALL_CUTOFF=1796000400.0
-
-
 def identity(pid):
-    return dict(pid=pid,start_ticks=Path('/proc',str(pid),'stat').read_text().split(') ',1)[1].split()[19],
-        boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip())
-
-
+ return dict(pid=pid,start_ticks=W('/proc',str(pid),'stat').read_text().split(') ',1)[1].split()[19],boot_id=W('/proc/sys/kernel/random/boot_id').read_text().strip())
 def save(path,value,*,exclusive=False):
-    raw=(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
-    if len(raw)>65536:raise ValueError('OWNER_METADATA64KIB')
-    with Path(path).open('xb'if exclusive else'wb')as f:
-        if f.write(raw)!=len(raw):raise OSError('OWNER_SHORT_WRITE')
-        f.flush();os.fsync(f.fileno())
-    fd=os.open(Path(path).parent,os.O_RDONLY|os.O_DIRECTORY)
-    try:os.fsync(fd)
-    finally:os.close(fd)
-
-
+ P=(U.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False)+'\n').encode()
+ if len(P)>65536:
+  raise ValueError('OWNER_METADATA64KIB')
+ with W(path).open('xb'if exclusive else'wb')as f:
+  if f.write(P)!=len(P):
+   raise OSError('OWNER_SHORT_WRITE')
+  f.flush()
+  V.fsync(f.fileno())
+ fd=V.open(W(path).parent,V.O_RDONLY|V.O_DIRECTORY)
+ try:
+  V.fsync(fd)
+ finally:
+  V.close(fd)
 def context(method,task_id):
-    os.environ.update(PHASE_FILTER_METHOD=method,PHASE_TASK_ID=task_id,PHASE_REPO=str(R))
-    name='manual_group_preflight_'+method
-    spec=importlib.util.spec_from_file_location(name,HERE/'context.py')
-    module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
-    return module
-
-
+ V.environ.update(PHASE_FILTER_METHOD=method,PHASE_TASK_ID=task_id,PHASE_REPO=str(R))
+ G='manual_group_preflight_'+method
+ H=importlib.util.spec_from_file_location(G,HERE/'context.py')
+ t=importlib.util.module_from_spec(H)
+ H.loader.exec_module(t)
+ return t
 def preflight(method,task_id):
-    if method=='PRIEST':
-        raise ValueError('NO_APPLICABLE_AUTHOR_PRIEST_PROVIDER_NO_SUBSTITUTE')
-    c=context(method,task_id);core,q,receipt=c.source_prerequisites()
-    task=c.frozen(c.O/'PILOT_TASK.json',core['files']);c.registered_task(task)
-    c.frozen(c.O/'LIMITS_DRAFT.json',core['files'])
-    for name in ('PILOT_ONCE_CLAIM.json','OWNED_CHILD.json','COMPLETION.json'):
-        if(c.O/name).exists():raise ValueError('NO_RETRY_EXISTING_OWNER:'+name)
-    if(c.O/'actual').exists()and any((c.O/'actual').iterdir()):
-        raise ValueError('NO_REUSE_NONEMPTY_ACTUAL_OUTPUT')
-    for n,h in core['files'].items():
-        if c.sha(R/n)!=h:raise ValueError('FRESH_SOURCE_CHANGED:'+n)
-    from experiments.manual_four_lane.method_artifacts import body_binding
-    if c.frozen(c.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',core['files'])!=body_binding(method):
-        raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
-    capacity=c.frozen(SOURCE/'GROUP_RESERVATION.json',core['files'])
-    from experiments.v2333_manual_four_cpu.budget import GroupBudget
-    budget=GroupBudget(capacity['charged_before_group'])
-    if (capacity.get('actual_original702_and5linktext_verified')is not True
-            or capacity.get('cpu_by_method')!=LANES
-            or capacity.get('boot_id')!=identity(os.getpid())['boot_id']):
-        raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
-    return c,core,q,receipt,task,budget
-
-
+ if method=='PRIEST':
+  raise ValueError('NO_APPLICABLE_AUTHOR_PRIEST_PROVIDER_NO_SUBSTITUTE')
+ c=context(method,task_id)
+ (D,q,m)=c.source_prerequisites()
+ I=c.frozen(c.O/'PILOT_TASK.json',D['files'])
+ c.registered_task(I)
+ c.frozen(c.O/'LIMITS_DRAFT.json',D['files'])
+ for G in('PILOT_ONCE_CLAIM.json','OWNED_CHILD.json','COMPLETION.json'):
+  if(c.O/G).exists():
+   raise ValueError('NO_RETRY_EXISTING_OWNER:'+G)
+ if(c.O/'actual').exists()and any((c.O/'actual').iterdir()):
+  raise ValueError('NO_REUSE_NONEMPTY_ACTUAL_OUTPUT')
+ for(n,h)in D['files'].items():
+  if c.sha(R/n)!=h:
+   raise ValueError('FRESH_SOURCE_CHANGED:'+n)
+ from experiments.manual_four_lane.method_artifacts import body_binding
+ if c.frozen(c.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',D['files'])!=body_binding(method):
+  raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
+ d=c.frozen(SOURCE/'GROUP_RESERVATION.json',D['files'])
+ from experiments.v2333_manual_four_cpu.budget import GroupBudget
+ s=GroupBudget(d['charged_before_group'])
+ if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
+  raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
+ return(c,D,q,m,I,s)
 def quiesce(process):
-    for sig in (signal.SIGINT,signal.SIGTERM,signal.SIGKILL):
-        if process.poll()is not None:return
-        try:os.killpg(process.pid,sig)
-        except ProcessLookupError:return
-        try:process.wait(timeout=5)
-        except subprocess.TimeoutExpired:continue
-    process.wait(timeout=5)
-
-
+ for S in(Y.SIGINT,Y.SIGTERM,Y.SIGKILL):
+  if process.poll()is not None:
+   return
+  try:
+   V.killpg(process.pid,S)
+  except ProcessLookupError:
+   return
+  try:
+   process.wait(timeout=5)
+  except Z.TimeoutExpired:
+   continue
+ process.wait(timeout=5)
 def run(task_id):
-    if os.sched_getaffinity(0)!={5}:raise ValueError('GROUP_OWNER_CPU5_ONLY')
-    now=time.time()
-    if now>=NEW_VEHICLE_CUTOFF:raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY07')
-    def stop_signal(signum,frame):
-        raise KeyboardInterrupt('GROUP_OWNER_SIGNAL:'+str(signum))
-    signal.signal(signal.SIGTERM,stop_signal)
-    ready={};refused={}
-    for method in LANES:
-        try:ready[method]=preflight(method,task_id)
-        except Exception as e:refused[method]=repr(e)
-    if not ready:
-        # No source, once, directory, model or lock is created for this refusal.
-        print(json.dumps(dict(scope='OVERNIGHT_GROUP_NO_READY_METHOD',refused=refused,
-            algorithm_starts=0,formal48=0,source_or_runtime_once_claims=0)),flush=True)
-        return 2
-    from experiments.v2334_four_lane_io.entry_support import Group
-    from experiments.v2302_integrated_psf_capability.assembly import namespace
-    group=Group();children={};streams={};failure=None
-    selector=selectors.DefaultSelector()
-    try:
-        budget=next(iter(ready.values()))[-1]
-        if any(v[-1]!=budget for v in ready.values()):raise ValueError('GROUP_CAPACITY_PROOFS_DIFFER')
-        for method,(c,core,q,receipt,task,_)in ready.items():
-            now=time.time();mono=time.monotonic()
-            if now>=NEW_VEHICLE_CUTOFF:raise ValueError('ADMISSION_CUTOFF_DURING_GROUP_START')
-            hard=min(now+5400,OVERALL_CUTOFF)
-            if hard-now<5400:raise ValueError('FULL_ORIGINAL5400S_ROUND_NO_LONGER_FITS')
-            out=c.O/'actual';out.mkdir(exist_ok=True)
-            window=dict(started_unix=now,started_monotonic=mono,normal_end_unix=now+4200,
-                absolute_deadline_unix=hard,hard_stop_monotonic=mono+(hard-now),
-                boot_id=identity(os.getpid())['boot_id'])
-            claim=dict(**identity(os.getpid()),created_unix=now,attempts=1,method=method,
-                task_id=task_id,source_freeze_sha256=c.sha(SOURCE/'SOURCE_FREEZE.json'))
-            save(c.O/'PILOT_ONCE_CLAIM.json',claim,exclusive=True)
-            save(c.O/'PILOT_WINDOW.json',window,exclusive=True)
-            save(c.O/'PILOT_ADMISSION.json',dict(scope='MANUAL_FOUR_LANE_SCIENTIFIC_RUN',
-                models_authorized=True,runtime_exec_binding_admitted=True,assignment=task,
-                source_freeze_sha256=claim['source_freeze_sha256'],
-                qualification_sha256=c.sha(c.METHOD_SOURCE/'SOURCE_QUALIFICATION.json'),
-                ready_receipt_sha256=c.sha(c.METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')),exclusive=True)
-            save(c.O/'APPROVAL.json',dict(models_authorized=True,
-                absolute_deadline_unix=hard,allowed_task_ids=[task_id]),exclusive=True)
-            endpoint=group.endpoint(method)
-            cmd=['taskset','-c',str(LANES[method]),'nice','-n','19',
-                 *namespace(R,HERE/'entry.py',out)]
-            env=dict(os.environ,PHASE_FILTER_METHOD=method,PHASE_TASK_ID=task_id,
-                PHASE_REPO=str(R),CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',
-                OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
-            process=subprocess.Popen(cmd,cwd=R,env=env,stdin=endpoint,
-                stdout=subprocess.PIPE,stderr=subprocess.STDOUT,start_new_session=True)
-            children[method]=dict(process=process,context=c,window=window,bytes=0,
-                source=core['files'],identity=identity(process.pid),console_cap_exceeded=False)
-            save(c.O/'OWNED_CHILD.json',children[method]['identity'],exclusive=True)
-            group.attach(method,process)
-            log=(c.O/'OWNER_CONSOLE.bin').open('xb');streams[method]=log
-            selector.register(process.stdout,selectors.EVENT_READ,method)
-        # A namespace child returning from source admission and lock handoff is
-        # still not reported as an algorithm start. Only actual driver records
-        # determine model/native/replay/arrival counts.
-        while selector.get_map():
-            for method,row in children.items():
-                if time.monotonic()>row['window']['hard_stop_monotonic']+5 and row['process'].poll()is None:
-                    row['hard_deadline_termination']=True;quiesce(row['process'])
-            for key,_ in selector.select(.25):
-                method=key.data;row=children[method]
-                remaining=CONSOLE_CAP-row['bytes']
-                if remaining<=0:
-                    row['console_cap_exceeded']=True;quiesce(row['process'])
-                    selector.unregister(key.fileobj);continue
-                b=os.read(key.fileobj.fileno(),min(16384,remaining))
-                if not b:selector.unregister(key.fileobj);continue
-                if streams[method].write(b)!=len(b):raise OSError('OWNER_CONSOLE_SHORT_WRITE')
-                row['bytes']+=len(b)
-        for row in children.values():row['process'].wait(timeout=5)
-    except BaseException as e:
-        failure=repr(e)
-        for row in children.values():quiesce(row['process'])
-        raise
-    finally:
-        selector.close()
-        for log in streams.values():log.flush();os.fsync(log.fileno());log.close()
-        try:
-            for method,row in children.items():
-                c=row['context'];process=row['process'];path=c.O/'actual/RESULT.json'
-                result=c.read(path)if path.is_file()else None
-                save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,
-                    host_error=failure,method=method,task_id=task_id,owner_identity=row['identity'],
-                    console_bytes=row['bytes'],console_cap_exceeded=row['console_cap_exceeded'],
-                    hard_deadline_termination=row.get('hard_deadline_termination',False),
-                    source_unchanged=all(c.sha(R/n)==h for n,h in row['source'].items()),
-                    result_sha256=c.sha(path)if result else None,
-                    passed=bool(not failure and process.returncode==0 and result and result.get('passed')),
-                    actual_native=result.get('new_actual_native')if result else None,
-                    replay_native=result.get('own_replay_native')if result else None,
-                    whole_navigation_passed=result.get('whole_navigation_passed')if result else None,
-                    remote_barrier_closed=False,formal_completion_not_claimed=True))
-        finally:
-            for parent,child in group.pending.values():parent.close();child.close()
-            group.pending.clear()
-            for row in children.values():
-                if row['process'].poll()is None:quiesce(row['process'])
-            group.close()
-    print(json.dumps(dict(scope='OVERNIGHT_ORIGINAL_OWNER_GROUP_CLOSED',
-        launched_owners=list(children),refused_before_launch=refused,
-        formal_completion_not_claimed=True,remote_barrier_closed=False)),flush=True)
-    return int(any(r['process'].returncode for r in children.values()))
-
-
+ if V.sched_getaffinity(0)!={5}:
+  raise ValueError('GROUP_OWNER_CPU5_ONLY')
+ N=time.time()
+ if N>=NEW_VEHICLE_CUTOFF:
+  raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY07')
+ def stop_signal(signum,frame):
+  raise KeyboardInterrupt('GROUP_OWNER_SIGNAL:'+str(signum))
+ Y.signal(Y.SIGTERM,stop_signal)
+ C={}
+ o={}
+ for method in LANES:
+  try:
+   C[method]=preflight(method,task_id)
+  except Exception as e:
+   o[method]=repr(e)
+ if not C:
+  print(U.dumps(dict(scope='OVERNIGHT_GROUP_NO_READY_METHOD',refused=o,algorithm_starts=0,formal48=0,source_or_runtime_once_claims=0)),flush=True)
+  return 2
+ from experiments.v2334_four_lane_io.entry_support import Group
+ from experiments.v2302_integrated_psf_capability.assembly import namespace
+ B=Group()
+ g={}
+ p={}
+ l=None
+ k=X.DefaultSelector()
+ try:
+  s=next(iter(C.values()))[-1]
+  if any((v[-1]!=s for v in C.values())):
+   raise ValueError('GROUP_CAPACITY_PROOFS_DIFFER')
+  for(method,(c,D,q,m,I,_))in C.items():
+   N=time.time()
+   F=time.monotonic()
+   if N>=NEW_VEHICLE_CUTOFF:
+    raise ValueError('ADMISSION_CUTOFF_DURING_GROUP_START')
+   E=min(N+5400,OVERALL_CUTOFF)
+   if E-N<5400:
+    raise ValueError('FULL_ORIGINAL5400S_ROUND_NO_LONGER_FITS')
+   O=c.O/'actual'
+   O.mkdir(exist_ok=True)
+   y=dict(started_unix=N,started_monotonic=F,normal_end_unix=N+4200,absolute_deadline_unix=E,hard_stop_monotonic=F+(E-N),boot_id=identity(V.getpid())['boot_id'])
+   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=task_id,source_freeze_sha256=c.sha(SOURCE/'SOURCE_FREEZE.json'))
+   save(c.O/'PILOT_ONCE_CLAIM.json',A,exclusive=True)
+   save(c.O/'PILOT_WINDOW.json',y,exclusive=True)
+   save(c.O/'PILOT_ADMISSION.json',dict(scope='MANUAL_FOUR_LANE_SCIENTIFIC_RUN',models_authorized=True,runtime_exec_binding_admitted=True,assignment=I,source_freeze_sha256=A['source_freeze_sha256'],qualification_sha256=c.sha(c.METHOD_SOURCE/'SOURCE_QUALIFICATION.json'),ready_receipt_sha256=c.sha(c.METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')),exclusive=True)
+   save(c.O/'APPROVAL.json',dict(models_authorized=True,absolute_deadline_unix=E,allowed_task_ids=[task_id]),exclusive=True)
+   j=B.endpoint(method)
+   J=['taskset','-c',str(LANES[method]),'nice','-n','19',*namespace(R,HERE/'entry.py',O)]
+   K=dict(V.environ,PHASE_FILTER_METHOD=method,PHASE_TASK_ID=task_id,PHASE_REPO=str(R),CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+   process=Z.Popen(J,cwd=R,env=K,stdin=j,stdout=Z.PIPE,stderr=Z.STDOUT,start_new_session=True)
+   g[method]=dict(process=process,context=c,window=y,bytes=0,source=D['files'],identity=identity(process.pid),console_cap_exceeded=False)
+   save(c.O/'OWNED_CHILD.json',g[method]['identity'],exclusive=True)
+   B.attach(method,process)
+   M=(c.O/'OWNER_CONSOLE.bin').open('xb')
+   p[method]=M
+   k.register(process.stdout,X.EVENT_READ,method)
+  while k.get_map():
+   for(method,Q)in g.items():
+    if time.monotonic()>Q['window']['hard_stop_monotonic']+5 and Q['process'].poll()is None:
+     Q['hard_deadline_termination']=True
+     quiesce(Q['process'])
+   for(L,_)in k.select(0.25):
+    method=L.data
+    Q=g[method]
+    a=CONSOLE_CAP-Q['bytes']
+    if a<=0:
+     Q['console_cap_exceeded']=True
+     quiesce(Q['process'])
+     k.unregister(L.fileobj)
+     continue
+    b=V.read(L.fileobj.fileno(),min(16384,a))
+    if not b:
+     k.unregister(L.fileobj)
+     continue
+    if p[method].write(b)!=len(b):
+     raise OSError('OWNER_CONSOLE_SHORT_WRITE')
+    Q['bytes']+=len(b)
+  for Q in g.values():
+   Q['process'].wait(timeout=5)
+ except BaseException as e:
+  l=repr(e)
+  for Q in g.values():
+   quiesce(Q['process'])
+  raise
+ finally:
+  k.close()
+  for M in p.values():
+   M.flush()
+   V.fsync(M.fileno())
+   M.close()
+  try:
+   for(method,Q)in g.items():
+    c=Q['context']
+    process=Q['process']
+    path=c.O/'actual/RESULT.json'
+    x=c.read(path)if path.is_file()else None
+    save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=task_id,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_completion_not_claimed=True))
+  finally:
+   for(u,z)in B.pending.values():
+    u.close()
+    z.close()
+   B.pending.clear()
+   for Q in g.values():
+    if Q['process'].poll()is None:
+     quiesce(Q['process'])
+   B.close()
+ print(U.dumps(dict(scope='OVERNIGHT_ORIGINAL_OWNER_GROUP_CLOSED',launched_owners=list(g),refused_before_launch=o,formal_completion_not_claimed=True,remote_barrier_closed=False)),flush=True)
+ return int(any((r['process'].returncode for r in g.values())))
 if __name__=='__main__':
-    parser=argparse.ArgumentParser();parser.add_argument('--task',required=True,
-        choices=['common_%02d'%i for i in range(1,13)])
-    raise SystemExit(run(parser.parse_args().task))
+ w=T.ArgumentParser()
+ w.add_argument('--task',required=True,choices=['common_%02d'%i for i in range(1,13)])
+ raise SystemExit(run(w.parse_args().task))
