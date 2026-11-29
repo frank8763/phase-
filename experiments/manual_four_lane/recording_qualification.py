@@ -45,6 +45,7 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
 def driver_body():
  from experiments.manual_four_lane.production_source import driver
  raw=driver().decode()
+ raw=change(raw," with caches.TaskLocalCaches(out),guards.bind_original_guard(out):"," with caches.TaskLocalCaches(out):")
  raw=change(raw,"    from experiments.manual_four_lane.assembly import run as navigate\n    result['navigation']=navigate(v,binding,task,source,out,save,quota,refresh)","    from experiments.manual_four_lane.recording_qualification import fixed_stop\n    result['navigation']=fixed_stop(v,binding,task,source,out,save,quota,refresh)")
  raw=change(raw,"    assert result['navigation']['passed']and result['navigation']['component_complete_original_stop']","    assert result['navigation']['recording_qualification_only']and result['navigation']['component_complete_original_stop']")
  raw=change(raw,"full_fresh_t0_navigation=True,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=True,actual_original_goal_reached=True","full_fresh_t0_navigation=False,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=False,actual_original_goal_reached=False")
@@ -63,6 +64,8 @@ def install_scope(c,files,window,task,guard):
  assert task.get('initializer_qualification_only')is True and task.get('models_authorized_for_navigation')is False
  assert snapshot.get('qualification_role')=='FIXED2200_STOP_CAPTURE_REPLAY_PREFIX_AUDIT'
  assert snapshot.get('online_algorithm_calls_allowed')==0
+ assert c.read(c.O/'LIMITS_DRAFT.json')==c.frozen(R/snapshot['qualification_limits_paths'][c.METHOD],files)
+ assert (c.O/'execution.lock').is_file()and not(c.O/'execution.lock').is_symlink()
  original=c.admission
  def admission(actual_task,*,purpose='normal'):
   verify(c.GLOBAL_LOCK_FDS)
@@ -126,6 +129,12 @@ def launch_body():
  raw=raw.replace("'native_allowed':0","'native_allowed':2400").replace('native_allowed=0','native_allowed=2400')
  raw=raw.replace('wall+180','wall+5400').replace('mono+180','mono+5400').replace('mono+185','mono+5405')
  raw=raw.replace('normal_end_unix=wall+5400','normal_end_unix=wall+4200')
+ raw=change(raw,"            out=own/'actual';out.mkdir()","""            limits_path=R/snapshot['qualification_limits_paths'][method]
+            limits_raw=limits_path.read_bytes()
+            assert sha(limits_raw)==snapshot['files'][str(limits_path.relative_to(R))]
+            save(own/'LIMITS_DRAFT.json',json.loads(limits_raw))
+            with(own/'execution.lock').open('xb')as control:control.flush();os.fsync(control.fileno())
+            out=own/'actual';out.mkdir()""")
  raw=raw.replace("HERE/'qualify_initializer.py'","HERE/'recording_qualification.py'")
  raw=raw.replace('maximum_actual_native=0','maximum_actual_native=2400')
  raw=raw.replace('ZERO_NATIVE_INITIALIZER_QUALIFICATION_ONLY','FIXED_STOP_RECORDING_QUALIFICATION_ONLY').replace('ZERO_NATIVE_INITIALIZER_BATCH_CLOSED','FIXED_STOP_RECORDING_BATCH_CLOSED')
