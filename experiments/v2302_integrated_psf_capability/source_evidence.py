@@ -42,16 +42,20 @@ def alias_map(files):
 
 def core(external, evidence=None):
  (parent, raw, old) = inherited()
- aliases = alias_map(old)
- own = {str(p.relative_to(R)): sha(p.read_bytes()) for p in sorted(D.iterdir()) if p.is_file() and (not p.is_symlink())}
+ deps = dependency_files()
+ for (n, h) in deps.items():
+  if n in old and old[n] != h:
+   raise ValueError('INHERITED_DEPENDENCY_CHANGED:' + n)
+ own = dict(deps, **{str(p.relative_to(R)): sha(p.read_bytes()) for p in sorted(D.iterdir()) if p.is_file() and (not p.is_symlink())})
+ aliases = alias_map(dict(old, **own))
  alias_path = str((S / 'SOURCE_ALIASES.json').relative_to(R))
  external_path = str((S / 'EXTERNAL_BINDING.json').relative_to(R))
  auxiliary = {alias_path: encoded(aliases), external_path: encoded(external)}
+ identity = sha(encoded(dict(parent_sha256=sha(raw), files=own, aliases_sha256=sha(encoded(aliases)), external_sha256=sha(encoded(external)))))
  for (n, b) in (evidence or {}).items():
   if not (R / n).is_relative_to(S) or Path(n).name in {'SOURCE_FREEZE.json', 'SOURCE_QUALIFICATION.json', 'REMOTE_READY_RECEIPT.json'}:
    raise ValueError('GATE_EVIDENCE_SCOPE')
   auxiliary[n] = b
- identity = sha(encoded(dict(parent_sha256=sha(raw), files={n: h for (n, h) in own.items() if n.endswith('.py')})))
  own.update({n: sha(b) for (n, b) in auxiliary.items()})
  if any((Path(n).name in {'SOURCE_QUALIFICATION.json', 'REMOTE_READY_RECEIPT.json'} for n in own)):
   raise ValueError('SELF_REFERENTIAL_CORE')
@@ -81,43 +85,81 @@ def verify_late(qualification_raw, receipt_raw, core_raw, scientific_sha):
   raise ValueError('LATE_QUALIFICATION_BYTES')
  return q
 
-def native_error_interceptor_bound():
- import re
- import shutil
- import subprocess
- if os.sched_getaffinity(0) != {0}:
-  raise ValueError('STATIC_ELF_CPU0_ONLY')
- p = Path('/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/_functions.cpython-310-x86_64-linux-gnu.so')
- before = p.stat()
- raw = p.read_bytes()
- if len(raw) > 16777216 or sha(raw) != '661fb431593e6158a12735c2a4ab10823995469eac160d877384dc601e1dd7b6':
-  raise ValueError('FIXED_INSTALLED_FUNCTIONS_ELF_CHANGED')
- tool = Path(shutil.which('objdump')).resolve()
- q = subprocess.run([str(tool), '-d', '-w', str(p)], stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=60)
- if q.returncode or len(q.stdout) > 67108864:
-  raise ValueError('DISASM_FAIL')
- lines = q.stdout.decode().splitlines()
- copies = [i for (i, x) in enumerate(lines) if re.search('\\bcall\\b.*<strncpy@plt>', x)]
- steps = [i for (i, x) in enumerate(lines) if re.search('\\bcall\\b.*<mj_step@plt>', x)]
- if len(copies) != 1 or len(steps) != 1:
-  raise ValueError('NONUNIQUE_COPY_OR_NATIVE_STEP_SITE')
- handler = '\n'.join(lines[copies[0] - 15:copies[0] + 8])
- step = '\n'.join(lines[steps[0] - 25:steps[0] + 12])
+def dependency_files():
+ import ast, re
+ pending = list(D.glob('*.py')) + [R / 'experiments/v2271_joined_initializer_recording_driver']
+ seen = set()
+ files = {}
 
- def ordered(text, patterns):
-  pos = 0
-  for pattern in patterns:
-   found = text.find(pattern, pos)
-   if found < 0:
-    raise ValueError('HANDLER_SEQUENCE')
-   pos = found + len(pattern)
- ordered(handler, ['b91b0:', 'mov    %rdi,%rbx', '<__tls_get_addr@plt>', 'mov    %rax,%r14', 'mov    %rax,%r15', 'lea    0xe8(%rax),%rdi', 'mov    $0x3ff,%edx', 'mov    %rbx,%rsi', '<strncpy@plt>', 'movb   $0x0,0x4e7(%r15)', 'lea    0x20(%r14),%rdi', 'mov    $0x1,%esi', '<__longjmp_chk@plt>'])
- ordered(step, ['# b91b0 ', '<_mjPRIVATE__set_tls_error_fn@plt>', '<__tls_get_addr@plt>', 'lea    0x20(%rax),%rdi', '<_setjmp@plt>', 'jne    ba675 ', '<mj_step@plt>', '<_mjPRIVATE__set_tls_error_fn@plt>'])
- if 1255 - 232 != 1023:
-  raise ValueError('TERMINATOR_OFFSET')
- after = p.stat()
- if (before.st_dev, before.st_ino, before.st_size, before.st_mtime_ns) != (after.st_dev, after.st_ino, after.st_size, after.st_mtime_ns):
-  raise ValueError('ELF_CHANGED')
- return dict(scope='V2303_ACTUAL_INSTALLED_ERROR_INTERCEPTOR_MACHINE_CODE', static_native_C_message_copy_bound_verified=True, source_qualification=False, model_authority=False, binding_path=str(p), binding_sha256=sha(raw), binding_bytes=len(raw), objdump_path=str(tool), objdump_sha256=sha(tool.read_bytes()), disassembly_sha256=sha(q.stdout), disassembly_bytes=len(q.stdout), direct_strncpy_sites=1, direct_mj_step_sites=1, handler_RVA='0xb91b0', mj_step_call_RVA='0xba656', message_destination_TLS_offset=232, maximum_copied_message_bytes=1023, terminating_NUL_TLS_offset=1255, handler_disassembly=handler, step_wrapper_disassembly=step, includes_native_message_NUL=True, limitations=['C-message buffer only, before Python repr/JSON expansion', 'Does not bound arbitrary Python exceptions or their cause/context chains', 'Does not qualify callback/global/loader state or error_already_set path', 'Other model constructors and MuJoCo APIs not covered', 'No new Source/model/native/replay/scientific audit/formal result'], numerical_packages_loaded=any((n in sys.modules for n in ('numpy', 'mujoco', 'scipy'))), common120=[72, 7, 53, 12, 48], mechanism20=[8, 8, 2, 2], new8=0)
+ def add(p):
+  p = Path(p).absolute()
+  if not p.is_relative_to(R) or not p.resolve().is_relative_to(R):
+   raise ValueError('DEPENDENCY_OUTSIDE_PHASE')
+  if p.is_dir():
+   for q in p.iterdir():
+    if q.is_file() and q.suffix in {'.py', '.json', '.gz', '.xml', '.npz', '.cpp', '.h', '.so'} and (not q.name.startswith(('deliver', 'recover_transport', 'resume_remote', 'finish_transport'))):
+     pending.append(q)
+  elif p.is_file():
+   pending.append(p)
+ while pending:
+  p = pending.pop()
+  if p.is_dir():
+   key = str(p)
+   if key in seen:
+    continue
+   seen.add(key)
+   add(p)
+   continue
+  n = str(p.relative_to(R))
+  if n in files:
+   continue
+  raw = p.read_bytes()
+  if len(raw) > 2097152:
+   raise ValueError('DEPENDENCY_FILE_LIMIT')
+  files[n] = sha(raw)
+  if len(files) > 2048:
+   raise ValueError('DEPENDENCY_COUNT_LIMIT')
+  if p.suffix != '.py':
+   continue
+  tree = ast.parse(raw)
+  for node in ast.walk(tree):
+   modules = []
+   if isinstance(node, ast.ImportFrom) and node.module:
+    modules = [node.module]
+   elif isinstance(node, ast.Import):
+    modules = [x.name for x in node.names]
+   for name in modules:
+    if name.startswith('experiments.'):
+     q = R / Path(*name.split('.'))
+     if q.with_suffix('.py').is_file():
+      add(q.with_suffix('.py'))
+     elif q.is_dir():
+      add(q)
+   if isinstance(node, ast.Constant) and isinstance(node.value, str):
+    value = node.value
+    if re.fullmatch('experiments/v(?:22|23)\\d[^ \\n]*', value):
+     q = R / value
+     if q.is_file() or q.is_dir():
+      add(q)
+ return files
+
+def dependency_review():
+ import sys, types
+ if os.sched_getaffinity(0) != {0}:
+  raise ValueError('DEPENDENCY_REVIEW_CPU0')
+ os.environ['PHASE_FILTER_METHOD'] = 'PSF'
+ os.environ['PHASE_REPO'] = str(R)
+ base = R / 'experiments/v2271_joined_initializer_recording_driver'
+ sys.path[:0] = [str(D), str(base), str(R)]
+ from experiments.v2302_integrated_psf_capability.guard import ExecGuard
+ c = core({})
+ p = base / 'driver.py'
+ (pin, raw) = ExecGuard.pinned(types.SimpleNamespace(source=c['merged_files']), p)
+ if sha(raw) != c['merged_files'][str(p.relative_to(R))]:
+  raise ValueError('PIN_NOT_BYTE_BOUND')
+ changed = core({'controlled_fingerprint_difference': True})
+ if json.loads(c['freeze'])['scientific_source_sha256'] == json.loads(changed['freeze'])['scientific_source_sha256']:
+  raise ValueError('UNBOUND_EXTERNAL_ID')
+ return dict(scope='V2304_REAL_SOURCE_PIN_CLOSURE_REPAIR', dependencies=dependency_files(), core_delta_files=len(json.loads(c['freeze'])['files']), core_merged_files=len(c['merged_files']), actual_driver_pin_byte_match=True, external_fingerprint_changes_scientific_identity=True, aliases=len(c['aliases']), source_qualification=False, model_authority=False, Source_model_native_replay_scientific_audit=0, formal48=0, limitations=['Static pins only; assignment/recipe/proof data, Python errors and live runtime still unqualified'])
 if __name__ == '__main__':
- print(encoded(native_error_interceptor_bound()).decode(), end='')
+ print(encoded(dependency_review()).decode(), end='')
