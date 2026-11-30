@@ -39,6 +39,10 @@ def entry_body():
            b"                       {k: port[k] for k in ('author_sha256','ported_sha256')}, frozen['files'])\n"
            b"        if inputs['current']['fixed_origin_native']!=frozen['first_moving_native']:\n"
            b"            raise ValueError('FIRST_RETAINED_MOVING_ORIGIN_CHANGED')")
+    change(b"    check_clock()\n    def pinned(name):",
+           b"    from experiments.manual_four_lane_batch.priest_clock import AUTHOR_SECONDS, check_remaining\n"
+           b"    if frozen['author_work_budget_s'] != AUTHOR_SECONDS: raise ValueError('FRESH_600S_SOURCE_REQUIRED')\n"
+           b"    check_remaining(authority)\n    check_clock()\n    def pinned(name):")
     compile(raw,str(ORIGIN),'exec',dont_inherit=True)
     return raw
 

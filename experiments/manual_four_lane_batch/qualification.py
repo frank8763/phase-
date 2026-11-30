@@ -10,7 +10,7 @@ from experiments.manual_four_lane.recording_qualification import change, launch_
 
 
 R = Path(__file__).resolve().parents[2]
-SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr'}
+SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr','repaired':'manual_dec01_repaired_four'}
 selection=os.environ.get('PHASE_BATCH_SOURCE','')
 if selection not in SOURCE_NAMES:
     raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')
@@ -30,6 +30,8 @@ def launcher():
         b"   group.attach(method,process)\n   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)",
         b"   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)\n"
         b"   try:group.attach(method,process)\n   except BaseException:\n    stop(process)\n    drain()\n    raise")
+    if selection == 'repaired':
+        raw = change(raw,b'  for method in order:',b"  from experiments.manual_four_lane_batch.priest_group_lane import launch\n  launch(ROOT,group,children,logs,sel,save,identity)\n  for method in order:")
     compile(raw, str(HERE/'launch_initializer_qualification.py'), 'exec', dont_inherit=True)
     return raw
 

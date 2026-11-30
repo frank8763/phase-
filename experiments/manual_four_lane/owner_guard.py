@@ -234,6 +234,9 @@ def build(context, source):
       guard.check_code(value)
       cls = next((x for x in value.co_consts if isinstance(x, types.CodeType) and x.co_name == 'Vehicle'))
       guard.output_callers.update((module.code_sha(x) for x in cls.co_consts if isinstance(x, types.CodeType) and x.co_name == '__init__'))
+     if row.get('role') == 'exact_sccr_controller_import':
+      from experiments.manual_four_lane_batch.sccr_controller_binding import verify_caller
+      verify_caller(row,frame.f_code)
      if row.get('role') == 'exact_shift_functions':
       if module.code_sha(frame.f_code) != row['caller_code_sha256']:
        raise ValueError('SHIFT_FRAGMENT_REQUIRES_EXACT_SOURCE_CALLER')
@@ -308,6 +311,9 @@ def build(context, source):
   raise ValueError('ACTUAL_RECOVERED_DECLARED_GENERATOR_BINDINGS_REQUIRED')
  from experiments.manual_four_lane.sccr_policy import register_sensor_fragments
  register_sensor_fragments(guard)
+ if context.METHOD=='SCCR' and context.CAPTURE_LAYOUT=='PHREC1_BATCH':
+  from experiments.manual_four_lane_batch.sccr_controller_binding import register
+  register(guard)
  guard.dataclass_binding = prepared
  for record in prepared['classes']:
   for row in record['templates']:
