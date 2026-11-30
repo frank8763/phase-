@@ -2,6 +2,8 @@
 from pathlib import Path
 R=Path(__file__).resolve().parents[2]
 H=Path(__file__).resolve().parent
+import sys
+sys.path.insert(0,str(R))
 
 def entry_body():
  from experiments.manual_four_lane.recording_qualification import change
