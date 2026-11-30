@@ -27,13 +27,15 @@ def launch(root, group, children, logs, selector, save, identity):
     for name, expected in frozen['files'].items():
         if sha256((R/name).read_bytes()).hexdigest() != expected:
             raise ValueError('PRIEST_MEMBER_CHANGED_BEFORE_CLAIM:'+name)
+    from experiments.manual_four_lane_batch.priest_kernel_receipt import receipt_fields
+    kernel_receipt = receipt_fields(frozen)
     owned.mkdir(parents=True, exist_ok=False)
     out = owned/'actual'
     out.mkdir()
     boot = identity(os.getpid())['boot_id']
     def claim(deadlines):
         approval = dict(deadlines, scope=frozen['scope'], boot_id=boot, source_sha256=digest,
-                        input_sha256=frozen['input_sha256'], request_sha256=frozen['request_sha256'],
+                        **kernel_receipt,
                         maximum_author_calls=1, maximum_projection_calls=1, models_authorized=False,
                         original_vehicle_steps_allowed=0)
         save(owned/'APPROVAL.json', approval)

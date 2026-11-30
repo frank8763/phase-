@@ -21,7 +21,20 @@ def entry_body():
  compile(raw,str(H/'qualify_initializer.py'),'exec',dont_inherit=True)
  return raw.encode()
 
-def capture_live(c,guard,v,np,task,source,quota,out,window,bound,*,receipt=None,save_request=False):
+def sensor_save(context, quota, out, owner_save):
+ if context.CAPTURE_LAYOUT=='PHREC1_BATCH':
+  access=context.BATCH_ACCESS
+  if (owner_save is None or access is None or access.writer is None
+      or access.output!=out or quota.output!=out):
+   raise ValueError('LIVE_BATCH_SENSOR_REQUIRES_ACTIVE_OWNER_WRITER')
+  return owner_save
+ if owner_save is not None:return owner_save
+ from experiments.v2271_joined_initializer_recording_driver.compact_json import atomic
+ def save(name,value):
+  return quota.atomic(out/name,value,atomic)
+ return save
+
+def capture_live(c,guard,v,np,task,source,quota,out,window,bound,*,receipt=None,save_request=False,owner_save=None):
  import time,os,threading,sys
  from experiments.v2334_four_lane_io.entry_support import verify
  from experiments.manual_four_lane.providers import Filter
@@ -36,10 +49,8 @@ def capture_live(c,guard,v,np,task,source,quota,out,window,bound,*,receipt=None,
    raise ValueError('LIVE_SENSOR_ONLY_AUTHORITY')
   return dict(scope='ACTUAL_ZERO_NATIVE_SENSOR_QUALIFICATION',models_authorized=True,assignment=task),window,source
  previous_admission=c.admission
+ save=sensor_save(c,quota,out,owner_save)
  c.admission=admission
- def save(name,value):
-  from experiments.v2271_joined_initializer_recording_driver.compact_json import atomic
-  return quota.atomic(out/name,value,atomic)
  if c.METHOD=='SCCR':
   previous=c.load('actual_SCCR_initial_controller',R/'experiments/v2176_sccr_common_plant_component/cp_controller.py').Controller(task['run_id'])
  else:
