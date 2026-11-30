@@ -14,7 +14,9 @@ from experiments.v2302_integrated_psf_capability.assembly import namespace
 from experiments.v2334_four_lane_io.entry_support import Group, LANES
 
 R = Path(__file__).resolve().parents[2]
-ROOT = R/'runs/manual_dec01_online_filters'
+UNIFIED = os.environ.get('PHASE_BATCH_SOURCE') == 'unified-filters'
+MODE = 'unified-filters' if UNIFIED else 'online-filters'
+ROOT = R/'runs'/('manual_dec01_unified_filters' if UNIFIED else 'manual_dec01_online_filters')
 METHODS = ('PSF', 'PCBF')
 ENTRY = R/'experiments/manual_four_lane/online_peer_qualification.py'
 
@@ -25,7 +27,7 @@ def preflight():
     receipt = read(ROOT/'ACTUAL_INPUT_RECOVERY.json')
     authorization = ROOT/'QUALIFICATION_AUTHORIZATION.json'
     grant = read(authorization)
-    if (snapshot['scope'] != 'FRESH_BATCH_FILTER_PEER_ONLY'
+    if (snapshot['scope'] != ('UNIFIED_BATCH_PRODUCTION_CANDIDATE' if UNIFIED else 'FRESH_BATCH_FILTER_PEER_ONLY')
             or receipt['snapshot_sha256'] != sha(index.read_bytes())
             or receipt['every_actual_remote_block_member_whole_index_SHA'] is not True
             or grant['methods'] != list(METHODS) or grant['maximum_queries_per_lane'] != 1
@@ -39,23 +41,29 @@ def preflight():
             raise ValueError('ONLINE_OWNER_SOURCE_CHANGED:'+member)
     if any((ROOT/'online_qualification'/method).exists() for method in METHODS):
         raise ValueError('BATCH_FILTER_PEER_ONCE_ALREADY_EXISTS')
-    previous = R/grant['fixed_stop_origin_source']
-    origin_snapshot = load_snapshot(previous/'FROZEN_SOURCE_INPUTS.json.gz')
-    origin_receipt = read(previous/'ACTUAL_INPUT_RECOVERY.json')
+    origin = ROOT if UNIFIED else R/grant['fixed_stop_origin_source']
+    origin_snapshot = load_snapshot(origin/'FROZEN_SOURCE_INPUTS.json.gz')
+    origin_receipt = read(origin/'ACTUAL_INPUT_RECOVERY.json')
+    selected = []
     for method in METHODS:
-        load_fixed_stop_frame(previous, method, snapshot=origin_snapshot, recovery=origin_receipt)
-    return receipt
+        if UNIFIED and read(origin/'qualification'/method/'COMPLETION.json')['passed'] is not True:
+            continue
+        load_fixed_stop_frame(origin, method, snapshot=origin_snapshot, recovery=origin_receipt)
+        selected.append(method)
+    if not selected:
+        raise ValueError('NO_PASSED_FIXED_STOP_METHOD')
+    return receipt, selected
 
 
 def launch():
     if os.sched_getaffinity(0) != {5} or os.getsid(0) != os.getpid():
         raise ValueError('DETACHED_CPU5_ONLINE_SUPERVISOR_REQUIRED')
-    receipt = preflight()
+    receipt, selected = preflight()
     group = Group()
     processes = {}
     failure = None
     try:
-        for method in METHODS:
+        for method in selected:
             own = ROOT/'online_qualification'/method
             out = own/'actual'
             out.mkdir(parents=True)
@@ -72,8 +80,8 @@ def launch():
             endpoint = group.endpoint(method)
             command = ['taskset','-c',str(LANES[method]),'nice','-n','19',
                        *namespace(R, ENTRY, out),method,'--batch']
-            env = dict(os.environ, PHASE_BATCH_SOURCE='online-filters',
-                       PHASE_UNIFIED_PSF_ROOT='batch-online-filters', PHASE_FILTER_METHOD=method,
+            env = dict(os.environ, PHASE_BATCH_SOURCE=MODE,
+                       PHASE_UNIFIED_PSF_ROOT='batch-'+MODE, PHASE_FILTER_METHOD=method,
                        CUDA_VISIBLE_DEVICES='', MUJOCO_GL='osmesa', OMP_NUM_THREADS='1',
                        OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1',
                        NUMEXPR_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')

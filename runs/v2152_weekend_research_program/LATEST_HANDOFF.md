@@ -1,3 +1,3 @@
 # Manual four-lane implementation publication
 
-{"capacity_known_conservative_bytes":386768128,"formal48":{"closed":1,"started":1,"technical":1,"unexecuted":47,"whole":0},"formal_ready":[],"new_formal_starts":0,"per_lane_bytes":234881024,"source_release":463365522,"state":"PSF_PCBF_ACTUAL_ONLINE_AND_INDEPENDENT_READBACK_PASS"}
+{"capacity_passed":false,"checkpoint_unix":1796044725.1268187,"common120":{"closed":73,"technical":13,"unexecuted":47,"valid":53,"whole":7},"fixed_stop_scope_maximum_native":2400,"formal48":{"closed":1,"started":1,"technical":1,"unexecuted":47,"whole":0},"formal_limits_native":60000,"formal_limits_queries":11520,"formal_new_starts":0,"mechanism20":{"benefit_established":false,"paired":8,"success_each":[2,2],"whole":8},"new8_unexecuted":8,"old_online_release_verified":463373976,"scope":"FRESH_UNIFIED_PSF_PCBF_RECORD_REPLAY_INDEPENDENT_AUDIT_ONLINE_ONLY"}
