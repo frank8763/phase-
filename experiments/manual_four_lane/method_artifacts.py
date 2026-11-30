@@ -19,7 +19,7 @@ def directory(method):
 def body_binding(method):
     from experiments.manual_four_lane.production_source import descriptor
     fragments=[]
-    if method=='SCCR':
+    if method in ('PSF','PCBF','SCCR'):
         from experiments.manual_four_lane.sccr_policy import actor_body,ACTOR
         raw=actor_body()
         fragments.append(dict(role='manual_full_route_frozen_actor',

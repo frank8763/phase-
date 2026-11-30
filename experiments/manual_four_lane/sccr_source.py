@@ -18,29 +18,30 @@ def change(raw, old, new):
     return raw.replace(old, new, 1)
 
 
-def bodies():
+def bodies(method='SCCR'):
+    if method not in ('PSF','PCBF','SCCR'):raise ValueError('NO_UNQUALIFIED_SHARED_SENSOR_METHOD')
     union = (PARENT/'union_sampler.py').read_bytes()
     union = change(union, b"METHODS=['RP-CCR'", b"C=R/'experiments/v2176_sccr_common_plant_component'\nMETHODS=['RP-CCR'")
     union = change(union,
         b'assert k in [0,5,10]and k>self.last and',
         b'assert type(k)is int and 0<=k<=57600 and k%5==0 and k>self.last and')
     union = change(union, b'actor_outputs_used_for_controller_proposal=(k in [0,5])',
-                   b'actor_outputs_used_for_controller_proposal=True')
+                   ('actor_outputs_used_for_controller_proposal='+str(method=='SCCR')).encode())
     depth = (PARENT/'depth.py').read_bytes()
     depth = change(depth, b"ORIGINAL=R/'runtime/", b"C=R/'experiments/v2176_sccr_common_plant_component'\nORIGINAL=R/'runtime/")
     depth = change(depth, b"a['scope']=='FILTER_CURRENT_VEHICLE_COMPONENT'",
-                   b"a['scope']=='MANUAL_FOUR_LANE_SCIENTIFIC_RUN'")
+                   b"a['scope']in {'MANUAL_FOUR_LANE_SCIENTIFIC_RUN','ACTUAL_ZERO_NATIVE_SENSOR_QUALIFICATION'}")
     depth = change(depth, b'assert k in [0,5,10]and k>self.last',
                    b'assert type(k)is int and 0<=k<=57600 and k%5==0 and k>self.last')
-    # Both live constructors still assert CPU2. SCCR's admitted new lane is
-    # CPU2, so no affinity assertion or sensor scope assertion is erased.
     private=(PARENT/'private_snapshot.py').read_bytes()
     if private.count(b"C/'private_snapshot.py'")!=2:
         raise ValueError('EXACT_SCCR_PRIVATE_PRODUCER_PIN_SITES_CHANGED')
     private=private.replace(b"C/'private_snapshot.py'",b'Path(__file__).absolute()')
     from experiments.manual_four_lane.sccr_policy import policy_body
     result = {'union_sampler.py': union, 'depth.py': depth,
-              'private_snapshot.py':private, 'policy.py':policy_body()}
+              'private_snapshot.py':private, 'policy.py':policy_body(method)}
+    from experiments.manual_four_lane.lane_source import derive
+    result={n:derive(b,str(PARENT/n),method)['raw']for n,b in result.items()}
     for name, raw in result.items():
         compile(raw, str(PARENT/name), 'exec', dont_inherit=True)
     return result

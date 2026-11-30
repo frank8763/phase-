@@ -73,8 +73,8 @@ def bodies(method):
         raise ValueError('PRIEST_AUTHOR_APPLICABILITY_UNRESOLVED_NO_SUBSTITUTE')
     out={BASE/'driver.py':driver()}
     out.update(all_bodies(method))
+    out.update({SCCR/name:raw for name,raw in sccr_bodies(method).items()})
     if method=='SCCR':
-        out.update({SCCR/name:raw for name,raw in sccr_bodies().items()})
         # The common driver's independent-audit dispatcher selects this exact
         # absolute path. Bind the SCCR scientific body there explicitly.
         out[BASE/'audit_component.py']=out[SCCR/'audit_component.py']

@@ -1,9 +1,4 @@
-"""Source-only SCCR lifetime adaptation for a fresh full-route owner.
-
-The original actor architecture, weights, arithmetic and episode checks are
-preserved. The closed two-prefix fixture's three-inference limit is replaced
-by the registered full-route query ceiling. No actor is constructed here.
-"""
+"""Pinned frozen actors and enumerated original sensor compiler recipes."""
 import ast
 import copy
 import hashlib
@@ -36,10 +31,11 @@ def actor_body():
     return (ast.unparse(ast.fix_missing_locations(changed))+'\n').encode()
 
 
-def policy_body():
+def policy_body(method='SCCR'):
     raw=(SCCR/'policy.py').read_bytes()
     old=b"assert task['scope']=='SCCR_CP_SHARED_ROUTE_NONZERO_COMPONENT'and task['maximum_control_native']==10 and os.environ.get('CUDA_VISIBLE_DEVICES')==''"
-    new=b"assert task['method']=='SCCR'and task['native_limit']==60000 and task['stop_native']==2200 and os.environ.get('CUDA_VISIBLE_DEVICES')==''"
+    if method not in ('PSF','PCBF','SCCR'):raise ValueError('UNREGISTERED_SHARED_SENSOR_POLICY')
+    new=("assert task['method']=="+repr(method)+"and task['native_limit']==60000 and task['stop_native']==2200 and os.environ.get('CUDA_VISIBLE_DEVICES')==''").encode()
     if raw.count(old)!=1:raise ValueError('EXACT_POLICY_CLOSED_FIXTURE_TASK_SEAM')
     raw=raw.replace(old,new,1)
     old=b"exec(compile(ast.Module(body=nodes,type_ignores=[]),str(ORIGINAL),'exec'),globals())"
@@ -83,3 +79,47 @@ def dependency_sha(path):
     h=hashlib.sha256(raw).hexdigest()
     if resolved in extras and extras[resolved]!=h:raise ValueError('POLICY_EXTERNAL_ELF_CHANGED')
     return h
+
+
+def register_sensor_fragments(guard):
+ """Enumerated original sensor AST fragments; no producer function is called."""
+ from experiments.v2264_derived_runtime_code_binding.code_identity import code_sha
+ def function(path,name):
+  _,raw=guard.pinned(path)
+  return copy.deepcopy(next(n for n in ast.walk(ast.parse(raw))if isinstance(n,ast.FunctionDef)and n.name==name))
+ def register(path,nodes,producer):
+  _,origin=guard.pinned(path);_,transform=guard.pinned(producer)
+  tree=ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[]))
+  code=compile(tree,str(path),'exec',dont_inherit=True)
+  h=code_sha(code)
+  row=dict(role='exact_shared_sensor_AST',filename=str(path),code_sha256=h,
+   origin=str(path.relative_to(R)),origin_sha256=hashlib.sha256(origin).hexdigest(),
+   transform_source=str(producer.relative_to(R)),transform_source_sha256=hashlib.sha256(transform).hexdigest())
+  if h in guard.derived and guard.derived[h]!=row:raise ValueError('AMBIGUOUS_SENSOR_FRAGMENT')
+  guard.derived[h]=row
+ root=R/'runtime/mk-mini/training'
+ base=root/'envs/mkmini_indoor_room_astar_sac_env.py'
+ depth=root/'envs/mkmini_real_indoor_phase3_depth_astar_sac_env.py'
+ p6=root/'phase6_clean/envs/sensor_utils.py';p14=root/'phase14_lidar_depth_nav/envs/phase14_sensor_utils.py'
+ p7=root/'phase7_camera_depth/envs/camera_depth_utils.py'
+ p17=root/'phase17_fusion_safety_sac_nav/envs/mkmini_phase17c_lidar_camera_fusion_env.py'
+ assemble=SCCR/'assemble.py'
+ room='MkMiniIndoorRoomAStarSACEnv';camera='MkMiniRealIndoorPhase3DepthAStarSACEnv'
+ names=['_get_obs','_goal_distance','_goal_angle','_waypoint_xy','_waypoint_distance','_waypoint_angle','_update_waypoint','_wrap_angle']
+ for path,name,parent,methods in [(base,room,'object',names),(depth,camera,room,['_get_obs'])]:
+  node=ast.ClassDef(name=name,bases=[ast.Name(id=parent,ctx=ast.Load())],keywords=[],body=[function(path,n)for n in methods],decorator_list=[])
+  register(path,[node],assemble)
+ singles=[(p6,['wrap_angle','get_camera_goal_features']),(p14,['wrap_angle','get_camera_goal_features']),
+  (p7,['get_front_depth_summary']),(root/'phase6_clean/envs/mkmini_phase6_lidar_camera_astar_sac_env.py',['_get_camera_goal','_build_phase6_obs','_get_safety_feat']),
+  (root/'phase7_camera_depth/envs/mkmini_phase7_depth_camera_aux_env.py',['_build_phase7_obs']),
+  (root/'phase7_residual_camera_aux/envs/mkmini_phase7_residual_camera_aux_env.py',['_make_obs']),
+  (p17,['_phase17c_get_camera_goal','_phase17c_build_obs','_phase17c_depth_summary'])]
+ for path,names in singles:
+  for name in names:register(path,[function(path,name)],assemble)
+ register(depth,[function(depth,'_get_depth_features')],SCCR/'depth.py')
+ noise=R/'experiments/v733_early_low_translation_scan/sensor_model.py'
+ register(noise,[function(noise,'corrupt')],SCCR/'union_features.py')
+ ray_names=['wrap_angle','point_in_obstacle','ray_cast_distance','get_lidar_features','get_camera_goal_features']
+ producer=R/'experiments/v2164_sccr_measured_union_sensor/union.py'
+ for path,names in [(p6,ray_names),(p14,ray_names),(p7,['get_front_depth_camera_features','get_front_depth_summary']),(p17,['_phase17c_get_depth','_phase17c_depth_summary']),(base,['_point_hits_obstacle','_simulate_lidar'])]:
+  register(path,[function(path,n)for n in names],producer)

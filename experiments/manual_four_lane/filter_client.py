@@ -59,3 +59,19 @@ class ClientFactory:
                     stream.close()
 
         return Owned()
+
+
+def virtual_geometry(source):
+ import ast,hashlib
+ p=Path(__file__).resolve().parents[2]/'runtime/mk-mini/training/envs/mkmini_real_indoor_phase5_wheel_astar_sac_env.py'
+ raw=p.read_bytes()
+ if source[str(p.relative_to(Path(__file__).resolve().parents[2]))]!=hashlib.sha256(raw).hexdigest():
+  raise ValueError('FILTER_SHARED_VIRTUAL_GEOMETRY_SOURCE')
+ init=next(n for n in ast.walk(ast.parse(raw))if isinstance(n,ast.FunctionDef)and n.name=='__init__')
+ fields={}
+ for n in init.body:
+  if isinstance(n,ast.Assign)and len(n.targets)==1 and isinstance(n.targets[0],ast.Attribute)and isinstance(n.targets[0].value,ast.Name)and n.targets[0].value.id=='self'and n.targets[0].attr in ('wheel_base','wheel_radius'):
+   fields[n.targets[0].attr]=ast.literal_eval(n.value)
+ if set(fields)!={'wheel_base','wheel_radius'}or any(type(v)not in (float,int)or v<=0 for v in fields.values()):
+  raise ValueError('FILTER_SHARED_VIRTUAL_GEOMETRY_FIELDS')
+ return fields['wheel_base'],fields['wheel_radius']

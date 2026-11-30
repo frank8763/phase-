@@ -1,13 +1,4 @@
-"""Source-pinned affinity predicates for ordinary transitive Python imports.
-
-The real OS getter is never replaced. Only the exact AST forms supported by
-lane_source are changed; every other module AST is proven identical there.
-This includes legacy imports such as chain_tools -> resource_policy, which
-do not pass through context.load(). No model or runtime admission is granted.
-"""
-import hashlib
-import ast
-import copy
+import hashlib,ast,copy
 from pathlib import Path
 from experiments.manual_four_lane.lane_source import derive
 
@@ -16,11 +7,6 @@ RESOURCE='experiments/v1067_causal_replan_brake_reserve/resource_policy.py'
 
 
 def resource_console(raw):
-    """Keep ionice status/command, route its two streams to bounded owner pipes.
-
-    The owner already captures descriptors1/2 with a cold-reserved hard cap.
-    No /dev/null whitelist or output-boundary exemption is introduced.
-    """
     original=ast.parse(raw);tree=copy.deepcopy(original);sites=[]
     for node in ast.walk(tree):
         if not isinstance(node,ast.Call)or not isinstance(node.func,ast.Attribute):continue
@@ -44,6 +30,8 @@ def resource_console(raw):
 
 
 def selection(method,files):
+    from experiments.manual_four_lane.production_source import bodies as production
+    selected=production(method)
     result={};uncompilable=[]
     for name,h in files.items():
         if method=='SCCR'and name!=RESOURCE:continue
@@ -51,13 +39,9 @@ def selection(method,files):
         path=R/name
         raw=path.read_bytes()
         if hashlib.sha256(raw).hexdigest()!=h:raise ValueError('IMPORT_SOURCE_CHANGED:'+name)
-        if b'sched_getaffinity'not in raw:continue
+        if path in selected or b'sched_getaffinity'not in raw:continue
         try:row=derive(raw,str(path),method)
         except SyntaxError as error:
-            # The conservative source universe includes retired entry scripts.
-            # They cannot execute as Python and are NOT imported/qualified by
-            # this selector. Preserve their exact bytes and report them; an
-            # actual attempt to import one still raises its original error.
             uncompilable.append(dict(path=name,sha256=h,line=error.lineno,
                 offset=error.offset,error=error.msg,selected_for_execution=False))
             continue
@@ -72,9 +56,26 @@ def bodies(method,files):return selection(method,files)[0]
 def uncompilable_inputs(method,files):return selection(method,files)[1]
 
 
-def descriptors(method,files):
+def descriptors(method,files,selected=None):
     return [dict(path=str(p.relative_to(R)),origin_sha256=files[str(p.relative_to(R))],
         derived_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),
         transform_source=('experiments/manual_four_lane/import_sources.py'
             if str(p.relative_to(R))==RESOURCE else 'experiments/manual_four_lane/lane_source.py'))
-        for p,raw in sorted(bodies(method,files).items())]
+        for p,raw in sorted((bodies(method,files)if selected is None else selected).items())]
+
+
+def projected_record(record,selected):
+    return dict(record,bodies=[r for r in record['bodies']if R/r['path']not in selected])
+
+
+def import_record(context,source):
+    import gzip,json
+    p=context.SOURCE/'IMPORT_BINDINGS.json.gz'
+    if str(p.relative_to(R))not in source:return context.frozen(context.METHOD_SOURCE/'IMPORT_BODY_BINDING.json',source)
+    b=p.read_bytes()
+    if hashlib.sha256(b).hexdigest()!=source[str(p.relative_to(R))]:raise ValueError('IMPORT_SHA')
+    v=json.loads(gzip.decompress(b))[context.METHOD]
+    old=context.frozen(R/v['parent_path'],source)
+    rows={r['path']:r for r in old['bodies']if r['path']not in v['removed']}
+    rows.update({r['path']:r for r in v['changed']})
+    return dict(method=context.METHOD,bodies=[rows[n]for n in sorted(rows)],uncompilable_archival_inputs=v['uncompilable_archival_inputs'])

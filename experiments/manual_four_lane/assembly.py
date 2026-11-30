@@ -52,36 +52,31 @@ def cold_reservations(method,quota):
 def make_provider(v,binding,task,source,out,save,quota):
  (context,guard)=require_owner(task,source)
  (method,np)=(context.METHOD,binding['q'].np)
- if method in('PSF','PCBF'):
-  for name in('client_source.py','filter_client.py','peer.py','worker.py','channel.py'):
-   guard.pinned(HERE/name)
+ if method=='PRIEST':raise ValueError('PRIEST_APPLICABLE_ORIENTATION_SOLVER_NOT_IMPLEMENTED')
+ filtered=method in ('PSF','PCBF')
+ if filtered:
+  for name in ('client_source.py','filter_client.py','peer.py','worker.py','channel.py'):guard.pinned(HERE/name)
   build=context.load('manual_fresh_filter_frame',FILTER/'current_request.py').build
-  return providers.Filter(method=method,task=task,source=source,np=np,save=save,build_request=build,client_factory=ClientFactory(quota,out))
- if method=='PRIEST':
-  raise ValueError('PRIEST_APPLICABLE_ORIENTATION_SOLVER_NOT_IMPLEMENTED')
+  controller=providers.Filter(method=method,task=task,source=source,np=np,save=save,build_request=build,client_factory=ClientFactory(quota,out),v=v,out=out)
+ else:controller=context.load('manual_persistent_sccr_controller',SCCR/'cp_controller.py').Controller(task['run_id'])
  guard.pinned(HERE/'sccr_source.py')
- source_bodies=bodies()
+ source_bodies=bodies(method)
  modules={}
  def scoped_load(name,path):
   path=Path(path).absolute()
   if path.parent==SCCR and path.name in source_bodies:
    if path.name not in modules:
-    raw=source_bodies[path.name]
-    guard.pinned(path)
-    module=types.ModuleType(name)
-    module.__file__=str(path)
-    sys.modules[name]=module
-    exec(compile(raw,str(path),'exec',dont_inherit=True),vars(module))
-    module.load=scoped_load
+    raw=source_bodies[path.name];guard.pinned(path)
+    module=types.ModuleType(name);module.__file__=str(path);sys.modules[name]=module
+    exec(compile(raw,str(path),'exec',dont_inherit=True),vars(module));module.load=scoped_load
     modules[path.name]=module
    return modules[path.name]
   return context.load(name,path)
- controller=context.load('manual_persistent_sccr_controller',SCCR/'cp_controller.py').Controller(task['run_id'])
- try:
-  sampler=scoped_load('manual_recurrent_sccr_sampler',SCCR/'union_sampler.py').Sampler(v,np,save,quota,source,out,task,binding,controller)
+ try:sampler=scoped_load('manual_recurrent_shared_sampler',SCCR/'union_sampler.py').Sampler(v,np,save,quota,source,out,task,binding,controller)
  except BaseException:
-  controller.close()
-  raise
+  controller.close();raise
+ if filtered:
+  controller.sampler=sampler;controller.bind_shared_sensor(sampler.capture);return controller
  return providers.SCCR(task=task,controller=controller,sampler=sampler,save=save,np=np)
 def run(v,binding,task,source,out,save,quota,refresh):
  require_owner(task,source)
@@ -150,3 +145,41 @@ def independent_audit(task,result,source,*,predictive_arrays,quota,save_byte_pro
  (context,guard)=require_owner(task,source,purpose='independent_audit')
  module=context.load('manual_original_byte_and_scientific_auditor',R/'experiments/v2279_joined_independent_auditor_binding/joined.py')
  return module.audit(task,result,source,predictive_arrays=predictive_arrays,quota=quota,save_byte_proof=save_byte_proof,global_lock_fds=context.GLOBAL_LOCK_FDS)
+
+def shared_frame(frame, receipt, record, np, source):
+ """Deliver a real producer's full observation; never synthesize sensor data."""
+ import copy, hashlib, json
+ from experiments.manual_four_lane.method_artifacts import verify_shared_frame, SHARED_PRODUCERS
+ digest = lambda x: hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+ c = frame['current']; r = frame['request']; p = receipt['packet']
+ if c['receipt_sha256'] != digest(receipt): raise ValueError('SHARED_SENSOR_FILTER_RECEIPT_BINDING')
+ for value,key in ((c,'input_sha256'),(r,'request_sha256')):
+  clean = dict(value); h = clean.pop(key)
+  if digest(clean) != h: raise ValueError('ORIGINAL_FILTER_FRAME_DIGEST')
+ sensor = record['sensor_packet']; proof = sensor['producer_proof']; k = p['native_tick']
+ if record['receipt'] != receipt or digest(sensor) != record['sensor_packet_sha256']:
+  raise ValueError('SHARED_SENSOR_RECEIPT_OR_PACKET')
+ if (sensor['native'] != k or sensor['sim_time'] != p['sim_time'] or sensor['body'] != p['body']
+     or c['native'] != r['origin_native'] or c['native'] != k or c['sim_time'] != p['sim_time']
+     or c['pose'] != p['body'][:3] or c['run_id'] != r['run_id'] or c['run_id'] != proof['episode_id']
+     or c['method'] != r['method'] or c['method'] not in ('PSF','PCBF')
+     or not record['actual_state_qpos_qvel_ctrl_mocap_time_byte_exact']
+     or not proof['actual_fresh_sensor'] or not proof['no_hidden_actor_truth'] or proof['native'] != k):
+  raise ValueError('SHARED_SENSOR_FRESH_EPISODE_MEASURED_ORIGIN')
+ counts = record['model_counts']
+ if counts['inflight'] is not None or counts['forward_attempts'] != counts['forward_returns']:
+  raise ValueError('SHARED_SENSOR_INCOMPLETE_PRODUCER')
+ values = np.asarray(record['observation186'],dtype='<f4')
+ if values.shape != (186,) or not np.isfinite(values).all(): raise ValueError('COMPLETE186_FINITE_FLOAT32')
+ public = dict(schema='SOURCE_BOUND_COMPLETE186_FILTER_DELIVERY_V1',native_tick=k,sim_time=p['sim_time'],
+  episode_id=proof['episode_id'],origin_packet_sha256=receipt['packet_sha256'],
+  sensor_packet_sha256=record['sensor_packet_sha256'],producer_sources={n:source[n]for n in SHARED_PRODUCERS},
+  complete186_f32_le_hex=values.tobytes().hex(),
+  measured_packet=copy.deepcopy(p),causal_scan=copy.deepcopy(receipt['scan']),
+  public_body_path=copy.deepcopy(sensor['path_world']),whole_goal_xy=copy.deepcopy(sensor['goal_xy']),physical_authority=False)
+ result = copy.deepcopy(frame); c = result['current']; r = result['request']
+ c.pop('input_sha256'); c['shared_information'] = public; c['input_sha256'] = digest(c)
+ r.pop('request_sha256'); r['input_sha256'] = c['input_sha256']
+ r['shared_information_sha256'] = digest(public); r['request_sha256'] = digest(r)
+ verify_shared_frame(result, source)
+ return result

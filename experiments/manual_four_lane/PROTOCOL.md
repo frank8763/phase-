@@ -60,3 +60,5 @@ actual Gitbytes and every archiveblock/member/whole/indexSHA checked.
 Only then exact SHA-size-mtime-device-inode eligible newtransport/cache
 cleanup. Keep models/raw/inputs/anchors/failures. No transport globalcredit,
 recursive late reseal or secondpush of closed scope.
+
+New zero-native live186 qualification uses preflight_four; no solver/online method. Ready methods start separately.

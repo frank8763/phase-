@@ -1,8 +1,4 @@
-"""Select original scientific checks with new console/recurrent bookkeeping.
-
-Original full-state, geometry, causal, controller, memory, tracking and goal
-predicates remain in the source. This module generates code, not an audit PASS.
-"""
+"""Original scientific predicates with explicit sensor/console bookkeeping."""
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[2]
@@ -26,6 +22,8 @@ def filter_auditor():
         b"  from experiments.manual_four_lane.audit_console import audit as audit_console\n"
         b"  console_audit=audit_console(out,read)\n"
     )+raw[end:]
+    from experiments.manual_four_lane.audit_console import patch_filter
+    raw=patch_filter(raw)
     compile(raw,str(FILTER/'audit_component.py'),'exec',dont_inherit=True)
     return raw
 
@@ -66,7 +64,8 @@ def sccr_auditor():
 
 def all_bodies(method):
     if method in ('PSF','PCBF'):
-        return {FILTER/'audit_component.py':filter_auditor()}
+        from experiments.manual_four_lane.audit_console import filter_union_body
+        return {FILTER/'audit_component.py':filter_auditor(),SCCR/'union_audit.py':filter_union_body()}
     if method=='SCCR':
         return {SCCR/'audit_component.py':sccr_auditor(),SCCR/'union_audit.py':union_auditor()}
     raise ValueError('NO_PRIEST_SCIENTIFIC_AUDITOR_WITHOUT_APPLICABLE_SOLVER')

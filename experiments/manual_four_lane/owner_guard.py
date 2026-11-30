@@ -1,4 +1,3 @@
-"""Bind the real complete-module recipes to an admitted isolated owner."""
 import hashlib
 import os
 from pathlib import Path
@@ -80,7 +79,6 @@ def shift_recipe(guard):
  return code
 
 def build(context, source):
- """Construct an INACTIVE checker; this never admits an algorithm/model."""
  if context.ACTIVE_EXEC_GUARD is not None:
   raise ValueError('FRESH_SOURCE_CHECKER_REQUIRED')
  canonical = R / 'runs/manual_overnight_source_scope/methods' / context.METHOD
@@ -240,10 +238,10 @@ def build(context, source):
  for row in records['bodies']:
   path = R / row['path']
   guard.add_body('manual_complete_module_' + row['path'], selected[path], str(path), R / row['origin'], HERE / 'production_source.py')
- from experiments.manual_four_lane.import_sources import bodies as import_bodies, descriptors, uncompilable_inputs
- imports = import_bodies(context.METHOD, source)
- recovered = context.frozen(context.METHOD_SOURCE / 'IMPORT_BODY_BINDING.json', source)
- if recovered != dict(method=context.METHOD, bodies=descriptors(context.METHOD, source), uncompilable_archival_inputs=uncompilable_inputs(context.METHOD, source)):
+ from experiments.manual_four_lane.import_sources import selection, descriptors, uncompilable_inputs, projected_record, import_record
+ imports,invalid = selection(context.METHOD, source)
+ recovered = projected_record(import_record(context,source),selected)
+ if recovered != dict(method=context.METHOD, bodies=descriptors(context.METHOD, source,imports), uncompilable_archival_inputs=invalid):
   raise ValueError('ACTUAL_RECOVERED_TRANSITIVE_IMPORT_BINDING_REQUIRED')
  for (path, raw) in imports.items():
   if path in selected:
@@ -260,7 +258,7 @@ def build(context, source):
  from experiments.manual_four_lane.client_source import body
  if context.METHOD in ('PSF', 'PCBF'):
   guard.add_body('manual_full_filter_client', body(), str(HERE / 'client_source.py') + ':client', BASE / 'native_client.py', HERE / 'client_source.py')
- elif context.METHOD == 'SCCR':
+ if context.METHOD in ('PSF','PCBF','SCCR'):
   from experiments.manual_four_lane.sccr_policy import actor_body, ACTOR
   guard.add_body('manual_full_route_frozen_actor', actor_body(), str(ACTOR), ACTOR, HERE / 'sccr_policy.py')
  from experiments.manual_four_lane.dataclass_binding import prepare_all, descriptor
@@ -271,6 +269,8 @@ def build(context, source):
  prepared = prepare_all()
  if binding != descriptor(prepared):
   raise ValueError('ACTUAL_RECOVERED_DECLARED_GENERATOR_BINDINGS_REQUIRED')
+ from experiments.manual_four_lane.sccr_policy import register_sensor_fragments
+ register_sensor_fragments(guard)
  guard.dataclass_binding = prepared
  for record in prepared['classes']:
   for row in record['templates']:

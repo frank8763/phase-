@@ -14,7 +14,7 @@ class StatelessTransitions:
 
 class Filter(StatelessTransitions):
 
- def __init__(self, *, method, task, source, np, save, build_request, client_factory):
+ def __init__(self, *, method, task, source, np, save, build_request, client_factory, v=None, out=None):
   if method not in ('PSF', 'PCBF'):
    raise ValueError('EXACT_FILTER_METHOD_REQUIRED')
   (self.method, self.run_id) = (method, task['run_id'])
@@ -23,6 +23,10 @@ class Filter(StatelessTransitions):
   self.client = None
   self.queries = 0
   self.capture_shared = None
+  self.sampler = None
+  self.vehicle, self.out = v, out
+  self.virtual, self.previous_commit = [0.,0.], None
+  self.pending = None
 
  def bind_shared_sensor(self, capture):
   if self.queries or self.capture_shared is not None or not callable(capture):
@@ -45,11 +49,59 @@ class Filter(StatelessTransitions):
   else:
    answer = self.client.query(frame)
   self.queries += 1
-  return answer['proposal']
+  self.pending = answer['proposal']
+  return self.pending
+
+ def previous_action(self):
+  import copy
+  if self.pending is not None: raise ValueError('FILTER_SENSOR_UNCOMMITTED_PREFIX')
+  return dict(virtual_action=self.virtual.copy(),units='virtual_steer_rad_and_wheel_rad_s',
+   commit=copy.deepcopy(self.previous_commit),episode_id=self.run_id)
+
+ def route(self, receipt, path, segments, *, plan_id):
+  if plan_id != 0: raise ValueError('FILTER_SHARED_SENSOR_ROUTE_CHANGE_UNQUALIFIED')
+  np=self.np
+  body=path[:,:2]+.3*np.column_stack([np.cos(path[:,2]),np.sin(path[:,2])])
+  if not np.array_equal(body.astype(np.float32),np.asarray(self.sampler.path,np.float32)):
+   raise ValueError('FILTER_SHARED_PUBLIC_FRONTEND_MISMATCH')
+
+ def record_prefix(self, receipt, rows):
+  import math,json,hashlib
+  from experiments.manual_four_lane.filter_client import virtual_geometry
+  k=receipt['packet']['native_tick'];request=rows[0]['request']
+  expected=[dict(episode_id=self.run_id,before_native=k-5+i,request=request,applied=True)for i in range(5)]
+  if k<5 or len(rows)!=5 or rows!=expected: raise ValueError('FILTER_SENSOR_ACTUAL_PREFIX')
+  base,radius=virtual_geometry(self.source);v,w,stale=request
+  if stale or abs(v)>.1 or abs(w)>abs(v)/1.32+1e-12: raise ValueError('FILTER_SENSOR_COMMAND_DOMAIN')
+  self.virtual=[math.atan(base*w/v)if v else 0.,v/radius]
+  digest=lambda x:hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+  self.previous_commit=dict(origin_native=k-5,end_native=k,applied_prefix_sha256=digest(rows),episode_id=self.run_id)
+  self.save(f'SCCR_CP_COMMIT_{k:06d}.json',self.previous_action())
+
+ def commit(self, receipt, proposal, applied_rows):
+  if self.pending is None or proposal!=self.pending or proposal['origin_native']+5!=receipt['packet']['native_tick']:
+   raise ValueError('FILTER_SENSOR_FOREIGN_PROPOSAL')
+  if any(r['request']!=proposal['raw_request']for r in applied_rows): raise ValueError('FILTER_SENSOR_UNAPPLIED_PROPOSAL')
+  self.pending=None
+  self.record_prefix(receipt,applied_rows)
+
+ def before_segment_stop(self, receipt):
+  if self.pending is not None: raise ValueError('FILTER_SENSOR_PENDING_BEFORE_STOP')
+
+ def after_segment_stop(self, receipt, *, origin_native, native):
+  k=receipt['packet']['native_tick'];v=self.vehicle
+  if native!=2200 or k!=origin_native+native or v.count!=k or len(v.commands)!=k:
+   raise ValueError('FILTER_SENSOR_INCOMPLETE_STOP')
+  if any([r[1],r[2],r[5]]!=[0.,0.,False]for r in v.commands[origin_native:k]):
+   raise ValueError('FILTER_SENSOR_NONZERO_STOP_PREFIX')
+  rows=[dict(episode_id=self.run_id,before_native=k-5+i,request=[r[1],r[2],r[5]],applied=True)for i,r in enumerate(v.commands[k-5:k])]
+  self.record_prefix(receipt,rows)
 
  def close(self):
-  if self.client is not None:
-   self.client.close()
+  try:
+   if self.client is not None:self.client.close()
+  finally:
+   if self.sampler is not None:self.sampler.close()
 
  def summary(self):
   return dict(method=self.method, native_optimizer_queries=self.queries, nominal='ORIGINAL_SHARED_PUBLIC_ROUTE_PP', output_projection='STRICT_UNCHANGED', role='IDEAL_KINEMATIC_FILTER_UNDER_ORIGINAL_PHYSICAL_SUPERVISOR')
@@ -106,40 +158,6 @@ class SCCR:
   return dict(method=self.method, controller_identity='SCCR_CP_SHARED_ROUTE_V1', learned_queries=self.queries, actual_prefix_commits=self.commits, original_environment_equivalent=False, projected_command_adapter=True, route_transition_qualified=False, intermediate_stop_transition_qualified=False)
 
 
-def shared_frame(frame, receipt, record, np, source):
- """Deliver a real producer's full observation; never synthesize sensor data."""
- import copy, hashlib, json
- from experiments.manual_four_lane.method_artifacts import verify_shared_frame, SHARED_PRODUCERS
- digest = lambda x: hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
- c = frame['current']; r = frame['request']; p = receipt['packet']
- if c['receipt_sha256'] != digest(receipt): raise ValueError('SHARED_SENSOR_FILTER_RECEIPT_BINDING')
- for value,key in ((c,'input_sha256'),(r,'request_sha256')):
-  clean = dict(value); h = clean.pop(key)
-  if digest(clean) != h: raise ValueError('ORIGINAL_FILTER_FRAME_DIGEST')
- sensor = record['sensor_packet']; proof = sensor['producer_proof']; k = p['native_tick']
- if record['receipt'] != receipt or digest(sensor) != record['sensor_packet_sha256']:
-  raise ValueError('SHARED_SENSOR_RECEIPT_OR_PACKET')
- if (sensor['native'] != k or sensor['sim_time'] != p['sim_time'] or sensor['body'] != p['body']
-     or c['native'] != r['origin_native'] or c['native'] != k or c['sim_time'] != p['sim_time']
-     or c['pose'] != p['body'][:3] or c['run_id'] != r['run_id'] or c['run_id'] != proof['episode_id']
-     or c['method'] != r['method'] or c['method'] not in ('PSF','PCBF')
-     or not record['actual_state_qpos_qvel_ctrl_mocap_time_byte_exact']
-     or not proof['actual_fresh_sensor'] or not proof['no_hidden_actor_truth'] or proof['native'] != k):
-  raise ValueError('SHARED_SENSOR_FRESH_EPISODE_MEASURED_ORIGIN')
- counts = record['model_counts']
- if counts['inflight'] is not None or counts['forward_attempts'] != counts['forward_returns']:
-  raise ValueError('SHARED_SENSOR_INCOMPLETE_PRODUCER')
- values = np.asarray(record['observation186'],dtype='<f4')
- if values.shape != (186,) or not np.isfinite(values).all(): raise ValueError('COMPLETE186_FINITE_FLOAT32')
- public = dict(schema='SOURCE_BOUND_COMPLETE186_FILTER_DELIVERY_V1',native_tick=k,sim_time=p['sim_time'],
-  episode_id=proof['episode_id'],origin_packet_sha256=receipt['packet_sha256'],
-  sensor_packet_sha256=record['sensor_packet_sha256'],producer_sources={n:source[n]for n in SHARED_PRODUCERS},
-  complete186_f32_le_hex=values.tobytes().hex(),
-  measured_packet=copy.deepcopy(p),causal_scan=copy.deepcopy(receipt['scan']),
-  public_body_path=copy.deepcopy(sensor['path_world']),whole_goal_xy=copy.deepcopy(sensor['goal_xy']),physical_authority=False)
- result = copy.deepcopy(frame); c = result['current']; r = result['request']
- c.pop('input_sha256'); c['shared_information'] = public; c['input_sha256'] = digest(c)
- r.pop('request_sha256'); r['input_sha256'] = c['input_sha256']
- r['shared_information_sha256'] = digest(public); r['request_sha256'] = digest(r)
- verify_shared_frame(result, source)
- return result
+def shared_frame(*args):
+ from experiments.manual_four_lane.assembly import shared_frame as build
+ return build(*args)
