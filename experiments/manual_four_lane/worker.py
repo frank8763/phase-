@@ -49,6 +49,8 @@ def main():
   if O.time()>=F['absolute_deadline_unix']or O.monotonic()>=F['hard_stop_monotonic']or K.sched_getaffinity(0)!={j}or(x>=11520):
    raise ValueError('FILTER_WORKER_CLOCK_CPU_COUNT')
   (A,H)=u(I,x,q,F['run_id'],last_native=c)
+  from experiments.manual_four_lane.method_artifacts import verify_shared_frame
+  verify_shared_frame(A,z)
   (l,o)=(A['current'],A['request'])
   c=l['native']
   if x==0 and l['input_sha256']!=F['first_input_sha256']:

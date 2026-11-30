@@ -42,3 +42,32 @@ def body_record(context,source):
     v=json.loads(gzip.decompress(b))
     if set(v)!={'PSF','PCBF','SCCR'}:raise ValueError('METHOD_BODY_BUNDLE_SET')
     return v[context.METHOD]
+
+
+SHARED_PRODUCERS=['experiments/v2176_sccr_common_plant_component/'+n+'.py'
+    for n in ('union_sampler','depth','union_features','assemble','policy')]
+
+
+def verify_shared_frame(frame,source):
+    import json,math,struct
+    digest=lambda x:hashlib.sha256(json.dumps(x,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+    c=frame['current'];r=frame['request'];s=c['shared_information'];p=s['measured_packet']
+    fields={'schema','native_tick','sim_time','episode_id','origin_packet_sha256','sensor_packet_sha256',
+        'complete186_f32_le_hex','measured_packet','causal_scan','public_body_path','whole_goal_xy','physical_authority','producer_sources'}
+    if set(s)!=fields or s['schema']!='SOURCE_BOUND_COMPLETE186_FILTER_DELIVERY_V1':
+        raise ValueError('SHARED_INFORMATION_SCHEMA_OR_PRIVATE_FIELD')
+    raw=bytes.fromhex(s['complete186_f32_le_hex'])
+    if len(raw)!=744 or not all(math.isfinite(x)for x in struct.unpack('<186f',raw)):
+        raise ValueError('SHARED_INFORMATION_COMPLETE186')
+    if s['producer_sources']!={n:source[n]for n in SHARED_PRODUCERS}:
+        raise ValueError('SHARED_INFORMATION_UNFROZEN_PRODUCER')
+    if (s['physical_authority']is not False or c['method']!=r['method']or c['run_id']!=r['run_id']
+        or c['run_id']!=s['episode_id']or c['native']!=r['origin_native']or c['native']!=s['native_tick']
+        or c['sim_time']!=r['origin_sim_time']or c['sim_time']!=s['sim_time']
+        or digest(p)!=s['origin_packet_sha256']or p['native_tick']!=c['native']or p['sim_time']!=c['sim_time']
+        or p['body'][:3]!=c['pose']or digest(s)!=r['shared_information_sha256']or r['input_sha256']!=c['input_sha256']):
+        raise ValueError('SHARED_INFORMATION_ORIGIN_OR_BINDING')
+    for value,key in ((c,'input_sha256'),(r,'request_sha256')):
+        clean=dict(value);h=clean.pop(key)
+        if digest(clean)!=h:raise ValueError('SHARED_INFORMATION_FRAME_DIGEST')
+    return s
