@@ -50,7 +50,7 @@ def preflight(method,task_id):
  from experiments.manual_four_lane.method_artifacts import body_binding,body_record
  if body_record(c,D['files'])!=body_binding(method,c.CAPTURE_LAYOUT):
   raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
- d=c.frozen(SOURCE/'GROUP_RESERVATION.json',D['files'])
+ d=c.frozen(c.SOURCE/'GROUP_RESERVATION.json',D['files'])
  from experiments.v2333_manual_four_cpu.budget import GroupBudget
  s=GroupBudget(d['charged_before_group'])
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
@@ -69,27 +69,62 @@ def quiesce(process):
   except Z.TimeoutExpired:
    continue
  process.wait(timeout=5)
-def run(task_id, *, unified_first=False):
+def batch_deadlines(prepared, now):
+ from experiments.manual_four_lane_batch.qualification import CLOSE, CUTOFF
+ if not prepared:
+  raise ValueError('NO_ADMITTED_FILTER_FOR_FORMAL_GROUP')
+ for method,(context,core,*_)in prepared.items():
+  if (method not in {'PSF','PCBF'} or core.get('capture_layout')!='PHREC1_BATCH'
+      or not context.SOURCE.name.startswith('manual_dec01_')):
+   raise ValueError('FROZEN_BATCH_FILTER_OWNER_REQUIRED')
+  authority=context.frozen(context.SOURCE/'AUTHORIZATION.json',core['files'])
+  if (authority.get('user_explicitly_authorized') is not True
+      or authority.get('all_six_actual_gates_required') is not True
+      or authority.get('start_first_admitted_method') is not True
+      or authority.get('concurrent_formal_only_for_independently_admitted_methods') is not True
+      or method not in authority.get('methods',())
+      or authority.get('new_vehicle_cutoff_unix')!=CUTOFF
+      or authority.get('latest_close_unix')!=CLOSE):
+   raise ValueError('FORMAL_BATCH_OWNER_AUTHORITY_MISMATCH')
+ if now>=CUTOFF or now+5400>CLOSE:
+  raise ValueError('FULL_FORMAL_BATCH_WINDOW_CLOSED')
+ return CUTOFF,CLOSE
+
+def run(task_id, *, unified_first=False, batch_assignments=None):
  if V.sched_getaffinity(0)!={5}:
   raise ValueError('GROUP_OWNER_CPU5_ONLY')
  N=time.time()
- if not unified_first and N>=NEW_VEHICLE_CUTOFF:
+ batch = batch_assignments is not None
+ if batch and (unified_first or task_id is not None or not batch_assignments
+               or not set(batch_assignments)<={'PSF','PCBF'}
+               or not V.environ.get('PHASE_UNIFIED_PSF_ROOT','').startswith('batch-')):
+  raise ValueError('EXACT_FORMAL_BATCH_ASSIGNMENT_SELECTION')
+ if not (unified_first or batch) and N>=NEW_VEHICLE_CUTOFF:
   raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
  def stop_signal(signum,frame):
   raise KeyboardInterrupt('GROUP_OWNER_SIGNAL:'+str(signum))
  Y.signal(Y.SIGTERM,stop_signal)
  C={}
  o={}
- for method in (('PSF',) if unified_first else LANES):
+ assignments = batch_assignments if batch else dict.fromkeys(('PSF',) if unified_first else LANES, task_id)
+ for method,assignment in assignments.items():
   try:
-   C[method]=preflight(method,task_id)
+   if batch and method=='PSF' and assignment=='common_01':
+    # Exact previously consumed formal assignment. Re-running it requires a
+    # distinct registered design and cannot replace the technical censor.
+    old=R/'runs/manual_four_lane_production_wire/assignments/PSF/common_01/PILOT_ONCE_CLAIM.json'
+    if U.loads(old.read_bytes())['formal_assignment'] is True:
+     raise ValueError('PSF_COMMON01_FORMAL_ONCE_ALREADY_CONSUMED')
+   C[method]=preflight(method,assignment)
   except Exception as e:
-   o[method]=repr(e)
+   o[method]=str(e) if isinstance(e,FileNotFoundError) else repr(e)
  if not C:
   print(U.dumps(dict(scope='OVERNIGHT_GROUP_NO_READY_METHOD',refused=o,algorithm_starts=0,formal48=0,source_or_runtime_once_claims=0)),flush=True)
   return 2
  close_cutoff=OVERALL_CUTOFF
  start_cutoff=NEW_VEHICLE_CUTOFF
+ if batch:
+  start_cutoff,close_cutoff=batch_deadlines(C,time.time())
  if unified_first:
   c,core,*_=C['PSF']
   auth=c.frozen(SOURCE/'PSF_PACKED90_AUTHORIZATION.json',core['files'])
@@ -123,14 +158,14 @@ def run(task_id, *, unified_first=False):
    with (c.O/'execution.lock').open('xb') as local_lock:
     V.fsync(local_lock.fileno())
    y=dict(started_unix=N,started_monotonic=F,normal_end_unix=N+4200,absolute_deadline_unix=E,hard_stop_monotonic=F+(E-N),boot_id=identity(V.getpid())['boot_id'])
-   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=task_id,source_freeze_sha256=c.sha(SOURCE/'SOURCE_FREEZE.json'),formal_assignment=unified_first)
+   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=c.TASK_ID,source_freeze_sha256=c.sha(c.SOURCE/'SOURCE_FREEZE.json'),formal_assignment=unified_first or batch)
    save(c.O/'PILOT_ONCE_CLAIM.json',A,exclusive=True)
    save(c.O/'PILOT_WINDOW.json',y,exclusive=True)
    save(c.O/'PILOT_ADMISSION.json',dict(scope='MANUAL_FOUR_LANE_SCIENTIFIC_RUN',models_authorized=True,runtime_exec_binding_admitted=True,assignment=I,source_freeze_sha256=A['source_freeze_sha256'],qualification_sha256=c.sha(c.METHOD_SOURCE/'SOURCE_QUALIFICATION.json'),ready_receipt_sha256=c.sha(c.METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')),exclusive=True)
    save(c.O/'APPROVAL.json',dict(models_authorized=True,absolute_deadline_unix=E,allowed_task_ids=[task_id]),exclusive=True)
    j=B.endpoint(method)
    J=['taskset','-c',str(LANES[method]),'nice','-n','19',*namespace(R,HERE/'entry.py',O)]
-   K=dict(V.environ,PHASE_FILTER_METHOD=method,PHASE_TASK_ID=task_id,PHASE_REPO=str(R),CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+   K=dict(V.environ,PHASE_FILTER_METHOD=method,PHASE_TASK_ID=c.TASK_ID,PHASE_REPO=str(R),CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
    process=Z.Popen(J,cwd=R,env=K,stdin=j,stdout=Z.PIPE,stderr=Z.STDOUT,start_new_session=True)
    g[method]=dict(process=process,context=c,window=y,bytes=0,source=D['files'],identity=identity(process.pid),console_cap_exceeded=False)
    save(c.O/'OWNED_CHILD.json',g[method]['identity'],exclusive=True)
@@ -178,7 +213,7 @@ def run(task_id, *, unified_first=False):
     process=Q['process']
     path=c.O/'actual/RESULT.json'
     x=c.read(path)if path.is_file()else None
-    save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=task_id,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_assignment=unified_first,formal_completion_not_claimed=True))
+    save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=c.TASK_ID,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_assignment=unified_first or batch,formal_completion_not_claimed=True))
   finally:
    for(u,z)in B.pending.values():
     u.close()
@@ -192,7 +227,13 @@ def run(task_id, *, unified_first=False):
  return int(any((r['process'].returncode for r in g.values())))
 if __name__=='__main__':
  w=T.ArgumentParser()
- w.add_argument('--task',required=True,choices=['common_%02d'%i for i in range(1,13)])
+ registered=['common_%02d'%i for i in range(1,13)]
+ w.add_argument('--task',choices=registered)
  w.add_argument('--unified-first',action='store_true')
+ w.add_argument('--batch-psf',choices=registered)
+ w.add_argument('--batch-pcbf',choices=registered)
  args=w.parse_args()
- raise SystemExit(run(args.task,unified_first=args.unified_first))
+ selected={method:assignment for method,assignment in (('PSF',args.batch_psf),('PCBF',args.batch_pcbf)) if assignment}
+ if bool(selected)==bool(args.task):
+  w.error('Select --task or explicit batch filter assignments')
+ raise SystemExit(run(args.task,unified_first=args.unified_first,batch_assignments=selected or None))

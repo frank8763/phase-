@@ -40,7 +40,12 @@ def bind(method, source):
     index = source/'FROZEN_SOURCE_INPUTS.json.gz'
     snapshot = load_snapshot(index)
     recovery = read(source/'ACTUAL_INPUT_RECOVERY.json')
-    expected_scope = 'UNIFIED_PSF_PRODUCTION_CANDIDATE' if source==UNIFIED else 'ONE_SAVED_REQUEST_PRODUCTION_FILTER_PEER_QUALIFICATION'
+    batch = snapshot.get('capture_layout') == 'PHREC1_BATCH'
+    if batch:
+        expected_scope = 'UNIFIED_BATCH_PRODUCTION_CANDIDATE'
+    else:
+        expected_scope = ('UNIFIED_PSF_PRODUCTION_CANDIDATE' if source==UNIFIED
+                          else 'ONE_SAVED_REQUEST_PRODUCTION_FILTER_PEER_QUALIFICATION')
     if (snapshot['scope'] != expected_scope
             or recovery['snapshot_sha256'] != sha(index.read_bytes())
             or not recovery['every_actual_remote_block_member_whole_index_SHA']):
@@ -52,12 +57,25 @@ def bind(method, source):
     auth_path = source/'QUALIFICATION_AUTHORIZATION.json'
     authority = read(auth_path)
     latest = 1796032800 if source==UNIFIED else LATEST
+    if batch:
+        from experiments.manual_four_lane_batch.qualification import CLOSE, CUTOFF
+        if (authority.get('scope') != 'ONE_BATCH_ONLINE_REQUEST_PER_FILTER'
+                or method not in authority.get('methods', [])
+                or authority.get('new_start_cutoff') != CUTOFF
+                or authority.get('latest_close') != CLOSE):
+            raise ValueError('EXPLICIT_FRESH_BATCH_ONLINE_QUALIFICATION_REQUIRED')
+        latest = CLOSE
+        for name in (authority['inputs'][method], authority['comparators'][method]):
+            path = R/name
+            if (not path.is_relative_to(R/'runs') or path.resolve() != path
+                    or files.get(name) != sha(path.read_bytes())):
+                raise ValueError('BATCH_ONLINE_COMPARATOR_NOT_FROZEN')
     if (files[str(auth_path.relative_to(R))] != sha(auth_path.read_bytes())
             or authority['physical_authority'] is not False
             or authority['maximum_queries_per_lane'] != 1 or authority['latest_close'] != latest
             or (source==UNIFIED and method!='PSF')):
         raise ValueError('ONE_NO_PLANT_QUERY_AUTHORITY_REQUIRED')
-    own = source/('online_qualification' if source==UNIFIED else 'qualification')/method
+    own = source/('online_qualification' if batch or source==UNIFIED else 'qualification')/method
     window = read(own/'WINDOW.json')
     once = read(own/'ONCE.json')
     boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
@@ -65,7 +83,8 @@ def bind(method, source):
             or window['boot_id'] != boot or once['snapshot_sha256'] != recovery['snapshot_sha256']
             or not 0 < window['absolute_deadline_unix']-time.time() <= 180
             or not 0 < window['hard_stop_monotonic']-time.monotonic() <= 180
-            or window['absolute_deadline_unix'] > latest):
+            or window['absolute_deadline_unix'] > latest
+            or (batch and once['created_unix'] >= authority['new_start_cutoff'])):
         raise ValueError('EXACT_180_SECOND_ONLINE_QUALIFICATION_REQUIRED')
     sys.path[:0] = [str(HERE), str(BASE), str(R)]
     os.environ.update(PHASE_FILTER_METHOD=method, PHASE_TASK_ID='common_01')
@@ -73,7 +92,7 @@ def bind(method, source):
 
     context.SOURCE = source
     context.O = own
-    context.CAPTURE_LAYOUT = 'PHREC1'
+    context.CAPTURE_LAYOUT = 'PHREC1_BATCH' if batch else 'PHREC1'
     def safe_path(path):
         p = Path(path).absolute()
         if not p.is_relative_to(R) or '..' in p.parts:
@@ -90,7 +109,11 @@ def bind(method, source):
     from experiments.v2302_integrated_psf_capability.guard import check_external
     check_external(context, files)
     frame = read(R/authority['inputs'][method])
-    if source==UNIFIED:
+    fixed_stop_binding = None
+    if batch:
+        from experiments.manual_four_lane_batch.online_frame import load_fixed_stop_frame
+        frame, fixed_stop_binding = load_fixed_stop_frame(source, method, snapshot=snapshot, recovery=recovery)
+    elif source==UNIFIED:
         fixed = source/'qualification'/method
         completed = read(fixed/'COMPLETION.json')
         fixed_result = fixed/'actual/RESULT.json'
@@ -104,11 +127,11 @@ def bind(method, source):
     verify_shared_frame(frame, files)
     limits = dict(window, maximum_queries=1, run_id=frame['current']['run_id'],
                   first_input_sha256=frame['current']['input_sha256'])
-    return context, files, authority, frame, limits, recovery
+    return context, files, authority, frame, limits, recovery, fixed_stop_binding
 
 
 def child(method, source):
-    context, files, _, _, limits, _ = bind(method, source)
+    context, files, _, _, limits, _, _ = bind(method, source)
     from experiments.manual_four_lane.worker import serve
     serve(context, files, limits)
 
@@ -124,13 +147,16 @@ def owner(method, source):
     process = None
     with selectors.DefaultSelector() as selector:
         try:
-            c, files, auth, frame, limits, recovery = bind(method, source)
+            c, files, auth, frame, limits, recovery, fixed_stop_binding = bind(method, source)
             verify(fds)
             out = c.O/'actual'
             namespace = c.load('qualified_peer_namespace', BASE/'native_namespace.py')
             argv = peer.command(namespace, out)
             argv[-1:] = [str(Path(__file__).absolute()), method, '--child']
-            if source==UNIFIED:
+            if c.CAPTURE_LAYOUT == 'PHREC1_BATCH':
+                argv.append('--batch')
+                from experiments.manual_four_lane_batch.console_budget import Journal, reads
+            elif source==UNIFIED:
                 argv.append('--unified')
             channel = FrameChannel(maximum_frames=1)
             try:
@@ -148,7 +174,10 @@ def owner(method, source):
                         if time.monotonic() >= limits['hard_stop_monotonic'] or time.time() >= limits['absolute_deadline_unix']:
                             raise TimeoutError('SINGLE_FILTER_PEER_WINDOW')
                         for key, _ in selector.select(.2):
-                            raw = os.read(key.fileobj.fileno(), min(journal.next_read_limit, MAX_BYTES-journal.total+1))
+                            limit = min(journal.next_read_limit, MAX_BYTES-journal.total+1)
+                            if limit == 0:
+                                raise ValueError('SINGLE_FILTER_CONSOLE_CAPACITY_UNREAD_UNKNOWN')
+                            raw = os.read(key.fileobj.fileno(), limit)
                             if not raw:
                                 selector.unregister(key.fileobj)
                                 continue
@@ -191,9 +220,12 @@ def owner(method, source):
                     and result['proposal']['raw_request'] == evidence['numerical']['commands'][0]
                 )
                 verify(fds)
-                save(out/'RESULT.json', dict(passed=passed, method=method, actual_input=transport,
-                     reply=reply, closed=closed, console=receipt, owner=ack, actual_recovery=recovery,
-                     original_saved_numerical_answer_equal=passed, new_physical_steps=0, formal48=0), exclusive=True)
+                record = dict(passed=passed, method=method, actual_input=transport,
+                              reply=reply, closed=closed, console=receipt, owner=ack, actual_recovery=recovery,
+                              original_saved_numerical_answer_equal=passed, new_physical_steps=0, formal48=0)
+                if fixed_stop_binding is not None:
+                    record['same_source_fixed_stop_origin'] = fixed_stop_binding
+                save(out/'RESULT.json', record, exclusive=True)
                 return int(not passed)
             finally:
                 channel.close()
@@ -209,7 +241,15 @@ if __name__ == '__main__':
     sys.path.insert(0, str(R))
     args = sys.argv[1:]
     source = UNIFIED if '--unified' in args else SOURCE
-    if source==UNIFIED:
+    if '--batch' in args:
+        if '--unified' in args:
+            raise ValueError('EXACTLY_ONE_ONLINE_SOURCE_SELECTION')
+        from experiments.manual_four_lane_batch.qualification import ROOT as batch_source
+        if batch_source == R/'runs/manual_dec01_four_lane':
+            raise ValueError('EXPLICIT_FRESH_BATCH_SOURCE_SELECTION')
+        source = batch_source
+        args.remove('--batch')
+    elif source==UNIFIED:
         args.remove('--unified')
     if len(args)==2 and args[1]=='--child':
         child(args[0], source)
