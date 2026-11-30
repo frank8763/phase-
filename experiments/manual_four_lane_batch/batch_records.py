@@ -72,13 +72,34 @@ class Block:
     digest: bytes
 
 
-class Reader:
-    """Verify the chain, seal and all members before exposing the name index."""
+class BlockLookup:
+    """Random reads use an index of previously verified blocks."""
 
-    def __init__(self, stream, *, byte_cap, record_cap=MAX_RECORDS):
+    def __init__(self, stream):
         self.stream = stream
         self.index = {}
         self.cache = None
+
+    def read(self, name):
+        block = self.index[name]
+        if self.cache is None or self.cache[0] != block:
+            self.stream.seek(block.offset)
+            data = _read(self.stream, block.size)
+            if sha256(data).digest() != block.digest:
+                raise ValueError('BATCH_CHANGED_AFTER_VERIFY')
+            raw = _inflate(data, block.raw_size) if block.codec == 2 else data
+            self.cache = block, dict(_decode(raw))
+        return self.cache[1][name]
+
+    def names(self, pattern='*'):
+        return sorted(name for name in self.index if fnmatch.fnmatchcase(name, pattern))
+
+
+class Reader(BlockLookup):
+    """Verify the chain, seal and all members before exposing the name index."""
+
+    def __init__(self, stream, *, byte_cap, record_cap=MAX_RECORDS):
+        super().__init__(stream)
         self.blocks = 0
         self.chain = bytes(32)
         self.bytes = 0
@@ -124,21 +145,6 @@ class Reader:
             self.index[name] = block
         self.blocks += 1
         return True
-
-    def read(self, name):
-        block = self.index[name]
-        if self.cache is None or self.cache[0] != block:
-            self.stream.seek(block.offset)
-            data = _read(self.stream, block.size)
-            if sha256(data).digest() != block.digest:
-                raise ValueError('BATCH_CHANGED_AFTER_VERIFY')
-            raw = _inflate(data, block.raw_size) if block.codec == 2 else data
-            self.cache = block, dict(_decode(raw))
-        return self.cache[1][name]
-
-    def names(self, pattern='*'):
-        return sorted(name for name in self.index if fnmatch.fnmatchcase(name, pattern))
-
 
 class Writer:
     """One intercepted output stream, with space for the seal reserved first."""
