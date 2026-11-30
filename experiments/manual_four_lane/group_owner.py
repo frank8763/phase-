@@ -109,6 +109,8 @@ def run(task_id):
     raise ValueError('FULL_ORIGINAL5400S_ROUND_NO_LONGER_FITS')
    O=c.O/'actual'
    O.mkdir(exist_ok=True)
+   with (c.O/'execution.lock').open('xb') as local_lock:
+    V.fsync(local_lock.fileno())
    y=dict(started_unix=N,started_monotonic=F,normal_end_unix=N+4200,absolute_deadline_unix=E,hard_stop_monotonic=F+(E-N),boot_id=identity(V.getpid())['boot_id'])
    A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=task_id,source_freeze_sha256=c.sha(SOURCE/'SOURCE_FREEZE.json'))
    save(c.O/'PILOT_ONCE_CLAIM.json',A,exclusive=True)

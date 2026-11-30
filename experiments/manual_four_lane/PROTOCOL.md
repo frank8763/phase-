@@ -1,7 +1,7 @@
 # Manual four-lane bounded protocol
 
 Human authorization: PSF/PCBF/SCCR/PRIEST lanes CPU0/1/2/3, global16GiB,
-preparation8MiB, bounded lossless console blocks. Each task224MiB; shared8MiB/
+preparation8.25MiB, bounded lossless console blocks. Each task224MiB; shared8MiB/
 parallel1MiB metadata; serialIO272MiB; root512MiB. Reserve all four slices and
 full preparation. Automation stays cancelled. Phase only: no Stage, other
 chats/agents, external messages, training/hardware. nice19/thread1/GPUhidden/
