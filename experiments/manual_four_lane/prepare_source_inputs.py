@@ -15,6 +15,7 @@ import time
 from experiments.manual_four_lane.source_scope import select, stable, R, HERE
 from experiments.manual_four_lane.method_artifacts import body_binding
 from experiments.manual_four_lane.import_sources import descriptors, uncompilable_inputs
+from experiments.manual_four_lane.owner_budget import PREPARATION_CAP, SHARED_METADATA_CAP
 ROOT = R / 'runs/manual_overnight_source_scope'
 sha = lambda b: hashlib.sha256(b).hexdigest()
 encoded = lambda v: (json.dumps(v, sort_keys=True, separators=(',', ':'), allow_nan=False) + '\n').encode()
@@ -77,10 +78,10 @@ def main():
   from experiments.v2242_current_census_binding.census import verify_inventory
   inventory = verify_inventory()
   actual = int(subprocess.check_output(['du', '-sx', '-B1', str(R / 'runs')], timeout=30).split()[0])
-  charged = max(actual, 15011893248 + 8388608 + 8388608)
+  charged = max(actual, 15011893248 + PREPARATION_CAP + SHARED_METADATA_CAP)
   from experiments.v2333_manual_four_cpu.budget import GroupBudget, LANES
   budget = GroupBudget(charged)
-  reservation = dict(scope='FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION', charged_before_group=charged, actual_original702_and5linktext_verified=True, actual_inventory=inventory, original_baseline=14873092096, preparation_cap_bytes=8388608, shared_metadata_cap_bytes=8388608, boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), cpu_by_method=LANES, budget=budget.report(), new_global_credit=0, algorithm_admission=False)
+  reservation = dict(scope='FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION', charged_before_group=charged, actual_original702_and5linktext_verified=True, actual_inventory=inventory, original_baseline=14873092096, preparation_cap_bytes=PREPARATION_CAP, shared_metadata_cap_bytes=SHARED_METADATA_CAP, boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(), cpu_by_method=LANES, budget=budget.report(), new_global_credit=0, algorithm_admission=False)
   add(ROOT / 'GROUP_RESERVATION.json', reservation)
   p = R / 'runs/v2152_weekend_research_program/V2306_IMMUTABLE_INPUT_REFERENCES.json.gz'
   raw = p.read_bytes()
