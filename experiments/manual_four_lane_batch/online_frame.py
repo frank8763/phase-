@@ -112,3 +112,17 @@ def check_saved(source, methods):
             old_online_snapshot_sha256=old_result['actual_recovery']['snapshot_sha256'],
             exact_same_source=old_result['actual_recovery']['snapshot_sha256'] == recovery['snapshot_sha256'])
     return checks
+
+
+def origin_inputs(source, method):
+    if (method not in {'PSF', 'PCBF'} or not source.is_relative_to(ROOT/'runs')
+            or source.resolve() != source):
+        raise ValueError('BATCH_ONLINE_CANONICAL_ORIGIN_REQUIRED')
+    owner = source/'qualification'/method
+    paths = [source/name for name in (SNAPSHOT, 'ACTUAL_INPUT_RECOVERY.json',
+             'RESULT_REMOTE_CLOSURE.json', 'ROUND_RESULT.json')]
+    paths.extend(owner/name for name in ('ONCE.json', 'COMPLETION.json',
+                 'actual/BATCH_RECORDS.bin', 'actual/RESULT.json'))
+    if any(path.resolve() != path or not path.is_file() for path in paths):
+        raise ValueError('BATCH_ONLINE_REGULAR_ORIGIN_FILES_REQUIRED')
+    return paths

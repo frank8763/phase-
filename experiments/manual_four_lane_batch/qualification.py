@@ -10,7 +10,7 @@ from experiments.manual_four_lane.recording_qualification import change, launch_
 
 
 R = Path(__file__).resolve().parents[2]
-SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr','repaired':'manual_dec01_repaired_four','sensor-owner':'manual_dec01_sensor_owner'}
+SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr','repaired':'manual_dec01_repaired_four','sensor-owner':'manual_dec01_sensor_owner','online-filters':'manual_dec01_online_filters'}
 selection=os.environ.get('PHASE_BATCH_SOURCE','')
 if selection not in SOURCE_NAMES:
     raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')

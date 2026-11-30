@@ -42,7 +42,7 @@ def bind(method, source):
     recovery = read(source/'ACTUAL_INPUT_RECOVERY.json')
     batch = snapshot.get('capture_layout') == 'PHREC1_BATCH'
     if batch:
-        expected_scope = 'UNIFIED_BATCH_PRODUCTION_CANDIDATE'
+        expected_scope = 'FRESH_BATCH_FILTER_PEER_ONLY' if source.name=='manual_dec01_online_filters' else 'UNIFIED_BATCH_PRODUCTION_CANDIDATE'
     else:
         expected_scope = ('UNIFIED_PSF_PRODUCTION_CANDIDATE' if source==UNIFIED
                           else 'ONE_SAVED_REQUEST_PRODUCTION_FILTER_PEER_QUALIFICATION')
@@ -112,7 +112,18 @@ def bind(method, source):
     fixed_stop_binding = None
     if batch:
         from experiments.manual_four_lane_batch.online_frame import load_fixed_stop_frame
-        frame, fixed_stop_binding = load_fixed_stop_frame(source, method, snapshot=snapshot, recovery=recovery)
+        origin_root = source
+        origin_snapshot, origin_recovery = snapshot, recovery
+        if snapshot['scope'] == 'FRESH_BATCH_FILTER_PEER_ONLY':
+            from experiments.manual_four_lane_batch.online_frame import origin_inputs
+            origin_root = R/authority['fixed_stop_origin_source']
+            for path in origin_inputs(origin_root, method):
+                if files.get(str(path.relative_to(R))) != sha(path.read_bytes()):
+                    raise ValueError('BATCH_ONLINE_FIXED_STOP_INPUT_NOT_FROZEN')
+            origin_snapshot = load_snapshot(origin_root/'FROZEN_SOURCE_INPUTS.json.gz')
+            origin_recovery = read(origin_root/'ACTUAL_INPUT_RECOVERY.json')
+        frame, fixed_stop_binding = load_fixed_stop_frame(
+            origin_root, method, snapshot=origin_snapshot, recovery=origin_recovery)
     elif source==UNIFIED:
         fixed = source/'qualification'/method
         completed = read(fixed/'COMPLETION.json')
@@ -224,7 +235,9 @@ def owner(method, source):
                               reply=reply, closed=closed, console=receipt, owner=ack, actual_recovery=recovery,
                               original_saved_numerical_answer_equal=passed, new_physical_steps=0, formal48=0)
                 if fixed_stop_binding is not None:
-                    record['same_source_fixed_stop_origin'] = fixed_stop_binding
+                    record['fixed_stop_origin'] = fixed_stop_binding
+                    record['fixed_stop_origin_same_snapshot'] = (
+                        fixed_stop_binding['snapshot_sha256'] == recovery['snapshot_sha256'])
                 save(out/'RESULT.json', record, exclusive=True)
                 return int(not passed)
             finally:
