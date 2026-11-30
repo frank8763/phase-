@@ -4127,3 +4127,5 @@ Separate formal capacity readout verified 334 real prediction recipes and 168 di
 Verified previous actual PSF/PCBF peer result closure Release 463373976, actual archive/index and 24 members byte matched. User requested new unified recording and replay, one fixed-stop qualification per filter then one actual peer query on the exact same frozen source for each passed lane. No old once reused; full formal limits and capacity not qualified.
 
 New unified-snapshot recording outcomes: {"PSF": {"passed": true, "actual_native": 2200, "own_replay_native": 2200, "audit_passed": true}, "PCBF": {"passed": true, "actual_native": 2200, "own_replay_native": 2200, "audit_passed": true}} . Formals zero.
+
+Unified filter online results: {'PSF': True, 'PCBF': True} on the same snapshot as the independent physical fixed-stop results. The separate full formal recording capacity gate remains open.
