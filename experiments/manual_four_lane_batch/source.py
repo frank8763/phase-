@@ -45,6 +45,16 @@ def batch_audit(raw, path):
 def bodies(method):
     chosen = dict(packed_driver_source.bodies(method))
     edit = production_source.replace_once
+    if method == 'SCCR':
+        audit_path = SCCR/'union_audit.py'
+        # The fixed-stop auditor passes an explicit frame ordinal at t0.
+        # SCCR also checks contiguous native cadence during recurrent control.
+        body = edit(chosen[audit_path], b'route,previous_wp,previous):',
+                    b'route,previous_wp,previous,*,frame_index=None):')
+        chosen[audit_path] = edit(body, b"counts=record['model_counts'];index=k//5",
+            b"counts=record['model_counts'];index=k//5\n"
+            b" if frame_index is not None and (type(frame_index) is not int or "
+            b"frame_index!=index):raise ValueError('SCCR_FRAME_ORDINAL_OR_NATIVE_CADENCE')")
     path = BASE/'driver.py'
     raw = chosen[path]
     raw = edit(raw,
