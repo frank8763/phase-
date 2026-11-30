@@ -9,8 +9,8 @@ PREFIX = 5
 TAIL = 2200
 
 
-def bind_evaluator(response_source, namespace, *, expected_sha):
-    """Reuse the unchanged original response checks after the predictor loop."""
+def response_body(response_source, *, expected_sha):
+    """Derive a complete importable module from the checked original loop."""
     if sha256(response_source).hexdigest() != expected_sha:
         raise ValueError('PAIRED_RESPONSE_SOURCE_CHANGED')
     fn, = [node for node in ast.parse(response_source).body
@@ -38,8 +38,21 @@ def bind_evaluator(response_source, namespace, *, expected_sha):
                     '    np = q.np\n'
                     "    kernel = sys.modules['kernel']\n")
     new.body[0].body.extend(copy.deepcopy(fn.body[cutoff:]))
+    tail = ast.parse(
+        'return dict(states=np.asarray(ss), controls=np.asarray(uu), '
+        'memory=np.asarray(mm), requests=np.asarray(requests, float))'
+    ).body
+    reconstruct = copy.deepcopy(fn)
+    reconstruct.name = 'reconstruct'
+    reconstruct.body = reconstruct.body[:cutoff] + tail
+    return response_source + ('\n' + ast.unparse(new.body[0]) +
+                              '\n\n' + ast.unparse(reconstruct) + '\n').encode()
+
+
+def bind_evaluator(response_source, namespace, *, expected_sha):
     scope = dict(namespace)
-    exec(compile(ast.fix_missing_locations(new), '<paired-original-response-checks>', 'exec',
+    exec(compile(response_body(response_source, expected_sha=expected_sha),
+                 '<paired-original-response-checks>', 'exec',
                  dont_inherit=True), scope)
     return scope['evaluate']
 

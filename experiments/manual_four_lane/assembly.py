@@ -105,7 +105,8 @@ def make_quota(output,limits,source):
   if Path(path).absolute()!=Path(output).absolute()or actual_limits!=limits:
    raise ValueError('QUOTA_OUTPUT_OR_LIMITS_CHANGED')
   own=allocated(context.O)
-  return(own,max(budget.charged_before_group+3*TASK+own,allocated(R/'runs')))
+  budget.admit_lane(context.METHOD,own_allocated=own,pending_and_held=0)
+  return(own,max(budget.charged_before_group+budget.report()['total_task_reservation']-TASK+own,allocated(R/'runs')))
  base.measure=measure
  from experiments.v2302_integrated_psf_capability.capacity import NORMAL_POOL,RESERVED_KEYS
  from experiments.manual_four_lane.owner_budget import OWNER_HOLD

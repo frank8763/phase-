@@ -1,5 +1,7 @@
-"""Proposed use of the existing counted C++ engine with the original checks."""
+"""Use the existing counted C++ engine with the original response checks."""
 
+from hashlib import sha256
+import json
 import math
 
 from experiments.v1907_dwa_reconstruction_contract.escrow import WorkEscrow
@@ -9,6 +11,51 @@ LEAD_COUNTS = (0, 5, 10)
 STOP_STEPS = 2200
 STOP_ROW = [0.0, 0.0, False]
 KMAX = 1 / 1.32
+SOURCE_ROOT = 'manual_dec01_native_filters'
+RECIPE_FRAME_LIMIT = 4608
+GOAL_FRAME_LIMIT = 2 * 1024**2
+
+
+def record_limits():
+    queries, segment_stops = 11520, 12
+    records = 2*queries + segment_stops
+    return dict(queries=queries, segment_stops=segment_stops, recipes=records,
+                recipe_frame_bytes=RECIPE_FRAME_LIMIT, goal_frame_bytes=GOAL_FRAME_LIMIT,
+                file_reservation_bytes=8192 + records*RECIPE_FRAME_LIMIT + GOAL_FRAME_LIMIT)
+
+
+def pinned_engine(q, setup, root, files):
+    def read(name):
+        raw = (root/name).read_bytes()
+        if sha256(raw).hexdigest() != files.get(name):
+            raise ValueError('NATIVE_ENGINE_SOURCE_CHANGED:' + name)
+        return raw
+
+    profile = 'runs/v1159_bounded_steering_load/profile.so'
+    original = json.loads(read('experiments/v1160_safe_terminal_connection/SOURCE_FREEZE.json'))
+    if sha256(read(profile)).hexdigest() != original['files'][profile]:
+        raise ValueError('ORIGINAL_NATIVE_PROFILE_CHANGED')
+    config = json.loads(read('experiments/v1159_bounded_steering_load/PARAMETERS.json'))
+    return q.accelerator.Engine(setup, config['coefficients'])
+
+
+class NativeResponse:
+    def __init__(self, q, setup, root, files, ledger, response):
+        self.engine = pinned_engine(q, setup, root, files)
+        self.work = NativeRecipeWork(ledger, queries=11520, segment_stops=12)
+        self.evaluate = response.evaluate
+        self.reconstruct = response.reconstruct
+
+    def prove(self, q, setup, packet, requests, goal, causal_source):
+        return prove(q, self.engine, setup, packet, requests, goal, causal_source,
+                     evaluate=self.evaluate)
+
+    def rebuild(self, key, q, packet, requests):
+        # NumPy recipes store the original Boolean in a float64 column.
+        if requests.ndim != 2 or requests.shape[1] != 3 or not q.np.isin(requests[:,2], [0.,1.]).all():
+            raise ValueError('NATIVE_RECIPE_REQUEST_SCHEMA')
+        rows = [[v, w, bool(stale)] for v,w,stale in requests.tolist()]
+        return self.work.rebuild(key, q, self.engine, packet, rows)
 
 
 def case_work_bound(*, queries, segment_stops, cpp_cap):

@@ -6,6 +6,7 @@ the original 60000-native production ceiling, safety predicates or task cap.
 
 import ast
 from functools import lru_cache
+from hashlib import sha256
 from pathlib import Path
 
 from experiments.manual_four_lane import packed_driver_source, production_source
@@ -41,8 +42,8 @@ def batch_audit(raw, path):
     return body
 
 
-@lru_cache(maxsize=3)
-def bodies(method):
+@lru_cache(maxsize=6)
+def bodies(method, native_prediction=False):
     chosen = dict(packed_driver_source.bodies(method))
     edit = production_source.replace_once
     if method == 'SCCR':
@@ -78,6 +79,37 @@ def bodies(method):
     raw = edit(raw, b'   quota.write_enforcement_active=False;',
         b'   if record_session is not None:record_session.close()\n'
         b'   quota.write_enforcement_active=False;')
+    if native_prediction:
+        raw = edit(raw,
+            b"    _,record_core=record_context.frozen_core()\n",
+            b"    _,record_core=record_context.frozen_core()\n"
+            b"    if record_core.get('native_prediction_evidence') is not True:\n"
+            b"     raise ValueError('FROZEN_NATIVE_PREDICTION_SELECTION_REQUIRED')\n")
+        raw = edit(raw,
+            b"     if record_session is not None:\n",
+            b"     if 'predictive_arrays' in binding:\n"
+            b"      def close_predictions():\n"
+            b"       binding['predictive_arrays'].close()\n"
+            b"       return True\n"
+            b"      result['prediction_evidence_closed']=attempt('CLOSE_PREDICTION_WRITER',close_predictions)\n"
+            b"     if record_session is not None:\n")
+        raw = edit(raw,
+            b"and result.get('applied_journal_receipt')and result.get('evidence_saved')",
+            b"and result.get('prediction_evidence_closed')and result.get('applied_journal_receipt')and result.get('evidence_saved')")
+        from experiments.manual_four_lane_batch.paired_prediction import response_body
+        from experiments.manual_four_lane_batch.proof_service_source import native_body
+        response = BASE/'response.py'
+        original = response.read_bytes()
+        chosen[response] = response_body(original, expected_sha=sha256(original).hexdigest())
+        service = BASE/'evidence_service.py'
+        chosen[service] = native_body(service.read_bytes())
+        navigation = R/'experiments/manual_four_lane/navigation.py'
+        chosen[navigation] = edit(navigation.read_bytes(),
+            b" l=load('common_original_full_response',C/'response.py')",
+            b" prove=binding['predictive_arrays'].prove")
+        chosen[navigation] = edit(chosen[navigation],
+            b'(K,ss,uu,mm)=l.prove(q,M,p,requests,Q,cs)',
+            b'(K,ss,uu,mm)=prove(q,M,p,requests,Q,cs)')
     chosen[path] = raw
     # Keep physical RecordAccess parameters distinct from logical batch access.
     for path in tuple(chosen):

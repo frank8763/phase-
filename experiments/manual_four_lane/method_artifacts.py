@@ -16,7 +16,7 @@ def directory(method):
     return R/'runs/manual_four_lane_production/methods'/method
 
 
-def body_binding(method,layout='legacy'):
+def body_binding(method,layout='legacy',native_prediction=False):
     from experiments.manual_four_lane.production_source import descriptor
     fragments=[]
     if method in ('PSF','PCBF','SCCR'):
@@ -28,7 +28,7 @@ def body_binding(method,layout='legacy'):
             transform_source=str((HERE/'sccr_policy.py').relative_to(R)),
             transform_source_sha256=hashlib.sha256((HERE/'sccr_policy.py').read_bytes()).hexdigest(),
             derived_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)))
-    return dict(method=method,bodies=descriptor(method,layout),fragments=fragments)
+    return dict(method=method,bodies=descriptor(method,layout,native_prediction),fragments=fragments)
 
 
 def body_record(context,source):

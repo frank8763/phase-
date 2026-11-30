@@ -15,7 +15,8 @@ def production_root():
  selected=os.environ.get('PHASE_UNIFIED_PSF_ROOT','')
  roots={'':'manual_four_lane_production','wire':'manual_four_lane_production_wire',
         'batch-dec01':'manual_dec01_four_lane','batch-sccr':'manual_dec01_sccr','batch-repaired':'manual_dec01_repaired_four',
-        'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters','batch-progress-filters':'manual_dec01_progress_filters'}
+        'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters','batch-progress-filters':'manual_dec01_progress_filters',
+        'batch-native-filters':'manual_dec01_native_filters'}
  if selected not in roots:
   raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
  return R/'runs'/roots[selected]
@@ -197,8 +198,11 @@ def native_authority():
  return(value[0],value[2])
 def derived(path):
  from experiments.manual_four_lane.production_source import select_bodies
- selected=select_bodies(METHOD,CAPTURE_LAYOUT)
+ selected=select_bodies(METHOD,CAPTURE_LAYOUT,native_prediction_selected())
  return selected.get(Path(path).absolute())
+def native_prediction_selected():
+ from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
+ return SOURCE.name==SOURCE_ROOT and METHOD in {'PSF','PCBF'}
 def load(name,path):
  p=safe_path(path)
  if ACTIVE_EXEC_GUARD is not None:

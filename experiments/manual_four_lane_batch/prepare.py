@@ -9,6 +9,7 @@ import subprocess
 import time
 
 from experiments.manual_four_lane_batch.qualification import ROOT, R
+from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
 
 
 def encoded(value):
@@ -43,6 +44,8 @@ def main():
     from experiments.manual_four_lane.recording_qualification import driver_body,entry_body,quota_body
     from experiments.v2242_current_census_binding.census import verify_inventory
     from experiments.v2333_manual_four_cpu.budget import GroupBudget,LANES
+    from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
+    native_prediction = ROOT.name == SOURCE_ROOT
     group=Group()
     try:
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
@@ -50,17 +53,23 @@ def main():
             parent=R/'runs/manual_dec01_repaired_four/FROZEN_SOURCE_INPUTS.json.gz'
         if ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             parent=R/'runs/manual_dec01_sensor_owner/FROZEN_SOURCE_INPUTS.json.gz'
+        if native_prediction:
+            parent=R/'runs/manual_dec01_progress_filters/FROZEN_SOURCE_INPUTS.json.gz'
         old=load_snapshot(parent)
         names=set(old['files'])
         seeds=set()
         for directory in (R/'experiments/manual_four_lane',R/'experiments/manual_four_lane_batch'):
             for path in directory.glob('*.py'):
                 name=str(path.relative_to(R));names.add(name);seeds.add(name)
-        if ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
+        if native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
             names.add(str(path.relative_to(R)))
             names.update(grant[key][method] for key in ('inputs','comparators') for method in ('PSF','PCBF'))
+        if native_prediction:
+            names.update({'experiments/v1160_safe_terminal_connection/SOURCE_FREEZE.json',
+                          'experiments/v1159_bounded_steering_load/PARAMETERS.json',
+                          'runs/v1159_bounded_steering_load/profile.so'})
         names,closure=literal_closure(names,seeds=seeds)
         files={name:sha256(stable(R/name)).hexdigest() for name in sorted(names)}
         aliases=dict(old['aliases'])
@@ -83,15 +92,18 @@ def main():
         inventory=verify_inventory()
         actual=int(subprocess.check_output(['du','-sx','-B1',str(R/'runs')],timeout=30).split()[0])
         charged=max(actual,15011893248+PREPARATION_CAP+SHARED_METADATA_CAP)
-        budget=GroupBudget(charged)
-        reservation=dict(scope='FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION',
+        budget=(DualFilterBudget if native_prediction else GroupBudget)(charged)
+        reservation=dict(scope=('FRESH_ACTUAL_DUAL_FILTER_CAPACITY_RESERVATION' if native_prediction
+                                else 'FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'),
             charged_before_group=charged,actual_original702_and5linktext_verified=True,
             actual_inventory=inventory,original_baseline=14873092096,
             preparation_cap_bytes=PREPARATION_CAP,shared_metadata_cap_bytes=SHARED_METADATA_CAP,
             boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
             cpu_by_method=LANES,budget=budget.report(),new_global_credit=0,algorithm_admission=False)
         aux={str((ROOT/'GROUP_RESERVATION.json').relative_to(R)):encoded(reservation)}
-        aux[str((ROOT/'METHOD_BODY_BINDINGS.json.gz').relative_to(R))]=gzip.compress(encoded({m:body_binding(m,'PHREC1_BATCH') for m in ('PSF','PCBF','SCCR')}),mtime=0)
+        aux[str((ROOT/'METHOD_BODY_BINDINGS.json.gz').relative_to(R))]=gzip.compress(encoded({
+            m:body_binding(m,'PHREC1_BATCH',native_prediction and m in {'PSF','PCBF'})
+            for m in ('PSF','PCBF','SCCR')}),mtime=0)
         imports={}
         for method in ('PSF','PCBF','SCCR'):
             p=R/'runs/manual_resource_pipe_source/methods'/method/'IMPORT_BODY_BINDING.json'
@@ -113,7 +125,7 @@ def main():
             online_algorithm_calls_allowed=0,task_metadata_generated_from_frozen_registry=True,
             method_binding_roots=old['method_binding_roots'],
             qualification_limits_paths=old['qualification_limits_paths'],
-            qualification_bodies_sha256=dict(driver=sha256(driver_body('PSF','PHREC1_BATCH')).hexdigest(),
+            qualification_bodies_sha256=dict(driver=sha256(driver_body('PSF','PHREC1_BATCH',native_prediction)).hexdigest(),
                 entry=sha256(entry_body()).hexdigest(),quota=sha256(quota_body()).hexdigest(),
                 launcher=sha256(launcher()).hexdigest()),
             source_qualified=False,complete_runtime_closure_qualified=False,
@@ -121,7 +133,7 @@ def main():
             previous_snapshot_path=str(parent.relative_to(R)),
             previous_snapshot_sha256=sha256(parent.read_bytes()).hexdigest(),
             created_unix=time.time())
-        if ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters','manual_dec01_progress_filters'}:
+        if native_prediction or ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             # Existing loader supports SHA-pinned inheritance. Full merged bytes
             # are still verified locally and transported in the fresh release.
             assert old['files'].keys() <= files.keys() and old['aliases'].keys() <= aliases.keys()
@@ -170,8 +182,10 @@ def main():
             snapshot_sha256=sha256(packed).hexdigest(),scientific_source_sha256=identity,
             methods=['PSF','PCBF','SCCR'],capture_layout='PHREC1_BATCH',
             six_actual_gates_required=True,source_qualified=False)
-        if ROOT.name=='manual_dec01_progress_filters':
+        if native_prediction or ROOT.name=='manual_dec01_progress_filters':
             core['append_progress_records']=True
+        if native_prediction:
+            core['native_prediction_evidence']=True
         put(ROOT/'SOURCE_FREEZE.json',encoded(core))
         print(json.dumps(dict(source_files=len(files),snapshot_bytes=len(packed),
             snapshot_sha256=core['snapshot_sha256'],source_sha256=identity,

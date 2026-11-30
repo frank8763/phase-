@@ -10,15 +10,17 @@ from experiments.manual_four_lane.publish import sha
 from experiments.manual_four_lane.source_snapshot import load_snapshot
 from experiments.manual_four_lane_batch.online_frame import read, load_fixed_stop_frame
 from experiments.manual_four_lane_batch.qualification import CUTOFF, CLOSE
+from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
 from experiments.v2302_integrated_psf_capability.assembly import namespace
 from experiments.v2334_four_lane_io.entry_support import Group, LANES
 
 R = Path(__file__).resolve().parents[2]
 MODE = os.environ.get('PHASE_BATCH_SOURCE') or 'online-filters'
-UNIFIED = MODE in {'unified-filters','progress-filters'}
+UNIFIED = MODE in {'unified-filters','progress-filters','native-filters'}
 ONLINE_ROOTS = {'online-filters':'manual_dec01_online_filters',
                 'unified-filters':'manual_dec01_unified_filters',
-                'progress-filters':'manual_dec01_progress_filters'}
+                'progress-filters':'manual_dec01_progress_filters',
+                'native-filters':SOURCE_ROOT}
 ROOT = R/'runs'/ONLINE_ROOTS[MODE]
 METHODS = ('PSF', 'PCBF')
 ENTRY = R/'experiments/manual_four_lane/online_peer_qualification.py'

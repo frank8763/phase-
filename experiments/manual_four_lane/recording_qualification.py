@@ -57,7 +57,8 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
                       receipt=k,save_request=N.METHOD in {'PSF','PCBF'},owner_save=save)
   save('UNIFIED_LIVE_INPUT_QUALIFICATION.json',sensor)
  g=[[0.0,0.0,False]for _ in range(2200)]
- (x,u,e,q)=h.prove(binding['q'],y,r,g,np.asarray(task['goal_xy']),None)
+ prove=getattr(binding['predictive_arrays'],'prove',h.prove)
+ (x,u,e,q)=prove(binding['q'],y,r,g,np.asarray(task['goal_xy']),None)
  x.update(origin_packet_sha256=M(r),receipt=k,executed_native=0,arrays='cycle_000000_segment_stop.npz')
  x['hybrid_evidence']=binding['predictive_arrays'].persist(x,dict(states=u,controls=e,memory=q,requests=np.asarray(g,float)))
  save('cycle_000000_segment_stop.json',x)
@@ -75,11 +76,11 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  binding['recording_lifecycle'].stopped_verified(False)
  save('cycle_000000_executed.json',dict(kind='segment_stop',origin_native=0,executed_native=2200,proof='cycle_000000_segment_stop.json'))
  return dict(passed=False,recording_qualification_only=True,component_complete_original_stop=True,complete_zero_stop_native=2200,normal_native=0,whole_goal_with_original_stop=False,whole_navigation_passed=False,actual_original_goal_reached=False,method_calls=0)
-def driver_body(method=None,layout='legacy'):
+def driver_body(method=None,layout='legacy',native_prediction=False):
  from experiments.manual_four_lane.production_source import driver as P
  if layout=='PHREC1_BATCH':
   from experiments.manual_four_lane_batch.source import bodies
-  raw=bodies(method)[B/'driver.py'].decode()
+  raw=bodies(method,native_prediction)[B/'driver.py'].decode()
  elif layout=='PHREC1':
   from experiments.manual_four_lane.packed_driver_source import bodies
   raw=bodies(method)[B/'driver.py'].decode()
@@ -138,7 +139,7 @@ def entry_body():
             "            raise ValueError('PACKED_CAPTURE_REQUIRES_NEW_FIXED_STOP_SCOPE')\n"
             '        guard=build(c,files)')
  raw=change(raw,'        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard',"        from experiments.manual_four_lane.recording_qualification import driver_body,install_scope,quota_body\n        body=driver_body();filename=str(BASE/'driver.py')\n        guard.add_body('fixed_stop_complete_original_driver',body,filename,BASE/'driver.py',HERE/'recording_qualification.py')\n        guard.add_body('stop2400_quota',quota_body(),str(HERE/'recording_qualification.py')+':quota',HERE/'assembly.py',HERE/'recording_qualification.py')\n        from experiments.manual_four_lane.production_source import install_timer\n        install_timer(c,guard,method)\n        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard\n        install_scope(c,files,window,task,guard)\n        sys.setprofile(profile)\n        driver=types.ModuleType('fixed_stop_recording_driver');driver.__file__=filename\n        exec(compile(body,filename,'exec',dont_inherit=True),vars(driver))\n        result.update(actual_native=None,replay_native=None)\n        actual_result=driver.run()\n        result.update(actual_result,scope='ACTUAL_FIXED2200_STOP_RECORD_REPLAY_PREFIX_AUDIT_ONLY',\n            algorithm_starts=0,formal48=0,actual_native=actual_result.get('new_actual_native'),\n            replay_native=actual_result.get('own_replay_native'),\n            initializer_attempts=actual_result.get('canonical_factory_call_attempts'),\n            initializer_returned=actual_result.get('canonical_vehicle_initializations')==1,\n            model_initializer_component_passed=False,\n            source_qualified=False,scientific_method_gate_qualified=False)\n        return 0 if result.get('recording_qualification_passed')else 1")
- raw=change(raw,'body=driver_body();filename=',"body=driver_body(method,c.CAPTURE_LAYOUT);filename=")
+ raw=change(raw,'body=driver_body();filename=',"body=driver_body(method,c.CAPTURE_LAYOUT,c.native_prediction_selected());filename=")
  raw=change(raw,'        result.update(actual_native=None,replay_native=None)\n',
             '        result.update(actual_native=None,replay_native=None,initializer_attempts=None,initializer_returned=None)\n')
  a=raw.index('        from experiments.v2333_manual_four_cpu.quota import build as build_quota')

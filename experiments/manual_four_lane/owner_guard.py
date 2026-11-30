@@ -267,9 +267,10 @@ def build(context, source):
  shift_recipe(guard)
  register_wire_fragments(guard)
  records = body_record(context,source)
- if records != body_binding(context.METHOD,context.CAPTURE_LAYOUT):
+ native_prediction=context.native_prediction_selected()
+ if records != body_binding(context.METHOD,context.CAPTURE_LAYOUT,native_prediction):
   raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')
- selected = select_bodies(context.METHOD,context.CAPTURE_LAYOUT)
+ selected = select_bodies(context.METHOD,context.CAPTURE_LAYOUT,native_prediction)
  for row in records['bodies']:
   path = R / row['path']
   guard.add_body('manual_complete_module_' + row['path'], selected[path], str(path), R / row['origin'], R / row['producer'])

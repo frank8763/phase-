@@ -50,7 +50,8 @@ def bodies(method):
 
 
 def build(method, budget, output, *, measure_own):
-    if type(budget) is not GroupBudget or not callable(measure_own):
+    from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
+    if type(budget) not in {GroupBudget, DualFilterBudget} or not callable(measure_own):
         raise ValueError('GROUP_RESERVATION_AND_REAL_OWN_CENSUS_REQUIRED')
     output = Path(output).absolute()
     if ('..' in output.parts or not output.is_relative_to(R / 'runs')
@@ -76,7 +77,7 @@ def build(method, budget, output, *, measure_own):
         budget.admit_lane(method, own_allocated=own, pending_and_held=0)
         # The original admit() adds pending bytes, all live holds, the error
         # reserve, shared IO and root reserve. Do not add those twice here.
-        return own, budget.charged_before_group + 3 * TASK + own
+        return own, budget.charged_before_group + budget.report()['total_task_reservation'] - TASK + own
     base.measure = measure
     return modules['granted_quota.py'].EvidenceQuota, {
         'method': method, 'assigned_cpu': LANES[method],

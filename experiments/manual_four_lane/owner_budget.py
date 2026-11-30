@@ -2,6 +2,7 @@
 from pathlib import Path
 
 from experiments.v2333_manual_four_cpu.budget import GroupBudget, LANES
+from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
 
 CONSOLE_CAP=4*1024**2
 # Six metadata files, each<=64KiB, console, directory/inode block allowances.
@@ -14,7 +15,9 @@ SHARED_METADATA_CAP=8*1024**2
 
 def require_reservation(record):
     boot_id = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
-    if (record.get('scope') != 'FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'
+    cls = {'FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION':GroupBudget,
+           'FRESH_ACTUAL_DUAL_FILTER_CAPACITY_RESERVATION':DualFilterBudget}.get(record.get('scope'))
+    if (cls is None
             or record.get('actual_original702_and5linktext_verified') is not True
             or record.get('preparation_cap_bytes') != PREPARATION_CAP
             or record.get('shared_metadata_cap_bytes') != SHARED_METADATA_CAP
@@ -24,4 +27,7 @@ def require_reservation(record):
         raise ValueError('NEW_GROUP_FRESH_CENSUS_AND_FIXED_BUDGET_REQUIRED')
     if record.get('charged_before_group', 0) < 15011893248 + PREPARATION_CAP + SHARED_METADATA_CAP:
         raise ValueError('GROUP_PREPARATION_OR_INHERITED_CREDIT_UNDERCHARGED')
-    return GroupBudget(record['charged_before_group'])
+    budget = cls(record['charged_before_group'])
+    if cls is DualFilterBudget and record.get('budget') != budget.report():
+        raise ValueError('DUAL_FILTER_FROZEN_RESERVATION_CHANGED')
+    return budget
