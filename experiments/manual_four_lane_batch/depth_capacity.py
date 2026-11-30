@@ -20,6 +20,16 @@ FRAME_NAME = re.compile(r'SCCR_DEPTH_(\d{6})\.npz')
 MAX_NPZ = RAW_BYTES+1024
 
 
+def recorded_frame_bound(maximum_native):
+    """Current PHDEP1 raw NPZ fallback, not a hypothetical raw-array layout."""
+    if type(maximum_native) is not int or not 0 <= maximum_native <= 60000:
+        raise ValueError('DEPTH_RECORD_NATIVE_BOUND')
+    frames = maximum_native//5 + 3
+    return dict(maximum_native=maximum_native, maximum_frames=frames,
+                frame_bytes=len(FRAME_MAGIC)+FRAME_HEADER.size+MAX_NPZ,
+                bytes=frames*(len(FRAME_MAGIC)+FRAME_HEADER.size+MAX_NPZ))
+
+
 def frame_tick(name):
     match = FRAME_NAME.fullmatch(name)
     if match is None or int(match[1]) > 60000 or int(match[1]) % 5:

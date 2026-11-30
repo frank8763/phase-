@@ -1,0 +1,93 @@
+"""Complete module derivations selecting batch records and PHLOG02.
+
+This is a fresh source selection. It does not grant qualification or change
+the original 60000-native production ceiling, safety predicates or task cap.
+"""
+
+import ast
+from functools import lru_cache
+from pathlib import Path
+
+from experiments.manual_four_lane import packed_driver_source, production_source
+from experiments.manual_four_lane_batch import audit_sources, console_source
+
+
+R = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+BASE = production_source.BASE
+SCCR = production_source.SCCR
+LAYOUT = 'PHREC1_BATCH'
+
+
+def cold_case_check(quota):
+    # Preserve the full production holds even during fixed-stop qualification.
+    return packed_driver_source.cold_case_check(quota)
+
+
+def audit(*args, **kwargs):
+    import context
+    access = context.BATCH_ACCESS
+    if access is None or access.writer is not None:
+        raise ValueError('BATCH_SCIENTIFIC_AUDIT_REQUIRES_INDEPENDENT_SEAL')
+    # The old audit imports this one exact alias. Its raw body and producer
+    # are registered in this Source; no generic module exemption is used.
+    context.load('phase_bound_batch_audit_console',
+                 R/'experiments/manual_four_lane/audit_console.py')
+    return packed_driver_source.audit(*args, **kwargs)
+
+
+def batch_audit(raw, path):
+    body, changes = audit_sources.audit_body(raw, path, record_name='batch_records')
+    return body
+
+
+@lru_cache(maxsize=3)
+def bodies(method):
+    chosen = dict(packed_driver_source.bodies(method))
+    edit = production_source.replace_once
+    path = BASE/'driver.py'
+    raw = chosen[path]
+    raw = edit(raw,
+        b' from experiments.manual_four_lane.packed_driver_source import cold_case_check, audit',
+        b' from experiments.manual_four_lane_batch.source import cold_case_check, audit')
+    raw = edit(raw, b" def save(name,value):return quota.atomic(out/name,value,atomic)",
+        b" record_session=None\n def save(name,value):\n"
+        b"  if record_session is not None:return record_session.save(name,value,atomic)\n"
+        b"  return quota.atomic(out/name,value,atomic)")
+    raw = edit(raw, b";q=binding['q'];np=q.np\n",
+        b";q=binding['q'];np=q.np\n"
+        b"    from experiments.manual_four_lane_batch.runtime import Session\n"
+        b"    record_session=Session(__import__('context'),np,quota)\n")
+    raw = edit(raw,
+        b"     if result.get('applied_journal_receipt')and result.get('evidence_saved')",
+        b"     if record_session is not None:\n"
+        b"      result['batch_records']=attempt('BATCH_RECORD_SEAL',record_session.seal)\n"
+        b"     if result.get('batch_records')and result.get('applied_journal_receipt')and result.get('evidence_saved')")
+    raw = edit(raw, b'   quota.write_enforcement_active=False;',
+        b'   if record_session is not None:record_session.close()\n'
+        b'   quota.write_enforcement_active=False;')
+    chosen[path] = raw
+    # Keep physical RecordAccess parameters distinct from logical batch access.
+    for path in tuple(chosen):
+        if path.name == 'audit_component.py':
+            chosen[path] = batch_audit(chosen[path], path)
+    depth = audit_sources.depth_body(method)
+    tree = ast.parse(depth)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and node.id == 'records':
+            node.id = 'batch_records'
+    chosen[SCCR/'depth.py'] = (ast.unparse(ast.fix_missing_locations(tree))+'\n').encode()
+    path = R/'experiments/manual_four_lane/audit_console.py'
+    chosen[path] = batch_audit(console_source.audit_body(), path)
+    chosen[R/'experiments/manual_four_lane/filter_client.py'] = console_source.factory_body()
+    path = R/'experiments/manual_four_lane/assembly.py'
+    raw = path.read_bytes()
+    raw = edit(raw, b' source_bodies=bodies(method)',
+        b' source_bodies={name:context.derived(SCCR/name) or body for name,body in bodies(method).items()}')
+    raw = edit(raw, b'    module=types.ModuleType(name);module.__file__=str(path);sys.modules[name]=module',
+        b'    module=types.ModuleType(name);module.__file__=str(path);sys.modules[name]=module\n'
+        b'    module.batch_records=context.BATCH_ACCESS')
+    chosen[path] = raw
+    for path, raw in chosen.items():
+        compile(raw, str(path), 'exec', dont_inherit=True)
+    return chosen

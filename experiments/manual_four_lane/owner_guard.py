@@ -283,13 +283,18 @@ def build(context, source):
   from experiments.manual_four_lane.import_sources import RESOURCE
   producer = 'import_sources.py' if str(path.relative_to(R)) == RESOURCE else 'lane_source.py'
   guard.add_body('manual_affinity_import_' + str(path.relative_to(R)), raw, str(path), path, HERE / producer)
- guard.import_bodies = imports
+ guard.import_bodies = dict(imports)
+ if context.CAPTURE_LAYOUT=='PHREC1_BATCH':
+  guard.import_bodies.update(selected)
  from experiments.v2333_manual_four_cpu.quota import bodies as quota_bodies, ORIGINAL
  for (name, raw) in quota_bodies(context.METHOD).items():
   guard.add_body('manual_exact_16GiB_lane_quota_' + name, raw, str(R / 'experiments/v2333_manual_four_cpu' / name), ORIGINAL / name, R / 'experiments/v2333_manual_four_cpu/quota.py')
  from experiments.manual_four_lane.client_source import body
+ if context.CAPTURE_LAYOUT=='PHREC1_BATCH':
+  from experiments.manual_four_lane_batch.console_source import client_body as body
  if context.METHOD in ('PSF', 'PCBF'):
-  guard.add_body('manual_full_filter_client', body(), str(HERE / 'client_source.py') + ':client', BASE / 'native_client.py', HERE / 'client_source.py')
+  producer=R/'experiments/manual_four_lane_batch/console_source.py' if context.CAPTURE_LAYOUT=='PHREC1_BATCH' else HERE/'client_source.py'
+  guard.add_body('manual_full_filter_client', body(), str(HERE / 'client_source.py') + ':client', BASE / 'native_client.py', producer)
  if context.METHOD in ('PSF','PCBF','SCCR'):
   from experiments.manual_four_lane.sccr_policy import actor_body, ACTOR
   guard.add_body('manual_full_route_frozen_actor', actor_body(), str(ACTOR), ACTOR, HERE / 'sccr_policy.py')

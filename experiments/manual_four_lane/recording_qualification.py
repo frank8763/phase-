@@ -50,7 +50,7 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  assert v.count==0 and(not r['dynamic_discovered'])
  save('cycle_000000_origin.json',dict(origin_native=0,receipt=k))
  from experiments.manual_four_lane.launch_packed_psf90 import UNIFIED_SOURCE,WIRE_SOURCE
- if N.SOURCE in (UNIFIED_SOURCE,WIRE_SOURCE):
+ if N.SOURCE in (UNIFIED_SOURCE,WIRE_SOURCE) or N.CAPTURE_LAYOUT=='PHREC1_BATCH':
   from experiments.manual_four_lane.preflight_four import capture_live
   # Reuse this exact native-zero receipt rather than emit another scan.
   sensor=capture_live(N,N.ACTIVE_EXEC_GUARD,v,np,task,source,quota,out,N.read(N.O/'WINDOW.json'),binding,
@@ -77,7 +77,10 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  return dict(passed=False,recording_qualification_only=True,component_complete_original_stop=True,complete_zero_stop_native=2200,normal_native=0,whole_goal_with_original_stop=False,whole_navigation_passed=False,actual_original_goal_reached=False,method_calls=0)
 def driver_body(method=None,layout='legacy'):
  from experiments.manual_four_lane.production_source import driver as P
- if layout=='PHREC1':
+ if layout=='PHREC1_BATCH':
+  from experiments.manual_four_lane_batch.source import bodies
+  raw=bodies(method)[B/'driver.py'].decode()
+ elif layout=='PHREC1':
   from experiments.manual_four_lane.packed_driver_source import bodies
   raw=bodies(method)[B/'driver.py'].decode()
  elif layout=='legacy':raw=P().decode()
@@ -99,7 +102,7 @@ def install_scope(c,files,window,task,guard):
  from experiments.manual_four_lane.source_snapshot import load_snapshot as V
  j=V(c.SOURCE/'FROZEN_SOURCE_INPUTS.json.gz')
  assert task.get('initializer_qualification_only')is True and task.get('models_authorized_for_navigation')is False
- role='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT'if c.CAPTURE_LAYOUT=='PHREC1'else'FIXED2200_STOP_CAPTURE_REPLAY_PREFIX_AUDIT'
+ role='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT'if c.CAPTURE_LAYOUT in {'PHREC1','PHREC1_BATCH'}else'FIXED2200_STOP_CAPTURE_REPLAY_PREFIX_AUDIT'
  assert j.get('qualification_role')==role
  assert j.get('online_algorithm_calls_allowed')==0
  assert c.read(c.O/'LIMITS_DRAFT.json')==qualified_limits(j,c.METHOD)
@@ -118,7 +121,7 @@ def entry_body():
  p=H/'qualify_initializer.py'
  raw=p.read_text()
  raw=change(raw,"    c.SOURCE=ROOT;c.O=ROOT/'qualification'/method",
-            "    if snapshot.get('capture_layout')=='PHREC1':\n"
+            "    if snapshot.get('capture_layout')in {'PHREC1','PHREC1_BATCH'}:\n"
             "        from experiments.manual_four_lane.native_affinity import install as seal_affinity\n"
             "        seal_affinity()\n"
             "    c.SOURCE=ROOT;c.O=ROOT/'qualification'/method")
@@ -131,7 +134,7 @@ def entry_body():
             "and name in {'propose','make_provider','route','commit'} and not (name=='commit' and filename==str(HERE/'compact_applied_journal.py')):")
  raw=change(raw,'        guard=build(c,files)',
             "        c.CAPTURE_LAYOUT=snapshot.get('capture_layout','legacy')\n"
-            "        if c.CAPTURE_LAYOUT=='PHREC1' and snapshot.get('qualification_role')!='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT':\n"
+            "        if c.CAPTURE_LAYOUT in {'PHREC1','PHREC1_BATCH'} and snapshot.get('qualification_role')!='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT':\n"
             "            raise ValueError('PACKED_CAPTURE_REQUIRES_NEW_FIXED_STOP_SCOPE')\n"
             '        guard=build(c,files)')
  raw=change(raw,'        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard',"        from experiments.manual_four_lane.recording_qualification import driver_body,install_scope,quota_body\n        body=driver_body();filename=str(BASE/'driver.py')\n        guard.add_body('fixed_stop_complete_original_driver',body,filename,BASE/'driver.py',HERE/'recording_qualification.py')\n        guard.add_body('stop2400_quota',quota_body(),str(HERE/'recording_qualification.py')+':quota',HERE/'assembly.py',HERE/'recording_qualification.py')\n        from experiments.manual_four_lane.production_source import install_timer\n        install_timer(c,guard,method)\n        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard\n        install_scope(c,files,window,task,guard)\n        sys.setprofile(profile)\n        driver=types.ModuleType('fixed_stop_recording_driver');driver.__file__=filename\n        exec(compile(body,filename,'exec',dont_inherit=True),vars(driver))\n        result.update(actual_native=None,replay_native=None)\n        actual_result=driver.run()\n        result.update(actual_result,scope='ACTUAL_FIXED2200_STOP_RECORD_REPLAY_PREFIX_AUDIT_ONLY',\n            algorithm_starts=0,formal48=0,actual_native=actual_result.get('new_actual_native'),\n            replay_native=actual_result.get('own_replay_native'),\n            initializer_attempts=actual_result.get('canonical_factory_call_attempts'),\n            initializer_returned=actual_result.get('canonical_vehicle_initializations')==1,\n            model_initializer_component_passed=False,\n            source_qualified=False,scientific_method_gate_qualified=False)\n        return 0 if result.get('recording_qualification_passed')else 1")

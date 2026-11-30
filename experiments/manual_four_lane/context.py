@@ -13,7 +13,8 @@ C=R/'experiments/v2271_joined_initializer_recording_driver'
 OLD=R/'experiments/v1281_partial_reconnection_fixed24'
 def production_root():
  selected=os.environ.get('PHASE_UNIFIED_PSF_ROOT','')
- roots={'':'manual_four_lane_production','wire':'manual_four_lane_production_wire'}
+ roots={'':'manual_four_lane_production','wire':'manual_four_lane_production_wire',
+        'batch-dec01':'manual_dec01_four_lane'}
  if selected not in roots:
   raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
  return R/'runs'/roots[selected]
@@ -29,6 +30,7 @@ RID=TASK_ID
 PRODUCTION_QUALIFIED=False
 CAPTURE_LAYOUT='legacy'
 ACTIVE_EXEC_GUARD=None
+BATCH_ACCESS=None
 GLOBAL_LOCK_FDS=()
 GATES={'complete_capture_lifecycle','worst_case_capacity','model_initializer','full_runtime_source_closure','original_replay','independent_auditor'}
 _source_cache=None
@@ -75,6 +77,8 @@ def safe_path(path):
     raise ValueError('SOURCE_ALIAS_CHANGED')
  return p
 def sha(path):
+ if BATCH_ACCESS is not None and BATCH_ACCESS.eligible(path):
+  return BATCH_ACCESS.sha(path)
  return raw_sha(safe_path(path).read_bytes())
 def metadata():
  name='manual_original_metadata_pack'
@@ -82,6 +86,8 @@ def metadata():
   load(name,C/'metadata_pack.py')
  return sys.modules[name]
 def read(path):
+ if BATCH_ACCESS is not None and BATCH_ACCESS.eligible(path):
+  return BATCH_ACCESS.read_json(path)
  p=safe_path(path)
  raw=metadata().read_bytes(p)if p.stat().st_size==0 and p.suffix=='.json'else p.read_bytes()
  from experiments.v2302_integrated_psf_capability.capacity import inherit
@@ -139,7 +145,7 @@ def source_prerequisites():
  if recovery.get('core_sha256')!=raw_sha(core_raw)or recovery.get('method')!=METHOD or recovery.get('all_actual_remote_block_member_whole_index_SHA')is not True or(not recovery.get('actual_remote_git_blob_bytes'))or(not recovery.get('commit'))or(not recovery.get('release_id'))or(r.get('qualification_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_bytes_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_size')!=len(qraw))or(r.get('core_sha256')!=raw_sha(core_raw))or(source_release!=recovery['release_id'])or(not r.get('asset_id'))or(not r.get('actual_read_unix')):
   raise ValueError('FRESH_SOURCE_OR_LATE_GATE_ACTUAL_RECOVERY_MISSING')
  layout=core.get('capture_layout','legacy')
- if layout not in {'legacy','PHREC1'} or q.get('capture_layout','legacy')!=layout or r.get('capture_layout','legacy')!=layout:
+ if layout not in {'legacy','PHREC1','PHREC1_BATCH'} or q.get('capture_layout','legacy')!=layout or r.get('capture_layout','legacy')!=layout:
   raise ValueError('FROZEN_QUALIFICATION_AND_READY_RECORD_LAYOUT_MISMATCH')
  if ACTIVE_EXEC_GUARD is not None and CAPTURE_LAYOUT!=layout:
   raise ValueError('ACTIVE_CAPTURE_LAYOUT_CHANGED')
@@ -198,6 +204,7 @@ def load(name,path):
   return module
  module=types.ModuleType(name)
  module.__file__=str(p)
+ module.batch_records=BATCH_ACCESS
  sys.modules[name]=module
  exec(compile(raw,str(p),'exec',dont_inherit=True),vars(module))
  return module

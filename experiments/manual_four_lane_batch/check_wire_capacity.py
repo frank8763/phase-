@@ -174,6 +174,7 @@ def run_depth(disk_output=None):
     from experiments.manual_four_lane_batch.record_access import LiveWriter
     from experiments.manual_four_lane_batch.depth_capacity import (
         FRAME_MAGIC, FRAME_HEADER, MAX_NPZ, encode_frame, decode_frame, frame_array,
+        recorded_frame_bound,
     )
     from experiments.manual_four_lane_batch.wire_records import (
         DepthWireRecords, depth_capture, depth_audit,
@@ -349,6 +350,8 @@ def run_depth(disk_output=None):
                 observed_bytes_saved=5564961-len(packed),
                 raw_fallback_frame_bound=bound,
                 raw_fallback_depth_11520_bound=11520*bound,
+                fixed_stop_depth_bound=recorded_frame_bound(2400),
+                formal60000_depth_bound=recorded_frame_bound(60000),
                 original_uncommitted_members_retained=missing,
                 candidate_writer_connected=True, fresh_source_qualified=False,
                 complete_production_capacity_qualified=False,

@@ -1,0 +1,52 @@
+"""One fresh source-bound fixed-stop qualification under Dec 1 authority."""
+
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+from experiments.manual_four_lane.recording_qualification import change, launch_body
+
+
+R = Path(__file__).resolve().parents[2]
+ROOT = R/'runs/manual_dec01_four_lane'
+HERE = R/'experiments/manual_four_lane'
+CUTOFF = 1796079600
+CLOSE = 1796086800
+
+
+def launcher():
+    raw = launch_body()
+    raw = change(raw, b'if now+5410>1796011200:',
+                 b'if now>=1796079600 or now+5410>1796086800:')
+    raw = change(raw, b'if time.time()+5410>1796011200:',
+                 b'if time.time()>=1796079600 or time.time()+5410>1796086800:')
+    raw = change(raw,
+        b"   group.attach(method,process)\n   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)",
+        b"   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)\n"
+        b"   try:group.attach(method,process)\n   except BaseException:\n    stop(process)\n    drain()\n    raise")
+    compile(raw, str(HERE/'launch_initializer_qualification.py'), 'exec', dont_inherit=True)
+    return raw
+
+
+def main():
+    methods = sys.argv[1:]
+    if (os.sched_getaffinity(0)!={5} or not methods
+            or len(set(methods))!=len(methods)
+            or any(m not in {'PSF','PCBF','SCCR'} for m in methods)
+            or os.getsid(0)!=os.getpid()):
+        raise ValueError('NEW_DISTINCT_QUALIFICATION_SESSION_AND_METHODS_REQUIRED')
+    auth = json.loads((ROOT/'AUTHORIZATION.json').read_bytes())
+    if (auth['new_vehicle_cutoff_unix']!=CUTOFF or auth['latest_close_unix']!=CLOSE
+            or auth['new_repaired_source_qualifications_per_method']!=1
+            or time.time()>=CUTOFF or time.time()+5410>CLOSE):
+        raise ValueError('NEW_AUTHORIZED_QUALIFICATION_DOES_NOT_FIT')
+    sys.argv[1:] = ['--source-root',str(ROOT),'--methods',*methods]
+    file = str(HERE/'launch_initializer_qualification.py')
+    exec(compile(launcher(),file,'exec',dont_inherit=True),
+         dict(__file__=file,__name__='__main__'))
+
+
+if __name__=='__main__':
+    main()

@@ -32,6 +32,35 @@ def case_bound():
     return parts
 
 
+def fixed_stop_candidate_bound():
+    """Fixed-stop qualification arithmetic only; no formal navigation claim.
+
+    Includes the old independent exception hold. The normal pool contains
+    depth and console bytes rather than adding them a second time. Actual
+    lifecycle integration and a full list of normal writers remain required.
+    """
+    from experiments.manual_four_lane_batch.depth_capacity import recorded_frame_bound
+    from experiments.manual_four_lane.compact_applied_journal import journal_bound
+    from experiments.v2302_integrated_psf_capability.capacity import NORMAL_POOL
+    from experiments.v2302_integrated_psf_capability.terminal_budget import BYTES
+    from experiments.v2333_manual_four_cpu.budget import TASK
+    native, scans = 2200 + 200, (2200 + 200)//5 + 3
+    physical = allocation(stream_bound(native, scans))
+    parts = dict(packed_physical_aligned_hold=physical,
+                 exception_cold_hold=case_bound()['exception_cold_hold'],
+                 compact_journal=journal_bound(native),
+                 original_normal_pool=NORMAL_POOL, original_terminal=BYTES,
+                 independent_byte_audit=16384, original_error_metadata=65536,
+                 remaining_small_file_allowance=262144)
+    if sum(parts.values()) > TASK:
+        raise ValueError('FIXED_STOP_QUALIFICATION_CAPACITY_EXCEEDS_TASK_CAP')
+    return dict(parts, native=native, scans=scans, total=sum(parts.values()),
+                task_cap=TASK, margin=TASK-sum(parts.values()),
+                depth_inside_normal_pool=recorded_frame_bound(native),
+                formal_navigation_capacity_qualified=False,
+                complete_writer_lifecycle_qualified=False)
+
+
 def reserve(quota):
     if quota.grant is not None or KEY in quota.holds:
         raise ValueError('PACKED_PHYSICAL_REQUIRES_COLD_RESERVATION')

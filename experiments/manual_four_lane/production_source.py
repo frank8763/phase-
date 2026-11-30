@@ -110,6 +110,9 @@ def select_bodies(method,layout):
     if layout=='PHREC1':
         from experiments.manual_four_lane.packed_driver_source import bodies as packed_bodies
         return packed_bodies(method)
+    if layout=='PHREC1_BATCH':
+        from experiments.manual_four_lane_batch.source import bodies as batch_bodies
+        return batch_bodies(method)
     raise ValueError('UNDECLARED_PHYSICAL_RECORD_LAYOUT')
 
 
@@ -118,12 +121,14 @@ def descriptor(method,layout='legacy'):
     import hashlib
     result=[]
     producer='production_source.py'if layout=='legacy'else'packed_driver_source.py'
+    if layout=='PHREC1_BATCH':
+        producer='../manual_four_lane_batch/source.py'
     for path,raw in sorted(select_bodies(method,layout).items()):
         origin=SCCR/'audit_component.py'if method=='SCCR'and path==BASE/'audit_component.py'else path
         result.append(dict(path=str(path.relative_to(R)),origin=str(origin.relative_to(R)),
             origin_sha256=hashlib.sha256(origin.read_bytes()).hexdigest(),
             derived_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw),
-            producer='experiments/manual_four_lane/'+producer))
+            producer=str((HERE/producer).resolve().relative_to(R))))
     return result
 
 def timer_callback_body(method):

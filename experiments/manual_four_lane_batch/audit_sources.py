@@ -5,7 +5,7 @@ import ast
 from experiments.manual_four_lane import audit_console, auditor_source, sccr_source
 
 
-def audit_body(raw, filename):
+def audit_body(raw, filename, *, record_name='records'):
     """Redirect only existing logical-path list and existence operations."""
     tree = ast.parse(raw, filename=str(filename))
     changes = 0
@@ -18,19 +18,19 @@ def audit_body(raw, filename):
         if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
             continue
         if ast.unparse(node.func) == "__import__('context').metadata().verify_all":
-            node.func = ast.Attribute(value=ast.Name(id='records', ctx=ast.Load()),
+            node.func = ast.Attribute(value=ast.Name(id=record_name, ctx=ast.Load()),
                                       attr='verify_all', ctx=ast.Load())
             changes += 1
             continue
         target = node.func.value
         if node.func.attr == 'glob' and isinstance(target, ast.Name) and target.id == 'out':
-            node.func = ast.Attribute(value=ast.Name(id='records', ctx=ast.Load()),
+            node.func = ast.Attribute(value=ast.Name(id=record_name, ctx=ast.Load()),
                                       attr='glob', ctx=ast.Load())
         elif (node.func.attr == 'exists' and not node.args and not node.keywords
               and isinstance(target, ast.Name)
               and target.id in {'path', 'shadow', 'raw_path', 'proposal_path'}):
             node.args = [target]
-            node.func = ast.Attribute(value=ast.Name(id='records', ctx=ast.Load()),
+            node.func = ast.Attribute(value=ast.Name(id=record_name, ctx=ast.Load()),
                                       attr='exists', ctx=ast.Load())
         else:
             continue
