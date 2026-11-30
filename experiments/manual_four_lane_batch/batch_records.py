@@ -5,7 +5,6 @@ must flush before applying commands that depend on the records. A close seal
 is required for a complete audit. This module grants no execution authority.
 """
 
-from dataclasses import dataclass
 import fnmatch
 from hashlib import sha256
 import re
@@ -63,13 +62,27 @@ def _inflate(data, size):
     return raw
 
 
-@dataclass(frozen=True)
 class Block:
-    offset: int
-    size: int
-    raw_size: int
-    codec: int
-    digest: bytes
+    """Immutable index row with canonical module code and no generated exec."""
+    __slots__ = ('offset', 'size', 'raw_size', 'codec', 'digest')
+
+    def __init__(self, offset, size, raw_size, codec, digest):
+        for name, value in zip(self.__slots__, (offset, size, raw_size, codec, digest)):
+            object.__setattr__(self, name, value)
+
+    def __setattr__(self, name, value):
+        raise AttributeError('IMMUTABLE_BATCH_BLOCK')
+
+    def __delattr__(self, name):
+        raise AttributeError('IMMUTABLE_BATCH_BLOCK')
+
+    def __eq__(self, other):
+        if type(other) is not type(self):
+            return NotImplemented
+        return all(getattr(self, name) == getattr(other, name) for name in self.__slots__)
+
+    def __hash__(self):
+        return hash(tuple(getattr(self, name) for name in self.__slots__))
 
 
 class BlockLookup:
