@@ -10,6 +10,46 @@ IDENTITY='AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_V1'
 AUTHOR_SHA='dbe9cf267c78a9f56e6169fb4c73aca9d1a20d787b0f53562e2a769e43527555'
 N=20;H=10.;VMAX=.1;AMAX=.1;KMAX=1/1.32
 def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+
+def reachable_author_path(poses, rear_state, path_arrays):
+ """Bound the local author target using the shared route and terminal rest."""
+ x, y, vx, vy, ax, ay = rear_state
+ speed = math.hypot(vx, vy)
+ if not all(math.isfinite(value) for value in rear_state) or speed > VMAX:
+  raise ValueError('PRIEST_REAR_STATE_DOMAIN')
+ if len(poses) < 2 or math.dist(poses[0][:2], (x, y)) > 1e-8:
+  raise ValueError('PRIEST_PATH_MUST_START_AT_MEASURED_REAR')
+ # Ten seconds accommodate both ramps and a cruise at the registered cap.
+ upper = VMAX*H - ((VMAX-speed)**2+VMAX**2)/(2*AMAX)
+ prefix = [list(poses[0])]
+ distance = 0.0
+ for a, b in zip(poses, poses[1:]):
+  length = math.dist(a[:2], b[:2])
+  if length == 0:
+   continue
+  if distance+length >= upper:
+   fraction = (upper-distance)/length
+   heading_step = math.atan2(math.sin(b[2]-a[2]), math.cos(b[2]-a[2]))
+   prefix.append([a[0]+fraction*(b[0]-a[0]), a[1]+fraction*(b[1]-a[1]), a[2]+fraction*heading_step])
+   break
+  distance += length
+  prefix.append(list(b))
+ result = path_arrays(prefix)
+ if result['arc_vec'][-1] > upper+1e-12:
+  raise ValueError('PRIEST_AUTHOR_TARGET_OUTSIDE_REST_BOUND')
+ return result
+
+
+def first_control(speeds, curvatures, gear):
+ """Average the first 0.05 s of the linearly varying collocation speed."""
+ control_period = .05
+ interval = H/N
+ speed = gear * (speeds[0] + .5*(speeds[1]-speeds[0])*control_period/interval)
+ yaw = speed*curvatures[0]
+ if abs(speed) > VMAX or abs(yaw) > abs(speed)*KMAX+1e-12:
+  raise ValueError('STRICT_UNALTERED_PROJECTED_COMMAND')
+ return [float(speed),float(yaw),False]
 class Problem:
  def __init__(self,np,request,author,arc,geometry):
   self.np=np;self.arc=arc;self.geometry=geometry;self.request=request
@@ -95,7 +135,5 @@ def project(request,author,*,np,minimize,load,admission,record):
  check=p.evaluate(z);passed=bool(answer.success and answer.status==0 and abs(check['equalities']).max()<=1e-8 and check['inequalities'].min()>=-1e-8 and check['minimum_clearance']>=geometry.REQUIRED and (z>=lo).all()and(z<=hi).all())
  proposal=None
  if passed:
-  speed=request['gear']*.5*(check['speeds'][0]+check['speeds'][1]);yaw=speed*check['curvatures'][0]
-  if abs(speed)>.1 or abs(yaw)>abs(speed)/1.32+1e-12:raise ValueError('STRICT_UNALTERED_PROJECTED_COMMAND')
-  proposal=dict(raw_request=[float(speed),float(yaw),False],origin_native=request['native_tick'],actual_execution_permitted=False,identity=IDENTITY)
+  proposal=dict(raw_request=first_control(check['speeds'],check['curvatures'],request['gear']),origin_native=request['native_tick'],actual_execution_permitted=False,identity=IDENTITY)
  return dict(passed=passed,proposal=proposal,identity=IDENTITY,author_core_executed=True,unmodified_author_method=False,projection_calls=1,minimum_sampled_clearance=float(check['minimum_clearance']),maximum_equality_residual=float(abs(check['equalities']).max()),physical_safety_certified=False,whole_navigation_passed=False)
