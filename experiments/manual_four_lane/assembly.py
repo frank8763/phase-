@@ -89,16 +89,12 @@ def require_driver_entry():
 def make_quota(output,limits,source):
  import context
  (context,guard)=require_owner(context.read(context.O/'PILOT_TASK.json'),source)
- from experiments.v2333_manual_four_cpu.budget import GroupBudget,TASK
+ from experiments.v2333_manual_four_cpu.budget import TASK
  from experiments.v2333_manual_four_cpu.quota import build
+ from experiments.manual_four_lane.owner_budget import require_reservation
  import subprocess
  record=context.frozen(context.SOURCE/'GROUP_RESERVATION.json',source)
- from experiments.manual_four_lane.owner_budget import PREPARATION_CAP,SHARED_METADATA_CAP
- if record.get('scope')!='FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'or record.get('actual_original702_and5linktext_verified')is not True or record.get('preparation_cap_bytes')!=PREPARATION_CAP or(record.get('shared_metadata_cap_bytes')!=SHARED_METADATA_CAP)or(record.get('original_baseline')!=14873092096)or(record.get('boot_id')!=Path('/proc/sys/kernel/random/boot_id').read_text().strip())or(record.get('cpu_by_method')!=LANES):
-  raise ValueError('NEW_GROUP_FRESH_CENSUS_AND_FIXED_BUDGET_REQUIRED')
- if record.get('charged_before_group',0)<15011893248+PREPARATION_CAP+SHARED_METADATA_CAP:
-  raise ValueError('GROUP_PREPARATION_OR_INHERITED_CREDIT_UNDERCHARGED')
- budget=GroupBudget(record['charged_before_group'])
+ budget=require_reservation(record)
  if Path(output).absolute()!=context.O/'actual':
   raise ValueError('FOREIGN_LANE_QUOTA_OUTPUT')
  def allocated(path):
