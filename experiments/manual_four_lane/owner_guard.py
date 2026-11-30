@@ -87,7 +87,7 @@ def build(context, source):
  recipes = context.frozen(canonical / 'DERIVED_CODE_RECIPES.json', source)
  recipes = initializer_recipe(context, source, recipes)
  from experiments.manual_four_lane.production_source import bodies
- from experiments.manual_four_lane.method_artifacts import body_binding
+ from experiments.manual_four_lane.method_artifacts import body_binding,body_record
  from experiments.manual_four_lane.lane_source import derive
  raw = (BASE / 'exec_guard.py').read_bytes()
  raw = derive(raw, str(BASE / 'exec_guard.py'), context.METHOD)['raw']
@@ -233,7 +233,7 @@ def build(context, source):
    return super().restore()
  guard = Guard(R, source, recipes)
  shift_recipe(guard)
- records = context.frozen(canonical / 'MANUAL_BODY_BINDING.json', source)
+ records = body_record(context,source)
  if records != body_binding(context.METHOD):
   raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')
  selected = bodies(context.METHOD)
@@ -288,6 +288,8 @@ def install(context, authority, window, source):
   if a != authority or w != window or s != source or (actual_recipes != recipes):
    raise ValueError('LIVE_OWNER_AUTHORITY_CHANGED')
   return 'NEW_SCIENTIFIC_SOURCE_AND_RUNTIME_EXEC_ADMITTED'
+ from experiments.manual_four_lane.production_source import install_timer
+ install_timer(context,guard,context.METHOD)
  guard.install(admission=admitted)
  context.ACTIVE_EXEC_GUARD = guard
  return guard

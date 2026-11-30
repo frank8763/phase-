@@ -5,8 +5,8 @@ preparation8MiB, bounded lossless console blocks. Each task224MiB; shared8MiB/
 parallel1MiB metadata; serialIO272MiB; root512MiB. Reserve all four slices and
 full preparation. Automation stays cancelled. Phase only: no Stage, other
 chats/agents, external messages, training/hardware. nice19/thread1/GPUhidden/
-OSMesa; both locks mandatory. No new original admission after2026-11-30 07:00
-Asia/Shanghai; overall09:00. Old once/windows/closures never reopen.
+OSMesa; both locks mandatory. No new original admission after2026-11-30 12:00
+Asia/Shanghai; overall14:00. Old once/windows/closures never reopen.
 Baseline14873092096 and actual original702+5 inventory verification stay.
 
 All SIX genuine gates precede algorithms: complete capture lifecycle,

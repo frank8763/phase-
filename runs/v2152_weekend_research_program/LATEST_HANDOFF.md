@@ -1,4 +1,3 @@
-# Real recording qualification progress; online algorithms not started
+# Fresh initializer input recovery; no algorithm admission
 
-{"PRIEST":"NO_APPLICABLE_PROVIDER","PSF_PCBF":"ACTUAL_CONCURRENT_QUALIFICATION_ONCES_CLAIMED_CPU0_1","actual_native":2200,"all_six_method_gates_still_required_before_algorithms":true,"checkpoint_unix":1795980100.4649885,"first_error":null,"formal48":0,"independent_physical_prefix_audit_passed":true,"method":"SCCR","method_queries":0,"own_replay_native":2200,"recording_qualification_passed":true,"result_sha256":"b19a92cb8c86f1c63835f5e083c1a0736ef1bdbd45bfd0c0a9e11ed3ae8da252","runtime_results_LOCAL_pending_new_results_archive":true,"secondary_errors":[],"source":"runs/manual_native_timer_source"}
-Input closure proof: runs/manual_native_timer_source_sync/REMOTE_CLOSURE.json; Git d62df26f6e1ec0aaa08c2692b097329a78402335; Release462598808. Keep all raw/current inputs/anchors; no same Source retry or recursive reseal.
+{"algorithm_starts":0,"claims":"","formal48":0,"new_global_credit":0,"original_IO_deadline":1796000187.060757,"original_IO_start":1795999287.060757,"parent":"266a9c2c6344aff478478c427a56d6d616949c06","scope":"NEW_ACTUAL_INITIALIZER_INPUT_RECOVERY_ONLY","snapshot_sha256":"bbf75e4b343cf728b3983cfab1a4904787fabcc07038b797480bbba02de6e59b","source_qualified":false}

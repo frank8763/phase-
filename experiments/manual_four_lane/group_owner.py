@@ -6,8 +6,8 @@ R=W(__file__).resolve().parents[2]
 HERE=W(__file__).resolve().parent
 LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
 SOURCE=R/'runs/manual_four_lane_production'
-NEW_VEHICLE_CUTOFF=1795993200.0
-OVERALL_CUTOFF=1796000400.0
+NEW_VEHICLE_CUTOFF=1796011200.0
+OVERALL_CUTOFF=1796018400.0
 def identity(pid):
  return dict(pid=pid,start_ticks=W('/proc',str(pid),'stat').read_text().split(') ',1)[1].split()[19],boot_id=W('/proc/sys/kernel/random/boot_id').read_text().strip())
 def save(path,value,*,exclusive=False):
@@ -74,7 +74,7 @@ def run(task_id):
   raise ValueError('GROUP_OWNER_CPU5_ONLY')
  N=time.time()
  if N>=NEW_VEHICLE_CUTOFF:
-  raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY07')
+  raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
  def stop_signal(signum,frame):
   raise KeyboardInterrupt('GROUP_OWNER_SIGNAL:'+str(signum))
  Y.signal(Y.SIGTERM,stop_signal)

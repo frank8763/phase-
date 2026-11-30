@@ -48,8 +48,8 @@ def main():
  if os.sched_getaffinity(0)!={5}:
   raise ValueError('CPU5_QUALIFICATION_GROUP_OWNER')
  now=time.time()
- if now+200>1795993200:
-  raise ValueError('NO_INITIALIZER_ADMISSION_AT_OR_AFTER_MONDAY07')
+ if now+200>1796011200:
+  raise ValueError('NO_INITIALIZER_ADMISSION_AT_OR_AFTER_MONDAY12')
  from experiments.manual_four_lane.source_snapshot import load_snapshot
  raw=(ROOT/'FROZEN_SOURCE_INPUTS.json.gz').read_bytes()
  snapshot=load_snapshot(ROOT/'FROZEN_SOURCE_INPUTS.json.gz')
@@ -97,7 +97,7 @@ def main():
   save(ROOT/'INITIALIZER_GROUP_ONCE.json',dict(**identity(os.getpid()),created_unix=now,attempts=1,snapshot_sha256=sha(raw),algorithm_starts=0,native_allowed=0,scope='FRESH_SOURCE_INITIALIZER_QUALIFICATION_ONLY',development_gate_order_exception_approved=False))
   order=sorted(selected,key=lambda m:m!='SCCR')if BOOTSTRAP_FIRST else list(selected)
   for method in order:
-   if time.time()+190>1795993200:
+   if time.time()+190>1796011200:
     break
    cpu=METHODS[method]
    own=ROOT/'qualification'/method

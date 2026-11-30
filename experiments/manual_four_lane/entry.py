@@ -44,6 +44,10 @@ def main():
         import numpy
         import mujoco
         from scipy.optimize import minimize
+        import torch
+        torch.set_num_threads(1)
+        import pstats,torch._dynamo,torch._dynamo.aot_compile
+        import stable_baselines3,gymnasium,matplotlib
         from experiments.manual_four_lane.owner_guard import install as install_guard
         lease=install_guard(context,authority,window,source)
         driver=context.load('manual_original_full_recording_driver',BASE/'driver.py')

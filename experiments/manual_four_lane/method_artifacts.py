@@ -29,3 +29,16 @@ def body_binding(method):
             transform_source_sha256=hashlib.sha256((HERE/'sccr_policy.py').read_bytes()).hexdigest(),
             derived_sha256=hashlib.sha256(raw).hexdigest(),bytes=len(raw)))
     return dict(method=method,bodies=descriptor(method),fragments=fragments)
+
+
+def body_record(context,source):
+    import gzip,json
+    p=context.SOURCE/'METHOD_BODY_BINDINGS.json.gz'
+    if str(p.relative_to(R))not in source:
+        return context.frozen(context.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',source)
+    b=p.read_bytes()
+    if hashlib.sha256(b).hexdigest()!=source[str(p.relative_to(R))]:
+        raise ValueError('NEW_METHOD_BODY_BUNDLE_SHA')
+    v=json.loads(gzip.decompress(b))
+    if set(v)!={'PSF','PCBF','SCCR'}:raise ValueError('METHOD_BODY_BUNDLE_SET')
+    return v[context.METHOD]

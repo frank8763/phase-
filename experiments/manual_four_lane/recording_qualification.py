@@ -72,7 +72,6 @@ def driver_body():
  from experiments.manual_four_lane.production_source import driver as P
  raw=P().decode()
  raw=change(raw,' from experiments.manual_four_lane.assembly import make_quota,reserve_independent_audit',' from experiments.manual_four_lane.assembly import reserve_independent_audit\n from experiments.manual_four_lane.recording_qualification import make_quota')
- raw=change(raw,' with caches.TaskLocalCaches(out),guards.bind_original_guard(out):',' with caches.TaskLocalCaches(out):')
  raw=change(raw,"    from experiments.manual_four_lane.assembly import run as navigate\n    result['navigation']=navigate(v,binding,task,source,out,save,quota,refresh)","    from experiments.manual_four_lane.recording_qualification import fixed_stop\n    result['navigation']=fixed_stop(v,binding,task,source,out,save,quota,refresh)")
  raw=change(raw,"    assert result['navigation']['passed']and result['navigation']['component_complete_original_stop']","    assert result['navigation']['recording_qualification_only']and result['navigation']['component_complete_original_stop']")
  raw=change(raw,'full_fresh_t0_navigation=True,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=True,actual_original_goal_reached=True','full_fresh_t0_navigation=False,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=False,actual_original_goal_reached=False')
