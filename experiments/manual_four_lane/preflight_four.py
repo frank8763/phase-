@@ -21,7 +21,7 @@ def entry_body():
  compile(raw,str(H/'qualify_initializer.py'),'exec',dont_inherit=True)
  return raw.encode()
 
-def capture_live(c,guard,v,np,task,source,quota,out,window,bound):
+def capture_live(c,guard,v,np,task,source,quota,out,window,bound,*,receipt=None,save_request=False):
  import time,os,threading,sys
  from experiments.v2334_four_lane_io.entry_support import verify
  from experiments.manual_four_lane.providers import Filter
@@ -35,6 +35,7 @@ def capture_live(c,guard,v,np,task,source,quota,out,window,bound):
       or not guard.active or guard.owner!=(os.getpid(),threading.get_ident())):
    raise ValueError('LIVE_SENSOR_ONLY_AUTHORITY')
   return dict(scope='ACTUAL_ZERO_NATIVE_SENSOR_QUALIFICATION',models_authorized=True,assignment=task),window,source
+ previous_admission=c.admission
  c.admission=admission
  def save(name,value):
   from experiments.v2271_joined_initializer_recording_driver.compact_json import atomic
@@ -43,18 +44,40 @@ def capture_live(c,guard,v,np,task,source,quota,out,window,bound):
  sampler=None
  try:
   observation=c.load('actual_sensor_receipt',c.C/'observation.py')
-  scan=observation.scan_only(v.scan(),v.count,float(v.d.time))
-  receipt=observation.acquire(v,bound,scan)
+  if receipt is None:
+   scan=observation.scan_only(v.scan(),v.count,float(v.d.time))
+   receipt=observation.acquire(v,bound,scan)
   sampler=c.load('actual_live_complete186_sampler',R/'experiments/v2176_sccr_common_plant_component/union_sampler.py').Sampler(v,np,save,quota,source,out,task,bound,previous)
   previous.sampler=sampler;previous.bind_shared_sensor(sampler.capture)
   record=previous.capture_shared(receipt)
   proof=qualify_sensor_bytes(np,v,task,source,out,c.load,c.read,receipt,record)
+  if save_request:
+   save_initial_request(c,np,task,source,out,save,receipt,record)
   if v.count!=0 or float(v.d.time)!=0.or previous.queries:raise ValueError('SENSOR_QUALIFIER_STEPPED_OR_QUERIED')
   return dict(passed=True,full186_actual_producer=True,independent_sensor_bytes=proof,
    actual_native=0,algorithm_queries=0,formal48=0,renderer_frames=sampler.depth.frames,
    actor_counts=sampler.counts,complete_method_six_gates_qualified=False)
  finally:
-  previous.close()
+  try:previous.close()
+  finally:c.admission=previous_admission
+
+def save_initial_request(c,np,task,source,out,save,receipt,record):
+ from experiments.manual_four_lane.assembly import shared_frame
+ from experiments.manual_four_lane.method_artifacts import verify_shared_frame
+ route=c.read(out/'SCCR_UNION_PUBLIC_ROUTE.json')
+ path=np.asarray(route['original_virtual_rear_path'])
+ before=sys.path[:];sys.path.insert(0,str(R/'experiments/v1370_overnight_controller_matrix'))
+ try: segments=c.load('fixed_stop_registered_segments',R/'experiments/v1370_overnight_controller_matrix/segments.py').split(path)
+ finally:sys.path[:]=before
+ if not segments or receipt['packet']['native_tick']!=0:
+  raise ValueError('UNIFIED_REQUEST_REQUIRES_MEASURED_START')
+ selected=c.load('fixed_stop_nominal',c.C/'nominal.py').reanchor(receipt['packet'],segments[0])
+ frame=c.load('fixed_stop_request',c.C/'current_request.py').build(np,receipt,None,selected,source,run_id=task['run_id'],causal=None)
+ frame=shared_frame(frame,receipt,record,np,source)
+ verify_shared_frame(frame,source)
+ save('FILTER_PLAN_00.json',dict(origin_native=0,body=receipt['packet']['body'],path=path.tolist(),segments=segments,validation=route['revalidation']))
+ save('FILTER_QUERY_0000_ROUTE.json',dict(selected=selected,plan=0,segment=0))
+ save('FILTER_QUERY_0000_INPUT.json',frame)
 
 def sensor_prediction(frame):
  import context,types

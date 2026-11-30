@@ -26,6 +26,23 @@ ACTIVE_EXEC_GUARD=None
 GLOBAL_LOCK_FDS=()
 GATES={'complete_capture_lifecycle','worst_case_capacity','model_initializer','full_runtime_source_closure','original_replay','independent_auditor'}
 _source_cache=None
+def frozen_core():
+ global _source_cache
+ raw=(SOURCE/'SOURCE_FREEZE.json').read_bytes()
+ core=json.loads(raw)
+ if core.get('index_format')!='sha256_bound_gzip':
+  return raw,core
+ index=SOURCE/'FROZEN_SOURCE_INPUTS.json.gz'
+ expected=core['snapshot_sha256']
+ if raw_sha(index.read_bytes())!=expected:
+  raise ValueError('PRODUCTION_COMPACT_INDEX_CHANGED')
+ if _source_cache is None or _source_cache[0]!=(SOURCE,expected):
+  from experiments.manual_four_lane.source_snapshot import load_snapshot
+  _source_cache=((SOURCE,expected),load_snapshot(index))
+ snap=_source_cache[1]
+ if snap['scientific_source_sha256']!=core['scientific_source_sha256']:
+  raise ValueError('PRODUCTION_SCIENTIFIC_SOURCE_IDENTITY_CHANGED')
+ return raw,dict(core,files=snap['files'],aliases=snap['aliases'])
 def digest(value):
  return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 def raw_sha(raw):
@@ -38,12 +55,15 @@ def safe_path(path):
   if q==R.parent:
    break
   if q.is_symlink():
-   a=SOURCE/'SOURCE_ALIASES.json'
-   b=a.read_bytes()
-   f=json.loads((SOURCE/'SOURCE_FREEZE.json').read_bytes())
-   if f['files'].get(str(a.relative_to(R)))!=raw_sha(b):
-    raise ValueError('FROZEN_ALIAS_INDEX_SHA')
-   row=json.loads(b)[str(q.relative_to(R))]
+   _,f=frozen_core()
+   if f.get('index_format')=='sha256_bound_gzip':
+    row=f['aliases'][str(q.relative_to(R))]
+   else:
+    a=SOURCE/'SOURCE_ALIASES.json'
+    b=a.read_bytes()
+    if f['files'].get(str(a.relative_to(R)))!=raw_sha(b):
+     raise ValueError('FROZEN_ALIAS_INDEX_SHA')
+    row=json.loads(b)[str(q.relative_to(R))]
    target=q.resolve()
    if not target.is_relative_to(R)or not target.is_file()or os.readlink(q)!=row['link']or(str(target.relative_to(R))!=row['target'])or(raw_sha(target.read_bytes())!=row['sha256']):
     raise ValueError('SOURCE_ALIAS_CHANGED')
@@ -84,8 +104,7 @@ def remaining(window):
  return min(window['absolute_deadline_unix']-time.time(),window['hard_stop_monotonic']-time.monotonic())
 def source_prerequisites():
  global CAPTURE_LAYOUT
- core_raw=(SOURCE/'SOURCE_FREEZE.json').read_bytes()
- core=read(SOURCE/'SOURCE_FREEZE.json')
+ core_raw,core=frozen_core()
  qraw=(METHOD_SOURCE/'SOURCE_QUALIFICATION.json').read_bytes()
  q=json.loads(qraw)
  rraw=(METHOD_SOURCE/'REMOTE_READY_RECEIPT.json').read_bytes()
@@ -93,10 +112,25 @@ def source_prerequisites():
  if core.get('scope')!='MANUAL_FOUR_LANE_COMPLETE_SOURCE'or METHOD not in core.get('methods',[])or q.get('scope')!='MANUAL_FOUR_LANE_ACTUAL_SCIENTIFIC_PREREQUISITES'or(q.get('passed')is not True)or(q.get('synthetic_only')is not False)or(q.get('method')!=METHOD)or(r.get('method')!=METHOD)or(q.get('core_sha256')!=raw_sha(core_raw))or(q.get('scientific_source_sha256')!=core['scientific_source_sha256'])or(set(q.get('gates',{}))!=GATES):
   raise ValueError('FRESH_ACTUAL_PRODUCTION_PREREQUISITES_MISSING')
  for(kind,row)in q['gates'].items():
-  if row.get('passed')is not True or row.get('synthetic_only')is not False or row.get('method')!=METHOD or(row.get('gate_kind')!=kind)or(row.get('actual_source_sha256')!=core['scientific_source_sha256'])or(core['files'].get(row.get('evidence_path'))!=row.get('evidence_sha256'))or(sha(R/row['evidence_path'])!=row['evidence_sha256']):
+  evidence=R/row['evidence_path']
+  if core.get('index_format')=='sha256_bound_gzip':
+   allowed={SOURCE/'qualification'/METHOD/'actual'/'RESULT.json',SOURCE/'online_qualification'/METHOD/'actual'/'RESULT.json'}
+   evidence_bound=evidence in allowed and r.get('evidence_sha256',{}).get(row['evidence_path'])==row.get('evidence_sha256')
+  else:
+   evidence_bound=core['files'].get(row.get('evidence_path'))==row.get('evidence_sha256')
+  if row.get('passed')is not True or row.get('synthetic_only')is not False or row.get('method')!=METHOD or(row.get('gate_kind')!=kind)or(row.get('actual_source_sha256')!=core['scientific_source_sha256'])or not evidence_bound or sha(evidence)!=row['evidence_sha256']:
    raise ValueError('UNQUALIFIED_PRODUCTION_GATE:'+kind)
  recovery=q['remote_source_recovery']
- if recovery.get('core_sha256')!=raw_sha(core_raw)or recovery.get('method')!=METHOD or recovery.get('all_actual_remote_block_member_whole_index_SHA')is not True or(not recovery.get('actual_remote_git_blob_bytes'))or(not recovery.get('commit'))or(not recovery.get('release_id'))or(r.get('qualification_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_bytes_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_size')!=len(qraw))or(r.get('core_sha256')!=raw_sha(core_raw))or(r.get('release_id')!=recovery['release_id'])or(not r.get('asset_id'))or(not r.get('actual_read_unix')):
+ source_release=r.get('release_id')
+ if core.get('index_format')=='sha256_bound_gzip':
+  actual=read(SOURCE/'ACTUAL_INPUT_RECOVERY.json')
+  if (actual.get('snapshot_sha256')!=core['snapshot_sha256'] or actual.get('commit')!=recovery.get('commit')
+      or actual.get('release_id')!=recovery.get('release_id') or not r.get('release_id')
+      or actual.get('every_actual_remote_block_member_whole_index_SHA') is not True
+      or r.get('actual_qualification_archive_verified') is not True):
+   raise ValueError('EXACT_PRODUCTION_SOURCE_AND_QUALIFICATION_RECOVERY_REQUIRED')
+  source_release=r.get('source_release_id')
+ if recovery.get('core_sha256')!=raw_sha(core_raw)or recovery.get('method')!=METHOD or recovery.get('all_actual_remote_block_member_whole_index_SHA')is not True or(not recovery.get('actual_remote_git_blob_bytes'))or(not recovery.get('commit'))or(not recovery.get('release_id'))or(r.get('qualification_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_bytes_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_size')!=len(qraw))or(r.get('core_sha256')!=raw_sha(core_raw))or(source_release!=recovery['release_id'])or(not r.get('asset_id'))or(not r.get('actual_read_unix')):
   raise ValueError('FRESH_SOURCE_OR_LATE_GATE_ACTUAL_RECOVERY_MISSING')
  layout=core.get('capture_layout','legacy')
  if layout not in {'legacy','PHREC1'} or q.get('capture_layout','legacy')!=layout or r.get('capture_layout','legacy')!=layout:

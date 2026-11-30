@@ -49,6 +49,13 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  r=k['packet']
  assert v.count==0 and(not r['dynamic_discovered'])
  save('cycle_000000_origin.json',dict(origin_native=0,receipt=k))
+ from experiments.manual_four_lane.launch_packed_psf90 import UNIFIED_SOURCE
+ if N.SOURCE==UNIFIED_SOURCE:
+  from experiments.manual_four_lane.preflight_four import capture_live
+  # Reuse this exact native-zero receipt rather than emit another scan.
+  sensor=capture_live(N,N.ACTIVE_EXEC_GUARD,v,np,task,source,quota,out,N.read(N.O/'WINDOW.json'),binding,
+                      receipt=k,save_request=True)
+  save('UNIFIED_LIVE_INPUT_QUALIFICATION.json',sensor)
  g=[[0.0,0.0,False]for _ in range(2200)]
  (x,u,e,q)=h.prove(binding['q'],y,r,g,np.asarray(task['goal_xy']),None)
  x.update(origin_packet_sha256=M(r),receipt=k,executed_native=0,arrays='cycle_000000_segment_stop.npz')

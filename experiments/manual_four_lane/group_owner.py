@@ -69,18 +69,18 @@ def quiesce(process):
   except Z.TimeoutExpired:
    continue
  process.wait(timeout=5)
-def run(task_id):
+def run(task_id, *, unified_first=False):
  if V.sched_getaffinity(0)!={5}:
   raise ValueError('GROUP_OWNER_CPU5_ONLY')
  N=time.time()
- if N>=NEW_VEHICLE_CUTOFF:
+ if not unified_first and N>=NEW_VEHICLE_CUTOFF:
   raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
  def stop_signal(signum,frame):
   raise KeyboardInterrupt('GROUP_OWNER_SIGNAL:'+str(signum))
  Y.signal(Y.SIGTERM,stop_signal)
  C={}
  o={}
- for method in LANES:
+ for method in (('PSF',) if unified_first else LANES):
   try:
    C[method]=preflight(method,task_id)
   except Exception as e:
@@ -88,6 +88,17 @@ def run(task_id):
  if not C:
   print(U.dumps(dict(scope='OVERNIGHT_GROUP_NO_READY_METHOD',refused=o,algorithm_starts=0,formal48=0,source_or_runtime_once_claims=0)),flush=True)
   return 2
+ close_cutoff=OVERALL_CUTOFF
+ start_cutoff=NEW_VEHICLE_CUTOFF
+ if unified_first:
+  c,core,*_=C['PSF']
+  auth=c.frozen(SOURCE/'PSF_PACKED90_AUTHORIZATION.json',core['files'])
+  if (auth.get('scope')!='NEW_USER_AUTHORIZED_UNIFIED_PSF_QUALIFICATION'
+      or auth.get('first_formal_task')!=task_id or auth.get('first_formal_method')!='PSF'
+      or auth.get('latest_close_unix')!=1796032800 or core.get('index_format')!='sha256_bound_gzip'):
+   raise ValueError('EXPLICIT_NEW_FIRST_FORMAL_AUTHORIZATION_REQUIRED')
+  close_cutoff=auth['latest_close_unix']
+  start_cutoff=close_cutoff-5400
  from experiments.v2334_four_lane_io.entry_support import Group
  from experiments.v2302_integrated_psf_capability.assembly import namespace
  B=Group()
@@ -102,9 +113,9 @@ def run(task_id):
   for(method,(c,D,q,m,I,_))in C.items():
    N=time.time()
    F=time.monotonic()
-   if N>=NEW_VEHICLE_CUTOFF:
+   if N>=start_cutoff:
     raise ValueError('ADMISSION_CUTOFF_DURING_GROUP_START')
-   E=min(N+5400,OVERALL_CUTOFF)
+   E=min(N+5400,close_cutoff)
    if E-N<5400:
     raise ValueError('FULL_ORIGINAL5400S_ROUND_NO_LONGER_FITS')
    O=c.O/'actual'
@@ -112,7 +123,7 @@ def run(task_id):
    with (c.O/'execution.lock').open('xb') as local_lock:
     V.fsync(local_lock.fileno())
    y=dict(started_unix=N,started_monotonic=F,normal_end_unix=N+4200,absolute_deadline_unix=E,hard_stop_monotonic=F+(E-N),boot_id=identity(V.getpid())['boot_id'])
-   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=task_id,source_freeze_sha256=c.sha(SOURCE/'SOURCE_FREEZE.json'))
+   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=task_id,source_freeze_sha256=c.sha(SOURCE/'SOURCE_FREEZE.json'),formal_assignment=unified_first)
    save(c.O/'PILOT_ONCE_CLAIM.json',A,exclusive=True)
    save(c.O/'PILOT_WINDOW.json',y,exclusive=True)
    save(c.O/'PILOT_ADMISSION.json',dict(scope='MANUAL_FOUR_LANE_SCIENTIFIC_RUN',models_authorized=True,runtime_exec_binding_admitted=True,assignment=I,source_freeze_sha256=A['source_freeze_sha256'],qualification_sha256=c.sha(c.METHOD_SOURCE/'SOURCE_QUALIFICATION.json'),ready_receipt_sha256=c.sha(c.METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')),exclusive=True)
@@ -123,10 +134,10 @@ def run(task_id):
    process=Z.Popen(J,cwd=R,env=K,stdin=j,stdout=Z.PIPE,stderr=Z.STDOUT,start_new_session=True)
    g[method]=dict(process=process,context=c,window=y,bytes=0,source=D['files'],identity=identity(process.pid),console_cap_exceeded=False)
    save(c.O/'OWNED_CHILD.json',g[method]['identity'],exclusive=True)
-   B.attach(method,process)
    M=(c.O/'OWNER_CONSOLE.bin').open('xb')
    p[method]=M
    k.register(process.stdout,X.EVENT_READ,method)
+   B.attach(method,process)
   while k.get_map():
    for(method,Q)in g.items():
     if time.monotonic()>Q['window']['hard_stop_monotonic']+5 and Q['process'].poll()is None:
@@ -167,7 +178,7 @@ def run(task_id):
     process=Q['process']
     path=c.O/'actual/RESULT.json'
     x=c.read(path)if path.is_file()else None
-    save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=task_id,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_completion_not_claimed=True))
+   save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=task_id,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_assignment=unified_first,formal_completion_not_claimed=True))
   finally:
    for(u,z)in B.pending.values():
     u.close()
@@ -182,4 +193,6 @@ def run(task_id):
 if __name__=='__main__':
  w=T.ArgumentParser()
  w.add_argument('--task',required=True,choices=['common_%02d'%i for i in range(1,13)])
- raise SystemExit(run(w.parse_args().task))
+ w.add_argument('--unified-first',action='store_true')
+ args=w.parse_args()
+ raise SystemExit(run(args.task,unified_first=args.unified_first))

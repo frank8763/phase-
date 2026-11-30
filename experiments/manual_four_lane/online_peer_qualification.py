@@ -15,6 +15,7 @@ R = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BASE = R/'experiments/v2271_joined_initializer_recording_driver'
 SOURCE = R/'runs/manual_online_peer_source'
+UNIFIED = R/'runs/manual_four_lane_production'
 MAX_BYTES = 1024**2
 LATEST = 1796027400
 
@@ -27,7 +28,7 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
-def bind(method):
+def bind(method, source):
     from experiments.manual_four_lane.source_snapshot import load_snapshot
     from experiments.v2333_manual_four_cpu.resource_policy import install
     from experiments.manual_four_lane.native_affinity import install as seal
@@ -36,10 +37,11 @@ def bind(method):
         raise ValueError('ONE_VALID_FILTER_LANE_REQUIRED')
     install(method)
     seal()
-    index = SOURCE/'FROZEN_SOURCE_INPUTS.json.gz'
+    index = source/'FROZEN_SOURCE_INPUTS.json.gz'
     snapshot = load_snapshot(index)
-    recovery = read(SOURCE/'ACTUAL_INPUT_RECOVERY.json')
-    if (snapshot['scope'] != 'ONE_SAVED_REQUEST_PRODUCTION_FILTER_PEER_QUALIFICATION'
+    recovery = read(source/'ACTUAL_INPUT_RECOVERY.json')
+    expected_scope = 'UNIFIED_PSF_PRODUCTION_CANDIDATE' if source==UNIFIED else 'ONE_SAVED_REQUEST_PRODUCTION_FILTER_PEER_QUALIFICATION'
+    if (snapshot['scope'] != expected_scope
             or recovery['snapshot_sha256'] != sha(index.read_bytes())
             or not recovery['every_actual_remote_block_member_whole_index_SHA']):
         raise ValueError('FRESH_ONLINE_PEER_SOURCE_MUST_BE_RECOVERED')
@@ -47,13 +49,15 @@ def bind(method):
     for name, digest in files.items():
         if sha((R/name).read_bytes()) != digest:
             raise ValueError('PEER_SOURCE_CHANGED:'+name)
-    authority = read(SOURCE/'QUALIFICATION_AUTHORIZATION.json')
-    if (files[str((SOURCE/'QUALIFICATION_AUTHORIZATION.json').relative_to(R))]
-            != sha((SOURCE/'QUALIFICATION_AUTHORIZATION.json').read_bytes())
+    auth_path = source/'QUALIFICATION_AUTHORIZATION.json'
+    authority = read(auth_path)
+    latest = 1796032800 if source==UNIFIED else LATEST
+    if (files[str(auth_path.relative_to(R))] != sha(auth_path.read_bytes())
             or authority['physical_authority'] is not False
-            or authority['maximum_queries_per_lane'] != 1 or authority['latest_close'] != LATEST):
+            or authority['maximum_queries_per_lane'] != 1 or authority['latest_close'] != latest
+            or (source==UNIFIED and method!='PSF')):
         raise ValueError('ONE_NO_PLANT_QUERY_AUTHORITY_REQUIRED')
-    own = SOURCE/'qualification'/method
+    own = source/('online_qualification' if source==UNIFIED else 'qualification')/method
     window = read(own/'WINDOW.json')
     once = read(own/'ONCE.json')
     boot = Path('/proc/sys/kernel/random/boot_id').read_text().strip()
@@ -61,13 +65,13 @@ def bind(method):
             or window['boot_id'] != boot or once['snapshot_sha256'] != recovery['snapshot_sha256']
             or not 0 < window['absolute_deadline_unix']-time.time() <= 180
             or not 0 < window['hard_stop_monotonic']-time.monotonic() <= 180
-            or window['absolute_deadline_unix'] > LATEST):
+            or window['absolute_deadline_unix'] > latest):
         raise ValueError('EXACT_180_SECOND_ONLINE_QUALIFICATION_REQUIRED')
     sys.path[:0] = [str(HERE), str(BASE), str(R)]
     os.environ.update(PHASE_FILTER_METHOD=method, PHASE_TASK_ID='common_01')
     import context
 
-    context.SOURCE = SOURCE
+    context.SOURCE = source
     context.O = own
     context.CAPTURE_LAYOUT = 'PHREC1'
     def safe_path(path):
@@ -86,6 +90,16 @@ def bind(method):
     from experiments.v2302_integrated_psf_capability.guard import check_external
     check_external(context, files)
     frame = read(R/authority['inputs'][method])
+    if source==UNIFIED:
+        fixed = source/'qualification'/method
+        completed = read(fixed/'COMPLETION.json')
+        fixed_result = fixed/'actual/RESULT.json'
+        if (not completed['closed'] or not completed['passed']
+                or completed['result_sha256']!=sha(fixed_result.read_bytes())
+                or read(fixed/'ONCE.json')['snapshot_sha256']!=recovery['snapshot_sha256']
+                or not read(fixed_result)['independent_audit']['shared_sensor_audit']['frames']):
+            raise ValueError('FRESH_FIXED_STOP_SENSOR_AUDIT_REQUIRED')
+        frame = context.read(fixed/'actual/FILTER_QUERY_0000_INPUT.json')
     from experiments.manual_four_lane.method_artifacts import verify_shared_frame
     verify_shared_frame(frame, files)
     limits = dict(window, maximum_queries=1, run_id=frame['current']['run_id'],
@@ -93,13 +107,13 @@ def bind(method):
     return context, files, authority, frame, limits, recovery
 
 
-def child(method):
-    context, files, _, _, limits, _ = bind(method)
+def child(method, source):
+    context, files, _, _, limits, _ = bind(method, source)
     from experiments.manual_four_lane.worker import serve
     serve(context, files, limits)
 
 
-def owner(method):
+def owner(method, source):
     from experiments.v2334_four_lane_io.entry_support import receive, verify
     from experiments.v2334_four_lane_io.console import Journal, reads
     from experiments.manual_four_lane.channel import FrameChannel
@@ -110,12 +124,14 @@ def owner(method):
     process = None
     with selectors.DefaultSelector() as selector:
         try:
-            c, files, auth, frame, limits, recovery = bind(method)
+            c, files, auth, frame, limits, recovery = bind(method, source)
             verify(fds)
             out = c.O/'actual'
             namespace = c.load('qualified_peer_namespace', BASE/'native_namespace.py')
             argv = peer.command(namespace, out)
             argv[-1:] = [str(Path(__file__).absolute()), method, '--child']
+            if source==UNIFIED:
+                argv.append('--unified')
             channel = FrameChannel(maximum_frames=1)
             try:
                 process = subprocess.Popen(argv, cwd=R, stdin=channel.child, stdout=subprocess.PIPE,
@@ -161,11 +177,17 @@ def owner(method):
                 closed = json.loads(answer_lines[-1][len(b'FILTER_CLOSED '):])
                 result = reply['answer']
                 evidence = read(R/auth['comparators'][method])
+                reference = read(R/auth['inputs'][method])['request']
+                request = frame['request']
+                # The fresh receipt and episode legitimately have different hashes.
+                # Compare the solver's complete mathematical input and output.
+                equal_math = (request['case']==reference['case'] and request['public_known']==reference['public_known']
+                              and result['numerical']==evidence['numerical'])
                 passed = (
                     closed['optimizer_calls'] == 1 and closed['all_source_SHA_after']
                     and closed['models'] == 0 and result['physical_authority'] is False
                     and result['proposal']['actual_execution_permitted'] is False
-                    and result['numerical'] == evidence['numerical']
+                    and equal_math
                     and result['proposal']['raw_request'] == evidence['numerical']['commands'][0]
                 )
                 verify(fds)
@@ -185,9 +207,13 @@ def owner(method):
 
 if __name__ == '__main__':
     sys.path.insert(0, str(R))
-    if len(sys.argv) == 3 and sys.argv[2] == '--child':
-        child(sys.argv[1])
-    elif len(sys.argv) == 2:
-        raise SystemExit(owner(sys.argv[1]))
+    args = sys.argv[1:]
+    source = UNIFIED if '--unified' in args else SOURCE
+    if source==UNIFIED:
+        args.remove('--unified')
+    if len(args)==2 and args[1]=='--child':
+        child(args[0], source)
+    elif len(args)==1:
+        raise SystemExit(owner(args[0], source))
     else:
         raise ValueError('EXACT_QUALIFICATION_ENTRY_REQUIRED')
