@@ -11,6 +11,7 @@ def entry_body():
  seam="        instance=factory.create_vehicle(out/'physics',task)"
  added=seam+"\n        from experiments.manual_four_lane.preflight_four import capture_live\n        sensor_result=capture_live(c,guard,instance,np,task,files,quota,out,window,bound)"
  raw=change(raw,seam,added)
+ raw=change(raw,'    install(method)',"    install(method)\n    from experiments.manual_four_lane.native_affinity import install as seal_affinity\n    seal_affinity()")
  raw=change(raw,'        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard',"        from experiments.manual_four_lane.production_source import install_timer\n        install_timer(c,guard,method)\n        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard")
  raw=change(raw,"result.update(passed=True,initializer_returned=True,source_qualified=False,", "result.update(passed=True,initializer_returned=True,source_qualified=False,live_sensor_qualification=sensor_result,")
  compile(raw,str(H/'qualify_initializer.py'),'exec',dont_inherit=True)

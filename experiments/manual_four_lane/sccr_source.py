@@ -31,6 +31,7 @@ def bodies(method='SCCR'):
     depth = change(depth, b"ORIGINAL=R/'runtime/", b"C=R/'experiments/v2176_sccr_common_plant_component'\nORIGINAL=R/'runtime/")
     depth = change(depth, b"a['scope']=='FILTER_CURRENT_VEHICLE_COMPONENT'",
                    b"a['scope']in {'MANUAL_FOUR_LANE_SCIENTIFIC_RUN','ACTUAL_ZERO_NATIVE_SENSOR_QUALIFICATION'}")
+    depth = change(depth,b"a=read(O/'PILOT_ADMISSION.json')",b"from context import admission;a,_,_=admission(read(O/'PILOT_TASK.json'))")
     depth = change(depth, b'assert k in [0,5,10]and k>self.last',
                    b'assert type(k)is int and 0<=k<=57600 and k%5==0 and k>self.last')
     private=(PARENT/'private_snapshot.py').read_bytes()

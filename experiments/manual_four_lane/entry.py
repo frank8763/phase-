@@ -20,6 +20,8 @@ def main():
     spec.loader.exec_module(context)
     from experiments.v2333_manual_four_cpu.resource_policy import install
     resources=install(context.METHOD)
+    from experiments.manual_four_lane.native_affinity import install as seal_affinity
+    seal_affinity()
     # Check all real prerequisites BEFORE obtaining an execution lock, reading
     # a possibly absent task, accepting a group lease or importing numerics.
     context.source_prerequisites()

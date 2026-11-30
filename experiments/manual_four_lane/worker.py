@@ -15,6 +15,8 @@ def main():
   raise ValueError('EXACT_MANUAL_PEER_CONTEXT_REQUIRED')
  from experiments.v2333_manual_four_cpu.resource_policy import install as S
  S(Q.METHOD)
+ from experiments.manual_four_lane.native_affinity import install as seal_affinity
+ seal_affinity()
  from experiments.manual_four_lane.peer import cpu as T
  if L(Q.__file__).absolute().parent!=L(__file__).absolute().parent:
   raise ValueError('NEW_FOUR_LANE_CONTEXT_REQUIRED')
