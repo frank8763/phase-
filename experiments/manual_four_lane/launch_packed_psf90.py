@@ -16,6 +16,7 @@ REPAIRED_SOURCE = ROOT/'runs/manual_psf_packed90_repaired_source'
 DETACHED_SOURCE = ROOT/'runs/manual_psf_packed90_detached_source'
 SESSION_SOURCE = ROOT/'runs/manual_psf_packed90_session_source'
 QUOTA_SOURCE = ROOT/'runs/manual_psf_packed90_session_quota_source'
+CONTACT_SOURCE = ROOT/'runs/manual_psf_packed90_contact_source'
 SESSION_LATEST_CLOSE = 1796027400
 FAILED_RESULT_SHA256 = 'c302cb10592adfaded9cd312569c3924fbb32c1f0c0e4a6f61085495b5a8a02e'
 INTERRUPTED_SOURCE_SHA256 = '6d992a0563c94899083ba3c70bab21a89b2bb53f8e49640e3068dab964d74caf'
@@ -24,7 +25,8 @@ INTERRUPTED_SOURCE_SHA256 = '6d992a0563c94899083ba3c70bab21a89b2bb53f8e49640e306
 def main():
     args = tuple(sys.argv[1:])
     sources = {(): SOURCE, ('--repaired',): REPAIRED_SOURCE, ('--detached',): DETACHED_SOURCE,
-               ('--session',): SESSION_SOURCE, ('--session-quota',): QUOTA_SOURCE}
+               ('--session',): SESSION_SOURCE, ('--session-quota',): QUOTA_SOURCE,
+               ('--session-contact',): CONTACT_SOURCE}
     if os.sched_getaffinity(0)!={5} or args not in sources:
         raise ValueError('EXCLUSIVE_PSF_PACKED90_OWNER_INVOCATION')
     source = sources[args]
@@ -41,9 +43,10 @@ def main():
             or '/phase-psf-phrec1-detached.service' not in Path('/proc/self/cgroup').read_text()):
         raise ValueError('DETACHED_PSF_REQUIRES_DISTINCT_AUTHORIZATION_AND_SERVICE')
     latest_close = 1796018400
-    if source in (SESSION_SOURCE, QUOTA_SOURCE):
+    if source in (SESSION_SOURCE, QUOTA_SOURCE, CONTACT_SOURCE):
         scopes = {SESSION_SOURCE: ('NEW_USER_AUTHORIZED_PSF_SESSION_90_MINUTE_QUALIFICATION', 462914576),
-                  QUOTA_SOURCE: ('NEW_USER_AUTHORIZED_PSF_SESSION_QUOTA_REPAIR_90_MINUTE_QUALIFICATION', 462919819)}
+                  QUOTA_SOURCE: ('NEW_USER_AUTHORIZED_PSF_SESSION_QUOTA_REPAIR_90_MINUTE_QUALIFICATION', 462919819),
+                  CONTACT_SOURCE: ('NEW_USER_AUTHORIZED_PSF_CONTACT_REPAIR_90_MINUTE_QUALIFICATION', 462925572)}
         if ((authority.get('scope'), authority.get('previous_refusal_release'))!=scopes[source]
                 or os.getsid(0)!=os.getpid()):
             raise ValueError('PSF_REQUIRES_NEW_AUTHORITY_AND_OWN_SESSION')
@@ -51,6 +54,7 @@ def main():
         reservation = source/'GROUP_RESERVATION.json'
         reservation_bytes = reservation.read_bytes()
         if (snapshot['files'][str(reservation.relative_to(ROOT))]!=hashlib.sha256(reservation_bytes).hexdigest()
+                or authority.get('group_reservation_sha256')!=hashlib.sha256(reservation_bytes).hexdigest()
                 or authority.get('preparation_cap_bytes')!=PREPARATION_CAP):
             raise ValueError('PSF_REQUIRES_MATCHED_FROZEN_RESERVATION_BEFORE_ONCE')
         require_reservation(json.loads(reservation_bytes))
@@ -66,7 +70,7 @@ def main():
     raw = change(raw,b'if now+5410>1796011200:',b'if now+5410>PACKED_LATEST_CLOSE:')
     raw = change(raw,b'if time.time()+5410>1796011200:',b'if time.time()+5410>PACKED_LATEST_CLOSE:')
     raw = change(raw,b'NO_INITIALIZER_ADMISSION_AT_OR_AFTER_MONDAY12',b'NEW_PSF_90_MINUTE_QUALIFICATION_WINDOW_NO_LONGER_FITS')
-    if source in (SESSION_SOURCE, QUOTA_SOURCE):
+    if source in (SESSION_SOURCE, QUOTA_SOURCE, CONTACT_SOURCE):
         raw = change(raw,b"   group.attach(method,process)\n   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)",
                      b"   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)\n   try:\n    group.attach(method,process)\n   except BaseException:\n    stop(process)\n    drain()\n    raise")
     file = str(Path(__file__).with_name('launch_initializer_qualification.py'))

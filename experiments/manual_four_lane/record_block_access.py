@@ -94,9 +94,9 @@ class RecordAccess:
                     json=LocalModule(json,load=self.json_load),read=self.read)
 
     def replay(self,vehicle,original_replay,initial,deadline,out):
-        """Substitute only the immutable input rows and restore the live owner."""
+        """Restore legacy contact tuples for replay."""
         rows = self.index.replay_rows(self.np)
-        contacts = self.index.contacts
+        contacts = [list(map(tuple, frame)) for frame in self.index.contacts]
         if (len(rows)==0 or vehicle.count!=len(rows) or len(vehicle.rows)!=len(rows)
                 or len(vehicle.contacts)!=len(contacts) or Path(out)!=self.output/'physics'):
             raise ValueError('PHYSICAL_REPLAY_RECORD_COUNT_OR_SCOPE')
