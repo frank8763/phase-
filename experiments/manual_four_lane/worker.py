@@ -20,7 +20,7 @@ def main():
   raise ValueError('NEW_FOUR_LANE_CONTEXT_REQUIRED')
  j=T()
  (g,z)=Q.native_authority()
- (R,C,q)=(Q.R,Q.C,Q.METHOD)
+ (C,q)=(Q.C,Q.METHOD)
  F=Q.read(L(g['assignment']['output'])/'FILTER_OPTIMIZER_ADMISSION.json')
  if F['models_authorized']is not False or F['scope']!='FILTER_OPTIMIZER_ONLY'or F['method']!=q or(F['run_id']!=g['assignment']['run_id'])or(F['maximum_queries']!=11520):
   raise ValueError('FRESH_FILTER_WORKER_ADMISSION')

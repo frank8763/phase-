@@ -59,6 +59,7 @@ def main():
  for(n,h)in snapshot['files'].items():
   if sha((R/n).read_bytes())!=h:
    raise ValueError('INPUT_CHANGED_BEFORE_ONCE:'+n)
+ if json.loads((ROOT/'GROUP_RESERVATION.json').read_bytes())['boot_id']!=Path('/proc/sys/kernel/random/boot_id').read_text().strip():raise ValueError('GROUP_CURRENT_BOOT_REQUIRED_BEFORE_ONCE')
  if(ROOT/'INITIALIZER_GROUP_ONCE.json').exists():
   raise ValueError('NO_DUPLICATE_INITIALIZER_SOURCE_BATCH')
  selected=METHODS if SELECTED_METHODS is None else{m:METHODS[m]for m in SELECTED_METHODS}
