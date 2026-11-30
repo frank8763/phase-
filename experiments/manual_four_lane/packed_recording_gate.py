@@ -31,6 +31,7 @@ class PackedCapture:
         self.np = np
         self.initial = initial
         self.controller = controller
+        self.secondary_close_errors = []
         self.finish_attempted = False
         self.canonical_complete = False
         self.access = None
