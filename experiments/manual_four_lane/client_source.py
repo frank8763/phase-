@@ -17,7 +17,7 @@ def body():
  if raw.count(b"run_id=frame['current']['run_id']") != 1:
   raise ValueError('ORIGINAL_CLIENT_EPISODE_BINDING_CHANGED')
  raw = replace(raw, b"channel=load('FILTER_owned_bounded_stream',C/'channel.py')", b"channel=load('FILTER_owned_bounded_stream',R/'experiments/manual_four_lane/channel.py')")
- raw = replace(raw, b"cmd=['taskset','-c','6',", b"cmd=['taskset','-c',str(peer.cpu()),")
+ raw = replace(raw, b"cmd=['taskset','-c','6','nice'", b"cmd=['nice'")
  raw = replace(raw, b'CPU=6,all_repo_runs_readonly=True', b'CPU=peer.cpu(),all_repo_runs_readonly=True')
  raw = replace(raw, b'    data=os.read(key.fileobj.fileno(),16384)', b"    limit=self.console.next_read_limit\n    if limit==0:raise ValueError('CONSOLE_LIMIT_BEFORE_READ_UNREAD_UNKNOWN')\n    data=os.read(key.fileobj.fileno(),limit)")
  raw = replace(raw, b"self.save(f'FILTER_CONSOLE_CHUNK_{self.log_chunks:06d}.json',dict(hex=data.hex(),stream_fd=key.fileobj.fileno()))", b'self.console.append(0 if key.fileobj is self.p.stdout else 1,data)')

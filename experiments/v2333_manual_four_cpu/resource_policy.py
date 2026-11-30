@@ -52,7 +52,8 @@ def install(method):
     if len(list(Path('/proc/self/task').iterdir())) != 1:
         raise ValueError('INSTALL_BEFORE_STARTING_THREADS')
     cpu = LANES[method]
-    if cpu not in os.sched_getaffinity(0):
+    affinity_mask = os.sched_getaffinity(0)
+    if cpu not in affinity_mask:
         raise ValueError('ASSIGNED_CPU_UNAVAILABLE')
     env = dict(CUDA_VISIBLE_DEVICES='', MUJOCO_GL='osmesa',
                PYOPENGL_PLATFORM='osmesa', LIBGL_ALWAYS_SOFTWARE='1',
@@ -61,7 +62,9 @@ def install(method):
                OPENBLAS_NUM_THREADS='1', MKL_NUM_THREADS='1',
                NUMEXPR_NUM_THREADS='1', PYTHONDONTWRITEBYTECODE='1')
     os.environ.update(env)
-    _setaffinity(0, {cpu})
+    # An isolated peer inherits the parent's singleton and affinity seal.
+    if affinity_mask != {cpu}:
+        _setaffinity(0, {cpu})
     priority = os.getpriority(os.PRIO_PROCESS, 0)
     if priority < 19:
         os.nice(19-priority)

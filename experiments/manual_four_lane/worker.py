@@ -20,12 +20,19 @@ def main():
  from experiments.manual_four_lane.peer import cpu as T
  if L(Q.__file__).absolute().parent!=L(__file__).absolute().parent:
   raise ValueError('NEW_FOUR_LANE_CONTEXT_REQUIRED')
- j=T()
+ T()
  (g,z)=Q.native_authority()
- (C,q)=(Q.C,Q.METHOD)
+ q=Q.METHOD
  F=Q.read(L(g['assignment']['output'])/'FILTER_OPTIMIZER_ADMISSION.json')
  if F['models_authorized']is not False or F['scope']!='FILTER_OPTIMIZER_ONLY'or F['method']!=q or(F['run_id']!=g['assignment']['run_id'])or(F['maximum_queries']!=11520):
   raise ValueError('FRESH_FILTER_WORKER_ADMISSION')
+ serve(Q,z,F)
+
+def serve(Q,z,F):
+ (C,q)=(Q.C,Q.METHOD)
+ j=Q.LANES[q]
+ if K.sched_getaffinity(0)!={j}:
+  raise ValueError('FILTER_PEER_WRONG_ASSIGNED_CPU')
  class Ban(importlib.abc.MetaPathFinder):
   def find_spec(self,name,*args):
    if name.split('.')[0]in{'mujoco','torch','jax','kernel','factory','vehicle','fast_predict','OpenGL'}:
@@ -48,7 +55,7 @@ def main():
  (x,c,b)=(0,None,0)
  E=O.monotonic()
  for I in iter(lambda:N.stdin.buffer.readline(1024**2+1),b''):
-  if O.time()>=F['absolute_deadline_unix']or O.monotonic()>=F['hard_stop_monotonic']or K.sched_getaffinity(0)!={j}or(x>=11520):
+  if O.time()>=F['absolute_deadline_unix']or O.monotonic()>=F['hard_stop_monotonic']or K.sched_getaffinity(0)!={j}or(x>=F['maximum_queries']):
    raise ValueError('FILTER_WORKER_CLOCK_CPU_COUNT')
   (A,H)=u(I,x,q,F['run_id'],last_native=c)
   from experiments.manual_four_lane.method_artifacts import verify_shared_frame
