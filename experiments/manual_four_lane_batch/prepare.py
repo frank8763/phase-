@@ -46,6 +46,8 @@ def main():
     group=Group()
     try:
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
+        if ROOT.name=='manual_dec01_sensor_owner':
+            parent=R/'runs/manual_dec01_repaired_four/FROZEN_SOURCE_INPUTS.json.gz'
         old=load_snapshot(parent)
         names=set(old['files'])
         seeds=set()
@@ -112,6 +114,14 @@ def main():
             previous_snapshot_path=str(parent.relative_to(R)),
             previous_snapshot_sha256=sha256(parent.read_bytes()).hexdigest(),
             created_unix=time.time())
+        if ROOT.name == 'manual_dec01_sensor_owner':
+            # Existing loader supports SHA-pinned inheritance. Full merged bytes
+            # are still verified locally and transported in the fresh release.
+            assert old['files'].keys() <= files.keys() and old['aliases'].keys() <= aliases.keys()
+            snapshot.update(inherit_snapshot_path=str(parent.relative_to(R)),
+                            inherit_snapshot_sha256=sha256(parent.read_bytes()).hexdigest(),
+                            files={n:h for n,h in files.items() if old['files'].get(n)!=h},
+                            aliases={n:v for n,v in aliases.items() if old['aliases'].get(n)!=v})
         packed=gzip.compress(encoded(snapshot),mtime=0)
         peak=sum((len(raw)+4095)//4096*4096 for raw in [packed,*aux.values()])+65536
         assert peak<=640*1024,'NEW_METADATA_FIXED_640KIB_UPPER'
