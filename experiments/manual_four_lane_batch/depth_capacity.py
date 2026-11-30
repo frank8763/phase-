@@ -5,11 +5,104 @@ import io
 import json
 import lzma
 import math
+import re
+import struct
+import zlib
+import zipfile
 
 
 HEIGHT = WIDTH = 64
 RAW_BYTES = HEIGHT*WIDTH*4
 GROUP = 32
+FRAME_MAGIC = b'PHDEP1\0\0'
+FRAME_HEADER = struct.Struct('<BII32s32s')
+FRAME_NAME = re.compile(r'SCCR_DEPTH_(\d{6})\.npz')
+MAX_NPZ = RAW_BYTES+1024
+
+
+def frame_tick(name):
+    match = FRAME_NAME.fullmatch(name)
+    if match is None or int(match[1]) > 60000 or int(match[1]) % 5:
+        raise ValueError('DEPTH_REFERENCE_FRAME_NAME')
+    return int(match[1])
+
+
+def frame_array(np, raw):
+    if not 0 < len(raw) <= MAX_NPZ:
+        raise ValueError('DEPTH_REFERENCE_NPZ_BYTES')
+    with zipfile.ZipFile(io.BytesIO(raw)) as archive:
+        entries = archive.infolist()
+        if (len(entries) != 1 or entries[0].filename != 'depth.npy'
+                or not RAW_BYTES < entries[0].file_size <= MAX_NPZ):
+            raise ValueError('DEPTH_REFERENCE_INFLATED_NPZ_BOUND')
+    with np.load(io.BytesIO(raw), allow_pickle=False) as arrays:
+        if arrays.files != ['depth']:
+            raise ValueError('DEPTH_REFERENCE_NPZ_SCHEMA')
+        depth = arrays['depth'].copy()
+    transform(np, depth)
+    return depth
+
+
+def npz_bytes(np, depth):
+    with io.BytesIO() as buffer:
+        np.savez_compressed(buffer, depth=depth)
+        return buffer.getvalue()
+
+
+def encode_frame(np, name, raw, read):
+    """Bound every stored frame; references stop at each 32-frame boundary."""
+    tick = frame_tick(name)
+    depth = frame_array(np, raw)
+    # Preserve noncanonical ZIP metadata exactly through the raw fallback.
+    candidates = [(0, raw, bytes(32))]
+    if npz_bytes(np, depth) == raw:
+        candidates.append((1, zlib.compress(transform(np, depth), 3), bytes(32)))
+        if tick//5 % GROUP:
+            try:
+                previous = read(f'SCCR_DEPTH_{tick-5:06d}.npz')
+            except KeyError:
+                pass  # A real stopped-segment gap starts a new keyframe.
+            else:
+                prior = frame_array(np, previous)
+                candidates.append((2, zlib.compress(transform(np, depth, prior), 3),
+                                   sha256(previous).digest()))
+    codec, payload, previous_sha = min(candidates, key=lambda row:len(row[1]))
+    return (FRAME_MAGIC + FRAME_HEADER.pack(codec, len(raw), len(payload),
+                                          sha256(raw).digest(), previous_sha) + payload)
+
+
+def decode_frame(np, name, raw, read):
+    tick = frame_tick(name)
+    prefix = len(FRAME_MAGIC)+FRAME_HEADER.size
+    if not raw.startswith(FRAME_MAGIC) or len(raw) < prefix:
+        raise ValueError('DEPTH_REFERENCE_SELECTED_FORMAT')
+    codec, size, count, expected, previous_sha = FRAME_HEADER.unpack_from(raw, len(FRAME_MAGIC))
+    if (codec not in (0, 1, 2) or not 0 < size <= MAX_NPZ
+            or not 0 < count <= MAX_NPZ or len(raw) != prefix+count):
+        raise ValueError('DEPTH_REFERENCE_HEADER')
+    payload = raw[prefix:]
+    if codec == 0:
+        restored = payload
+    else:
+        previous = None
+        if codec == 2:
+            if tick//5 % GROUP == 0:
+                raise ValueError('DEPTH_REFERENCE_CROSSES_KEYFRAME_BOUNDARY')
+            prior = read(f'SCCR_DEPTH_{tick-5:06d}.npz')
+            if sha256(prior).digest() != previous_sha:
+                raise ValueError('DEPTH_REFERENCE_PREDECESSOR_SHA')
+            previous = frame_array(np, prior)
+        decoder = zlib.decompressobj()
+        unpacked = decoder.decompress(payload, RAW_BYTES+1)
+        if len(unpacked) != RAW_BYTES or not decoder.eof or decoder.unused_data:
+            raise ValueError('DEPTH_REFERENCE_COMPRESSED_FRAME')
+        restored = npz_bytes(np, restore(np, unpacked, previous))
+    if codec != 2 and previous_sha != bytes(32):
+        raise ValueError('DEPTH_REFERENCE_UNEXPECTED_PREDECESSOR')
+    if len(restored) != size or sha256(restored).digest() != expected:
+        raise ValueError('DEPTH_REFERENCE_ORIGINAL_NPZ_SHA')
+    frame_array(np, restored)
+    return restored
 
 
 def transform(np, depth, predecessor=None):

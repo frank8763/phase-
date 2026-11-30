@@ -166,7 +166,198 @@ def run(output=None):
                 new_formal_starts=0, complete_production_capacity_qualified=False)
 
 
+def run_depth(disk_output=None):
+    """Use the real typed producer and a fresh independent sealed reader."""
+    import struct
+    import zipfile
+    import numpy as np
+    from experiments.manual_four_lane_batch.record_access import LiveWriter
+    from experiments.manual_four_lane_batch.depth_capacity import (
+        FRAME_MAGIC, FRAME_HEADER, MAX_NPZ, encode_frame, decode_frame, frame_array,
+    )
+    from experiments.manual_four_lane_batch.wire_records import (
+        DepthWireRecords, depth_capture, depth_audit,
+    )
+
+    groups, missing = load()
+    expected = {n:b for rs in groups.values() for n,b in rs.items()}
+    output = ROOT/'runs/manual_depth_logical_memory_only'
+    assert not output.exists()
+    options = dict(numpy=np, fallback_npz=np.load,
+                   fallback_json=lambda p:json.loads(p.read_bytes()),
+                   fallback_sha=lambda p:sha256(p.read_bytes()).hexdigest())
+
+    class View:
+        def __init__(self, buffer):
+            self.buffer, self.cursor = buffer, 0
+        def seek(self, offset):
+            self.cursor = offset
+        def read(self, count):
+            with self.buffer.getbuffer() as memory:
+                raw = bytes(memory[self.cursor:self.cursor+count])
+            self.cursor += len(raw)
+            return raw
+
+    with io.BytesIO() as stream:
+        writer = LiveWriter(stream, View(stream), byte_cap=CAP,
+                            sync=lambda:None)
+        access = DepthWireRecords(output, None, writer=writer, **options)
+        for _, records in sorted(groups.items()):
+            for name, raw in sorted(records.items()):
+                if name.endswith('.json'):
+                    access.write_json(output/name, json.loads(raw))
+                else:
+                    with np.load(io.BytesIO(raw), allow_pickle=False) as array:
+                        access.write_depth(output/name, {'depth':array['depth']}, np)
+            writer.flush()
+            assert not writer.pending
+            for name, raw in records.items():
+                assert access.sha(output/name) == sha256(raw).hexdigest()
+            assert len(access.depth_cache) <= 32
+        receipt = writer.close()
+        packed = stream.getvalue()
+        first_depth = next(n for n in access.depth_cache)
+        try:
+            access._raw(output/'outside'/first_depth)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('DEPTH_CACHE_BYPASSED_RECORD_SCOPE')
+        writer.poisoned = True
+        try:
+            access._raw(output/first_depth)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('DEPTH_CACHE_BYPASSED_POISONED_WRITER')
+        writer.poisoned = False
+    reader = Reader(io.BytesIO(packed), byte_cap=CAP)
+    independent = DepthWireRecords(output, reader, **options)
+    report = independent.verify_all(output)
+    depth_names = []
+    for name, raw in expected.items():
+        assert independent._raw(output/name) == raw
+        if name.endswith('.npz'):
+            depth_names.append(name)
+            with independent.load_npz(output/name) as recovered:
+                with np.load(io.BytesIO(raw), allow_pickle=False) as original:
+                    assert recovered['depth'].tobytes() == original['depth'].tobytes()
+                limited = np.clip(recovered['depth'], 0., 5.)
+                measured = np.asarray([float(limited[row-3:row+4,col:col+8].mean())/5.
+                                       for row in (19,32,44) for col in range(0,64,8)],
+                                      dtype=np.float32)
+                packet = json.loads(expected[name.replace('.npz','.json')])['packet']
+                assert np.array_equal(measured, np.asarray(packet['depth24'], np.float32))
+    assert len(depth_names) == 168 and report['records'] == 2348
+    codecs = defaultdict(int)
+    for name in depth_names:
+        codec = FRAME_HEADER.unpack_from(reader.read(name), len(FRAME_MAGIC))[0]
+        codecs[codec] += 1
+    delta_name = next(n for n in depth_names
+                      if FRAME_HEADER.unpack_from(reader.read(n),len(FRAME_MAGIC))[0] == 2)
+    delta = reader.read(delta_name)
+    digest_offset = len(FRAME_MAGIC)+struct.calcsize('<BII32s')
+    changed = bytearray(delta)
+    changed[digest_offset] ^= 1
+    negatives = [('truncated', delta_name, delta[:-1]),
+                 ('trailing', delta_name, delta+b'x'),
+                 ('wrong_predecessor_sha', delta_name, bytes(changed)),
+                 ('cross_group_reference', 'SCCR_DEPTH_000000.npz', delta)]
+    for label, name, damaged in negatives:
+        try:
+            decode_frame(np, name, damaged, expected.__getitem__)
+        except ValueError:
+            continue
+        raise AssertionError('DEPTH_REFERENCE_ACCEPTED_'+label)
+    # A readable but noncanonical original ZIP must survive the raw path.
+    original = expected[depth_names[0]]
+    with io.BytesIO(original) as stream:
+        with zipfile.ZipFile(stream,'a') as archive:
+            archive.comment = b'original retained ZIP metadata'
+        noncanonical = stream.getvalue()
+    saved = encode_frame(np, 'SCCR_DEPTH_000000.npz', noncanonical,
+                         expected.__getitem__)
+    assert FRAME_HEADER.unpack_from(saved,len(FRAME_MAGIC))[0] == 0
+    assert decode_frame(np, 'SCCR_DEPTH_000000.npz', saved,
+                        expected.__getitem__) == noncanonical
+    with io.BytesIO() as stream:
+        with zipfile.ZipFile(stream,'w',compression=zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr('depth.npy', b'\0'*(MAX_NPZ+1))
+        oversized = stream.getvalue()
+    class NoArrayAllocation:
+        @staticmethod
+        def load(*args, **kwargs):
+            raise AssertionError('NPZ_EXPANDED_BEFORE_SIZE_ADMISSION')
+    try:
+        frame_array(NoArrayAllocation, oversized)
+    except ValueError as error:
+        assert str(error) == 'DEPTH_REFERENCE_INFLATED_NPZ_BOUND'
+    else:
+        raise AssertionError('DEPTH_REFERENCE_ACCEPTED_OVERSIZE_NPZ')
+    disk = None
+    if disk_output is not None:
+        target = Path(disk_output).absolute()
+        if (target.parent != ROOT/'runs/manual_four_lane_depth_records'
+                or target.name not in {'capture', 'capture_full_hold'}
+                or not target.is_dir() or target.resolve() != target):
+            raise ValueError('DEPTH_TYPED_DISK_TEST_SCOPE')
+        debits = []
+        cap = 16*1024**2  # Includes Writer's separate 4 MiB final-batch hold.
+        def charge(path, size):
+            assert path == target/'BATCH_RECORDS.bin'
+            if sum(debits)+size > cap:
+                raise ValueError('DEPTH_TYPED_DISK_CAPTURE_LIMIT')
+            debits.append(size)
+        disk_options = dict(options)
+        numpy = disk_options.pop('numpy')
+        with OutputBoundary(target, charge):
+            with depth_capture(target, numpy=numpy, byte_cap=cap,
+                               **disk_options) as records:
+                for _, group in sorted(groups.items()):
+                    for name, raw in sorted(group.items()):
+                        if name.endswith('.json'):
+                            records.write_json(target/name, json.loads(raw))
+                        else:
+                            with np.load(io.BytesIO(raw), allow_pickle=False) as array:
+                                records.write_depth(target/name, {'depth':array['depth']}, np)
+                    records.writer.flush()
+                disk_receipt = records.writer.close()
+        with depth_audit(target, numpy=numpy, byte_cap=cap,
+                         **disk_options) as records:
+            disk_report = records.verify_all(target)
+            for name, raw in expected.items():
+                assert records._raw(target/name) == raw
+        path = target/'BATCH_RECORDS.bin'
+        raw = path.read_bytes()
+        assert raw == packed and debits[0] == 8192 and sum(debits) == len(raw)+8192
+        assert len(list(target.iterdir())) == 1 and path.stat().st_blocks*512 <= cap
+        disk = dict(receipt=disk_receipt, independent=disk_report,
+                    sha256=sha256(raw).hexdigest(), charged_bytes=sum(debits),
+                    allocated_bytes=path.stat().st_blocks*512, original_output_boundary=True,
+                    complete_member_bytes_restored=2348, physical_file_count=1)
+    bound = len(FRAME_MAGIC)+FRAME_HEADER.size+MAX_NPZ
+    return dict(scope='INCREMENTAL_LOSSLESS_DEPTH_AND_WIRE_TYPED_ACCESS',
+                receipt=receipt, independent=report, all_logical_bytes_exact=len(expected),
+                all_original_npz_bytes_exact=len(depth_names), codecs=dict(codecs),
+                independent_saved_depth24_frames=len(depth_names),
+                cache_limit_frames=32, reference_negative_cases=[x[0] for x in negatives],
+                noncanonical_original_zip_preserved=True,
+                zip_inflation_refused_before_array_allocation=True,
+                foreign_path_and_poisoned_writer_cache_refused=True,
+                intercepted_disk_capture=disk,
+                batch_bytes=len(packed), baseline_wire_batch_bytes=5564961,
+                observed_bytes_saved=5564961-len(packed),
+                raw_fallback_frame_bound=bound,
+                raw_fallback_depth_11520_bound=11520*bound,
+                original_uncommitted_members_retained=missing,
+                candidate_writer_connected=True, fresh_source_qualified=False,
+                complete_production_capacity_qualified=False,
+                actual_native=0, replay_native=0, solver_calls=0,
+                scientific_audits=0, new_formal_starts=0)
+
+
 if __name__ == '__main__':
     import sys
 
-    print(json.dumps(run(*sys.argv[1:]), sort_keys=True))
+    value = run_depth(*sys.argv[2:]) if sys.argv[1:2] == ['depth'] else run(*sys.argv[1:])
+    print(json.dumps(value, sort_keys=True))
