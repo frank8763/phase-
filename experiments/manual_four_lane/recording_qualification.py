@@ -110,6 +110,11 @@ def install_scope(c,files,window,task,guard):
 def entry_body():
  p=H/'qualify_initializer.py'
  raw=p.read_text()
+ raw=change(raw,"    c.SOURCE=ROOT;c.O=ROOT/'qualification'/method",
+            "    if snapshot.get('capture_layout')=='PHREC1':\n"
+            "        from experiments.manual_four_lane.native_affinity import install as seal_affinity\n"
+            "        seal_affinity()\n"
+            "    c.SOURCE=ROOT;c.O=ROOT/'qualification'/method")
  raw=change(raw,"or not 0<window['absolute_deadline_unix']-time.time()<=180","or not 0<window['absolute_deadline_unix']-time.time()<=5400")
  raw=change(raw,"    blocked_names={'mj_step','mj_step1','mj_step2'}",'    blocked_names=set()')
  a=raw.index('    def profile(frame,event,arg):')
