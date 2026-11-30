@@ -13,13 +13,17 @@ from experiments.manual_four_lane.source_snapshot import load_snapshot
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT/'runs/manual_psf_packed90_source'
 REPAIRED_SOURCE = ROOT/'runs/manual_psf_packed90_repaired_source'
+DETACHED_SOURCE = ROOT/'runs/manual_psf_packed90_detached_source'
 FAILED_RESULT_SHA256 = 'c302cb10592adfaded9cd312569c3924fbb32c1f0c0e4a6f61085495b5a8a02e'
+INTERRUPTED_SOURCE_SHA256 = '6d992a0563c94899083ba3c70bab21a89b2bb53f8e49640e3068dab964d74caf'
 
 
 def main():
-    if os.sched_getaffinity(0)!={5} or sys.argv[1:] not in ([], ['--repaired']):
+    args = tuple(sys.argv[1:])
+    sources = {(): SOURCE, ('--repaired',): REPAIRED_SOURCE, ('--detached',): DETACHED_SOURCE}
+    if os.sched_getaffinity(0)!={5} or args not in sources:
         raise ValueError('EXCLUSIVE_PSF_PACKED90_OWNER_INVOCATION')
-    source = REPAIRED_SOURCE if sys.argv[1:] else SOURCE
+    source = sources[args]
     auth = source/'PSF_PACKED90_AUTHORIZATION.json'
     authorization_bytes = auth.read_bytes()
     authority = json.loads(authorization_bytes)
@@ -27,6 +31,11 @@ def main():
     if source==REPAIRED_SOURCE and (authority.get('prior_failed_result_sha256')!=FAILED_RESULT_SHA256
             or authority.get('scope')!='NEW_USER_AUTHORIZED_REPAIRED_PSF_90_MINUTE_QUALIFICATION'):
         raise ValueError('REPAIRED_PSF_REQUIRES_DISTINCT_AUTHORIZATION')
+    if source==DETACHED_SOURCE and (authority.get('prior_interrupted_source_sha256')!=INTERRUPTED_SOURCE_SHA256
+            or authority.get('scope')!='NEW_USER_AUTHORIZED_DETACHED_PSF_90_MINUTE_QUALIFICATION'
+            or not os.environ.get('INVOCATION_ID')
+            or '/phase-psf-phrec1-detached.service' not in Path('/proc/self/cgroup').read_text()):
+        raise ValueError('DETACHED_PSF_REQUIRES_DISTINCT_AUTHORIZATION_AND_SERVICE')
     if (snapshot['files'][str(auth.relative_to(ROOT))]!=hashlib.sha256(authorization_bytes).hexdigest()
             or authority['qualification_role']!='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT'
             or authority['methods']!=['PSF'] or authority['qualification_seconds']!=5400
