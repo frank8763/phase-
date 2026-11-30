@@ -40,7 +40,10 @@ def capture_live(c,guard,v,np,task,source,quota,out,window,bound,*,receipt=None,
  def save(name,value):
   from experiments.v2271_joined_initializer_recording_driver.compact_json import atomic
   return quota.atomic(out/name,value,atomic)
- previous=Filter(method=c.METHOD,task=task,source=source,np=np,save=save,build_request=None,client_factory=None)
+ if c.METHOD=='SCCR':
+  previous=c.load('actual_SCCR_initial_controller',R/'experiments/v2176_sccr_common_plant_component/cp_controller.py').Controller(task['run_id'])
+ else:
+  previous=Filter(method=c.METHOD,task=task,source=source,np=np,save=save,build_request=None,client_factory=None)
  sampler=None
  try:
   observation=c.load('actual_sensor_receipt',c.C/'observation.py')
@@ -48,18 +51,25 @@ def capture_live(c,guard,v,np,task,source,quota,out,window,bound,*,receipt=None,
    scan=observation.scan_only(v.scan(),v.count,float(v.d.time))
    receipt=observation.acquire(v,bound,scan)
   sampler=c.load('actual_live_complete186_sampler',R/'experiments/v2176_sccr_common_plant_component/union_sampler.py').Sampler(v,np,save,quota,source,out,task,bound,previous)
-  previous.sampler=sampler;previous.bind_shared_sensor(sampler.capture)
-  record=previous.capture_shared(receipt)
+  if c.METHOD=='SCCR':
+   record=sampler.capture(receipt)
+  else:
+   previous.sampler=sampler;previous.bind_shared_sensor(sampler.capture)
+   record=previous.capture_shared(receipt)
   proof=qualify_sensor_bytes(np,v,task,source,out,c.load,c.read,receipt,record)
   if save_request:
    save_initial_request(c,np,task,source,out,save,receipt,record)
-  if v.count!=0 or float(v.d.time)!=0.or previous.queries:raise ValueError('SENSOR_QUALIFIER_STEPPED_OR_QUERIED')
+  queries=previous.proposals if c.METHOD=='SCCR' else previous.queries
+  if v.count!=0 or float(v.d.time)!=0.or queries:raise ValueError('SENSOR_QUALIFIER_STEPPED_OR_QUERIED')
   return dict(passed=True,full186_actual_producer=True,independent_sensor_bytes=proof,
    actual_native=0,algorithm_queries=0,formal48=0,renderer_frames=sampler.depth.frames,
    actor_counts=sampler.counts,complete_method_six_gates_qualified=False)
  finally:
-  try:previous.close()
-  finally:c.admission=previous_admission
+  try:
+   if c.METHOD=='SCCR' and sampler is not None:sampler.close()
+  finally:
+   try:previous.close()
+   finally:c.admission=previous_admission
 
 def save_initial_request(c,np,task,source,out,save,receipt,record):
  from experiments.manual_four_lane.assembly import shared_frame

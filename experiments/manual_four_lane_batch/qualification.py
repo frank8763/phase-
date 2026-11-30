@@ -10,7 +10,11 @@ from experiments.manual_four_lane.recording_qualification import change, launch_
 
 
 R = Path(__file__).resolve().parents[2]
-ROOT = R/'runs/manual_dec01_four_lane'
+SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr'}
+selection=os.environ.get('PHASE_BATCH_SOURCE','')
+if selection not in SOURCE_NAMES:
+    raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')
+ROOT = R/'runs'/SOURCE_NAMES[selection]
 HERE = R/'experiments/manual_four_lane'
 CUTOFF = 1796079600
 CLOSE = 1796086800
@@ -40,6 +44,7 @@ def main():
     auth = json.loads((ROOT/'AUTHORIZATION.json').read_bytes())
     if (auth['new_vehicle_cutoff_unix']!=CUTOFF or auth['latest_close_unix']!=CLOSE
             or auth['new_repaired_source_qualifications_per_method']!=1
+            or any(m not in auth['methods'] for m in methods)
             or time.time()>=CUTOFF or time.time()+5410>CLOSE):
         raise ValueError('NEW_AUTHORIZED_QUALIFICATION_DOES_NOT_FIT')
     sys.argv[1:] = ['--source-root',str(ROOT),'--methods',*methods]
