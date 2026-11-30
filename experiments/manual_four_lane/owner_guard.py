@@ -78,6 +78,34 @@ def shift_recipe(guard):
  guard.derived[row['code_sha256']] = row
  return code
 
+def register_wire_fragments(guard):
+ import ast,types
+ from experiments.v2264_derived_runtime_code_binding.code_identity import code_sha
+ wire=R/'experiments/v1938_current_causal_solver_wire/wire.py'
+ _,wire_raw=guard.pinned(wire)
+ module=compile(wire_raw,str(wire),'exec',dont_inherit=True)
+ caller=next(c for c in module.co_consts if isinstance(c,types.CodeType) and c.co_name=='extract')
+ fragments={
+  'experiments/v1694_shared_observation_closure/contract.py':{'native_clock','scan_only','verify_receipt'},
+  'experiments/v1922_dwa_five_admission_checked/observation.py':{'verify'},
+  'experiments/v1288_baseline_interface/contract.py':{'number','twist','command'},
+ }
+ for name,functions in fragments.items():
+  path=R/name
+  _,raw=guard.pinned(path)
+  nodes=[n for n in ast.parse(raw).body if isinstance(n,ast.FunctionDef) and n.name in functions]
+  if {n.name for n in nodes}!=functions or len(nodes)!=len(functions):
+   raise ValueError('WIRE_FRAGMENT_INVENTORY_CHANGED')
+  body=ast.fix_missing_locations(ast.Module(body=nodes,type_ignores=[]))
+  # Compile the original AST with its original line positions and caller flags.
+  derived=compile(body,str(path),'exec',dont_inherit=True)
+  digest=code_sha(derived)
+  if digest in guard.derived:raise ValueError('DUPLICATE_WIRE_FRAGMENT')
+  guard.derived[digest]=dict(role='exact_wire_extraction',filename=str(path),code_sha256=digest,
+    origin=name,origin_sha256=hashlib.sha256(raw).hexdigest(),transform_source=str(wire.relative_to(R)),
+    transform_source_sha256=hashlib.sha256(wire_raw).hexdigest(),caller_code_sha256=code_sha(caller))
+
+
 def build(context, source):
  if context.ACTIVE_EXEC_GUARD is not None:
   raise ValueError('FRESH_SOURCE_CHECKER_REQUIRED')
@@ -209,6 +237,9 @@ def build(context, source):
      if row.get('role') == 'exact_shift_functions':
       if module.code_sha(frame.f_code) != row['caller_code_sha256']:
        raise ValueError('SHIFT_FRAGMENT_REQUIRES_EXACT_SOURCE_CALLER')
+     if row.get('role') == 'exact_wire_extraction':
+      if module.code_sha(frame.f_code) != row['caller_code_sha256']:
+       raise ValueError('WIRE_FRAGMENT_REQUIRES_EXACT_SOURCE_CALLER')
      filename = Path(value.co_filename)
      if filename.is_absolute() and canonical_runtime(filename) != filename:
       guard.receipts.append(guard.check_code(value))
@@ -231,6 +262,7 @@ def build(context, source):
    return super().restore()
  guard = Guard(R, source, recipes)
  shift_recipe(guard)
+ register_wire_fragments(guard)
  records = body_record(context,source)
  if records != body_binding(context.METHOD,context.CAPTURE_LAYOUT):
   raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')

@@ -11,7 +11,13 @@ R=Path(__file__).resolve().parents[2]
 HERE=Path(__file__).resolve().parent
 C=R/'experiments/v2271_joined_initializer_recording_driver'
 OLD=R/'experiments/v1281_partial_reconnection_fixed24'
-SOURCE=STUDY=R/'runs/manual_four_lane_production'
+def production_root():
+ selected=os.environ.get('PHASE_UNIFIED_PSF_ROOT','')
+ roots={'':'manual_four_lane_production','wire':'manual_four_lane_production_wire'}
+ if selected not in roots:
+  raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
+ return R/'runs'/roots[selected]
+SOURCE=STUDY=production_root()
 METHOD=os.environ.get('PHASE_FILTER_METHOD','')
 TASK_ID=os.environ.get('PHASE_TASK_ID','common_01')
 LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}

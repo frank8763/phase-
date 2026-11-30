@@ -8,7 +8,7 @@ CONSOLE_CAP=4*1024**2
 # This is part of the existing80MiB other-IO pool, not an added task allowance.
 OWNER_HOLD=5*1024**2
 KEY='manual-group-owner-console-and-metadata'
-PREPARATION_CAP=8*1024**2+448*1024
+PREPARATION_CAP=8*1024**2+512*1024
 SHARED_METADATA_CAP=8*1024**2
 
 

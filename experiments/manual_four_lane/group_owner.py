@@ -5,7 +5,7 @@ from experiments.manual_four_lane.owner_budget import CONSOLE_CAP
 R=W(__file__).resolve().parents[2]
 HERE=W(__file__).resolve().parent
 LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
-SOURCE=R/'runs/manual_four_lane_production'
+SOURCE=R/'runs'/('manual_four_lane_production_wire' if V.environ.get('PHASE_UNIFIED_PSF_ROOT')=='wire' else 'manual_four_lane_production')
 NEW_VEHICLE_CUTOFF=1796011200.0
 OVERALL_CUTOFF=1796018400.0
 def identity(pid):
@@ -47,8 +47,8 @@ def preflight(method,task_id):
  for(n,h)in D['files'].items():
   if c.sha(R/n)!=h:
    raise ValueError('FRESH_SOURCE_CHANGED:'+n)
- from experiments.manual_four_lane.method_artifacts import body_binding
- if c.frozen(c.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',D['files'])!=body_binding(method,c.CAPTURE_LAYOUT):
+ from experiments.manual_four_lane.method_artifacts import body_binding,body_record
+ if body_record(c,D['files'])!=body_binding(method,c.CAPTURE_LAYOUT):
   raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
  d=c.frozen(SOURCE/'GROUP_RESERVATION.json',D['files'])
  from experiments.v2333_manual_four_cpu.budget import GroupBudget
@@ -93,7 +93,7 @@ def run(task_id, *, unified_first=False):
  if unified_first:
   c,core,*_=C['PSF']
   auth=c.frozen(SOURCE/'PSF_PACKED90_AUTHORIZATION.json',core['files'])
-  if (auth.get('scope')!='NEW_USER_AUTHORIZED_UNIFIED_PSF_QUALIFICATION'
+  if (auth.get('scope') not in {'NEW_USER_AUTHORIZED_UNIFIED_PSF_QUALIFICATION','NEW_USER_AUTHORIZED_UNIFIED_PSF_WIRE_QUALIFICATION'}
       or auth.get('first_formal_task')!=task_id or auth.get('first_formal_method')!='PSF'
       or auth.get('latest_close_unix')!=1796032800 or core.get('index_format')!='sha256_bound_gzip'):
    raise ValueError('EXPLICIT_NEW_FIRST_FORMAL_AUTHORIZATION_REQUIRED')

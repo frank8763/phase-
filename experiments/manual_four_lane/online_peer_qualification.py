@@ -15,7 +15,7 @@ R = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 BASE = R/'experiments/v2271_joined_initializer_recording_driver'
 SOURCE = R/'runs/manual_online_peer_source'
-UNIFIED = R/'runs/manual_four_lane_production'
+UNIFIED = R/'runs'/('manual_four_lane_production_wire' if os.environ.get('PHASE_UNIFIED_PSF_ROOT')=='wire' else 'manual_four_lane_production')
 MAX_BYTES = 1024**2
 LATEST = 1796027400
 

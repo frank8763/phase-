@@ -18,6 +18,7 @@ SESSION_SOURCE = ROOT/'runs/manual_psf_packed90_session_source'
 QUOTA_SOURCE = ROOT/'runs/manual_psf_packed90_session_quota_source'
 CONTACT_SOURCE = ROOT/'runs/manual_psf_packed90_contact_source'
 UNIFIED_SOURCE = ROOT/'runs/manual_four_lane_production'
+WIRE_SOURCE = ROOT/'runs/manual_four_lane_production_wire'
 UNIFIED_LATEST_CLOSE = 1796032800
 SESSION_LATEST_CLOSE = 1796027400
 FAILED_RESULT_SHA256 = 'c302cb10592adfaded9cd312569c3924fbb32c1f0c0e4a6f61085495b5a8a02e'
@@ -28,7 +29,7 @@ def main():
     args = tuple(sys.argv[1:])
     sources = {(): SOURCE, ('--repaired',): REPAIRED_SOURCE, ('--detached',): DETACHED_SOURCE,
                ('--session',): SESSION_SOURCE, ('--session-quota',): QUOTA_SOURCE,
-               ('--session-contact',): CONTACT_SOURCE, ('--unified',): UNIFIED_SOURCE}
+               ('--session-contact',): CONTACT_SOURCE, ('--unified',): UNIFIED_SOURCE, ('--unified-wire',): WIRE_SOURCE}
     if os.sched_getaffinity(0)!={5} or args not in sources:
         raise ValueError('EXCLUSIVE_PSF_PACKED90_OWNER_INVOCATION')
     source = sources[args]
@@ -45,12 +46,14 @@ def main():
             or '/phase-psf-phrec1-detached.service' not in Path('/proc/self/cgroup').read_text()):
         raise ValueError('DETACHED_PSF_REQUIRES_DISTINCT_AUTHORIZATION_AND_SERVICE')
     latest_close = 1796018400
-    if source in (SESSION_SOURCE, QUOTA_SOURCE, CONTACT_SOURCE, UNIFIED_SOURCE):
+    if source in (SESSION_SOURCE, QUOTA_SOURCE, CONTACT_SOURCE, UNIFIED_SOURCE, WIRE_SOURCE):
         scopes = {SESSION_SOURCE: ('NEW_USER_AUTHORIZED_PSF_SESSION_90_MINUTE_QUALIFICATION', 462914576),
                   QUOTA_SOURCE: ('NEW_USER_AUTHORIZED_PSF_SESSION_QUOTA_REPAIR_90_MINUTE_QUALIFICATION', 462919819),
                   CONTACT_SOURCE: ('NEW_USER_AUTHORIZED_PSF_CONTACT_REPAIR_90_MINUTE_QUALIFICATION', 462925572),
-                  UNIFIED_SOURCE: ('NEW_USER_AUTHORIZED_UNIFIED_PSF_QUALIFICATION', 463003836)}
+                  UNIFIED_SOURCE: ('NEW_USER_AUTHORIZED_UNIFIED_PSF_QUALIFICATION', 463003836),
+                  WIRE_SOURCE: ('NEW_USER_AUTHORIZED_UNIFIED_PSF_WIRE_QUALIFICATION', authority.get('previous_refusal_release'))}
         if ((authority.get('scope'), authority.get('previous_refusal_release'))!=scopes[source]
+                or (source==WIRE_SOURCE and not isinstance(authority.get('previous_refusal_release'),int))
                 or os.getsid(0)!=os.getpid()):
             raise ValueError('PSF_REQUIRES_NEW_AUTHORITY_AND_OWN_SESSION')
         from experiments.manual_four_lane.owner_budget import PREPARATION_CAP, require_reservation
@@ -61,7 +64,7 @@ def main():
                 or authority.get('preparation_cap_bytes')!=PREPARATION_CAP):
             raise ValueError('PSF_REQUIRES_MATCHED_FROZEN_RESERVATION_BEFORE_ONCE')
         require_reservation(json.loads(reservation_bytes))
-        latest_close = UNIFIED_LATEST_CLOSE if source==UNIFIED_SOURCE else SESSION_LATEST_CLOSE
+        latest_close = UNIFIED_LATEST_CLOSE if source in (UNIFIED_SOURCE,WIRE_SOURCE) else SESSION_LATEST_CLOSE
     if (snapshot['files'][str(auth.relative_to(ROOT))]!=hashlib.sha256(authorization_bytes).hexdigest()
             or authority['qualification_role']!='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT'
             or authority['methods']!=['PSF'] or authority['qualification_seconds']!=5400
@@ -73,7 +76,7 @@ def main():
     raw = change(raw,b'if now+5410>1796011200:',b'if now+5410>PACKED_LATEST_CLOSE:')
     raw = change(raw,b'if time.time()+5410>1796011200:',b'if time.time()+5410>PACKED_LATEST_CLOSE:')
     raw = change(raw,b'NO_INITIALIZER_ADMISSION_AT_OR_AFTER_MONDAY12',b'NEW_PSF_90_MINUTE_QUALIFICATION_WINDOW_NO_LONGER_FITS')
-    if source in (SESSION_SOURCE, QUOTA_SOURCE, CONTACT_SOURCE, UNIFIED_SOURCE):
+    if source in (SESSION_SOURCE, QUOTA_SOURCE, CONTACT_SOURCE, UNIFIED_SOURCE,WIRE_SOURCE):
         raw = change(raw,b"   group.attach(method,process)\n   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)",
                      b"   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)\n   try:\n    group.attach(method,process)\n   except BaseException:\n    stop(process)\n    drain()\n    raise")
     file = str(Path(__file__).with_name('launch_initializer_qualification.py'))

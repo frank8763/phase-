@@ -49,8 +49,8 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  r=k['packet']
  assert v.count==0 and(not r['dynamic_discovered'])
  save('cycle_000000_origin.json',dict(origin_native=0,receipt=k))
- from experiments.manual_four_lane.launch_packed_psf90 import UNIFIED_SOURCE
- if N.SOURCE==UNIFIED_SOURCE:
+ from experiments.manual_four_lane.launch_packed_psf90 import UNIFIED_SOURCE,WIRE_SOURCE
+ if N.SOURCE in (UNIFIED_SOURCE,WIRE_SOURCE):
   from experiments.manual_four_lane.preflight_four import capture_live
   # Reuse this exact native-zero receipt rather than emit another scan.
   sensor=capture_live(N,N.ACTIVE_EXEC_GUARD,v,np,task,source,quota,out,N.read(N.O/'WINDOW.json'),binding,
