@@ -27,7 +27,8 @@ def driver():
     raw=driver_source((SPARSE/'driver.py').read_bytes(),'v2286_applied_journal_reservation')
     raw=replace_once(raw,
         b' from experiments.v2286_applied_journal_reservation.journal import AppliedJournal',
-        b' from experiments.manual_four_lane.journal import AppliedJournal')
+        b' from experiments.manual_four_lane.compact_applied_journal import AppliedJournal')
+    raw=replace_once(raw,b'.commit(save,actual_sealed=',b'.commit(actual_sealed=')
     raw=replace_once(raw,
         b'from experiments.v2271_joined_initializer_recording_driver.driver_binding import RecordingGate, plan',
         b'from experiments.manual_four_lane.lifecycle import RecordingGate, plan')
