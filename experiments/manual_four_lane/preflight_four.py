@@ -11,6 +11,10 @@ def entry_body():
  seam="        instance=factory.create_vehicle(out/'physics',task)"
  added=seam+"\n        from experiments.manual_four_lane.preflight_four import capture_live\n        sensor_result=capture_live(c,guard,instance,np,task,files,quota,out,window,bound)"
  raw=change(raw,seam,added)
+ old="if name!='search'or filename!=str(geometric)or not constructor_geometry(frame):"
+ new="if not(name=='predict'and filename==str(R/'experiments/v2176_sccr_common_plant_component/union_sampler.py')and __import__('experiments.manual_four_lane.preflight_four',fromlist=['sensor_prediction']).sensor_prediction(frame))and (name!='search'or filename!=str(geometric)or not constructor_geometry(frame)):"
+ raw=change(raw,old,new)
+
  raw=change(raw,'    install(method)',"    install(method)\n    from experiments.manual_four_lane.native_affinity import install as seal_affinity\n    seal_affinity()")
  raw=change(raw,'        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard',"        from experiments.manual_four_lane.production_source import install_timer\n        install_timer(c,guard,method)\n        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard")
  raw=change(raw,"result.update(passed=True,initializer_returned=True,source_qualified=False,", "result.update(passed=True,initializer_returned=True,source_qualified=False,live_sensor_qualification=sensor_result,")
@@ -51,6 +55,23 @@ def capture_live(c,guard,v,np,task,source,quota,out,window,bound):
    actor_counts=sampler.counts,complete_method_six_gates_qualified=False)
  finally:
   previous.close()
+
+def sensor_prediction(frame):
+ import context,types
+ from experiments.manual_four_lane.sccr_source import bodies
+ from experiments.v2264_derived_runtime_code_binding.code_identity import code_sha
+ path=R/'experiments/v2176_sccr_common_plant_component/union_sampler.py'
+ code=compile(bodies(context.METHOD)['union_sampler.py'],str(path),'exec',dont_inherit=True)
+ pending=[code];found=[]
+ while pending:
+  c=pending.pop()
+  if c.co_name=='predict':found.append(c)
+  pending.extend(c for c in c.co_consts if isinstance(c,types.CodeType))
+ if len(found)!=1 or code_sha(frame.f_code)!=code_sha(found[0]):return False
+ sampler=frame.f_locals['self'];d=frame.f_locals['d']
+ return (d in (107,186)and sampler.v.count==0 and sampler.task['initializer_qualification_only']
+  and not sampler.task['models_authorized_for_navigation']and sampler.last==-1
+  and sampler.source==context.ACTIVE_EXEC_GUARD.source)
 
 if __name__=='__main__':
  exec(compile(entry_body(),str(H/'qualify_initializer.py'),'exec',dont_inherit=True),dict(__file__=str(H/'qualify_initializer.py'),__name__='__main__'))
