@@ -14,9 +14,12 @@ from experiments.v2302_integrated_psf_capability.assembly import namespace
 from experiments.v2334_four_lane_io.entry_support import Group, LANES
 
 R = Path(__file__).resolve().parents[2]
-UNIFIED = os.environ.get('PHASE_BATCH_SOURCE') == 'unified-filters'
-MODE = 'unified-filters' if UNIFIED else 'online-filters'
-ROOT = R/'runs'/('manual_dec01_unified_filters' if UNIFIED else 'manual_dec01_online_filters')
+MODE = os.environ.get('PHASE_BATCH_SOURCE') or 'online-filters'
+UNIFIED = MODE in {'unified-filters','progress-filters'}
+ONLINE_ROOTS = {'online-filters':'manual_dec01_online_filters',
+                'unified-filters':'manual_dec01_unified_filters',
+                'progress-filters':'manual_dec01_progress_filters'}
+ROOT = R/'runs'/ONLINE_ROOTS[MODE]
 METHODS = ('PSF', 'PCBF')
 ENTRY = R/'experiments/manual_four_lane/online_peer_qualification.py'
 

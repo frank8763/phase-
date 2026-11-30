@@ -5,15 +5,17 @@ The seal is read independently before replay and scientific audit.
 """
 
 from hashlib import sha256
+import json
 import os
 
 from experiments.manual_four_lane_batch.batch_records import OPEN_DEBIT, Reader
 from experiments.manual_four_lane_batch.record_access import LiveWriter
+from experiments.manual_four_lane_batch.progress_records import ProgressRecords, SCHEMAS
 from experiments.manual_four_lane_batch.wire_records import DepthWireRecords
 
 
 class Session:
-    def __init__(self, context, numpy, quota):
+    def __init__(self, context, numpy, quota, *, append_progress=False):
         if getattr(context, 'BATCH_ACCESS', None) is not None:
             raise ValueError('FRESH_BATCH_SESSION_REQUIRED')
         self.context, self.quota = context, quota
@@ -21,6 +23,10 @@ class Session:
         self.path = self.output/'BATCH_RECORDS.bin'
         self.write_stream = self.read_stream = None
         self.sealed = False
+        self.progress_path = self.output/'PROGRESS_RECORDS.bin'
+        self.progress_write = self.progress_read = self.progress = None
+        self.progress_latest = {}
+        self.progress_atomic = None
         self.fallback_json, self.fallback_sha = context.read, context.sha
         try:
             self.write_stream = self.path.open('xb')
@@ -36,6 +42,14 @@ class Session:
                                 fallback_sha=self.fallback_sha)
             self.access = DepthWireRecords(self.output, None, writer=writer,
                                            **self.options)
+            if append_progress:
+                self.progress_write = self.progress_path.open('xb')
+                self.progress_read = self.progress_path.open('rb')
+                self.progress = ProgressRecords(self.progress_write,
+                    sync=lambda:os.fsync(self.progress_read.fileno()))
+                if getattr(context, 'PROGRESS_ACCESS', None) is not None:
+                    raise ValueError('FRESH_PROGRESS_SESSION_REQUIRED')
+                context.PROGRESS_ACCESS = self
             context.BATCH_ACCESS = self.access
         except BaseException:
             self.close()
@@ -43,12 +57,23 @@ class Session:
 
     def save(self, name, value, atomic):
         path = self.output/name
+        if self.progress is not None and name in SCHEMAS:
+            if self.sealed or path.exists() or path.is_symlink():
+                raise ValueError('PROGRESS_ALIAS_ALREADY_PRESENT_OR_SEALED')
+            self.progress_latest[name] = self.progress.append(name, value)
+            self.progress_atomic = atomic
+            return None
         if self.access.eligible(path):
             self.access.write_json(path, value)
             # Each decision remains durable before it can authorize a step.
             self.access.writer.flush()
             return None
         return self.quota.atomic(path, value, atomic)
+
+    def latest_progress(self, path):
+        if path.parent == self.output:
+            return self.progress_latest.get(path.name)
+        return None
 
     def seal(self):
         if self.sealed:
@@ -65,14 +90,32 @@ class Session:
             raise ValueError('INDEPENDENT_BATCH_SEAL_CHANGED')
         self.access = self.context.BATCH_ACCESS = access
         self.sealed = True
-        return dict(receipt, independent=proof,
-                    file_sha256=sha256(self.path.read_bytes()).hexdigest())
+        result = dict(receipt, independent=proof,
+                      file_sha256=sha256(self.path.read_bytes()).hexdigest())
+        if self.progress is not None:
+            stamp = self.progress.close()
+            self.progress_write.close()
+            self.progress_write = None
+            view = self.progress.verify(self.progress_read, stamp)
+            for name, raw in self.progress_latest.items():
+                if view.read(self.progress.latest_name(name)) != raw:
+                    raise ValueError('PROGRESS_LATEST_INDEPENDENT_READBACK')
+                path = self.output/name
+                self.quota.atomic(path, json.loads(raw), self.progress_atomic)
+                if path.read_bytes() != raw:
+                    raise ValueError('PROGRESS_COMPATIBILITY_VIEW_BYTES_CHANGED')
+            result['progress'] = dict(stamp, counts=self.progress.counts.copy(),
+                file_sha256=sha256(self.progress_path.read_bytes()).hexdigest(),
+                independent_history_and_latest_verified=True)
+        return result
 
     def close(self):
         # Never fabricate a seal on an I/O failure. Retain that partial file.
         if getattr(self.context, 'BATCH_ACCESS', None) is getattr(self, 'access', None):
             self.context.BATCH_ACCESS = None
-        for stream in (self.write_stream, self.read_stream):
+        if getattr(self.context, 'PROGRESS_ACCESS', None) is self:
+            self.context.PROGRESS_ACCESS = None
+        for stream in (self.write_stream, self.read_stream, self.progress_write, self.progress_read):
             if stream is not None and not stream.closed:
                 stream.close()
 

@@ -67,7 +67,9 @@ def bodies(method):
     raw = edit(raw, b";q=binding['q'];np=q.np\n",
         b";q=binding['q'];np=q.np\n"
         b"    from experiments.manual_four_lane_batch.runtime import Session\n"
-        b"    record_session=Session(__import__('context'),np,quota)\n")
+        b"    record_context=__import__('context')\n"
+        b"    _,record_core=record_context.frozen_core()\n"
+        b"    record_session=Session(record_context,np,quota,append_progress=record_core.get('append_progress_records') is True)\n")
     raw = edit(raw,
         b"     if result.get('applied_journal_receipt')and result.get('evidence_saved')",
         b"     if record_session is not None:\n"

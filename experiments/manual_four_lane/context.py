@@ -15,7 +15,7 @@ def production_root():
  selected=os.environ.get('PHASE_UNIFIED_PSF_ROOT','')
  roots={'':'manual_four_lane_production','wire':'manual_four_lane_production_wire',
         'batch-dec01':'manual_dec01_four_lane','batch-sccr':'manual_dec01_sccr','batch-repaired':'manual_dec01_repaired_four',
-        'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters'}
+        'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters','batch-progress-filters':'manual_dec01_progress_filters'}
  if selected not in roots:
   raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
  return R/'runs'/roots[selected]
@@ -32,6 +32,7 @@ PRODUCTION_QUALIFIED=False
 CAPTURE_LAYOUT='legacy'
 ACTIVE_EXEC_GUARD=None
 BATCH_ACCESS=None
+PROGRESS_ACCESS=None
 GLOBAL_LOCK_FDS=()
 GATES={'complete_capture_lifecycle','worst_case_capacity','model_initializer','full_runtime_source_closure','original_replay','independent_auditor'}
 _source_cache=None
@@ -78,6 +79,9 @@ def safe_path(path):
     raise ValueError('SOURCE_ALIAS_CHANGED')
  return p
 def sha(path):
+ if PROGRESS_ACCESS is not None:
+  raw=PROGRESS_ACCESS.latest_progress(Path(path).absolute())
+  if raw is not None:return raw_sha(raw)
  if BATCH_ACCESS is not None and BATCH_ACCESS.eligible(path):
   return BATCH_ACCESS.sha(path)
  return raw_sha(safe_path(path).read_bytes())
@@ -87,6 +91,9 @@ def metadata():
   load(name,C/'metadata_pack.py')
  return sys.modules[name]
 def read(path):
+ if PROGRESS_ACCESS is not None:
+  raw=PROGRESS_ACCESS.latest_progress(Path(path).absolute())
+  if raw is not None:return json.loads(raw)
  if BATCH_ACCESS is not None and BATCH_ACCESS.eligible(path):
   return BATCH_ACCESS.read_json(path)
  p=safe_path(path)

@@ -48,7 +48,7 @@ def main():
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
         if ROOT.name=='manual_dec01_sensor_owner':
             parent=R/'runs/manual_dec01_repaired_four/FROZEN_SOURCE_INPUTS.json.gz'
-        if ROOT.name=='manual_dec01_unified_filters':
+        if ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             parent=R/'runs/manual_dec01_sensor_owner/FROZEN_SOURCE_INPUTS.json.gz'
         old=load_snapshot(parent)
         names=set(old['files'])
@@ -56,7 +56,7 @@ def main():
         for directory in (R/'experiments/manual_four_lane',R/'experiments/manual_four_lane_batch'):
             for path in directory.glob('*.py'):
                 name=str(path.relative_to(R));names.add(name);seeds.add(name)
-        if ROOT.name=='manual_dec01_unified_filters':
+        if ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
             names.add(str(path.relative_to(R)))
@@ -121,7 +121,7 @@ def main():
             previous_snapshot_path=str(parent.relative_to(R)),
             previous_snapshot_sha256=sha256(parent.read_bytes()).hexdigest(),
             created_unix=time.time())
-        if ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters'}:
+        if ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             # Existing loader supports SHA-pinned inheritance. Full merged bytes
             # are still verified locally and transported in the fresh release.
             assert old['files'].keys() <= files.keys() and old['aliases'].keys() <= aliases.keys()
@@ -170,6 +170,8 @@ def main():
             snapshot_sha256=sha256(packed).hexdigest(),scientific_source_sha256=identity,
             methods=['PSF','PCBF','SCCR'],capture_layout='PHREC1_BATCH',
             six_actual_gates_required=True,source_qualified=False)
+        if ROOT.name=='manual_dec01_progress_filters':
+            core['append_progress_records']=True
         put(ROOT/'SOURCE_FREEZE.json',encoded(core))
         print(json.dumps(dict(source_files=len(files),snapshot_bytes=len(packed),
             snapshot_sha256=core['snapshot_sha256'],source_sha256=identity,
