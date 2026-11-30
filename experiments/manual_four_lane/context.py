@@ -21,6 +21,7 @@ O=SOURCE/'assignments'/METHOD/TASK_ID
 METHOD_SOURCE=SOURCE/'methods'/METHOD
 RID=TASK_ID
 PRODUCTION_QUALIFIED=False
+CAPTURE_LAYOUT='legacy'
 ACTIVE_EXEC_GUARD=None
 GLOBAL_LOCK_FDS=()
 GATES={'complete_capture_lifecycle','worst_case_capacity','model_initializer','full_runtime_source_closure','original_replay','independent_auditor'}
@@ -82,6 +83,7 @@ def remaining(window):
   raise ValueError('ORIGINAL_WINDOW_BOOT_CHANGED')
  return min(window['absolute_deadline_unix']-time.time(),window['hard_stop_monotonic']-time.monotonic())
 def source_prerequisites():
+ global CAPTURE_LAYOUT
  core_raw=(SOURCE/'SOURCE_FREEZE.json').read_bytes()
  core=read(SOURCE/'SOURCE_FREEZE.json')
  qraw=(METHOD_SOURCE/'SOURCE_QUALIFICATION.json').read_bytes()
@@ -96,6 +98,12 @@ def source_prerequisites():
  recovery=q['remote_source_recovery']
  if recovery.get('core_sha256')!=raw_sha(core_raw)or recovery.get('method')!=METHOD or recovery.get('all_actual_remote_block_member_whole_index_SHA')is not True or(not recovery.get('actual_remote_git_blob_bytes'))or(not recovery.get('commit'))or(not recovery.get('release_id'))or(r.get('qualification_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_bytes_sha256')!=raw_sha(qraw))or(r.get('actual_remote_asset_size')!=len(qraw))or(r.get('core_sha256')!=raw_sha(core_raw))or(r.get('release_id')!=recovery['release_id'])or(not r.get('asset_id'))or(not r.get('actual_read_unix')):
   raise ValueError('FRESH_SOURCE_OR_LATE_GATE_ACTUAL_RECOVERY_MISSING')
+ layout=core.get('capture_layout','legacy')
+ if layout not in {'legacy','PHREC1'} or q.get('capture_layout','legacy')!=layout or r.get('capture_layout','legacy')!=layout:
+  raise ValueError('FROZEN_QUALIFICATION_AND_READY_RECORD_LAYOUT_MISMATCH')
+ if ACTIVE_EXEC_GUARD is not None and CAPTURE_LAYOUT!=layout:
+  raise ValueError('ACTIVE_CAPTURE_LAYOUT_CHANGED')
+ CAPTURE_LAYOUT=layout
  return(core,q,r)
 def registered_task(task):
  registry=read(R/'runs/v1805_common_algorithm_registry/TASKS_METHODS_LOCKED.json')
@@ -134,8 +142,8 @@ def native_authority():
   raise ValueError('READONLY_PEER_FULL_SOURCE_CHANGED_BEFORE_NUMERICAL_IMPORTS')
  return(value[0],value[2])
 def derived(path):
- from experiments.manual_four_lane.production_source import bodies
- selected=bodies(METHOD)
+ from experiments.manual_four_lane.production_source import select_bodies
+ selected=select_bodies(METHOD,CAPTURE_LAYOUT)
  return selected.get(Path(path).absolute())
 def load(name,path):
  p=safe_path(path)

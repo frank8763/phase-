@@ -48,7 +48,7 @@ def preflight(method,task_id):
   if c.sha(R/n)!=h:
    raise ValueError('FRESH_SOURCE_CHANGED:'+n)
  from experiments.manual_four_lane.method_artifacts import body_binding
- if c.frozen(c.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',D['files'])!=body_binding(method):
+ if c.frozen(c.METHOD_SOURCE/'MANUAL_BODY_BINDING.json',D['files'])!=body_binding(method,c.CAPTURE_LAYOUT):
   raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
  d=c.frozen(SOURCE/'GROUP_RESERVATION.json',D['files'])
  from experiments.v2333_manual_four_cpu.budget import GroupBudget

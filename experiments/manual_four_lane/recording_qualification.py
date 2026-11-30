@@ -68,9 +68,13 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
  binding['recording_lifecycle'].stopped_verified(False)
  save('cycle_000000_executed.json',dict(kind='segment_stop',origin_native=0,executed_native=2200,proof='cycle_000000_segment_stop.json'))
  return dict(passed=False,recording_qualification_only=True,component_complete_original_stop=True,complete_zero_stop_native=2200,normal_native=0,whole_goal_with_original_stop=False,whole_navigation_passed=False,actual_original_goal_reached=False,method_calls=0)
-def driver_body():
+def driver_body(method=None,layout='legacy'):
  from experiments.manual_four_lane.production_source import driver as P
- raw=P().decode()
+ if layout=='PHREC1':
+  from experiments.manual_four_lane.packed_driver_source import bodies
+  raw=bodies(method)[B/'driver.py'].decode()
+ elif layout=='legacy':raw=P().decode()
+ else:raise ValueError('FIXED_STOP_UNKNOWN_CAPTURE_LAYOUT')
  raw=change(raw,' from experiments.manual_four_lane.assembly import make_quota,reserve_independent_audit',' from experiments.manual_four_lane.assembly import reserve_independent_audit\n from experiments.manual_four_lane.recording_qualification import make_quota')
  raw=change(raw,"    from experiments.manual_four_lane.assembly import run as navigate\n    result['navigation']=navigate(v,binding,task,source,out,save,quota,refresh)","    from experiments.manual_four_lane.recording_qualification import fixed_stop\n    result['navigation']=fixed_stop(v,binding,task,source,out,save,quota,refresh)")
  raw=change(raw,"    assert result['navigation']['passed']and result['navigation']['component_complete_original_stop']","    assert result['navigation']['recording_qualification_only']and result['navigation']['component_complete_original_stop']")
@@ -88,7 +92,8 @@ def install_scope(c,files,window,task,guard):
  from experiments.manual_four_lane.source_snapshot import load_snapshot as V
  j=V(c.SOURCE/'FROZEN_SOURCE_INPUTS.json.gz')
  assert task.get('initializer_qualification_only')is True and task.get('models_authorized_for_navigation')is False
- assert j.get('qualification_role')=='FIXED2200_STOP_CAPTURE_REPLAY_PREFIX_AUDIT'
+ role='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT'if c.CAPTURE_LAYOUT=='PHREC1'else'FIXED2200_STOP_CAPTURE_REPLAY_PREFIX_AUDIT'
+ assert j.get('qualification_role')==role
  assert j.get('online_algorithm_calls_allowed')==0
  assert c.read(c.O/'LIMITS_DRAFT.json')==qualified_limits(j,c.METHOD)
  assert(c.O/'execution.lock').is_file()and(not(c.O/'execution.lock').is_symlink())
@@ -110,7 +115,15 @@ def entry_body():
  a=raw.index('    def profile(frame,event,arg):')
  b=raw.index('    try:\n        from experiments.v2302',a)
  raw=raw[:a]+"    def profile(frame,event,arg):\n        if event=='call':\n            filename=frame.f_code.co_filename;name=frame.f_code.co_name\n            if '/scipy/optimize/'in filename and name.startswith('_minimize'):\n                raise BaseException('FIXED_STOP_FORBIDS_OPTIMIZER')\n            if filename.startswith(str(HERE)+'/')and name in {'propose','make_provider','route','commit'}:\n                raise BaseException('FIXED_STOP_FORBIDS_ONLINE_METHOD')\n            if '/torch/optim/'in filename and name=='step':\n                raise BaseException('FIXED_STOP_FORBIDS_TRAINING')\n"+raw[b:]
+ raw=change(raw,"and name in {'propose','make_provider','route','commit'}:",
+            "and name in {'propose','make_provider','route','commit'} and not (name=='commit' and filename==str(HERE/'compact_applied_journal.py')):")
+ raw=change(raw,'        guard=build(c,files)',
+            "        c.CAPTURE_LAYOUT=snapshot.get('capture_layout','legacy')\n"
+            "        if c.CAPTURE_LAYOUT=='PHREC1' and snapshot.get('qualification_role')!='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT':\n"
+            "            raise ValueError('PACKED_CAPTURE_REQUIRES_NEW_FIXED_STOP_SCOPE')\n"
+            '        guard=build(c,files)')
  raw=change(raw,'        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard',"        from experiments.manual_four_lane.recording_qualification import driver_body,install_scope,quota_body\n        body=driver_body();filename=str(BASE/'driver.py')\n        guard.add_body('fixed_stop_complete_original_driver',body,filename,BASE/'driver.py',HERE/'recording_qualification.py')\n        guard.add_body('stop2400_quota',quota_body(),str(HERE/'recording_qualification.py')+':quota',HERE/'assembly.py',HERE/'recording_qualification.py')\n        from experiments.manual_four_lane.production_source import install_timer\n        install_timer(c,guard,method)\n        guard.install(admission=initializer_admission);c.ACTIVE_EXEC_GUARD=guard\n        install_scope(c,files,window,task,guard)\n        sys.setprofile(profile)\n        driver=types.ModuleType('fixed_stop_recording_driver');driver.__file__=filename\n        exec(compile(body,filename,'exec',dont_inherit=True),vars(driver))\n        result.update(actual_native=None,replay_native=None)\n        actual_result=driver.run()\n        result.update(actual_result,scope='ACTUAL_FIXED2200_STOP_RECORD_REPLAY_PREFIX_AUDIT_ONLY',\n            algorithm_starts=0,formal48=0,actual_native=actual_result.get('new_actual_native'),\n            replay_native=actual_result.get('own_replay_native'),\n            initializer_attempts=actual_result.get('canonical_factory_call_attempts'),\n            initializer_returned=actual_result.get('canonical_vehicle_initializations')==1,\n            model_initializer_component_passed=False,\n            source_qualified=False,scientific_method_gate_qualified=False)\n        return 0 if result.get('recording_qualification_passed')else 1")
+ raw=change(raw,'body=driver_body();filename=',"body=driver_body(method,c.CAPTURE_LAYOUT);filename=")
  a=raw.index('        from experiments.v2333_manual_four_cpu.quota import build as build_quota')
  b=raw.index('    except BaseException as error:',a)
  raw=raw[:a]+raw[b:]

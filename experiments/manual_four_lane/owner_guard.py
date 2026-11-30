@@ -84,7 +84,7 @@ def build(context, source):
  canonical = R / 'runs/manual_overnight_source_scope/methods' / context.METHOD
  recipes = context.frozen(canonical / 'DERIVED_CODE_RECIPES.json', source)
  recipes = initializer_recipe(context, source, recipes)
- from experiments.manual_four_lane.production_source import bodies
+ from experiments.manual_four_lane.production_source import select_bodies
  from experiments.manual_four_lane.method_artifacts import body_binding,body_record
  from experiments.manual_four_lane.lane_source import derive
  raw = (BASE / 'exec_guard.py').read_bytes()
@@ -232,12 +232,12 @@ def build(context, source):
  guard = Guard(R, source, recipes)
  shift_recipe(guard)
  records = body_record(context,source)
- if records != body_binding(context.METHOD):
+ if records != body_binding(context.METHOD,context.CAPTURE_LAYOUT):
   raise ValueError('ACTUAL_RECOVERED_MANUAL_BODY_DESCRIPTOR_REQUIRED')
- selected = bodies(context.METHOD)
+ selected = select_bodies(context.METHOD,context.CAPTURE_LAYOUT)
  for row in records['bodies']:
   path = R / row['path']
-  guard.add_body('manual_complete_module_' + row['path'], selected[path], str(path), R / row['origin'], HERE / 'production_source.py')
+  guard.add_body('manual_complete_module_' + row['path'], selected[path], str(path), R / row['origin'], R / row['producer'])
  from experiments.manual_four_lane.import_sources import selection, descriptors, uncompilable_inputs, projected_record, import_record
  imports,invalid = selection(context.METHOD, source)
  recovered = projected_record(import_record(context,source),selected)

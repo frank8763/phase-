@@ -62,3 +62,14 @@ cleanup. Keep models/raw/inputs/anchors/failures. No transport globalcredit,
 recursive late reseal or secondpush of closed scope.
 
 New zero-native live186 qualification uses preflight_four; no solver/online method. Ready methods start separately.
+
+On 2026-11-30 the user approved lossless physical record blocks and one stored
+copy of each full-state row only for this new entry. PHREC1 is an explicit
+frozen Source, qualification and ready-receipt selection. It retains the
+original recorder callbacks, compact control journal, stop/start rules, model
+and audit limits and all original safety checks. The candidate file bound is
+227225600 bytes with fixed-width raw blocks and the separate full exception
+reservation. The conditionally bounded schema must match the live model in
+each fresh qualification. Saved-record software and actual-disk tests supply
+neither fresh replay nor actual scientific audit. The cutoff and once limits
+above still apply. No old source receives this layout implicitly.
