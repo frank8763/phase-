@@ -53,21 +53,21 @@ def policy_body(method='SCCR'):
 
 
 def dependency_sha(path):
-    """Read only a recovered source or explicitly bound interpreter dependency.
-
-    The general canonical source sha() remains restricted to Phase paths.
-    Imported actor libraries require a separately recovered external binding;
-    an arbitrary host path can never become an allowed source alias.
-    """
     import context
     p=Path(path).absolute()
     if p.is_relative_to(R):return context.sha(p)
     if p.is_symlink()or not p.is_file():raise ValueError('EXACT_POLICY_DEPENDENCY_FILE')
     resolved=p.resolve()
-    binding=context.frozen(context.SOURCE/'EXTERNAL_BINDING.json',
-                           context.ACTIVE_EXEC_GUARD.source)
-    roots=[Path(row['root']).resolve()for row in binding['package_roots']]
-    extras={Path(row['path']).resolve():row['sha256']for row in binding['resolved_extra_libraries']}
+    descriptor=context.SOURCE/'EXTERNAL_BINDING.json'
+    st=descriptor.stat();signature=(st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,
+        context.ACTIVE_EXEC_GUARD.source[str(descriptor.relative_to(R))])
+    cached=getattr(context,'_manual_dependency_index',None)
+    if cached is None or cached[0]!=signature:
+        binding=context.frozen(descriptor,context.ACTIVE_EXEC_GUARD.source)
+        roots=[Path(row['root']).resolve()for row in binding['package_roots']]
+        extras={Path(row['path']).resolve():row['sha256']for row in binding['resolved_extra_libraries']}
+        context._manual_dependency_index=(signature,roots,extras)
+    else:_,roots,extras=cached
     if (not resolved.is_relative_to(Path(sys.prefix).resolve())and
             not(resolved in extras and resolved.is_relative_to(Path('/usr/lib').resolve()))):
         raise ValueError('POLICY_DEPENDENCY_OUTSIDE_BOUND_INTERPRETER_OR_SYSTEM_ELF')

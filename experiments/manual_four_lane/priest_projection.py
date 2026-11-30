@@ -1,0 +1,101 @@
+"""Author PRIEST -> orientation and curvature post-projection, proposal only.
+
+This explicitly adapted method is not unmodified author PRIEST. Calling this
+module grants no Source, solver, model, safety or formal-task authority.
+"""
+from pathlib import Path
+import hashlib,json,math,time
+R=Path(__file__).resolve().parents[2]
+IDENTITY='AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_V1'
+AUTHOR_SHA='dbe9cf267c78a9f56e6169fb4c73aca9d1a20d787b0f53562e2a769e43527555'
+N=20;H=10.;VMAX=.1;AMAX=.1;KMAX=1/1.32
+def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+class Problem:
+ def __init__(self,np,request,author,arc,geometry):
+  self.np=np;self.arc=arc;self.geometry=geometry;self.request=request
+  self.h=H/N;self.pc=3*(N+1);self.vs=self.pc;self.ks=self.vs+N+1;self.total=self.ks+N
+  b=request['body'];self.gear=request['gear'];v0=self.gear*b[3]
+  if len(b)!=5 or self.gear not in (-1,1)or not 0<=v0<=VMAX:raise ValueError('MEASURED_INITIAL_DOMAIN')
+  t=b[2];rear=np.array([b[0]-.3*math.cos(t),b[1]-.3*math.sin(t),t])
+  if v0<1e-8:
+   if abs(b[4])>1e-8:raise ValueError('REST_WITH_NONZERO_YAW_RATE')
+   k0=0.
+  else:k0=b[4]/b[3]
+  if abs(k0)>KMAX:raise ValueError('MEASURED_INITIAL_CURVATURE')
+  speeds=np.linspace(v0,0.,N+1);curves=np.full(N,k0);poses=[rear]
+  for i in range(N):poses.append(arc(poses[-1],self.gear*speeds[i],self.gear*speeds[i+1],curves[i],self.h)[0])
+  self.initial_full=np.r_[np.asarray(poses).ravel(),speeds,curves]
+  fixed=set(range(3))|{self.vs,self.vs+N,self.ks}
+  self.free=np.array([i for i in range(self.total)if i not in fixed],int)
+  self.initial=self.initial_full[self.free].copy();self.reference=self.initial_full.copy()
+  cx=author['coefficients_x'];cy=author['coefficients_y']
+  if len(cx)!=11 or len(cy)!=11:raise ValueError('AUTHOR_ORDER10_COEFFICIENTS')
+  for i,u in enumerate(np.linspace(0.,1.,N+1)):
+   basis=[math.comb(10,j)*u**j*(1-u)**(10-j)for j in range(11)]
+   self.reference[3*i]=sum(a*b for a,b in zip(basis,cx));self.reference[3*i+1]=sum(a*b for a,b in zip(basis,cy))
+  self.scale=np.ones(self.total);self.scale[:self.pc]=np.tile([.6,.6,1.],N+1);self.scale[self.vs:self.ks]=VMAX;self.scale[self.ks:]=KMAX
+ def full(self,z):
+  a=self.np.asarray(z,float)
+  if a.shape!=self.initial.shape or not self.np.isfinite(a).all():raise ValueError('PROJECTION_VARIABLES')
+  x=self.initial_full.copy();x[self.free]=a;return x
+ def bounds(self):
+  np=self.np;lo=np.full(self.total,-np.inf);hi=np.full(self.total,np.inf)
+  lo[self.vs:self.ks]=0.;hi[self.vs:self.ks]=VMAX;lo[self.ks:]=-KMAX;hi[self.ks:]=KMAX
+  return lo[self.free],hi[self.free]
+ def objective(self,z):
+  d=self.full(z)-self.reference;s=self.scale
+  return float(.5*self.np.dot(d/s,d/s)),(d/(s*s))[self.free]
+ def evaluate(self,z):
+  np=self.np;x=self.full(z);p=x[:self.pc].reshape(-1,3);v=x[self.vs:self.ks];k=x[self.ks:];eq=[];je=[];ineq=[];ji=[];clear=[]
+  def shape(pose,jpose,elapsed):
+   t=pose[2];body=[pose[0]+.3*math.cos(t),pose[1]+.3*math.sin(t),t]
+   transform=np.array([[1.,0.,-.3*math.sin(t)],[0.,1.,.3*math.cos(t)],[0.,0.,1.]])
+   causal=self.request['causal'];support=None if causal is None else self.geometry.support_at(causal['periodic'],self.request['sim_time']+elapsed)
+   values,jac,_=self.geometry.feature(body,self.request['public_known'],support)
+   clear.extend(values);ineq.extend((np.asarray(values)/self.geometry.REQUIRED-1.-1e-7).tolist())
+   ji.extend((np.asarray(jac)@transform@jpose/self.geometry.REQUIRED).tolist())
+  for i in range(N+1):
+   jp=np.zeros((3,self.total));jp[:,3*i:3*i+3]=np.eye(3);shape(p[i],jp,i*self.h)
+  for i in range(N):
+   g=self.gear;value,jp,jv0,jv1,jk=self.arc(p[i],g*v[i],g*v[i+1],k[i],self.h)
+   eq.extend((p[i+1]-value).tolist());j=np.zeros((3,self.total));j[:,3*i:3*i+3]=-jp;j[:,3*(i+1):3*(i+1)+3]=np.eye(3);j[:,self.vs+i]=-g*jv0;j[:,self.vs+i+1]=-g*jv1;j[:,self.ks+i]=-jk;je.extend(j.tolist())
+   mid,jp,jv0,jv1,jk=self.arc(p[i],g*v[i],g*.5*(v[i]+v[i+1]),k[i],.5*self.h)
+   j=np.zeros((3,self.total));j[:,3*i:3*i+3]=jp;j[:,self.vs+i]=g*(jv0+.5*jv1);j[:,self.vs+i+1]=g*.5*jv1;j[:,self.ks+i]=jk;shape(mid,j,(i+.5)*self.h)
+   a=(v[i+1]-v[i])/self.h;ineq.append(1-(a/AMAX)**2);j=np.zeros(self.total);j[self.vs+i]=2*a/(AMAX*AMAX*self.h);j[self.vs+i+1]=-2*a/(AMAX*AMAX*self.h);ji.append(j.tolist())
+  return dict(equalities=np.asarray(eq),equality_jacobian=np.asarray(je)[:,self.free],inequalities=np.asarray(ineq),inequality_jacobian=np.asarray(ji)[:,self.free],minimum_clearance=min(clear),poses=p,speeds=v,curvatures=k)
+def project(request,author,*,np,minimize,load,admission,record):
+ a=admission()
+ if (a.get('scope')!='FRESH_AUTHOR_PRIEST_ORIENTATION_POSTPROJECTION_ONLY'or a.get('models_authorized')is not False
+     or a.get('actual_remote_source_verified')is not True or a.get('maximum_projection_calls')!=1
+     or a.get('implementation_sha256')!=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+     or a.get('input_sha256')!=digest(request)or time.time()>=a['deadline_unix']):
+  raise ValueError('FRESH_REAL_PROJECTION_AUTHORITY_REQUIRED')
+ counts=author['optimizer_accounting']
+ if (author.get('kind')!='PRIEST_AUTHOR_POLYNOMIAL_PROPOSAL'or author.get('input_sha256')!=request['author_input_sha256']
+     or counts['optimizer_calls']!=1 or counts['inflight_unknown']or counts['author_core_source_sha256']!=AUTHOR_SHA
+     or author['origin_native']!=request['native_tick']or author['origin_sim_time']!=request['sim_time']
+     or author['run_id']!=request['run_id']or author['gear']!=request['gear']or author['horizon_s']!=H):
+  raise ValueError('ACTUAL_SAME_ORIGIN_AUTHOR_CEM_RESULT_REQUIRED')
+ arc=load('orientation_exact_arc',R/'experiments/v2177_priest_vector_orientation/collocation.py').arc
+ geometry=load('orientation_full_body_geometry',R/'experiments/v2176_sccr_common_plant_component/geometry.py')
+ p=Problem(np,request,author,arc,geometry);lo,hi=p.bounds();record('PROJECTION_INPUT.json',dict(request=request,author=author,initial=p.initial.tolist(),maximum_calls=1,physical_authority=False))
+ cache={}
+ def evaluate(z):
+  if time.time()>=a['deadline_unix']:raise TimeoutError('ORIGINAL_PROJECTION_DEADLINE')
+  key=np.asarray(z,float).tobytes()
+  if cache.get('key')!=key:cache.clear();cache.update(key=key,value=p.evaluate(z))
+  return cache['value']
+ record('PROJECTION_ATTEMPT.json',dict(calls=1,inflight=True,identity=IDENTITY))
+ answer=minimize(lambda z:p.objective(z)[0],p.initial,jac=lambda z:p.objective(z)[1],bounds=list(zip(lo,hi)),
+  constraints=[dict(type='eq',fun=lambda z:evaluate(z)['equalities'],jac=lambda z:evaluate(z)['equality_jacobian']),dict(type='ineq',fun=lambda z:evaluate(z)['inequalities'],jac=lambda z:evaluate(z)['inequality_jacobian'])],
+  method='SLSQP',options=dict(maxiter=200,ftol=1e-10,disp=False))
+ z=np.asarray(answer.x,float);raw=dict(success=bool(answer.success),status=int(answer.status),message=str(answer.message),x_bytes_hex=z.tobytes().hex(),x_shape=list(z.shape),x_dtype=str(z.dtype),calls=1,internal_optimizer_work=None)
+ record('PROJECTION_RAW_RETURN.json',raw)
+ if z.shape!=p.initial.shape or not np.isfinite(z).all():raise ValueError('NONFINITE_PROJECTOR_RETURN')
+ check=p.evaluate(z);passed=bool(answer.success and answer.status==0 and abs(check['equalities']).max()<=1e-8 and check['inequalities'].min()>=-1e-8 and check['minimum_clearance']>=geometry.REQUIRED and (z>=lo).all()and(z<=hi).all())
+ proposal=None
+ if passed:
+  speed=request['gear']*.5*(check['speeds'][0]+check['speeds'][1]);yaw=speed*check['curvatures'][0]
+  if abs(speed)>.1 or abs(yaw)>abs(speed)/1.32+1e-12:raise ValueError('STRICT_UNALTERED_PROJECTED_COMMAND')
+  proposal=dict(raw_request=[float(speed),float(yaw),False],origin_native=request['native_tick'],actual_execution_permitted=False,identity=IDENTITY)
+ return dict(passed=passed,proposal=proposal,identity=IDENTITY,author_core_executed=True,unmodified_author_method=False,projection_calls=1,minimum_sampled_clearance=float(check['minimum_clearance']),maximum_equality_residual=float(abs(check['equalities']).max()),physical_safety_certified=False,whole_navigation_passed=False)
