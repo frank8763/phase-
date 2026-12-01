@@ -52,7 +52,9 @@ def main():
     from experiments.manual_dec01_remaining.sccr_budget import SCOPE, SCCRQualificationBudget
     complete_capacity = ROOT.name in CAPACITY_ROOTS
     native_prediction = ROOT.name==SOURCE_ROOT or complete_capacity
-    sccr_frame_qualification = ROOT.name == 'manual_dec01_sccr_frame_qualification'
+    sccr_frame_qualification = ROOT.name in {
+        'manual_dec01_sccr_frame_qualification', 'manual_dec01_sccr_frame_quota_qualification',
+    }
     group=Group()
     try:
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
@@ -76,6 +78,8 @@ def main():
             name='experiments/manual_dec01_remaining/sccr_budget.py'
             names.add(name)
             seeds.add(name)
+        if ROOT.name == 'manual_dec01_sccr_frame_quota_qualification':
+            names.add('runs/manual_dec01_remaining_readout/SCCR_QUOTA_REPAIR_CHECK.json')
         if native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
