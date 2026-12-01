@@ -23,7 +23,8 @@ def run():
     reference = read(formal)
     valid = {method:(row['task'],row['result_sha256']) for method,row in reference['outcomes'].items()}
     new_outcomes = {'VALID_REFUSAL':'valid_refusal','WHOLE_ARRIVAL':'whole_arrival','TECHNICAL_CENSOR':'technical'}
-    afternoon = ['manual_dec01_sccr16_production', 'manual_dec01_priest_callback_production']
+    afternoon = ['manual_dec01_sccr16_production', 'manual_dec01_priest_callback_production',
+                 'manual_dec01_priest_stream_production']
     additions = {}
     for folder in afternoon:
         root = RUNS/folder
