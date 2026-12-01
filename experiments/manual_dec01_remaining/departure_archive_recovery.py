@@ -136,8 +136,8 @@ def recover(out, *, standalone=None):
     return proof
 
 
-def ready(root):
-    method_dir = root/'methods/PRIEST'
+def ready(root,method='PRIEST'):
+    method_dir = root/'methods'/method
     qualification = method_dir/'SOURCE_QUALIFICATION.json'
     proof = recover(root.with_name(root.name+'_ready_sync'),standalone=qualification)
     source = read(root/'ACTUAL_INPUT_RECOVERY.json')
@@ -146,7 +146,7 @@ def ready(root):
     remote = proof['standalone'][str(qualification.relative_to(REPO))]
     assert proof['snapshot_sha256']==source['snapshot_sha256']==read(freeze)['snapshot_sha256']
     evidence = {row['evidence_path']:row['evidence_sha256'] for row in q['gates'].values()}
-    save(method_dir/'REMOTE_READY_RECEIPT.json',enc(dict(method='PRIEST',capture_layout=q['capture_layout'],
+    save(method_dir/'REMOTE_READY_RECEIPT.json',enc(dict(method=method,capture_layout=q['capture_layout'],
         qualification_sha256=sha(qualification),actual_remote_asset_bytes_sha256=remote['sha256'],
         actual_remote_asset_size=remote['bytes'],asset_id=remote['asset_id'],actual_read_unix=remote['read_unix'],
         source_release_id=source['release_id'],release_id=proof['release_id'],core_sha256=sha(freeze),

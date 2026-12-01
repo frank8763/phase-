@@ -13,11 +13,19 @@ from experiments.manual_four_lane.publish_initializer_inputs import enc,save
 R=Path(__file__).resolve().parents[2]
 
 
-def close(root, method):
+def close(root, method, task_id=None):
     if os.sched_getaffinity(0)!={5}:
         raise ValueError('AFTERNOON_FORMAL_CLOSURE_CPU5')
     auth=read(root/'AUTHORIZATION.json')
-    task_id=auth['formal_assignments'][method]
+    from experiments.manual_dec01_memory import night
+    matched=root.name in night.BY_ROOT
+    if matched:
+        if method!=night.BY_ROOT[root.name] or task_id not in auth['formal_task_ids'] or task_id not in night.IDS:
+            raise ValueError('Formal closure does not match the prospectively registered assignment')
+    elif task_id is not None:
+        raise ValueError('Historical source must use its original assignment')
+    else:
+        task_id=auth['formal_assignments'][method]
     owner=root/'assignments'/method/task_id
     actual=owner/'actual'
     once=read(owner/'PILOT_ONCE_CLAIM.json')
@@ -71,7 +79,7 @@ def close(root, method):
         save(evidence,enc(prefix))
         tracked.extend([Path(priest_interrupted_prefix.__file__),evidence,Path(__file__).with_name('pairing_readout.py')])
         summary['verified_interrupted_prefix_sha256']=sha(evidence)
-    report=root/'AFTERNOON_FORMAL_RESULT.json'
+    report=(owner if matched else root)/'AFTERNOON_FORMAL_RESULT.json'
     save(report,enc(summary))
     items=[p for p in owner.rglob('*') if p.is_file() and not p.is_symlink()
            and not {'tmp','cache','analytical_cache','__pycache__'}.intersection(p.relative_to(owner).parts)]
@@ -79,14 +87,14 @@ def close(root, method):
         'FORMAL_SUPERVISOR_CHILD.json','PIPELINE_ONCE.json','AUTHORIZATION.json','CPU_OWNED_SHELL_PINNING.json',
         'CHECKPOINT_COMMON06_CPU_PARTITION_AND_READBACK.json'))
     tracked.append(report)
-    proof=publish_fresh(root=root.with_name(root.name+'_formal_sync'),
+    proof=publish_fresh(root=(owner/'formal_sync' if matched else root.with_name(root.name+'_formal_sync')),
         tag=f'phase-dec01-afternoon-{method.lower()}-{task_id}-formal-20261201',
         code=[str(p.relative_to(R)) for p in tracked],
         members=sorted({str(p.relative_to(R)) for p in items+tracked if p.is_file()}),
         summary=dict(summary,commit_message=f'Archive afternoon {method} {task_id} formal evidence',
                      release_name=f'Afternoon {method} {task_id} formal result',
                      release_body='Actual formal assignment with preserved failures, physical traces and audit evidence.'))
-    save(root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json',enc(proof))
+    save((owner if matched else root)/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json',enc(proof))
     return dict(summary,release=proof['release_id'])
 
 

@@ -26,7 +26,7 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
-def publish():
+def publish(*, ROOT=ROOT, TAG=TAG):
     out = ROOT.with_name(ROOT.name+'_source_sync')
     if os.sched_getaffinity(0) != {5} or out.exists() or (ROOT/'ACTUAL_INPUT_RECOVERY.json').exists():
         raise ValueError('FRESH_SINGLE_CPU5_PROFILE_SOURCE_TRANSPORT_REQUIRED')
@@ -53,10 +53,15 @@ def publish():
             raise ValueError('PROFILE_FROZEN_ALIAS_CHANGED:'+name)
         source['SOURCE_ALIAS_TEXTS/'+name] = row['link'].encode()
     scope = ('experiments/manual_dec01_remaining','experiments/manual_four_lane','experiments/manual_four_lane_batch')
+    if ROOT.name.startswith('manual_dec02_matched_'):
+        scope += ('experiments/manual_dec01_memory','experiments/manual_native_prediction_verification/verify.py')
     changed = transport.run(['git','diff','--name-only','--',*scope]).stdout.decode().splitlines()
     added = transport.run(['git','ls-files','--others','--exclude-standard','--',*scope]).stdout.decode().splitlines()
     names = set(changed+added)
     names.update(str(p.relative_to(REPO)) for p in ROOT.rglob('*') if p.is_file())
+    if ROOT.name.startswith('manual_dec02_matched_'):
+        from experiments.manual_dec01_memory.night import REGISTRY, COHORT, VERSIONS
+        names.update(str(p.relative_to(REPO)) for p in (REGISTRY,COHORT,VERSIONS))
     tracked = {}
     for name in sorted(names):
         p = REPO/name
@@ -78,7 +83,7 @@ def publish():
     started = time.time()
     deadline = started+900
     repo = 'repos/'+transport.REPO
-    absence = transport.run([str(transport.GH),'api',repo+'/releases/tags/'+TAG],check=False)
+    absence = transport.run([str(transport.GH),'api',repo+'/releases/tags/'+TAG+'?phase_absence='+str(time.time_ns())],check=False)
     if not absence.returncode or json.loads(absence.stdout).get('status') != '404':
         raise ValueError('PROFILE_RELEASE_NOT_ABSENT')
     out.mkdir()
@@ -98,7 +103,7 @@ def publish():
         raise ValueError('NEW_PROFILE_SOURCE_REQUIRES_NEW_GIT_BYTES')
     transport.run(['git','add','-f','--',*commit_names])
     assert set(transport.run(['git','diff','--cached','--name-only']).stdout.decode().splitlines()) == set(commit_names)
-    transport.run(['git','commit','-m','Freeze the PRIEST steering transition qualification'])
+    transport.run(['git','commit','-m','Freeze the Phase qualification source '+ROOT.name])
     commit = transport.run(['git','rev-parse','HEAD']).stdout.decode().strip()
     transport.run(['git','push','origin','HEAD:refs/heads/main'],timeout=30)
     assert transport.run(['git','ls-remote','--heads','origin','refs/heads/main'],timeout=5).stdout.decode().split()[0] == commit
@@ -116,7 +121,7 @@ def publish():
     save(out/'ACTUAL_GIT_READBACK.json',enc(git_rows))
     clock()
     release = transport.api(repo+'/releases',value=dict(tag_name=TAG,target_commitish=commit,
-        name='PRIEST steering transition source',draft=False,prerelease=False,
+        name=ROOT.name+' frozen source',draft=False,prerelease=False,
         body='Actual frozen source. ROUND.PARTS.json identifies exact archive parts in reconstruction order.'))
     meta = dict(id=release['id'],url=release['html_url'],commit=commit,tag=TAG)
     save(out/'RELEASE_RESPONSE.json',enc(meta))
@@ -137,8 +142,16 @@ def publish():
             row, = matches
         if row['state'] != 'uploaded' or row['size'] != len(raw):
             raise ValueError('PROFILE_RELEASE_ASSET_UPLOAD:'+name)
-        asset_transfer('https://api.github.com/'+repo+'/releases/assets/'+str(row['id'])+
-                       '?phase_readback='+str(time.time_ns()),target=target)
+        for attempt in range(3):
+            clock()
+            try:
+                asset_transfer('https://api.github.com/'+repo+'/releases/assets/'+str(row['id'])+
+                               '?phase_readback='+str(time.time_ns()),target=target)
+                if target.read_bytes()==raw:
+                    break
+            except RuntimeError:
+                if attempt==2:
+                    raise
         if target.read_bytes() != raw:
             raise ValueError('PROFILE_RELEASE_ASSET_READBACK:'+name)
         return dict(name=name,id=row['id'],bytes=len(raw),sha256=digest(raw))

@@ -159,6 +159,11 @@ def main():
             for path in (R/'experiments/manual_native_prediction_verification').glob('*.py'):
                 names.add(str(path.relative_to(R)))
                 seeds.add(str(path.relative_to(R)))
+        from experiments.manual_dec01_memory import night
+        if ROOT.name in night.BY_ROOT:
+            matched=night.matched_sources(ROOT)
+            names.update(matched)
+            seeds.update(name for name in matched if name.endswith('.py'))
         names,closure=literal_closure(names,seeds=seeds)
         files={name:sha256(stable(R/name)).hexdigest() for name in sorted(names)}
         aliases=dict(old['aliases'])

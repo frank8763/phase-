@@ -111,7 +111,9 @@ def complete(root, method):
           Path(__file__).with_name('recover_publication.py'),
           certificate,qualification,peer,load]
     members=sorted({str(p.relative_to(R)) for p in set(code+selected+[fixed,root/'RESULT_REMOTE_CLOSURE.json'])})
-    tag=f'phase-dec01-afternoon-{tag_method}-ready-20261201'
+    from experiments.manual_dec01_memory import night
+    tag=(f'phase-dec02-matched-{method.lower()}-ready' if root.name in night.BY_ROOT
+         else f'phase-dec01-afternoon-{tag_method}-ready-20261201')
     if tag_method=='priest-steering-transition':
         from experiments.manual_dec01_remaining.departure_ready_resume import publish_prepared
         receipt=publish_prepared(root,tag=tag,code=[p for p in code if p.is_relative_to(root)],

@@ -64,6 +64,9 @@ def archive(root):
     output = root.with_name(root.name+'_movement_sync')
     kind = {'manual_dec01_priest_departure_straight_production':'straight',
             'manual_dec01_priest_steering_transition_production':'steering-transition'}.get(root.name,'profile')
+    from experiments.manual_dec01_memory import night
+    if root.name==night.ROOTS['PRIEST']:
+        kind='dec02-matched'
     try:
         proof = publish_fresh(root=output,tag=f'phase-dec01-priest-departure-{kind}-movement-20261201',
             code=[str(p.relative_to(REPO)) for p in tracked],

@@ -58,6 +58,11 @@ def serve(context, source, grant):
     sys.modules[module.__name__] = module
     exec(compile(port['source'], module.__file__, 'exec', dont_inherit=True), vars(module))
     kernel = SimpleNamespace(module=module, **identity)
+    from experiments.manual_dec01_remaining.priest_departure import NIGHT_AUTHORIZATION
+    stable = None
+    if NIGHT_AUTHORIZATION in source:
+        from experiments.manual_dec01_memory.solver_identity import AuthorKernel
+        stable = AuthorKernel(kernel, jax.clear_caches)
     runner = priest_online.author_runner(original.HERE/'priest_author.py')
     count, last_native = 0, -1
     nlp_returns = 0
@@ -109,7 +114,7 @@ def serve(context, source, grant):
             implementation_sha256=source['experiments/manual_four_lane/priest_projection.py'],
             input_sha256=digest(projection_request), deadline_unix=authority['absolute_deadline_unix'])
         answer = priest_online.solve(message, expected_sequence=count, source=source,
-            port=identity, kernel=kernel, jnp=jnp, jax=jax, np=np, minimize=minimize,
+            port=identity, kernel=stable.for_request(request) if stable is not None else kernel, jnp=jnp, jax=jax, np=np, minimize=minimize,
             load=original.load, author=runner, budget=budget, author_authority=authority,
             verify_author=verify_author, projection_authority=lambda: projection_authority, record=record)
         check_clock()

@@ -23,7 +23,7 @@ LOW_SPEED_AUTHORIZATIONS = {
 
 
 def projection_identity(source):
-    if priest_departure.TRANSITION_AUTHORIZATION in source:
+    if {priest_departure.TRANSITION_AUTHORIZATION,priest_departure.NIGHT_AUTHORIZATION}.intersection(source):
         return priest_departure.TRANSITION_IDENTITY
     if priest_departure.STRAIGHT_AUTHORIZATION in source:
         return priest_departure.STRAIGHT_IDENTITY

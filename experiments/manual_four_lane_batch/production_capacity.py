@@ -28,6 +28,9 @@ REMAINING_SOURCES={'remaining-sccr':'manual_dec01_sccr16_production',
                    'remaining-priest-steering-transition':'manual_dec01_priest_steering_transition_production'}
 REMAINING_METHODS={name:('SCCR' if key=='remaining-sccr' else 'PRIEST')
                    for key,name in REMAINING_SOURCES.items()}
+from experiments.manual_dec01_memory import night
+REMAINING_SOURCES.update(night.SOURCES)
+REMAINING_METHODS.update(night.BY_ROOT)
 TASK_BYTES=14*1024**3
 SCCR_TASK_BYTES=16*1024**3
 GLOBAL_BYTES=44*1024**3
@@ -71,7 +74,7 @@ def task_limit(method):
 
 def remaining_bound(method):
     """Reuse the formal recorder limits; SCCR has no solver subprocess."""
-    if method not in ('SCCR','PRIEST'):
+    if method not in LANES:
         raise ValueError('REMAINING_METHOD_CAPACITY_REQUIRED')
     certificate = bound()
     if method == 'SCCR':
@@ -112,7 +115,7 @@ class RemainingProductionBudget:
     """One SCCR or PRIEST assignment at a time, with no compression credit."""
 
     def __init__(self, charged_before_group, method):
-        if method not in ('SCCR','PRIEST'):
+        if method not in LANES:
             raise ValueError('REMAINING_PRODUCTION_ONE_LANE_REQUIRED')
         self.method = method
         self.charged_before_group = byte_count(charged_before_group)

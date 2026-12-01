@@ -32,6 +32,11 @@ if selection in {'morning-filters','morning-approval-filters','sccr-frame','sccr
     CLOSE = 1796104800
 
 
+from experiments.manual_dec01_memory import night
+if ROOT.name in night.BY_ROOT:
+    CUTOFF, CLOSE = night.CUTOFF, night.CLOSE
+
+
 def window(auth):
     if REMAINING is None:
         return CUTOFF, CLOSE
@@ -41,7 +46,8 @@ def window(auth):
             or auth.get('all_six_actual_gates_required') is not True
             or auth.get('methods') != [REMAINING]
             or auth.get('task_cap_bytes') != task_limit(REMAINING) or auth.get('global_cap_bytes') != GLOBAL_BYTES
-            or type(start) is not int or type(close) is not int or start <= CUTOFF or close <= start):
+            or type(start) is not int or type(close) is not int or close <= start
+            or ((start,close)!=(night.CUTOFF,night.CLOSE) if ROOT.name in night.BY_ROOT else start<=CUTOFF)):
         raise ValueError('REMAINING_PRODUCTION_FRESH_CAPACITY_AND_WINDOW_REQUIRED')
     return start, close
 

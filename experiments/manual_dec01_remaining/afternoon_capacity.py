@@ -27,8 +27,12 @@ def worker(root, method, output):
             raise ValueError('AFTERNOON_CAPACITY_METHOD_ORIGIN')
         receipt=saved_frame(root,method,'cycle_000000_origin.json')['receipt']
         peer=read(root/'online_qualification'/method/'actual/RESULT.json')
-        proposal=peer['proposal']
-        command=proposal['request'] if method=='SCCR' else proposal['raw_request']
+        if method in ('PSF','PCBF'):
+            from experiments.manual_dec01_memory.night import filter_command
+            command=filter_command(peer)
+        else:
+            proposal=peer['proposal']
+            command=proposal['request'] if method=='SCCR' else proposal['raw_request']
         packet=receipt['packet']
         if packet['native_tick']!=0 or packet['dynamic_discovered'] is not False:
             raise ValueError('AFTERNOON_CAPACITY_ORIGIN_CLOCK')

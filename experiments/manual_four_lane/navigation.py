@@ -111,7 +111,7 @@ def run(v,binding,task,source,out,save,quota,refresh,*,provider):
   assert v.count==0 and(not t['packet']['dynamic_discovered'])
   ag()
   if DEPARTURE_QUALIFICATION:
-   from experiments.manual_dec01_remaining.priest_departure import TRANSITION_ROOT, qualification, movement, KMAX
+   from experiments.manual_dec01_remaining.priest_departure import TRANSITION_ROOTS, qualification, movement, KMAX
    _, departure_queries=qualification(SOURCE.name)
    departure_start=t['packet']['body']
    departure_gear=I[0][0]['gear']
@@ -123,7 +123,7 @@ def run(v,binding,task,source,out,save,quota,refresh,*,provider):
     ac()
    if DEPARTURE_QUALIFICATION and s==departure_queries:
     departure=movement(departure_start,t['packet']['body'],departure_gear)
-    if SOURCE.name==TRANSITION_ROOT:
+    if SOURCE.name in TRANSITION_ROOTS:
      turns=sum(v.commands[tick][2]!=0.0 for tick in range(60,v.count,5))
      body=t['packet']['body']
      departure.update(nonzero_turn_commands=turns,

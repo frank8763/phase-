@@ -28,7 +28,9 @@ SOURCE=STUDY=production_root()
 METHOD=os.environ.get('PHASE_FILTER_METHOD','')
 TASK_ID=os.environ.get('PHASE_TASK_ID','common_01')
 LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
-if METHOD not in LANES or not re.fullmatch('common_(0[1-9]|1[0-2])',TASK_ID):
+from experiments.manual_dec01_memory import night
+if METHOD not in LANES or not (re.fullmatch('common_(0[1-9]|1[0-2])',TASK_ID)
+                               or (TASK_ID in night.IDS and SOURCE.name==night.ROOTS[METHOD])):
  raise ValueError('NEW_REGISTERED_METHOD_AND_TASK_REQUIRED')
 O=SOURCE/'assignments'/METHOD/TASK_ID
 DEPARTURE_QUALIFICATION=os.environ.get('PHASE_PRIEST_DEPARTURE_QUALIFICATION')=='1'
@@ -173,7 +175,7 @@ def source_prerequisites():
  CAPTURE_LAYOUT=layout
  return(core,q,r)
 def registered_task(task):
- registry=read(R/'runs/v1805_common_algorithm_registry/TASKS_METHODS_LOCKED.json')
+ registry=read(night.task_registry(SOURCE,TASK_ID))
  original=next((row['task']for row in registry['tasks']if row['task']['task_id']==TASK_ID))
  for(key,value)in original.items():
   if key not in{'run_id','run_root','output'}and task.get(key)!=value:

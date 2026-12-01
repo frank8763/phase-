@@ -238,6 +238,8 @@ def owner(method, source):
                     record['fixed_stop_origin'] = fixed_stop_binding
                     record['fixed_stop_origin_same_snapshot'] = (
                         fixed_stop_binding['snapshot_sha256'] == recovery['snapshot_sha256'])
+                if batch:
+                    record['snapshot_sha256']=recovery['snapshot_sha256']
                 save(out/'RESULT.json', record, exclusive=True)
                 return int(not passed)
             finally:

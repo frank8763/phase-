@@ -23,8 +23,12 @@ ONLINE_ROOTS = {'online-filters':'manual_dec01_online_filters',
                 'native-filters':SOURCE_ROOT,
                 'morning-filters':'manual_dec01_morning_filters',
                 'morning-approval-filters':SOURCE_NAMES['morning-approval-filters']}
+from experiments.manual_dec01_memory import night
+if MODE in ('matched-psf','matched-pcbf'):
+    UNIFIED=True
+    ONLINE_ROOTS[MODE]=night.SOURCES[MODE]
 ROOT = R/'runs'/ONLINE_ROOTS[MODE]
-METHODS = ('PSF', 'PCBF')
+METHODS = (night.BY_ROOT[ROOT.name],) if ROOT.name in night.BY_ROOT else ('PSF','PCBF')
 ENTRY = R/'experiments/manual_four_lane/online_peer_qualification.py'
 
 

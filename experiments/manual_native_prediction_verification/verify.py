@@ -166,6 +166,16 @@ def run(method, output):
                             reference, *_ = response.evaluate(q,setup,packet,request,task['goal_xy'],causal,
                                 arrays['states'],arrays['controls'],arrays['memory'])
                             if lead and method=='PSF':
+                                if root.name=='manual_dec02_matched_psf':
+                                    # The live fixed-stop request contains an origin, without
+                                    # stored native prediction arrays. Compute its independent
+                                    # Python reference before comparing native C++ reconstruction.
+                                    python_ref,*python_arrays=response.prove(q,setup,packet,request,task['goal_xy'],causal)
+                                    names=('states','controls','memory','requests')
+                                    python_arrays.append(q.np.asarray(request,dtype='<f8'))
+                                    saved=dict(python_ref,hybrid_evidence=dict(arrays_identity={
+                                        key:service.recipe.array_identity(value)
+                                        for key,value in zip(names,python_arrays,strict=True)}))
                                 if os.environ.get('PHASE_PREDICTION_DIAGNOSIS') == 'first':
                                     original, *python_arrays = response.prove(
                                         q,setup,packet,request,task['goal_xy'],causal)

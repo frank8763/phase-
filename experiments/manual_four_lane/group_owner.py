@@ -2,6 +2,7 @@ import argparse as T,importlib.util,json as U,os as V
 from pathlib import Path as W
 import selectors as X,signal as Y,subprocess as Z,sys,time
 from experiments.manual_four_lane.owner_budget import CONSOLE_CAP
+from experiments.manual_dec01_memory import night
 R=W(__file__).resolve().parents[2]
 HERE=W(__file__).resolve().parent
 LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
@@ -55,6 +56,13 @@ def preflight(method,task_id):
  s=require_reservation(d,remaining_authority=authority)
  intended=(authority.get('departure_qualification_task') if c.DEPARTURE_QUALIFICATION
            else (authority.get('formal_assignments')or{}).get(method)) if authority else None
+ matched=c.SOURCE.name in night.BY_ROOT
+ if matched and not c.DEPARTURE_QUALIFICATION:
+  night.verify_versions()
+  ids=authority.get('formal_task_ids')
+  if ids!=list(night.IDS) or task_id not in ids:
+   raise ValueError('FROZEN_MATCHED_ASSIGNMENT_REQUIRED')
+  intended=task_id
  if authority is not None and (d['selected_method']!=method or intended!=task_id):
   raise ValueError('REMAINING_ROUND_EXACT_ASSIGNMENT_REQUIRED')
  if authority is not None:
@@ -98,6 +106,8 @@ def quiesce(process):
 def batch_deadlines(prepared, now):
  from experiments.manual_four_lane_batch.qualification import CLOSE, CUTOFF
  from experiments.manual_four_lane_batch.production_capacity import REMAINING_METHODS
+ if prepared and all(values[0].SOURCE.name in night.BY_ROOT for values in prepared.values()):
+  return night.deadlines(prepared,now)
  if not prepared:
   raise ValueError('NO_ADMITTED_FILTER_FOR_FORMAL_GROUP')
  for method,(context,core,*_)in prepared.items():
@@ -135,7 +145,10 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
  selection=V.environ.get('PHASE_UNIFIED_PSF_ROOT','')
  from experiments.manual_four_lane_batch.production_capacity import REMAINING_METHODS, REMAINING_SOURCES
  remaining=selection.removeprefix('batch-') in REMAINING_SOURCES
+ matched_group=selection=='batch-matched-group'
  method_set={REMAINING_METHODS[REMAINING_SOURCES[selection.removeprefix('batch-')]]} if remaining else {'PSF','PCBF'}
+ if matched_group:
+  method_set=set(LANES)
  if batch and (unified_first or task_id is not None or not batch_assignments
                or not set(batch_assignments)<=method_set
                or (remaining and len(batch_assignments)!=1)
@@ -147,7 +160,9 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
  if departure_qualification:
   if selection not in SELECTIONS or batch_assignments!={'PRIEST':qualification(REMAINING_SOURCES[selection.removeprefix('batch-')])[0]}:
    raise ValueError('EXACT_PRIEST_DEPARTURE_QUALIFICATION_ASSIGNMENT_REQUIRED')
- if selection in SELECTIONS:
+ if matched_group or selection=='batch-matched-priest':
+  night.check_service()
+ elif selection in SELECTIONS:
   from experiments.manual_dec01_remaining.departure_supervisor import require_service
   require_service()
  if departure_qualification:
@@ -165,6 +180,8 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
   try:
    if batch and formal:
     require_unconsumed_formal(method,assignment)
+   if matched_group:
+    V.environ['PHASE_UNIFIED_PSF_ROOT']='batch-matched-'+method.lower()
    C[method]=preflight(method,assignment)
   except Exception as e:
    o[method]=str(e) if isinstance(e,FileNotFoundError) else repr(e)
@@ -193,7 +210,9 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
  k=X.DefaultSelector()
  try:
   s=next(iter(C.values()))[-1]
-  if any((v[-1]!=s for v in C.values())):
+  if matched_group:
+   night.reserve(C)
+  elif any((v[-1]!=s for v in C.values())):
    raise ValueError('GROUP_CAPACITY_PROOFS_DIFFER')
   for(method,(c,D,q,m,I,_))in C.items():
    N=time.time()
@@ -219,6 +238,8 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
    j=B.endpoint(method)
    J=['taskset','-c',str(LANES[method]),'nice','-n','19',*namespace(R,HERE/'entry.py',O)]
    K=dict(V.environ,PHASE_FILTER_METHOD=method,PHASE_TASK_ID=c.TASK_ID,PHASE_REPO=str(R),CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')
+   if matched_group:
+    K.update(PHASE_BATCH_SOURCE='matched-'+method.lower(),PHASE_UNIFIED_PSF_ROOT='batch-matched-'+method.lower())
    process=Z.Popen(J,cwd=R,env=K,stdin=j,stdout=Z.PIPE,stderr=Z.STDOUT,start_new_session=True)
    g[method]=dict(process=process,context=c,window=y,bytes=0,source=D['files'],identity=identity(process.pid),console_cap_exceeded=False)
    save(c.O/'OWNED_CHILD.json',g[method]['identity'],exclusive=True)
@@ -280,7 +301,7 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
  return int(any((r['process'].returncode for r in g.values())))
 if __name__=='__main__':
  w=T.ArgumentParser()
- registered=['common_%02d'%i for i in range(1,13)]
+ registered=['common_%02d'%i for i in range(1,13)]+list(night.IDS)
  w.add_argument('--task',choices=registered)
  w.add_argument('--unified-first',action='store_true')
  w.add_argument('--batch-psf',choices=registered)

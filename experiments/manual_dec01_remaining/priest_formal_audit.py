@@ -40,7 +40,7 @@ def audit_departure(np, nav, states, commands, normal, stop_covered, out, read):
     passed = (abs(float(start[3])) <= REST_BODY_LIMIT
               and forward_distance >= priest_departure.MINIMUM_FORWARD_DISPLACEMENT_M
               and forward_speed >= priest_departure.MINIMUM_FORWARD_SPEED_M_S)
-    transition = SOURCE.name==priest_departure.TRANSITION_ROOT
+    transition = SOURCE.name in priest_departure.TRANSITION_ROOTS
     turn_commands = 0
     if transition:
         turn_commands = int(np.count_nonzero(commands[60:n:5,2]))

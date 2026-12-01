@@ -45,7 +45,7 @@ def run():
     results = {}
     for method in METHODS:
         consumed = {}
-        for path in sorted(RUNS.glob(f'*/assignments/{method}/*/PILOT_ONCE_CLAIM.json')):
+        for path in sorted(RUNS.glob(f'*/assignments/{method}/common_*/PILOT_ONCE_CLAIM.json')):
             claim = read(path)
             if claim.get('formal_assignment') is not True:
                 continue
