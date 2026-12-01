@@ -29,7 +29,7 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
-def prepare_inputs(root):
+def prepare_inputs(root, *, next_common=False):
     method = REMAINING_METHODS[root.name]
     if os.sched_getaffinity(0) != {5} or datetime.now(tz=ZONE).timestamp() >= CUTOFF:
         raise ValueError('FOLLOW_ON_CPU5_AND_OPEN_CUTOFF_REQUIRED')
@@ -45,7 +45,11 @@ def prepare_inputs(root):
             prior_formal48=ledger['formal48'], setup_time=datetime.now(tz=ZONE).isoformat())
         COHORT.parent.mkdir(exist_ok=False)
         save(COHORT,enc(cohort))
-    task_id = cohort['first_task']
+    if next_common:
+        candidates = set(ledger['untouched_for_all_four'])
+        task_id = next(task for task in cohort['tasks'] if task in candidates)
+    else:
+        task_id = cohort['first_task']
     assert task_id not in ledger['per_method'][method]['consumed']
     initial = next(row['task'] for row in read(REGISTRY)['tasks'] if row['task']['task_id']==task_id)
     root.mkdir(exist_ok=False)

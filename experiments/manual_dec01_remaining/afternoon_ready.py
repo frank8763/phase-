@@ -20,7 +20,7 @@ R=Path(__file__).resolve().parents[2]
 def complete(root, method):
     if os.sched_getaffinity(0)!={5}:
         raise ValueError('AFTERNOON_READY_CPU5')
-    core,_=sources(root,method)
+    core,files=sources(root,method)
     sf=root/'SOURCE_FREEZE.json'
     source_receipt=read(root/'ACTUAL_INPUT_RECOVERY.json')
     proof=stopped(root)
@@ -72,13 +72,27 @@ def complete(root, method):
             release_id=source_receipt['release_id'],all_actual_remote_block_member_whole_index_SHA=True,
             actual_remote_git_blob_bytes=source_receipt['actual_remote_Git_blobs']))))
     selected=[p for owner in (peer_owner,capacity_owner) for p in owner.rglob('*') if p.is_file()]
+    tag_method=method.lower()
+    from experiments.manual_dec01_remaining.priest_online import LOW_SPEED_AUTHORIZATION
+    if LOW_SPEED_AUTHORIZATION in files:
+        regression=root/'low_speed_regression/RESULT.json'
+        receipt=root/'low_speed_regression/REMOTE_CLOSURE.json'
+        verified=read(receipt)
+        result=read(regression)
+        if (result['passed'] is not True or result['snapshot_sha256']!=core['snapshot_sha256']
+                or verified['snapshot_sha256']!=core['snapshot_sha256']
+                or verified.get('result_sha256')!=sha(regression)
+                or not verified['all_actual_Git_block_member_whole_index_SHA']):
+            raise ValueError('PRIEST_REQUIRES_VERIFIED_ACTUAL_SECOND_FRAME_REGRESSION')
+        tag_method='priest-low-speed'
+        selected.extend((regression,receipt))
     code=[Path(__file__).resolve(),Path(__file__).with_name('afternoon_peer.py'),Path(__file__).with_name('afternoon_capacity.py'),
           Path(__file__).with_name('recover_publication.py'),
           certificate,qualification,peer,load]
     members=sorted({str(p.relative_to(R)) for p in set(code+selected+[fixed,root/'RESULT_REMOTE_CLOSURE.json'])})
     name=str(qualification.relative_to(R))
     receipt=publish_fresh(root=root.with_name(root.name+'_ready_sync'),
-       tag=f'phase-dec01-afternoon-{method.lower()}-ready-20261201',
+       tag=f'phase-dec01-afternoon-{tag_method}-ready-20261201',
        code=[str(p.relative_to(R)) for p in code],members=members,standalone=[name],
        summary=dict(commit_message=f'Verify the same-source {method} formal prerequisites',
           release_name=f'Afternoon {method} admission evidence',

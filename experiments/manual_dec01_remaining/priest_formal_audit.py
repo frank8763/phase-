@@ -5,17 +5,20 @@ import json
 
 from experiments.manual_dec01_remaining import priest_online
 from experiments.manual_dec01_remaining.priest_transport import projection_input_receipt
-from experiments.manual_four_lane.priest_projection import Problem, first_control
+from experiments.manual_four_lane.priest_projection import LOW_SPEED_IDENTITY, Problem, first_control
+from experiments.v1288_baseline_interface.contract import twist
 from experiments.v2176_sccr_common_plant_component import geometry
 from experiments.v2177_priest_vector_orientation.collocation import arc
 
 
-def verify_reply(np, message, wrapper):
+def verify_reply(np, message, wrapper, *, source=None):
     value = wrapper['answer']
     answer = value['reply']
     if wrapper['passed'] is not True or wrapper['transport_ack'] != answer['transport_ack']:
         raise ValueError('PRIEST_AUDIT_ACK')
-    proposal = priest_online.proposal(message, answer)
+    identity = priest_online.projection_identity(source if source is not None else {})
+    low_speed_gate = identity == LOW_SPEED_IDENTITY
+    proposal = priest_online.proposal(message, answer, identity=identity)
     bundle = message['bundle']
     evidence = value['evidence']
     author_return = evidence['AUTHOR_RETURN.json']
@@ -46,12 +49,12 @@ def verify_reply(np, message, wrapper):
                 or end['pending_stage'] is not None or end['counts']['inflight_unknown'] is not False):
             raise ValueError('PRIEST_AUDIT_AUTHOR_STAGE_ORDER')
     projection = bundle['projection']
-    problem = Problem(np, projection, author, arc, geometry)
+    problem = Problem(np, projection, author, arc, geometry, low_speed_gate=low_speed_gate)
     rebuilt = dict(request=projection, author=author, initial=problem.initial.tolist(),
                    maximum_calls=1, physical_authority=False)
     if (evidence['PROJECTION_INPUT.json'] != projection_input_receipt(rebuilt)
             or evidence['PROJECTION_ATTEMPT.json'] != dict(calls=1, inflight=True,
-                                                         identity=priest_online.IDENTITY)):
+                                                         identity=identity)):
         raise ValueError('PRIEST_AUDIT_PROJECTION_INPUT')
     raw = evidence['PROJECTION_RAW_RETURN.json']
     if raw['calls'] != 1 or raw['x_dtype'] != 'float64' or raw['x_shape'] != list(problem.initial.shape):
@@ -64,12 +67,19 @@ def verify_reply(np, message, wrapper):
     eligible = bool(raw['success'] and raw['status'] == 0 and residual <= 1e-8
                     and check['inequalities'].min() >= -1e-8 and clearance >= geometry.REQUIRED
                     and (coords >= lo).all() and (coords <= hi).all())
+    if eligible:
+        command = first_control(check['speeds'], check['curvatures'], author['gear'])
+        if low_speed_gate:
+            try:
+                twist(*command[:2])
+            except ValueError:
+                eligible = False
     reported = answer['projection']
     if (eligible != (proposal is not None)
             or abs(clearance-reported['minimum_sampled_clearance']) > 1e-10
             or abs(residual-reported['maximum_equality_residual']) > 1e-10):
         raise ValueError('PRIEST_AUDIT_CONSTRAINTS_OR_ELIGIBILITY')
-    if eligible and proposal['raw_request'] != first_control(check['speeds'], check['curvatures'], author['gear']):
+    if eligible and proposal['raw_request'] != command:
         raise ValueError('PRIEST_AUDIT_COMMAND_FROM_PROJECTED_TRAJECTORY')
     return proposal
 
@@ -121,7 +131,7 @@ def audit_queries(np, out, task, source, records, read, load, causal, known, sca
         ack = dict(sequence=i, bytes=len(raw), sha256=sha256(raw).hexdigest())
         if json.loads(raw) != message or ack != wrapper['transport_ack'] or any(wire[k] != v for k,v in ack.items()):
             raise ValueError('PRIEST_AUDIT_COMPLETE_WIRE')
-        proposal = verify_reply(np, json.loads(raw), wrapper)
+        proposal = verify_reply(np, json.loads(raw), wrapper, source=source)
         if proposal != read(out/(stem+'_PROPOSAL.json')):
             raise ValueError('PRIEST_AUDIT_PROPOSAL_CHANGED')
         for native in range(k, k+5):

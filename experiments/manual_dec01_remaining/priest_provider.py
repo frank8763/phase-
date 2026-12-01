@@ -27,10 +27,11 @@ class Priest(Filter):
             answer = self.client.query()
         else:
             answer = self.client.query(message)
-        self.pending = priest_online.proposal(message, answer['reply'])
+        self.pending = priest_online.proposal(message, answer['reply'],
+                                             identity=priest_online.projection_identity(self.source))
         self.queries += 1
         return self.pending
 
     def summary(self):
-        return dict(method=self.method, adapted_author_identity=priest_online.IDENTITY,
+        return dict(method=self.method, adapted_author_identity=priest_online.projection_identity(self.source),
                     native_optimizer_queries=self.queries, physical_authority=False)

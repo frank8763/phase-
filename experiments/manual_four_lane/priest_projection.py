@@ -5,10 +5,19 @@ module grants no Source, solver, model, safety or formal-task authority.
 """
 from pathlib import Path
 import hashlib,json,math,time
+from experiments.v1288_baseline_interface.contract import twist
+
 R=Path(__file__).resolve().parents[2]
 IDENTITY='AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_V1'
+LOW_SPEED_IDENTITY='AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_LOW_SPEED_V2'
 AUTHOR_SHA='dbe9cf267c78a9f56e6169fb4c73aca9d1a20d787b0f53562e2a769e43527555'
 N=20;H=10.;VMAX=.1;AMAX=.1;KMAX=1/1.32
+CONTROL_PERIOD=.05
+FIRST_SPEED_WEIGHT=.5*CONTROL_PERIOD/(H/N)
+# These are the unchanged thresholds in the common twist contract.
+MIN_ROTATING_SPEED=.005
+MAX_LOW_SPEED_YAW=1e-6
+FIRST_SPEED_SOLVER_MARGIN=2e-10
 def digest(v):return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 
@@ -41,17 +50,19 @@ def reachable_author_path(poses, rear_state, path_arrays):
  return result
 
 
+def average_first_speed(v0, v1):
+ return v0 + .5*(v1-v0)*CONTROL_PERIOD/(H/N)
+
+
 def first_control(speeds, curvatures, gear):
  """Average the first 0.05 s of the linearly varying collocation speed."""
- control_period = .05
- interval = H/N
- speed = gear * (speeds[0] + .5*(speeds[1]-speeds[0])*control_period/interval)
+ speed = gear * average_first_speed(speeds[0],speeds[1])
  yaw = speed*curvatures[0]
  if abs(speed) > VMAX or abs(yaw) > abs(speed)*KMAX+1e-12:
   raise ValueError('STRICT_UNALTERED_PROJECTED_COMMAND')
  return [float(speed),float(yaw),False]
 class Problem:
- def __init__(self,np,request,author,arc,geometry):
+ def __init__(self,np,request,author,arc,geometry,*,low_speed_gate=False):
   self.np=np;self.arc=arc;self.geometry=geometry;self.request=request
   self.h=H/N;self.pc=3*(N+1);self.vs=self.pc;self.ks=self.vs+N+1;self.total=self.ks+N
   b=request['body'];self.gear=request['gear'];v0=self.gear*b[3]
@@ -62,6 +73,20 @@ class Problem:
    k0=0.
   else:k0=b[4]/b[3]
   if abs(k0)>KMAX:raise ValueError('MEASURED_INITIAL_CURVATURE')
+  self.first_speed_limit = None
+  if low_speed_gate and abs(k0)*MIN_ROTATING_SPEED > MAX_LOW_SPEED_YAW:
+   # Curvature is fixed to the measurement on this interval. The two
+   # admissible speed intervals are linear in the first free speed knot.
+   slow_upper = MAX_LOW_SPEED_YAW/abs(k0)
+   max_delta = AMAX*self.h
+   reachable_low = average_first_speed(v0,max(0.,v0-max_delta))
+   reachable_high = average_first_speed(v0,min(VMAX,v0+max_delta))
+   if v0 < MIN_ROTATING_SPEED and reachable_low <= slow_upper:
+    limit = max(reachable_low,slow_upper-FIRST_SPEED_SOLVER_MARGIN)
+    self.first_speed_limit = (-1,limit)
+   else:
+    limit = max(MIN_ROTATING_SPEED,min(reachable_high,MIN_ROTATING_SPEED+FIRST_SPEED_SOLVER_MARGIN))
+    self.first_speed_limit = (1,limit)
   speeds=np.linspace(v0,0.,N+1);curves=np.full(N,k0);poses=[rear]
   for i in range(N):poses.append(arc(poses[-1],self.gear*speeds[i],self.gear*speeds[i+1],curves[i],self.h)[0])
   self.initial_full=np.r_[np.asarray(poses).ravel(),speeds,curves]
@@ -102,8 +127,13 @@ class Problem:
    mid,jp,jv0,jv1,jk=self.arc(p[i],g*v[i],g*.5*(v[i]+v[i+1]),k[i],.5*self.h)
    j=np.zeros((3,self.total));j[:,3*i:3*i+3]=jp;j[:,self.vs+i]=g*(jv0+.5*jv1);j[:,self.vs+i+1]=g*.5*jv1;j[:,self.ks+i]=jk;shape(mid,j,(i+.5)*self.h)
    a=(v[i+1]-v[i])/self.h;ineq.append(1-(a/AMAX)**2);j=np.zeros(self.total);j[self.vs+i]=2*a/(AMAX*AMAX*self.h);j[self.vs+i+1]=-2*a/(AMAX*AMAX*self.h);ji.append(j.tolist())
+  if self.first_speed_limit is not None:
+   direction,limit=self.first_speed_limit
+   first_speed=average_first_speed(v[0],v[1])
+   ineq.append(direction*(first_speed-limit)/MIN_ROTATING_SPEED)
+   j=np.zeros(self.total);j[self.vs+1]=direction*FIRST_SPEED_WEIGHT/MIN_ROTATING_SPEED;ji.append(j.tolist())
   return dict(equalities=np.asarray(eq),equality_jacobian=np.asarray(je)[:,self.free],inequalities=np.asarray(ineq),inequality_jacobian=np.asarray(ji)[:,self.free],minimum_clearance=min(clear),poses=p,speeds=v,curvatures=k)
-def project(request,author,*,np,minimize,load,admission,record):
+def project(request,author,*,np,minimize,load,admission,record,low_speed_gate=False):
  a=admission()
  if (a.get('scope')!='FRESH_AUTHOR_PRIEST_ORIENTATION_POSTPROJECTION_ONLY'or a.get('models_authorized')is not False
      or a.get('actual_remote_source_verified')is not True or a.get('maximum_projection_calls')!=1
@@ -118,14 +148,15 @@ def project(request,author,*,np,minimize,load,admission,record):
   raise ValueError('ACTUAL_SAME_ORIGIN_AUTHOR_CEM_RESULT_REQUIRED')
  arc=load('orientation_exact_arc',R/'experiments/v2177_priest_vector_orientation/collocation.py').arc
  geometry=load('orientation_full_body_geometry',R/'experiments/v2176_sccr_common_plant_component/geometry.py')
- p=Problem(np,request,author,arc,geometry);lo,hi=p.bounds();record('PROJECTION_INPUT.json',dict(request=request,author=author,initial=p.initial.tolist(),maximum_calls=1,physical_authority=False))
+ p=Problem(np,request,author,arc,geometry,low_speed_gate=low_speed_gate);lo,hi=p.bounds();record('PROJECTION_INPUT.json',dict(request=request,author=author,initial=p.initial.tolist(),maximum_calls=1,physical_authority=False))
  cache={}
  def evaluate(z):
   if time.time()>=a['deadline_unix']:raise TimeoutError('ORIGINAL_PROJECTION_DEADLINE')
   key=np.asarray(z,float).tobytes()
   if cache.get('key')!=key:cache.clear();cache.update(key=key,value=p.evaluate(z))
   return cache['value']
- record('PROJECTION_ATTEMPT.json',dict(calls=1,inflight=True,identity=IDENTITY))
+ identity=LOW_SPEED_IDENTITY if low_speed_gate else IDENTITY
+ record('PROJECTION_ATTEMPT.json',dict(calls=1,inflight=True,identity=identity))
  answer=minimize(lambda z:p.objective(z)[0],p.initial,jac=lambda z:p.objective(z)[1],bounds=list(zip(lo,hi)),
   constraints=[dict(type='eq',fun=lambda z:evaluate(z)['equalities'],jac=lambda z:evaluate(z)['equality_jacobian']),dict(type='ineq',fun=lambda z:evaluate(z)['inequalities'],jac=lambda z:evaluate(z)['inequality_jacobian'])],
   method='SLSQP',options=dict(maxiter=200,ftol=1e-10,disp=False))
@@ -135,5 +166,12 @@ def project(request,author,*,np,minimize,load,admission,record):
  check=p.evaluate(z);passed=bool(answer.success and answer.status==0 and abs(check['equalities']).max()<=1e-8 and check['inequalities'].min()>=-1e-8 and check['minimum_clearance']>=geometry.REQUIRED and (z>=lo).all()and(z<=hi).all())
  proposal=None
  if passed:
-  proposal=dict(raw_request=first_control(check['speeds'],check['curvatures'],request['gear']),origin_native=request['native_tick'],actual_execution_permitted=False,identity=IDENTITY)
- return dict(passed=passed,proposal=proposal,identity=IDENTITY,author_core_executed=True,unmodified_author_method=False,projection_calls=1,minimum_sampled_clearance=float(check['minimum_clearance']),maximum_equality_residual=float(abs(check['equalities']).max()),physical_safety_certified=False,whole_navigation_passed=False)
+  command=first_control(check['speeds'],check['curvatures'],request['gear'])
+  if low_speed_gate:
+   try:
+    twist(*command[:2])
+   except ValueError:
+    passed=False
+  if passed:
+   proposal=dict(raw_request=command,origin_native=request['native_tick'],actual_execution_permitted=False,identity=identity)
+ return dict(passed=passed,proposal=proposal,identity=identity,author_core_executed=True,unmodified_author_method=False,projection_calls=1,minimum_sampled_clearance=float(check['minimum_clearance']),maximum_equality_residual=float(abs(check['equalities']).max()),physical_safety_certified=False,whole_navigation_passed=False)

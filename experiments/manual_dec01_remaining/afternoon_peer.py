@@ -220,7 +220,7 @@ def owner(root, method):
         closes=[json.loads(line[14:]) for line in stdout.splitlines() if line.startswith(b'FILTER_CLOSED ')]
         if child.returncode!=0 or len(replies)!=1 or len(closes)!=1 or replies[0]['transport_ack']!=ack:
             raise ValueError('AFTERNOON_REAL_PEER_RETURN_AND_CLOSE_REQUIRED')
-        proposal=verify_reply(np,frame,replies[0])
+        proposal=verify_reply(np,frame,replies[0],source=source)
         if proposal is None or closes[0]['optimizer_calls']!=1 or closes[0]['models']!=0:
             raise ValueError('AFTERNOON_PEER_COMMAND_OR_WORK_MISSING')
         report=dict(passed=True,method=method,snapshot_sha256=core['snapshot_sha256'],

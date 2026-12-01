@@ -7,10 +7,17 @@ import struct
 
 from experiments.manual_four_lane.method_artifacts import verify_shared_frame
 from experiments.manual_four_lane.priest_author import author_call_body
-from experiments.manual_four_lane.priest_projection import IDENTITY, digest, project
+from experiments.manual_four_lane.priest_projection import LOW_SPEED_IDENTITY, IDENTITY, digest, project
 from experiments.manual_four_lane_batch.priest_current import build
 from experiments.manual_four_lane.navigation import MAX_QUERIES
 from experiments.v1288_baseline_interface.contract import twist
+
+
+LOW_SPEED_AUTHORIZATION = 'runs/manual_dec01_priest_low_speed_production/AUTHORIZATION.json'
+
+
+def projection_identity(source):
+    return LOW_SPEED_IDENTITY if LOW_SPEED_AUTHORIZATION in source else IDENTITY
 
 
 def public_route_contains(body_path, selected):
@@ -66,7 +73,7 @@ def solve(message, *, expected_sequence, source, port, kernel, jnp, jax, np, min
     record('AUTHOR_RETURN.json', result)
     projected = project(bundle['projection'], result['candidate']['reply'], np=np,
                         minimize=minimize, load=load, admission=projection_authority,
-                        record=record)
+                        record=record, low_speed_gate=projection_identity(source)==LOW_SPEED_IDENTITY)
     return reply(message, projected, ack=ack)
 
 
@@ -77,11 +84,11 @@ def reply(message, projection, *, ack):
                 physical_authority=False)
 
 
-def proposal(message, answer):
+def proposal(message, answer, *, identity=IDENTITY):
     """Accept only a bound proposal. The common supervisor retains admission."""
     projection = answer['projection']
     if (answer != reply(message, projection, ack=answer['transport_ack'])
-            or projection['identity'] != IDENTITY
+            or projection['identity'] != identity
             or projection['physical_safety_certified'] is not False
             or projection['unmodified_author_method'] is not False
             or projection['author_core_executed'] is not True
@@ -92,7 +99,7 @@ def proposal(message, answer):
     if projection['passed'] is False and value is None:
         return None
     origin = message['frame']['current']
-    if (projection['passed'] is not True or value['identity'] != IDENTITY
+    if (projection['passed'] is not True or value['identity'] != identity
             or value['origin_native'] != origin['native']
             or value['actual_execution_permitted'] is not False):
         raise ValueError('PRIEST_ONLINE_PROPOSAL_ORIGIN_OR_AUTHORITY')
@@ -129,7 +136,7 @@ class OnlineControl:
         self.save(f'FILTER_QUERY_{self.sequence:04d}_INPUT.json', message)
         answer = self.exchange(message)
         self.save(f'FILTER_QUERY_{self.sequence:04d}_RESULT.json', answer)
-        result = proposal(message, answer)
+        result = proposal(message, answer, identity=projection_identity(self.source))
         self.last_native = native
         self.sequence += 1
         self.poisoned = False

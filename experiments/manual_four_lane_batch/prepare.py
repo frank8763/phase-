@@ -104,6 +104,10 @@ def main():
             names.add(str(dependency.relative_to(R)))
             names.update(name for name in json.loads(stable(dependency))['files']
                          if name.startswith(('experiments/','runs/v14')))
+            if ROOT.name=='manual_dec01_priest_low_speed_production':
+                name='experiments/manual_dec01_remaining/priest_low_speed_regression.py'
+                names.add(name)
+                seeds.add(name)
         elif native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
