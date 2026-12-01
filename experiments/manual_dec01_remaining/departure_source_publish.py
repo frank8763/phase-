@@ -17,7 +17,7 @@ from experiments.manual_four_lane.source_snapshot import load_snapshot
 from experiments.v2334_four_lane_io.entry_support import Group
 
 
-TAG = 'phase-dec01-priest-departure-profile-source-20261201'
+TAG = 'phase-dec01-priest-departure-straight-source-20261201'
 PART_BYTES = 4 * 1024**2
 SERIAL_CAP = 272 * 1024**2
 
@@ -98,7 +98,7 @@ def publish():
         raise ValueError('NEW_PROFILE_SOURCE_REQUIRES_NEW_GIT_BYTES')
     transport.run(['git','add','-f','--',*commit_names])
     assert set(transport.run(['git','diff','--cached','--name-only']).stdout.decode().splitlines()) == set(commit_names)
-    transport.run(['git','commit','-m','Freeze PRIEST departure using the verified detached sandbox profile'])
+    transport.run(['git','commit','-m','Freeze PRIEST straight departure and terminal origin evidence'])
     commit = transport.run(['git','rev-parse','HEAD']).stdout.decode().strip()
     transport.run(['git','push','origin','HEAD:refs/heads/main'],timeout=30)
     assert transport.run(['git','ls-remote','--heads','origin','refs/heads/main'],timeout=5).stdout.decode().split()[0] == commit
@@ -116,7 +116,7 @@ def publish():
     save(out/'ACTUAL_GIT_READBACK.json',enc(git_rows))
     clock()
     release = transport.api(repo+'/releases',value=dict(tag_name=TAG,target_commitish=commit,
-        name='PRIEST departure source with verified service isolation',draft=False,prerelease=False,
+        name='PRIEST straight departure source',draft=False,prerelease=False,
         body='Actual frozen source. ROUND.PARTS.json identifies exact archive parts in reconstruction order.'))
     meta = dict(id=release['id'],url=release['html_url'],commit=commit,tag=TAG)
     save(out/'RELEASE_RESPONSE.json',enc(meta))

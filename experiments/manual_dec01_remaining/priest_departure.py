@@ -7,10 +7,14 @@ from experiments.manual_four_lane.priest_projection import MIN_ROTATING_SPEED, R
 
 AUTHORIZATION = 'runs/manual_dec01_priest_departure_production/AUTHORIZATION.json'
 PROFILE_AUTHORIZATION = 'runs/manual_dec01_priest_departure_profile_production/AUTHORIZATION.json'
-AUTHORIZATIONS = {AUTHORIZATION, PROFILE_AUTHORIZATION}
-SOURCE_NAMES = {'manual_dec01_priest_departure_production','manual_dec01_priest_departure_profile_production'}
-SELECTIONS = {'batch-remaining-priest-departure','batch-remaining-priest-departure-profile'}
+STRAIGHT_AUTHORIZATION = 'runs/manual_dec01_priest_departure_straight_production/AUTHORIZATION.json'
+AUTHORIZATIONS = {AUTHORIZATION, PROFILE_AUTHORIZATION, STRAIGHT_AUTHORIZATION}
+SOURCE_NAMES = {'manual_dec01_priest_departure_production','manual_dec01_priest_departure_profile_production',
+                'manual_dec01_priest_departure_straight_production'}
+SELECTIONS = {'batch-remaining-priest-departure','batch-remaining-priest-departure-profile',
+              'batch-remaining-priest-departure-straight'}
 IDENTITY = 'AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_DEPARTURE_V4'
+STRAIGHT_IDENTITY = 'AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_STRAIGHT_DEPARTURE_V5'
 QUALIFICATION_TASK = 'common_01'
 QUALIFICATION_QUERIES = 12
 QUALIFICATION_NATIVE = 5 * QUALIFICATION_QUERIES
@@ -32,6 +36,13 @@ def drive_setpoint(command, *, gear, measured_speed):
         curvature = command[1] / command[0]
         speed = gear * MIN_ROTATING_SPEED
         return [speed, speed * curvature, command[2]]
+    return command
+
+
+def straight_departure(command, native):
+    """Keep steering neutral during the first fixed 60 ticks from the reset."""
+    if 0 <= native < QUALIFICATION_NATIVE:
+        return [command[0], 0.0, command[2]]
     return command
 
 

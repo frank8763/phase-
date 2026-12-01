@@ -77,6 +77,8 @@ def complete(root, method):
         tag_method='priest-departure'
     if root.name=='manual_dec01_priest_departure_profile_production':
         tag_method='priest-departure-profile'
+    if root.name=='manual_dec01_priest_departure_straight_production':
+        tag_method='priest-departure-straight'
     from experiments.manual_dec01_remaining.priest_online import LOW_SPEED_AUTHORIZATIONS
     if LOW_SPEED_AUTHORIZATIONS.intersection(files):
         regression=root/'low_speed_regression/RESULT.json'

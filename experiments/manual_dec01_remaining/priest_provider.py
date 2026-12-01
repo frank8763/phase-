@@ -1,6 +1,6 @@
 """Adapted PRIEST provider for the unchanged Phase vehicle supervisor."""
 
-from experiments.manual_dec01_remaining import priest_online
+from experiments.manual_dec01_remaining import priest_departure, priest_online
 from experiments.manual_four_lane.providers import Filter, shared_frame
 from experiments.v2271_joined_initializer_recording_driver.metadata_pack import serialized
 
@@ -19,8 +19,15 @@ class Priest(Filter):
                                    run_id=self.run_id, causal=causal)
         frame = shared_frame(frame, receipt, self.capture_shared(receipt), self.np, self.source)
         # Use the same field order the lossless wire reader restores from INPUT.
-        message = json.loads(serialized(priest_online.request(
-            frame, selected, self.port, self.source, sequence=query)))
+        try:
+            message = priest_online.request(frame,selected,self.port,self.source,sequence=query)
+        except ValueError as error:
+            if (priest_departure.STRAIGHT_AUTHORIZATION in self.source
+                    and str(error) == 'PRIEST_CURRENT_ORIGIN_DOMAIN'):
+                self.save(f'FILTER_QUERY_{query:04d}_ORIGIN_REFUSAL.json',
+                          dict(sequence=query,frame=frame,error=str(error),sent_to_peer=False))
+            raise
+        message = json.loads(serialized(message))
         self.save(f'FILTER_QUERY_{query:04d}_INPUT.json', message)
         if self.client is None:
             self.client = self.client_factory(self.save, message)

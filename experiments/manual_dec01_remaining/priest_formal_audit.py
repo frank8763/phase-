@@ -54,7 +54,8 @@ def verify_reply(np, message, wrapper, *, source=None):
         raise ValueError('PRIEST_AUDIT_ACK')
     identity = priest_online.projection_identity(source if source is not None else {})
     low_speed_gate = identity != IDENTITY
-    signed_origin = identity in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY)
+    departure = identity in (priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY)
+    signed_origin = identity == SIGNED_ORIGIN_IDENTITY or departure
     proposal = priest_online.proposal(message, answer, identity=identity)
     bundle = message['bundle']
     evidence = value['evidence']
@@ -108,9 +109,11 @@ def verify_reply(np, message, wrapper, *, source=None):
     if eligible:
         gear = author['gear']
         command = first_control(check['speeds'], check['curvatures'], gear)
-        if (identity == priest_departure.IDENTITY and 0.0 < gear*command[0] < MIN_ROTATING_SPEED
+        if (departure and 0.0 < gear*command[0] < MIN_ROTATING_SPEED
                 and -REST_BODY_LIMIT <= gear*projection['body'][3] < gear*command[0]):
             command = [gear*MIN_ROTATING_SPEED, gear*MIN_ROTATING_SPEED*(command[1]/command[0]), False]
+        if identity == priest_departure.STRAIGHT_IDENTITY and 0 <= projection['native_tick'] < priest_departure.QUALIFICATION_NATIVE:
+            command[1] = 0.0
         if signed_origin and command[0]*author['gear'] < 0.:
             eligible = False
         if low_speed_gate:
@@ -128,6 +131,19 @@ def verify_reply(np, message, wrapper, *, source=None):
     return proposal
 
 
+def verify_origin_refusal(message, frame, selected, port, source, sequence):
+    expected = dict(sequence=sequence,frame=frame,error='PRIEST_CURRENT_ORIGIN_DOMAIN',sent_to_peer=False)
+    if message != expected:
+        raise ValueError('PRIEST_AUDIT_ORIGIN_REFUSAL_BOUNDARY')
+    try:
+        priest_online.request(frame,selected,port,source,sequence=sequence)
+    except ValueError as error:
+        if str(error) != message['error']:
+            raise
+    else:
+        raise ValueError('PRIEST_AUDIT_RECONSTRUCTION_ACCEPTED_REFUSED_ORIGIN')
+
+
 def audit_queries(np, out, task, source, records, read, load, causal, known, scans, normal, commands, *, fixed_stop):
     from context import C
     from experiments.manual_four_lane.assembly import shared_frame
@@ -139,9 +155,14 @@ def audit_queries(np, out, task, source, records, read, load, causal, known, sca
     pending = next(pending_scans, None)
     covered = set()
     processed = initial_frames = 0
-    for i, path in enumerate(records.glob('FILTER_QUERY_*_INPUT.json')):
+    inputs = sorted(records.glob('FILTER_QUERY_*_INPUT.json'))
+    refusals = sorted(records.glob('FILTER_QUERY_*_ORIGIN_REFUSAL.json'))
+    if refusals and (len(refusals)!=1 or fixed_stop or priest_departure.STRAIGHT_AUTHORIZATION not in source):
+        raise ValueError('PRIEST_AUDIT_TERMINAL_ORIGIN_REFUSAL_SCOPE')
+    for i, path in enumerate(inputs+refusals):
         stem = f'FILTER_QUERY_{i:04d}'
-        if path.name != stem+'_INPUT.json':
+        refused = i==len(inputs)
+        if path.name != stem+('_ORIGIN_REFUSAL.json' if refused else '_INPUT.json'):
             raise ValueError('PRIEST_AUDIT_QUERY_SEQUENCE')
         message = read(path)
         k = message['frame']['current']['native']
@@ -161,6 +182,12 @@ def audit_queries(np, out, task, source, records, read, load, causal, known, sca
         frame = shared_frame(fresh, receipt, read(out/f'SCCR_UNION_{k:06d}.json'), np, source)
         if bundle_port is None:
             bundle_port = selected_port(source)
+        if refused:
+            if (any(tick >= k for tick in normal)
+                    or any(records.exists(out/(stem+suffix)) for suffix in ('_WIRE.json','_RESULT.json','_PROPOSAL.json'))):
+                raise ValueError('PRIEST_AUDIT_ORIGIN_REFUSAL_BOUNDARY')
+            verify_origin_refusal(message,frame,selected,bundle_port,source,i)
+            continue
         if priest_online.request(frame, selected, bundle_port, source, sequence=i) != message:
             raise ValueError('PRIEST_AUDIT_EXACT_SHARED_REQUEST')
         if fixed_stop:
@@ -187,4 +214,5 @@ def audit_queries(np, out, task, source, records, read, load, causal, known, sca
     if covered != normal or (fixed_stop and initial_frames != 1):
         raise ValueError('PRIEST_AUDIT_UNCOVERED_APPLIED_COMMAND')
     return dict(query_records=processed, optimizer_calls=processed, NLP_returns=processed,
-                initial_frames=initial_frames, actual_normal_ticks=len(covered), optimizer_reexecuted=False)
+                initial_frames=initial_frames, actual_normal_ticks=len(covered), optimizer_reexecuted=False,
+                verified_origin_refusals=len(refusals))

@@ -73,7 +73,8 @@ def archive(root):
           'manual_dec01_priest_low_speed_dependency_production':'priest-low-speed-dependency',
           'manual_dec01_priest_signed_origin_production':'priest-signed-origin',
           'manual_dec01_priest_departure_production':'priest-departure',
-          'manual_dec01_priest_departure_profile_production':'priest-departure-profile'}.get(root.name, method.lower())
+          'manual_dec01_priest_departure_profile_production':'priest-departure-profile',
+          'manual_dec01_priest_departure_straight_production':'priest-departure-straight'}.get(root.name, method.lower())
     transport=root.with_name(root.name+'_stop_sync')
     try:
         proof=publish(root=transport,tag=f'phase-dec01-afternoon-{kind}-fixed-stop-20261201',

@@ -11,8 +11,8 @@ import time
 
 
 REPO = Path(__file__).resolve().parents[2]
-ROOT = REPO/'runs/manual_dec01_priest_departure_profile_production'
-SERVICE = 'phase-priest-departure-profile-20261201.service'
+ROOT = REPO/'runs/manual_dec01_priest_departure_straight_production'
+SERVICE = 'phase-priest-departure-straight-20261201.service'
 APPARMOR_PROFILE = 'chatgpt'
 TERMINATION = {signal.SIGTERM}
 
@@ -38,8 +38,8 @@ def launch(root):
             '--property=StandardOutput=append:'+str(root/'SERVICE_CONSOLE.bin'),
             '--property=StandardError=inherit']
     for name, value in {
-        'PHASE_BATCH_SOURCE':'remaining-priest-departure-profile',
-        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-profile', 'PYTHONDONTWRITEBYTECODE':'1',
+        'PHASE_BATCH_SOURCE':'remaining-priest-departure-straight',
+        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-straight', 'PYTHONDONTWRITEBYTECODE':'1',
         'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1',
         'CUDA_VISIBLE_DEVICES':'', 'MUJOCO_GL':'osmesa',
     }.items():
@@ -121,7 +121,14 @@ def run():
             ('CAPACITY', 'afternoon_capacity', ('owner',)),
             ('READY_ARCHIVE', 'afternoon_ready', ()),
         ):
-            require_success(invoke(phase,tools+module,*args,str(root),'PRIEST'),phase)
+            code = invoke(phase,tools+module,*args,str(root),'PRIEST')
+            if (code and phase=='READY_ARCHIVE'
+                    and (root.with_name(root.name+'_ready_sync')/'RELEASE_RESPONSE.json').is_file()
+                    and not (root/'READY_REMOTE_CLOSURE.json').exists()):
+                from experiments.manual_dec01_remaining.departure_archive_recovery import ready
+                ready(root)
+            else:
+                require_success(code,phase)
             outcomes[phase.lower()] = True
 
         phase = 'DEPARTURE'
@@ -137,7 +144,15 @@ def run():
         code = invoke(phase,owner_module,'--batch-priest',task,log_name='FORMAL_LAUNCHER_CONSOLE.bin')
         phase = 'FORMAL_ARCHIVE'
         if (actual/'COMPLETION.json').is_file():
-            require_success(invoke(phase,tools+'afternoon_formal',str(root),'PRIEST'),phase)
+            archived = invoke(phase,tools+'afternoon_formal',str(root),'PRIEST')
+            if (archived and (root.with_name(root.name+'_formal_sync')/'RELEASE_RESPONSE.json').is_file()
+                    and not (root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json').exists()):
+                from experiments.manual_dec01_remaining.departure_archive_recovery import recover
+                from experiments.manual_four_lane.publish_initializer_inputs import enc,save as save_bytes
+                proof = recover(root.with_name(root.name+'_formal_sync'))
+                save_bytes(root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json',enc(proof))
+            else:
+                require_success(archived,phase)
             outcomes['formal_classification'] = json.loads((root/'AFTERNOON_FORMAL_RESULT.json').read_bytes())['classification']
         elif code:
             require_success(code,'FORMAL_WITHOUT_COMPLETION')

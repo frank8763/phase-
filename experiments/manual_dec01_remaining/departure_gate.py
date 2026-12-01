@@ -60,8 +60,9 @@ def archive(root):
     tracked = [report, owner/'COMPLETION.json', owner/'PILOT_ONCE_CLAIM.json', owner/'OWNED_CHILD.json']
     selected = items + tracked + [root/'DEPARTURE_CONSOLE.bin', root/'READY_REMOTE_CLOSURE.json']
     output = root.with_name(root.name+'_movement_sync')
+    kind = 'straight' if root.name.endswith('_straight_production') else 'profile'
     try:
-        proof = publish_fresh(root=output,tag='phase-dec01-priest-departure-profile-movement-20261201',
+        proof = publish_fresh(root=output,tag=f'phase-dec01-priest-departure-{kind}-movement-20261201',
             code=[str(p.relative_to(REPO)) for p in tracked],
             members=sorted({str(p.relative_to(REPO)) for p in selected if p.is_file()}),
             summary=dict(summary, commit_message='Archive PRIEST departure, stop, replay and audit qualification',
@@ -71,8 +72,8 @@ def archive(root):
         if not (output/'RELEASE_RESPONSE.json').exists():
             raise
         save(output/'FIRST_READBACK_FAILURE.json',enc(dict(error=repr(error))))
-        from experiments.manual_dec01_remaining.recover_publication import run
-        proof = run(output)
+        from experiments.manual_dec01_remaining.departure_archive_recovery import recover
+        proof = recover(output)
     save(root/'DEPARTURE_REMOTE_CLOSURE.json', enc(dict(proof, report_sha256=sha(report))))
     return summary
 
