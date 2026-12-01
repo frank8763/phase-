@@ -5,6 +5,10 @@ import json
 from pathlib import Path
 import sys
 
+REPO = Path(__file__).resolve().parents[2]
+if str(REPO) not in sys.path:
+    sys.path.insert(0, str(REPO))
+
 from experiments.manual_four_lane_batch.priest_moving_qualification import (
     ORIGIN, SCOPE as MOVING_SCOPE, entry_body as moving_body,
 )
@@ -66,5 +70,27 @@ def main(source):
          dict(__file__=str(ORIGIN), __name__='__main__'))
 
 
+def preflight():
+    import os
+    from experiments.manual_four_lane.native_affinity import install as seal
+    from experiments.v2333_manual_four_cpu.resource_policy import install
+    from experiments.v2334_four_lane_io.entry_support import receive
+
+    install('PRIEST')
+    seal()
+    fds, identity = receive('PRIEST')
+    try:
+        source = entry_body()
+        assert all(name not in sys.modules for name in ('jax', 'torch', 'mujoco'))
+        print(json.dumps(dict(body_sha256=sha256(source).hexdigest(), cpu=identity['actual_cpu'],
+                              locks=len(fds), optimizer_calls=0, physical_steps=0)))
+    finally:
+        for fd in fds:
+            os.close(fd)
+
+
 if __name__ == '__main__':
-    main(Path(sys.argv[1]).absolute())
+    if sys.argv[1:] == ['--preflight']:
+        preflight()
+    else:
+        main(Path(sys.argv[1]).absolute())

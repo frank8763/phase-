@@ -21,10 +21,11 @@ from experiments.v2334_four_lane_io.entry_support import Group
 
 
 REPO = Path(__file__).resolve().parents[2]
-ROOT = REPO/'runs/manual_dec01_priest_causal_online'
+ROOT = REPO/'runs/manual_dec01_priest_causal_online_bootstrap'
 HERE = Path(__file__).resolve().parent
 FORMAL = REPO/'runs/manual_dec01_morning_approval_filters'
 EARLIER = REPO/'runs/manual_dec01_sensor_owner'
+PREFLIGHT = REPO/'runs/manual_dec01_remaining_readout/PRIEST_SANDBOX_PREFLIGHT.json'
 CUTOFF = 1796097600
 CLOSE = 1796104800
 
@@ -57,6 +58,11 @@ def prepare():
     raw = json.dumps(message, allow_nan=False).encode() + b'\n'
     ack = priest_online.frame_ack(message)
     assert sha256(raw).hexdigest() == ack['sha256']
+    body_sha = sha256(priest_dynamic.entry_body()).hexdigest()
+    preflight = read(PREFLIGHT)
+    if (preflight['body_sha256'] != body_sha or preflight['cpu'] != [3]
+            or preflight['locks'] != 2 or preflight['optimizer_calls'] or preflight['physical_steps']):
+        raise ValueError('PRIEST_EXACT_SANDBOX_PREFLIGHT_REQUIRED')
     ROOT.mkdir()
     wire = ROOT/'CAUSAL_REQUEST_WIRE.json'
     save_bytes(wire, raw)
@@ -78,7 +84,7 @@ def prepare():
         FORMAL/'CORRECTED_FORMAL_RESULT.json', frozen_origin, HERE/'verify.py',
         HERE/'priest_dynamic.py', HERE/'priest_online.py', Path(__file__).resolve(),
         REPO/'experiments/manual_four_lane/channel.py',
-        REPO/'experiments/v1288_baseline_interface/contract.py', REPO/'REVIEW_PENDING',
+        REPO/'experiments/v1288_baseline_interface/contract.py', REPO/'REVIEW_PENDING', PREFLIGHT,
     ))
     files = {name: file_sha(REPO/name) for name in sorted(names)}
     bundle = message['bundle']
@@ -86,7 +92,7 @@ def prepare():
     save(frozen, dict(scope=priest_dynamic.SCOPE, files=files, wire=relative(wire),
         first_causal_native=message['frame']['current']['native'], origin_release=retained['release_id'],
         request_bundle_sha256=priest_online.digest(bundle),
-        entry_body_sha256=sha256(priest_dynamic.entry_body()).hexdigest(),
+        entry_body_sha256=body_sha,
         input_sha256=bundle['author']['input_sha256'], request_sha256=bundle['author']['request_sha256'],
         kernel_source_sha256=port['ported_sha256'], original_vehicle_steps_allowed=0,
         author_work_budget_s=AUTHOR_SECONDS))
@@ -98,7 +104,7 @@ def publish_source():
     selected = [relative(path) for path in (frozen, ROOT/'AUTHORIZATION.json', ROOT/'CAUSAL_REQUEST_WIRE.json',
                 HERE/'priest_dynamic.py', HERE/'priest_online.py', HERE/'verify.py', Path(__file__).resolve())]
     proof = publish(root=ROOT.with_name(ROOT.name+'_source_sync'),
-        tag='phase-dec01-priest-causal-online-source-20261201', code=selected,
+        tag='phase-dec01-priest-causal-online-bootstrap-source-20261201', code=selected,
         members=selected+list(read(frozen)['files'].keys()-set(selected)),
         summary=dict(commit_message='Freeze adapted PRIEST causal online exchange',
           release_name='PRIEST causal online exchange source',
@@ -127,6 +133,8 @@ def run():
     group = Group()
     boot = identity(os.getpid())['boot_id']
     child = None
+    owner = None
+    out = owned/'actual'
     try:
         def claim(deadlines):
             owned.mkdir(parents=True, exist_ok=False)
@@ -139,7 +147,6 @@ def run():
                 started_unix=time.time(), source_sha256=source_sha, original_vehicle_steps_allowed=0))
 
         deadline = claim_with_deadlines(frozen, grant, claim)['hard_stop_monotonic']
-        out = owned/'actual'
         endpoint = group.endpoint('PRIEST')
         command = ['taskset', '-c', '3', 'nice', '-n', '19',
                    *namespace(REPO, HERE/'priest_dynamic.py', out), str(ROOT)]
@@ -150,8 +157,13 @@ def run():
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, start_new_session=True)
         owner = identity(child.pid)
         save(owned/'OWNED_CHILD.json', owner)
-        group.attach('PRIEST', child)
         with selectors.DefaultSelector() as selector, (owned/'OWNER_CONSOLE.bin').open('xb') as log:
+            attach_error = None
+            try:
+                group.attach('PRIEST', child)
+            except (OSError, ValueError) as error:
+                attach_error = error
+                stop(child)
             selector.register(child.stdout, selectors.EVENT_READ)
             while selector.get_map():
                 if time.monotonic() >= deadline or log.tell() > 1024**2 - 16384:
@@ -164,6 +176,8 @@ def run():
                         selector.unregister(key.fileobj)
             log.flush()
             os.fsync(log.fileno())
+            if attach_error is not None:
+                raise attach_error
         child.wait(timeout=5)
         path = out/'RESULT.json'
         result = read(path)
@@ -172,6 +186,15 @@ def run():
             new_formal_starts=0, physical_native=0)
         save(owned/'COMPLETION.json', completion)
         return completion
+    except BaseException as error:
+        if child is not None:
+            stop(child)
+            path = out/'RESULT.json'
+            save(owned/'COMPLETION.json', dict(closed=True, passed=False, identity=owner,
+                 returned=child.returncode, host_error=repr(error),
+                 result_sha256=file_sha(path) if path.is_file() else None,
+                 new_formal_starts=0, physical_native=0))
+        raise
     finally:
         if child is not None:
             stop(child)
