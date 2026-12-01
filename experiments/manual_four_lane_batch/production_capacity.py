@@ -19,7 +19,8 @@ REMAINING_SOURCES={'remaining-sccr':'manual_dec01_sccr16_production',
                    'remaining-priest':'manual_dec01_priest_production',
                    'remaining-priest-callback':'manual_dec01_priest_callback_production',
                    'remaining-priest-stream':'manual_dec01_priest_stream_production',
-                   'remaining-priest-low-speed':'manual_dec01_priest_low_speed_production'}
+                   'remaining-priest-low-speed':'manual_dec01_priest_low_speed_production',
+                   'remaining-priest-low-speed-dependency':'manual_dec01_priest_low_speed_dependency_production'}
 REMAINING_METHODS={name:('SCCR' if key=='remaining-sccr' else 'PRIEST')
                    for key,name in REMAINING_SOURCES.items()}
 TASK_BYTES=14*1024**3

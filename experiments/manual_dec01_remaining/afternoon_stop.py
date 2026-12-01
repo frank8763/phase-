@@ -69,7 +69,8 @@ def archive(root):
     code=[str(p.relative_to(REPO)) for p in (Path(__file__).resolve(),report,owner/'COMPLETION.json')]
     kind={'manual_dec01_priest_callback_production':'priest-callback',
           'manual_dec01_priest_stream_production':'priest-stream',
-          'manual_dec01_priest_low_speed_production':'priest-low-speed'}.get(root.name, method.lower())
+          'manual_dec01_priest_low_speed_production':'priest-low-speed',
+          'manual_dec01_priest_low_speed_dependency_production':'priest-low-speed-dependency'}.get(root.name, method.lower())
     transport=root.with_name(root.name+'_stop_sync')
     try:
         proof=publish(root=transport,tag=f'phase-dec01-afternoon-{kind}-fixed-stop-20261201',

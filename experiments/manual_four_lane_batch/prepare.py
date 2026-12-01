@@ -104,7 +104,8 @@ def main():
             names.add(str(dependency.relative_to(R)))
             names.update(name for name in json.loads(stable(dependency))['files']
                          if name.startswith(('experiments/','runs/v14')))
-            if ROOT.name=='manual_dec01_priest_low_speed_production':
+            if ROOT.name in {'manual_dec01_priest_low_speed_production',
+                             'manual_dec01_priest_low_speed_dependency_production'}:
                 name='experiments/manual_dec01_remaining/priest_low_speed_regression.py'
                 names.add(name)
                 seeds.add(name)

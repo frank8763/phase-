@@ -10,7 +10,7 @@ import time
 
 REPO = Path(__file__).resolve().parents[2]
 PRIOR = REPO/'runs/manual_dec01_priest_stream_production'
-ROOT = REPO/'runs/manual_dec01_priest_low_speed_production'
+ROOT = REPO/'runs/manual_dec01_priest_low_speed_dependency_production'
 ACTUAL = PRIOR/'assignments/PRIEST/common_04/actual'
 OUTPUT = ROOT/'low_speed_regression/actual'
 if str(REPO) not in sys.path:
@@ -60,13 +60,18 @@ def run():
     seal()
     locks, identity = receive('PRIEST')
     try:
+        from experiments.manual_dec01_remaining.priest_worker import NoVehicleImports
+        from experiments.manual_four_lane.priest_author_qualification import DEPS, check_dependencies, load
+
+        check_dependencies()
+        sys.path.insert(0, str(DEPS/'site'))
+        sys.meta_path.insert(0, NoVehicleImports())
         import numpy as np
         from scipy.optimize import minimize
         from experiments.manual_dec01_remaining import priest_online
         from experiments.manual_dec01_remaining.priest_formal_audit import verify_reply
         from experiments.manual_dec01_remaining.priest_transport import projection_input_receipt
         from experiments.manual_four_lane import priest_projection as projector
-        from experiments.manual_four_lane.priest_author_qualification import load
         from experiments.manual_four_lane.publish_initializer_inputs import enc, save
         from experiments.manual_four_lane.source_snapshot import load_snapshot
         from experiments.v1288_baseline_interface.contract import twist

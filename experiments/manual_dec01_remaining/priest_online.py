@@ -13,11 +13,14 @@ from experiments.manual_four_lane.navigation import MAX_QUERIES
 from experiments.v1288_baseline_interface.contract import twist
 
 
-LOW_SPEED_AUTHORIZATION = 'runs/manual_dec01_priest_low_speed_production/AUTHORIZATION.json'
+LOW_SPEED_AUTHORIZATIONS = {
+    'runs/manual_dec01_priest_low_speed_production/AUTHORIZATION.json',
+    'runs/manual_dec01_priest_low_speed_dependency_production/AUTHORIZATION.json',
+}
 
 
 def projection_identity(source):
-    return LOW_SPEED_IDENTITY if LOW_SPEED_AUTHORIZATION in source else IDENTITY
+    return LOW_SPEED_IDENTITY if LOW_SPEED_AUTHORIZATIONS.intersection(source) else IDENTITY
 
 
 def public_route_contains(body_path, selected):
