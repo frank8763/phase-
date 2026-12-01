@@ -48,11 +48,11 @@ def preflight(method,task_id):
   if c.sha(R/n)!=h:
    raise ValueError('FRESH_SOURCE_CHANGED:'+n)
  from experiments.manual_four_lane.method_artifacts import body_binding,body_record
- if body_record(c,D['files'])!=body_binding(method,c.CAPTURE_LAYOUT):
+ if body_record(c,D['files'])!=body_binding(method,c.CAPTURE_LAYOUT,c.native_prediction_selected()):
   raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
  d=c.frozen(c.SOURCE/'GROUP_RESERVATION.json',D['files'])
- from experiments.v2333_manual_four_cpu.budget import GroupBudget
- s=GroupBudget(d['charged_before_group'])
+ from experiments.manual_four_lane.owner_budget import require_reservation
+ s=require_reservation(d)
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
   raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
  return(c,D,q,m,I,s)

@@ -61,14 +61,14 @@ def read_request(records, query):
 
 
 def run(method, output):
-    locks, _ = receive(method)
+    locks, namespace_identity = receive(method)
 
     def timeout(*_):
         raise TimeoutError('PREDICTION_PROOF_LOAD_1800S')
     signal.signal(signal.SIGALRM, timeout)
     signal.setitimer(signal.ITIMER_REAL, 1800)
     try:
-        root = R/'runs'/SOURCE_ROOT
+        root = R/'runs'/os.environ.get('PHASE_PREDICTION_SOURCE',SOURCE_ROOT)
         index = root/'FROZEN_SOURCE_INPUTS.json.gz'
         core, recovery = read(root/'SOURCE_FREEZE.json'), read(root/'ACTUAL_INPUT_RECOVERY.json')
         if not (core['native_prediction_evidence'] and recovery['every_actual_remote_block_member_whole_index_SHA']
@@ -97,81 +97,15 @@ def run(method, output):
         path = R/'experiments/v1067_causal_replan_brake_reserve/resource_policy.py'
         policy = resource_console(derive(path.read_bytes(),str(path),method)['raw'])
         load('resource_policy',path,override=policy)
+        from experiments.v2333_manual_four_cpu.resource_policy import install
+        install(method)
         q = load('native_proof_saved_search',R/'experiments/v1160_safe_terminal_connection/search.py')
-        class Ledger:
-            def __init__(self, limits):
-                self.limits = limits
-                self.cpp = self.python = 0
-                self.inflight = None
-                self.poisoned = False
-                self.cpp_calls = self.python_calls = 0
-                self.cpp_constructions = self.python_constructions = 0
-
-            def before(self, kind, count):
-                if self.poisoned or self.inflight is not None:
-                    raise ValueError('PROBE_LEDGER_NOT_IDLE')
-                cap = self.limits[kind + '_native_cap']
-                if type(count) is not int or count <= 0 or getattr(self, kind) + count > cap:
-                    raise ValueError('PROBE_LEDGER_CAP')
-                self.inflight = (kind, count)
-
-            def done(self, kind, count):
-                if self.inflight != (kind, count):
-                    raise ValueError('PROBE_LEDGER_COMPLETION')
-                setattr(self, kind, getattr(self, kind) + count)
-                setattr(self, kind + '_calls', getattr(self, kind + '_calls') + 1)
-                self.inflight = None
-
-            def bind(self, q):
-                ledger = self
-                engine = q.accelerator.Engine
-                predictor = q.model.Predictor
-                class CountedEngine(engine):
-                    def __init__(self, *args, **kwargs):
-                        super().__init__(*args, **kwargs)
-                        ledger.cpp_constructions += 1
-                    def simulate(self, origin, rows):
-                        n = sum(int(row[2]) for row in rows)
-                        ledger.before('cpp', n)
-                        prior = self.native
-                        try:
-                            result = super().simulate(origin, rows)
-                            if self.native - prior != n:
-                                raise ValueError('PROBE_CPP_STEP_COUNT')
-                            ledger.done('cpp', n)
-                            return result
-                        except BaseException:
-                            ledger.poisoned = True
-                            raise
-                class CountedPredictor(predictor):
-                    def __init__(self, *args, **kwargs):
-                        super().__init__(*args, **kwargs)
-                        ledger.python_constructions += 1
-                    def step(self, *args, **kwargs):
-                        ledger.before('python', 1)
-                        try:
-                            result = super().step(*args, **kwargs)
-                            ledger.done('python', 1)
-                            return result
-                        except BaseException:
-                            ledger.poisoned = True
-                            raise
-                q.accelerator.Engine = CountedEngine
-                q.model.Predictor = CountedPredictor
-
-            def snapshot(self):
-                return dict(cpp_native=self.cpp, python_native=self.python,
-                            cpp_completed_native=self.cpp, python_completed_native=self.python,
-                            inflight=self.inflight, cpp_calls=self.cpp_calls,
-                            python_calls=self.python_calls,
-                            cpp_constructor_returns=self.cpp_constructions,
-                            python_constructor_returns=self.python_constructions,
-                            poisoned=self.poisoned)
+        work=load('native_proof_model_work',C/'work.py')
         origin, cases = fixture(method)
         setup = read(origin/'physics/SETUP.json')
         task = read(origin.parent/'PILOT_TASK.json')
         limits = read(root/'qualification'/method/'LIMITS_DRAFT.json')
-        ledger = Ledger(limits)
+        ledger = work.ModelWork(limits,time.time()+1790)
         ledger.bind(q)
         from experiments.v1907_dwa_reconstruction_contract.recipe import digest
         context = types.ModuleType('context')
@@ -320,6 +254,7 @@ def run(method, output):
                     largest_recipe_frame=max(row['hybrid_evidence']['frame_bytes'] for row in proofs[:-1]),
                     goal_frame=proofs[-1]['hybrid_evidence']['frame_bytes'],maximum_reserved_bytes=cap,
                     ordered_independent_recipe_hash=hashes.hexdigest(),elapsed_seconds=time.monotonic()-start,
+                    actual_cpu=sorted(os.sched_getaffinity(0)),namespace_identity={k:v for k,v in namespace_identity.items() if k!='token'},
                     vehicle_steps=0,formal_starts=0,full_vehicle_capacity_qualified=False)
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)

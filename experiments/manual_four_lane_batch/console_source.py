@@ -47,7 +47,9 @@ def factory_body():
         b'from experiments.v2334_four_lane_io.console import Journal, QuotaFile, reserve',
         b'from experiments.manual_four_lane_batch.console_source import client_body as body\n'
         b'from experiments.manual_four_lane_batch.console_budget import Journal\n'
-        b'from experiments.v2334_four_lane_io.console import QuotaFile, reserve')
+        b'from experiments.manual_four_lane_batch.large_console import QuotaFile, reserve')
+    raw = client_source.replace(raw,b'journal = Journal(stream, sync=stream.sync)',
+                               b'journal = Journal(stream, sync=stream.sync, stored_cap=stream.file_cap)')
     compile(raw, str(ROOT/'filter_client.py'), 'exec', dont_inherit=True)
     return raw
 

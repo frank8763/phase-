@@ -4,7 +4,8 @@ from hashlib import sha256
 import struct
 import zlib
 
-from experiments.v2334_four_lane_io.console import BLOCK, MAX_FILE_BYTES, MAX_READ, Journal as Original
+from experiments.v2334_four_lane_io.console import BLOCK, MAX_READ, Journal as Original
+from experiments.manual_four_lane_batch.large_console import MAX_FILE_BYTES
 
 
 MAGIC = b'PHLOG02\n'

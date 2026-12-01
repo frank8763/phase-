@@ -16,7 +16,8 @@ def production_root():
  roots={'':'manual_four_lane_production','wire':'manual_four_lane_production_wire',
         'batch-dec01':'manual_dec01_four_lane','batch-sccr':'manual_dec01_sccr','batch-repaired':'manual_dec01_repaired_four',
         'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters','batch-progress-filters':'manual_dec01_progress_filters',
-        'batch-native-filters':'manual_dec01_native_filters'}
+        'batch-native-filters':'manual_dec01_native_filters',
+        'batch-morning-filters':'manual_dec01_morning_filters'}
  if selected not in roots:
   raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
  return R/'runs'/roots[selected]
@@ -136,6 +137,8 @@ def source_prerequisites():
   evidence=R/row['evidence_path']
   if core.get('index_format')=='sha256_bound_gzip':
    allowed={SOURCE/'qualification'/METHOD/'actual'/'RESULT.json',SOURCE/'online_qualification'/METHOD/'actual'/'RESULT.json'}
+   if kind=='worst_case_capacity':
+    allowed.add(SOURCE/'methods'/METHOD/'CAPACITY_CERTIFICATE.json')
    evidence_bound=evidence in allowed and r.get('evidence_sha256',{}).get(row['evidence_path'])==row.get('evidence_sha256')
   else:
    evidence_bound=core['files'].get(row.get('evidence_path'))==row.get('evidence_sha256')
@@ -202,7 +205,8 @@ def derived(path):
  return selected.get(Path(path).absolute())
 def native_prediction_selected():
  from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
- return SOURCE.name==SOURCE_ROOT and METHOD in {'PSF','PCBF'}
+ from experiments.manual_four_lane_batch.production_capacity import ROOT_NAME
+ return SOURCE.name in {SOURCE_ROOT,ROOT_NAME} and METHOD in {'PSF','PCBF'}
 def load(name,path):
  p=safe_path(path)
  if ACTIVE_EXEC_GUARD is not None:

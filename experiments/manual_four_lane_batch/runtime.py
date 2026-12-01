@@ -15,7 +15,7 @@ from experiments.manual_four_lane_batch.wire_records import DepthWireRecords
 
 
 class Session:
-    def __init__(self, context, numpy, quota, *, append_progress=False):
+    def __init__(self, context, numpy, quota, *, append_progress=False, compact_paths=False):
         if getattr(context, 'BATCH_ACCESS', None) is not None:
             raise ValueError('FRESH_BATCH_SESSION_REQUIRED')
         self.context, self.quota = context, quota
@@ -28,19 +28,26 @@ class Session:
         self.progress_latest = {}
         self.progress_atomic = None
         self.fallback_json, self.fallback_sha = context.read, context.sha
+        self.byte_cap = 75*1024**2-OPEN_DEBIT
+        self.record_class = DepthWireRecords
+        if compact_paths:
+            from experiments.manual_four_lane_batch.compact_paths import CompactPaths
+            from experiments.manual_four_lane_batch.production_capacity import bound
+            self.byte_cap = bound()['items']['batch_record_bytes']-OPEN_DEBIT
+            self.record_class = CompactPaths
         try:
             self.write_stream = self.path.open('xb')
             self.read_stream = self.path.open('rb')
             # Keep the previous 75 MiB normal byte ceiling, including its
             # intercepted open. Console and setup retain their own charges.
-            cap = 75*1024**2-OPEN_DEBIT
+            cap = self.byte_cap
             writer = LiveWriter(self.write_stream, self.read_stream,
                                 byte_cap=cap,
                                 sync=lambda:os.fsync(self.read_stream.fileno()))
             self.options = dict(numpy=numpy, fallback_npz=numpy.load,
                                 fallback_json=self.fallback_json,
                                 fallback_sha=self.fallback_sha)
-            self.access = DepthWireRecords(self.output, None, writer=writer,
+            self.access = self.record_class(self.output, None, writer=writer,
                                            **self.options)
             if append_progress:
                 self.progress_write = self.progress_path.open('xb')
@@ -82,8 +89,8 @@ class Session:
         self.write_stream.close()
         self.write_stream = None
         self.read_stream.seek(0)
-        reader = Reader(self.read_stream, byte_cap=75*1024**2-OPEN_DEBIT)
-        access = DepthWireRecords(self.output, reader, **self.options)
+        reader = Reader(self.read_stream, byte_cap=self.byte_cap)
+        access = self.record_class(self.output, reader, **self.options)
         proof = access.verify_all(self.output)
         if (proof['bytes'] != receipt['bytes']
                 or proof['chain_sha256'] != receipt['chain_sha256']):

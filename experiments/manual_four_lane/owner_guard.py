@@ -291,7 +291,11 @@ def build(context, source):
  if context.CAPTURE_LAYOUT=='PHREC1_BATCH':
   guard.import_bodies.update(selected)
  from experiments.v2333_manual_four_cpu.quota import bodies as quota_bodies, ORIGINAL
- for (name, raw) in quota_bodies(context.METHOD).items():
+ kwargs={}
+ from experiments.manual_four_lane_batch.production_capacity import selected as capacity_selected, TASK_BYTES,GLOBAL_BYTES
+ if capacity_selected(context):
+  kwargs=dict(task_cap=TASK_BYTES,global_cap=GLOBAL_BYTES)
+ for (name, raw) in quota_bodies(context.METHOD,**kwargs).items():
   guard.add_body('manual_exact_16GiB_lane_quota_' + name, raw, str(R / 'experiments/v2333_manual_four_cpu' / name), ORIGINAL / name, R / 'experiments/v2333_manual_four_cpu/quota.py')
  from experiments.manual_four_lane.client_source import body
  if context.CAPTURE_LAYOUT=='PHREC1_BATCH':

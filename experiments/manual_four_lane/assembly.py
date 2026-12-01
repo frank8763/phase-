@@ -89,7 +89,6 @@ def require_driver_entry():
 def make_quota(output,limits,source):
  import context
  (context,guard)=require_owner(context.read(context.O/'PILOT_TASK.json'),source)
- from experiments.v2333_manual_four_cpu.budget import TASK
  from experiments.v2333_manual_four_cpu.quota import build
  from experiments.manual_four_lane.owner_budget import require_reservation
  import subprocess
@@ -106,10 +105,16 @@ def make_quota(output,limits,source):
    raise ValueError('QUOTA_OUTPUT_OR_LIMITS_CHANGED')
   own=allocated(context.O)
   budget.admit_lane(context.METHOD,own_allocated=own,pending_and_held=0)
-  return(own,max(budget.charged_before_group+budget.report()['total_task_reservation']-TASK+own,allocated(R/'runs')))
+  reservation=budget.report()
+  return(own,max(budget.charged_before_group+reservation['total_task_reservation']-reservation['each_task_cap']+own,allocated(R/'runs')))
  base.measure=measure
  from experiments.v2302_integrated_psf_capability.capacity import NORMAL_POOL,RESERVED_KEYS
  from experiments.manual_four_lane.owner_budget import OWNER_HOLD
+ from experiments.manual_four_lane_batch.production_capacity import selected as capacity_selected,bound
+ normal_pool=NORMAL_POOL-OWNER_HOLD
+ if capacity_selected(context):
+  complete=bound()
+  normal_pool=complete['total_bytes']-complete['items']['physical_error_and_terminal_bytes']
  class Quota(parent):
   def __init__(self,*args,**kwargs):
    super().__init__(*args,**kwargs)
@@ -118,7 +123,7 @@ def make_quota(output,limits,source):
    self.normal_debited=0
   def charge_write(self,path,size):
    reserved=bool(self.spending.intersection(RESERVED_KEYS))
-   if not reserved and(size<0 or self.normal_debited+size>NORMAL_POOL-OWNER_HOLD):
+   if not reserved and(size<0 or self.normal_debited+size>normal_pool):
     raise ValueError('ORIGINAL80MIB_OTHER_IO_POOL_EXHAUSTED')
    super().charge_write(path,size)
    if not reserved:

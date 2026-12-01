@@ -10,6 +10,7 @@ import time
 
 from experiments.manual_four_lane_batch.qualification import ROOT, R
 from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
+from experiments.manual_four_lane_batch.production_capacity import ROOT_NAME,ProductionBudget
 
 
 def encoded(value):
@@ -22,7 +23,10 @@ def put(path, raw):
             return
         assert not (ROOT/'FROZEN_SOURCE_INPUTS.json.gz').exists()
         previous=path.with_name(path.name+'.prefreeze_previous')
-        assert not previous.exists(),'PRESERVE_FIRST_PREFREEZE_METADATA'
+        revision=1
+        while previous.exists():
+            revision+=1
+            previous=path.with_name(path.name+'.prefreeze_previous'+str(revision))
         path.rename(previous)
     with path.open('xb') as stream:
         stream.write(raw)
@@ -45,7 +49,8 @@ def main():
     from experiments.v2242_current_census_binding.census import verify_inventory
     from experiments.v2333_manual_four_cpu.budget import GroupBudget,LANES
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
-    native_prediction = ROOT.name == SOURCE_ROOT
+    native_prediction = ROOT.name in {SOURCE_ROOT,ROOT_NAME}
+    complete_capacity = ROOT.name==ROOT_NAME
     group=Group()
     try:
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
@@ -55,6 +60,8 @@ def main():
             parent=R/'runs/manual_dec01_sensor_owner/FROZEN_SOURCE_INPUTS.json.gz'
         if native_prediction:
             parent=R/'runs/manual_dec01_progress_filters/FROZEN_SOURCE_INPUTS.json.gz'
+        if complete_capacity:
+            parent=R/'runs/manual_dec01_native_filters/FROZEN_SOURCE_INPUTS.json.gz'
         old=load_snapshot(parent)
         names=set(old['files'])
         seeds=set()
@@ -70,6 +77,14 @@ def main():
             names.update({'experiments/v1160_safe_terminal_connection/SOURCE_FREEZE.json',
                           'experiments/v1159_bounded_steering_load/PARAMETERS.json',
                           'runs/v1159_bounded_steering_load/profile.so'})
+        if complete_capacity:
+            names.add(str((ROOT/'CAPACITY_PLAN.json').relative_to(R)))
+            for method,assignment in (('PSF','common_02'),('PCBF','common_01')):
+                for name in ('PILOT_TASK.json','LIMITS_DRAFT.json'):
+                    names.add(str((ROOT/'assignments'/method/assignment/name).relative_to(R)))
+            for path in (R/'experiments/manual_native_prediction_verification').glob('*.py'):
+                names.add(str(path.relative_to(R)))
+                seeds.add(str(path.relative_to(R)))
         names,closure=literal_closure(names,seeds=seeds)
         files={name:sha256(stable(R/name)).hexdigest() for name in sorted(names)}
         aliases=dict(old['aliases'])
@@ -92,8 +107,10 @@ def main():
         inventory=verify_inventory()
         actual=int(subprocess.check_output(['du','-sx','-B1',str(R/'runs')],timeout=30).split()[0])
         charged=max(actual,15011893248+PREPARATION_CAP+SHARED_METADATA_CAP)
-        budget=(DualFilterBudget if native_prediction else GroupBudget)(charged)
-        reservation=dict(scope=('FRESH_ACTUAL_DUAL_FILTER_CAPACITY_RESERVATION' if native_prediction
+        cls=ProductionBudget if complete_capacity else DualFilterBudget if native_prediction else GroupBudget
+        budget=cls(charged)
+        reservation=dict(scope=('FRESH_ACTUAL_MORNING_CAPACITY_RESERVATION' if complete_capacity else
+                                'FRESH_ACTUAL_DUAL_FILTER_CAPACITY_RESERVATION' if native_prediction
                                 else 'FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'),
             charged_before_group=charged,actual_original702_and5linktext_verified=True,
             actual_inventory=inventory,original_baseline=14873092096,
@@ -133,6 +150,7 @@ def main():
             previous_snapshot_path=str(parent.relative_to(R)),
             previous_snapshot_sha256=sha256(parent.read_bytes()).hexdigest(),
             created_unix=time.time())
+        snapshot['complete_record_capacity']=complete_capacity
         if native_prediction or ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             # Existing loader supports SHA-pinned inheritance. Full merged bytes
             # are still verified locally and transported in the fresh release.
@@ -186,6 +204,8 @@ def main():
             core['append_progress_records']=True
         if native_prediction:
             core['native_prediction_evidence']=True
+        if complete_capacity:
+            core['complete_record_capacity']=True
         put(ROOT/'SOURCE_FREEZE.json',encoded(core))
         print(json.dumps(dict(source_files=len(files),snapshot_bytes=len(packed),
             snapshot_sha256=core['snapshot_sha256'],source_sha256=identity,

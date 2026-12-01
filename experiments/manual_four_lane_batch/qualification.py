@@ -13,6 +13,7 @@ from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
 R = Path(__file__).resolve().parents[2]
 SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr','repaired':'manual_dec01_repaired_four','sensor-owner':'manual_dec01_sensor_owner','online-filters':'manual_dec01_online_filters','unified-filters':'manual_dec01_unified_filters','progress-filters':'manual_dec01_progress_filters'}
 SOURCE_NAMES['native-filters'] = SOURCE_ROOT
+SOURCE_NAMES['morning-filters'] = 'manual_dec01_morning_filters'
 selection=os.environ.get('PHASE_BATCH_SOURCE','')
 if selection not in SOURCE_NAMES:
     raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')
@@ -20,14 +21,17 @@ ROOT = R/'runs'/SOURCE_NAMES[selection]
 HERE = R/'experiments/manual_four_lane'
 CUTOFF = 1796079600
 CLOSE = 1796086800
+if selection=='morning-filters':
+    CUTOFF = 1796097600
+    CLOSE = 1796104800
 
 
 def launcher():
     raw = launch_body()
     raw = change(raw, b'if now+5410>1796011200:',
-                 b'if now>=1796079600 or now+5410>1796086800:')
+                 ('if now>=%d or now+5410>%d:' % (CUTOFF,CLOSE)).encode())
     raw = change(raw, b'if time.time()+5410>1796011200:',
-                 b'if time.time()>=1796079600 or time.time()+5410>1796086800:')
+                 ('if time.time()>=%d or time.time()+5410>%d:' % (CUTOFF,CLOSE)).encode())
     raw = change(raw,
         b"   group.attach(method,process)\n   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)",
         b"   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)\n"

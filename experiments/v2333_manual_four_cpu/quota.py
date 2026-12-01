@@ -25,7 +25,7 @@ def replace_once(raw, old, new):
     return raw.replace(old, new, 1)
 
 
-def bodies(method):
+def bodies(method, *, task_cap=TASK, global_cap=16*1024**3):
     if method not in LANES:
         raise ValueError('UNREGISTERED_METHOD')
     originals = {}
@@ -39,7 +39,10 @@ def bodies(method):
         originals[name] = raw
     base = replace_once(originals['base_quota.py'],
                         b"limits['storage_limit_bytes']==15*1024**3",
-                        b"limits['storage_limit_bytes']==16*1024**3")
+                        ("limits['storage_limit_bytes']==%d" % global_cap).encode())
+    if task_cap != TASK:
+        base = replace_once(base,b"limits['maximum_task_evidence_bytes']==224*1024**2",
+                            ("limits['maximum_task_evidence_bytes']==%d" % task_cap).encode())
     grant = replace_once(originals['granted_quota.py'],
         b"s=importlib.util.spec_from_file_location('v1432_original_held_byte_quota',Path(__file__).with_name('base_quota.py'));base=importlib.util.module_from_spec(s);s.loader.exec_module(base)",
         b"# base is the explicitly supplied source-pinned four-lane quota module")
@@ -51,7 +54,8 @@ def bodies(method):
 
 def build(method, budget, output, *, measure_own):
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
-    if type(budget) not in {GroupBudget, DualFilterBudget} or not callable(measure_own):
+    from experiments.manual_four_lane_batch.production_capacity import ProductionBudget
+    if type(budget) not in {GroupBudget, DualFilterBudget, ProductionBudget} or not callable(measure_own):
         raise ValueError('GROUP_RESERVATION_AND_REAL_OWN_CENSUS_REQUIRED')
     output = Path(output).absolute()
     if ('..' in output.parts or not output.is_relative_to(R / 'runs')
@@ -60,7 +64,8 @@ def build(method, budget, output, *, measure_own):
         raise ValueError('EXACT_EXISTING_PHASE_OUTPUT_REQUIRED')
     if method not in LANES or os.sched_getaffinity(0) != {LANES[method]}:
         raise ValueError('QUOTA_WRONG_ACTUAL_CPU')
-    raw = bodies(method)
+    reservation = budget.report()
+    raw = bodies(method,task_cap=reservation['each_task_cap'],global_cap=reservation['global_cap'])
     modules = {}
     for name in ('base_quota.py', 'granted_quota.py'):
         module = types.ModuleType('V2333_' + method + '_' + name[:-3])
@@ -77,7 +82,7 @@ def build(method, budget, output, *, measure_own):
         budget.admit_lane(method, own_allocated=own, pending_and_held=0)
         # The original admit() adds pending bytes, all live holds, the error
         # reserve, shared IO and root reserve. Do not add those twice here.
-        return own, budget.charged_before_group + budget.report()['total_task_reservation'] - TASK + own
+        return own, budget.charged_before_group + reservation['total_task_reservation'] - reservation['each_task_cap'] + own
     base.measure = measure
     return modules['granted_quota.py'].EvidenceQuota, {
         'method': method, 'assigned_cpu': LANES[method],

@@ -60,20 +60,33 @@ def load_fixed_stop_frame(source, method, *, snapshot, recovery):
 
     receipt = result['batch_records']
     stream_path = lane/'actual/BATCH_RECORDS.bin'
+    capture_bytes=CAPTURE_BYTES
+    if snapshot.get('complete_record_capacity') is True:
+        from experiments.manual_four_lane_batch.production_capacity import bound
+        capture_bytes=bound()['items']['batch_record_bytes']-OPEN_DEBIT
     if (stream_path.resolve() != stream_path or stream_path.stat().st_size != receipt['bytes']
-            or not 0 < receipt['bytes'] <= CAPTURE_BYTES
+            or not 0 < receipt['bytes'] <= capture_bytes
             or digest(stream_path) != receipt['file_sha256']):
         raise ValueError('BATCH_ONLINE_SEALED_STREAM_IDENTITY')
     if (lane/'actual'/REQUEST).exists() or (lane/'actual'/REQUEST).is_symlink():
         raise ValueError('BATCH_ONLINE_DUPLICATE_REQUEST_PATH')
     with stream_path.open('rb') as stream:
-        reader = Reader(stream, byte_cap=CAPTURE_BYTES)
+        reader = Reader(stream, byte_cap=capture_bytes)
         if (reader.chain.hex() != receipt['chain_sha256'] or reader.blocks != receipt['blocks']
                 or len(reader.index) != receipt['members']):
             raise ValueError('BATCH_ONLINE_SEAL_OR_MEMBER_COUNT')
-        raw = reader.read(REQUEST)
-        origin = json.loads(reader.read('cycle_000000_origin.json'))
-        recorded = json.loads(reader.read('SCCR_UNION_000000.json'))
+        if snapshot.get('complete_record_capacity') is True:
+            from experiments.manual_four_lane_batch.compact_paths import CompactPaths
+            import numpy
+            view=CompactPaths(lane/'actual',reader,numpy=numpy,
+                fallback_json=read,fallback_npz=numpy.load,fallback_sha=digest)
+            raw=view._raw(lane/'actual'/REQUEST)
+            origin=view.read_json(lane/'actual/cycle_000000_origin.json')
+            recorded=view.read_json(lane/'actual/SCCR_UNION_000000.json')
+        else:
+            raw = reader.read(REQUEST)
+            origin = json.loads(reader.read('cycle_000000_origin.json'))
+            recorded = json.loads(reader.read('SCCR_UNION_000000.json'))
 
     frame = json.loads(raw)
     shared = verify_shared_frame(frame, snapshot['files'])

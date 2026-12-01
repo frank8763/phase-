@@ -22,6 +22,12 @@ LAYOUT = 'PHREC1_BATCH'
 
 def cold_case_check(quota):
     # Preserve the full production holds even during fixed-stop qualification.
+    from experiments.manual_four_lane_batch.production_capacity import GLOBAL_BYTES, bound
+    if quota.limits['storage_limit_bytes']==GLOBAL_BYTES:
+        proof=bound()
+        if quota.grant is not None or quota.holds or quota.spending:
+            raise ValueError('COMPLETE_CASE_PREHOLD_BEFORE_INITIALIZER')
+        return quota.admit(proof['total_bytes']-65536,'COMPLETE_CASE_ALL_WRITERS_BEFORE_INITIALIZER')
     return packed_driver_source.cold_case_check(quota)
 
 
@@ -70,7 +76,7 @@ def bodies(method, native_prediction=False):
         b"    from experiments.manual_four_lane_batch.runtime import Session\n"
         b"    record_context=__import__('context')\n"
         b"    _,record_core=record_context.frozen_core()\n"
-        b"    record_session=Session(record_context,np,quota,append_progress=record_core.get('append_progress_records') is True)\n")
+        b"    record_session=Session(record_context,np,quota,append_progress=record_core.get('append_progress_records') is True,compact_paths=record_core.get('complete_record_capacity') is True)\n")
     raw = edit(raw,
         b"     if result.get('applied_journal_receipt')and result.get('evidence_saved')",
         b"     if record_session is not None:\n"
@@ -103,6 +109,15 @@ def bodies(method, native_prediction=False):
         chosen[response] = response_body(original, expected_sha=sha256(original).hexdigest())
         service = BASE/'evidence_service.py'
         chosen[service] = native_body(service.read_bytes())
+        runtime=BASE/'runtime_binding.py'
+        runtime_body=runtime.read_bytes()
+        runtime_body=edit(runtime_body,
+            b"budget.O=output;budget.RAW=output;budget.LIMIT=224*1024**2",
+            b"scope_limit=read(O/'LIMITS_DRAFT.json')['maximum_task_evidence_bytes']\n"
+            b" budget.O=output;budget.RAW=output;budget.LIMIT=scope_limit")
+        runtime_body=edit(runtime_body,b"budget.used()+extra<=224*1024**2",
+                          b"budget.used()+extra<=scope_limit")
+        chosen[runtime]=runtime_body
         navigation = R/'experiments/manual_four_lane/navigation.py'
         chosen[navigation] = edit(navigation.read_bytes(),
             b" l=load('common_original_full_response',C/'response.py')",

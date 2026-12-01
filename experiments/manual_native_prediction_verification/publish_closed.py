@@ -16,15 +16,24 @@ from experiments.v2334_four_lane_io.entry_support import Group
 R = transport.R
 
 
-def publish(*, root, tag, code, members, summary, cleanup=()):
+def publish(*, root, tag, code, members, summary, cleanup=(), source_snapshot=None, standalone=()):
     if os.sched_getaffinity(0) != {5} or root.exists():
         raise ValueError('NEW_CPU5_CLOSED_PUBLICATION_SCOPE_REQUIRED')
     if transport.run(['git','diff','--cached','--name-only']).stdout.strip():
         raise ValueError('PRESERVE_FOREIGN_STAGED_INDEX')
+    snapshot=None
+    if source_snapshot is not None:
+        from experiments.manual_four_lane.source_snapshot import load_snapshot
+        snapshot=load_snapshot(source_snapshot)
     for name in members:
         path=R/name
-        if not path.is_relative_to(R) or path.is_symlink() or '..' in path.parts or not path.is_file():
+        if not path.is_relative_to(R) or '..' in path.parts or not path.is_file():
             raise ValueError('EXACT_REGULAR_PHASE_MEMBER_REQUIRED:'+name)
+        if path.is_symlink():
+            row=None if snapshot is None else snapshot['aliases'].get(name)
+            if (row is None or os.readlink(path)!=row['link'] or path.resolve()!=R/row['target']
+                    or transport.sha(path.read_bytes())!=row['sha256']):
+                raise ValueError('EXACT_FROZEN_SOURCE_ALIAS_REQUIRED')
     start=time.time()
     def clock():
         if time.time() >= start+900:
@@ -40,6 +49,14 @@ def publish(*, root, tag, code, members, summary, cleanup=()):
     save(root/'PUBLICATION_ONCE.json',transport.encoded(dict(
         parent=parent,tag=tag,started_unix=start,deadline_unix=start+900)))
     payload={name:(R/name).read_bytes() for name in members}
+    if snapshot is not None:
+        for name,expected_sha in snapshot['files'].items():
+            data=(R/name).read_bytes()
+            if transport.sha(data)!=expected_sha:
+                raise ValueError('SOURCE_CHANGED_BEFORE_PUBLICATION:'+name)
+            payload[name]=data
+        for name,row in snapshot['aliases'].items():
+            payload['SOURCE_ALIAS_TEXTS/'+name]=row['link'].encode()
     payload['RESULTS/ROUND_SUMMARY.json']=transport.encoded(summary)
     transport.ARCHIVE='ROUND.tar.gz'
     archive,index=transport.package(payload)
@@ -118,8 +135,26 @@ def publish(*, root, tag, code, members, summary, cleanup=()):
         all_actual_Git_block_member_whole_index_SHA=True,
         archive_sha256=transport.sha(archive),index_sha256=transport.sha(index),
         assets=assets,snapshot_sha256=summary.get('snapshot_sha256'),new_global_credit=0)
+    standalone_receipts={}
+    for name in standalone:
+        if name not in payload:
+            raise ValueError('STANDALONE_MUST_BE_SELECTED_ARCHIVE_MEMBER')
+        raw=payload[name]
+        local=R/name
+        asset_name=local.parent.name+'.'+local.name
+        url=release['upload_url'].split('{',1)[0]+'?name='+urllib.parse.quote(asset_name)
+        asset=json.loads(asset_transfer(url,source=local))
+        returned=root/('READBACK_'+asset_name)
+        asset_transfer('https://api.github.com/'+repository+'/releases/assets/'+str(asset['id']),target=returned)
+        if returned.read_bytes()!=raw or asset['size']!=len(raw):
+            raise ValueError('ACTUAL_STANDALONE_ASSET_BYTES')
+        standalone_receipts[name]=dict(asset_id=asset['id'],bytes=len(raw),sha256=transport.sha(raw),
+                                      read_unix=time.time(),transport_path=str(returned.relative_to(R)))
+    clock()
+    proof['standalone']=standalone_receipts
     save(root/'ACTUAL_GIT_READBACK.json',transport.encoded(git_rows))
     paths=[root/name for name in ('ROUND.tar.gz','ROUND.INDEX.json','READBACK_ROUND.tar.gz','READBACK_ROUND.INDEX.json')]
+    paths.extend(R/row['transport_path'] for row in standalone_receipts.values())
     for path in cleanup:
         name=str(path.relative_to(R))
         if name not in payload or path.read_bytes()!=payload[name]:
