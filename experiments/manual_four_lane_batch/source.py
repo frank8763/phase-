@@ -58,10 +58,13 @@ def bodies(method, native_prediction=False):
         # SCCR also checks contiguous native cadence during recurrent control.
         body = edit(chosen[audit_path], b'route,previous_wp,previous):',
                     b'route,previous_wp,previous,*,frame_index=None):')
-        chosen[audit_path] = edit(body, b"counts=record['model_counts'];index=k//5",
+        body = edit(body, b"counts=record['model_counts'];index=k//5",
             b"counts=record['model_counts'];index=k//5\n"
             b" if frame_index is not None and (type(frame_index) is not int or "
             b"frame_index!=index):raise ValueError('SCCR_FRAME_ORDINAL_OR_NATIVE_CADENCE')")
+        # The recurrent audit enumerates frames and proposals. In a batch
+        # recording those records exist only in the sealed logical store.
+        chosen[audit_path] = batch_audit(body, audit_path)
     path = BASE/'driver.py'
     raw = chosen[path]
     raw = edit(raw,

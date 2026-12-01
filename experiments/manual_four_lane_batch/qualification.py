@@ -16,6 +16,7 @@ SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr','repaired
 SOURCE_NAMES['native-filters'] = SOURCE_ROOT
 SOURCE_NAMES['morning-filters'] = 'manual_dec01_morning_filters'
 SOURCE_NAMES['morning-approval-filters'] = REPAIRED_ROOT_NAME
+SOURCE_NAMES['sccr-frame'] = 'manual_dec01_sccr_frame_qualification'
 selection=os.environ.get('PHASE_BATCH_SOURCE','')
 if selection not in SOURCE_NAMES:
     raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')
@@ -23,7 +24,7 @@ ROOT = R/'runs'/SOURCE_NAMES[selection]
 HERE = R/'experiments/manual_four_lane'
 CUTOFF = 1796079600
 CLOSE = 1796086800
-if selection in {'morning-filters','morning-approval-filters'}:
+if selection in {'morning-filters','morning-approval-filters','sccr-frame'}:
     CUTOFF = 1796097600
     CLOSE = 1796104800
 

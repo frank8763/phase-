@@ -49,14 +49,16 @@ def main():
     from experiments.v2242_current_census_binding.census import verify_inventory
     from experiments.v2333_manual_four_cpu.budget import GroupBudget,LANES
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
+    from experiments.manual_dec01_remaining.sccr_budget import SCOPE, SCCRQualificationBudget
     complete_capacity = ROOT.name in CAPACITY_ROOTS
     native_prediction = ROOT.name==SOURCE_ROOT or complete_capacity
+    sccr_frame_qualification = ROOT.name == 'manual_dec01_sccr_frame_qualification'
     group=Group()
     try:
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
         if ROOT.name=='manual_dec01_sensor_owner':
             parent=R/'runs/manual_dec01_repaired_four/FROZEN_SOURCE_INPUTS.json.gz'
-        if ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
+        if sccr_frame_qualification or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             parent=R/'runs/manual_dec01_sensor_owner/FROZEN_SOURCE_INPUTS.json.gz'
         if native_prediction:
             parent=R/'runs/manual_dec01_progress_filters/FROZEN_SOURCE_INPUTS.json.gz'
@@ -70,6 +72,10 @@ def main():
         for directory in (R/'experiments/manual_four_lane',R/'experiments/manual_four_lane_batch'):
             for path in directory.glob('*.py'):
                 name=str(path.relative_to(R));names.add(name);seeds.add(name)
+        if sccr_frame_qualification:
+            name='experiments/manual_dec01_remaining/sccr_budget.py'
+            names.add(name)
+            seeds.add(name)
         if native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
@@ -111,9 +117,11 @@ def main():
         inventory=verify_inventory()
         actual=int(subprocess.check_output(['du','-sx','-B1',str(R/'runs')],timeout=30).split()[0])
         charged=max(actual,15011893248+PREPARATION_CAP+SHARED_METADATA_CAP)
-        cls=ProductionBudget if complete_capacity else DualFilterBudget if native_prediction else GroupBudget
+        cls=(SCCRQualificationBudget if sccr_frame_qualification else ProductionBudget if complete_capacity
+             else DualFilterBudget if native_prediction else GroupBudget)
         budget=cls(charged)
-        reservation=dict(scope=('FRESH_ACTUAL_MORNING_CAPACITY_RESERVATION' if complete_capacity else
+        reservation=dict(scope=(SCOPE if sccr_frame_qualification else
+                                'FRESH_ACTUAL_MORNING_CAPACITY_RESERVATION' if complete_capacity else
                                 'FRESH_ACTUAL_DUAL_FILTER_CAPACITY_RESERVATION' if native_prediction
                                 else 'FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'),
             charged_before_group=charged,actual_original702_and5linktext_verified=True,
@@ -146,7 +154,7 @@ def main():
             online_algorithm_calls_allowed=0,task_metadata_generated_from_frozen_registry=True,
             method_binding_roots=old['method_binding_roots'],
             qualification_limits_paths=old['qualification_limits_paths'],
-            qualification_bodies_sha256=dict(driver=sha256(driver_body('PSF','PHREC1_BATCH',native_prediction)).hexdigest(),
+            qualification_bodies_sha256=dict(driver=sha256(driver_body('SCCR' if sccr_frame_qualification else 'PSF','PHREC1_BATCH',native_prediction)).hexdigest(),
                 entry=sha256(entry_body()).hexdigest(),quota=sha256(quota_body()).hexdigest(),
                 launcher=sha256(launcher()).hexdigest()),
             source_qualified=False,complete_runtime_closure_qualified=False,
@@ -155,7 +163,7 @@ def main():
             previous_snapshot_sha256=sha256(parent.read_bytes()).hexdigest(),
             created_unix=time.time())
         snapshot['complete_record_capacity']=complete_capacity
-        if native_prediction or ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters','manual_dec01_progress_filters'}:
+        if sccr_frame_qualification or native_prediction or ROOT.name in {'manual_dec01_sensor_owner','manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             # Existing loader supports SHA-pinned inheritance. Full merged bytes
             # are still verified locally and transported in the fresh release.
             assert old['files'].keys() <= files.keys() and old['aliases'].keys() <= aliases.keys()
@@ -190,7 +198,7 @@ def main():
         context.safe_path=safe_path
         context.SOURCE=ROOT;context.CAPTURE_LAYOUT='PHREC1_BATCH'
         checks=[]
-        for method in ('PSF','PCBF','SCCR'):
+        for method in (('SCCR',) if sccr_frame_qualification else ('PSF','PCBF','SCCR')):
             context.METHOD=method
             context.METHOD_SOURCE=R/old['method_binding_roots'][method]
             guard=build(context,files)
@@ -202,7 +210,7 @@ def main():
         put(ROOT/'FROZEN_SOURCE_INPUTS.json.gz',packed)
         core=dict(scope='MANUAL_FOUR_LANE_COMPLETE_SOURCE',index_format='sha256_bound_gzip',
             snapshot_sha256=sha256(packed).hexdigest(),scientific_source_sha256=identity,
-            methods=['PSF','PCBF','SCCR'],capture_layout='PHREC1_BATCH',
+            methods=['SCCR'] if sccr_frame_qualification else ['PSF','PCBF','SCCR'],capture_layout='PHREC1_BATCH',
             six_actual_gates_required=True,source_qualified=False)
         if native_prediction or ROOT.name=='manual_dec01_progress_filters':
             core['append_progress_records']=True
