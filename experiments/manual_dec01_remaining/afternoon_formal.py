@@ -57,13 +57,28 @@ def close(root, method):
         first_error=first,secondary_errors=result.get('secondary_errors'),replay=replay,
         independent_audit_passed=audit.get('passed') is True,actual_bad_contacts=physical.get('bad_contacts'),
         normal_native=audit.get('normal_native_with_current_admission'),source_unchanged=closure.get('source_unchanged'),
-        snapshot_sha256=read(root/'SOURCE_FREEZE.json')['snapshot_sha256'])
+        snapshot_sha256=read(root/'SOURCE_FREEZE.json')['snapshot_sha256'],
+        completion_sha256=sha(owner/'COMPLETION.json'), result_sha256=closure['result_sha256'],
+        host_completion_error=closure.get('host_error'), worker_returncode=closure.get('returncode'))
+    tracked=[Path(__file__).resolve(),owner/'COMPLETION.json',owner/'PILOT_ONCE_CLAIM.json',owner/'OWNED_CHILD.json']
+    if not result and (method, task_id)==('PRIEST', 'common_06'):
+        from experiments.manual_dec01_remaining import priest_interrupted_prefix
+
+        prefix=priest_interrupted_prefix.run(root)
+        if prefix['completion_sha256']!=summary['completion_sha256']:
+            raise ValueError('INTERRUPTED_COMPLETION_CHANGED')
+        evidence=root/'FORMAL_INTERRUPTED_PREFIX.json'
+        save(evidence,enc(prefix))
+        tracked.extend([Path(priest_interrupted_prefix.__file__),evidence,Path(__file__).with_name('pairing_readout.py')])
+        summary['verified_interrupted_prefix_sha256']=sha(evidence)
     report=root/'AFTERNOON_FORMAL_RESULT.json'
     save(report,enc(summary))
     items=[p for p in owner.rglob('*') if p.is_file() and not p.is_symlink()
            and not {'tmp','cache','analytical_cache','__pycache__'}.intersection(p.relative_to(owner).parts)]
-    items.extend(root/name for name in ('FORMAL_LAUNCHER_CONSOLE.bin','READY_REMOTE_CLOSURE.json'))
-    tracked=[Path(__file__).resolve(),report,owner/'COMPLETION.json',owner/'PILOT_ONCE_CLAIM.json',owner/'OWNED_CHILD.json']
+    items.extend(root/name for name in ('FORMAL_LAUNCHER_CONSOLE.bin','READY_REMOTE_CLOSURE.json',
+        'FORMAL_SUPERVISOR_CHILD.json','PIPELINE_ONCE.json','AUTHORIZATION.json','CPU_OWNED_SHELL_PINNING.json',
+        'CHECKPOINT_COMMON06_CPU_PARTITION_AND_READBACK.json'))
+    tracked.append(report)
     proof=publish_fresh(root=root.with_name(root.name+'_formal_sync'),
         tag=f'phase-dec01-afternoon-{method.lower()}-{task_id}-formal-20261201',
         code=[str(p.relative_to(R)) for p in tracked],

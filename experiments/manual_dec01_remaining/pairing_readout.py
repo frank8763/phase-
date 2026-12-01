@@ -28,6 +28,7 @@ def run():
                  'manual_dec01_priest_low_speed_dependency_production',
                  'manual_dec01_priest_signed_origin_production']
     additions = {}
+    remote_reports = {}
     for folder in afternoon:
         root = RUNS/folder
         if not (root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json').is_file():
@@ -36,7 +37,9 @@ def run():
         closure = read(root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json')
         assert closure['all_actual_Git_block_member_whole_index_SHA'] is True
         assert closure['snapshot_sha256']==report['snapshot_sha256']
-        additions[(folder, report['method'], report['task'])] = new_outcomes[report['classification']]
+        key = (folder, report['method'], report['task'])
+        additions[key] = new_outcomes[report['classification']]
+        remote_reports[key] = report
     results = {}
     for method in METHODS:
         consumed = {}
@@ -47,13 +50,19 @@ def run():
             task_id = claim['task_id']
             assert task_id in tasks and task_id not in consumed and claim['attempts'] == 1
             owner = path.parent
-            completion = read(owner/'COMPLETION.json')
+            completion_path = owner/'COMPLETION.json'
+            completion = read(completion_path)
             actual = owner/'actual/RESULT.json'
-            digest = sha256(actual.read_bytes()).hexdigest()
+            key=(owner.parents[2].name, method, task_id)
+            digest = sha256(actual.read_bytes()).hexdigest() if actual.is_file() else None
             assert completion['closed'] is True and completion['result_sha256'] == digest
+            if digest is None:
+                report = remote_reports[key]
+                assert additions[key]=='technical' and completion['passed'] is False
+                assert report['result_sha256'] is None and report['actual_native'] is None
+                assert report['completion_sha256']==sha256(completion_path.read_bytes()).hexdigest()
             registered = read(owner/'PILOT_TASK.json')
             assert all(registered[key] == tasks[task_id][key] for key in ('case_id','phase','seed','phase_design'))
-            key=(owner.parents[2].name, method, task_id)
             consumed[task_id] = additions.get(key, 'valid_refusal' if valid.get(method) == (task_id,digest) else 'technical')
         results[method] = dict(closed=len(consumed), unexecuted=len(tasks)-len(consumed),
             consumed=consumed, valid_refusals=sum(v=='valid_refusal' for v in consumed.values()),
