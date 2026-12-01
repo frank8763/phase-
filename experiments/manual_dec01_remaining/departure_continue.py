@@ -49,8 +49,8 @@ def launch():
             '--property=RuntimeMaxSec='+str(int(auth['latest_close_unix']-time.time())),
             '--property=StandardOutput=append:'+str(ROOT/'CONTINUATION_CONSOLE.bin'),
             '--property=StandardError=inherit']
-    for name, value in {'PHASE_BATCH_SOURCE':'remaining-priest-departure-profile',
-        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-profile','PYTHONDONTWRITEBYTECODE':'1',
+    for name, value in {'PHASE_BATCH_SOURCE':'remaining-priest-departure-straight',
+        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-straight','PYTHONDONTWRITEBYTECODE':'1',
         'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1',
         'CUDA_VISIBLE_DEVICES':'','MUJOCO_GL':'osmesa'}.items():
         argv.append(f'--setenv={name}={value}')
