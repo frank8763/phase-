@@ -10,7 +10,7 @@ import time
 
 from experiments.manual_four_lane_batch.qualification import ROOT, R
 from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
-from experiments.manual_four_lane_batch.production_capacity import ROOT_NAME,ProductionBudget
+from experiments.manual_four_lane_batch.production_capacity import CAPACITY_ROOTS, ProductionBudget, REPAIRED_ROOT_NAME, ROOT_NAME
 
 
 def encoded(value):
@@ -49,8 +49,8 @@ def main():
     from experiments.v2242_current_census_binding.census import verify_inventory
     from experiments.v2333_manual_four_cpu.budget import GroupBudget,LANES
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
-    native_prediction = ROOT.name in {SOURCE_ROOT,ROOT_NAME}
-    complete_capacity = ROOT.name==ROOT_NAME
+    complete_capacity = ROOT.name in CAPACITY_ROOTS
+    native_prediction = ROOT.name==SOURCE_ROOT or complete_capacity
     group=Group()
     try:
         parent=R/'runs/manual_four_lane_production_wire/FROZEN_SOURCE_INPUTS.json.gz'
@@ -62,6 +62,8 @@ def main():
             parent=R/'runs/manual_dec01_progress_filters/FROZEN_SOURCE_INPUTS.json.gz'
         if complete_capacity:
             parent=R/'runs/manual_dec01_native_filters/FROZEN_SOURCE_INPUTS.json.gz'
+        if ROOT.name==REPAIRED_ROOT_NAME:
+            parent=R/'runs'/ROOT_NAME/'FROZEN_SOURCE_INPUTS.json.gz'
         old=load_snapshot(parent)
         names=set(old['files'])
         seeds=set()
@@ -79,7 +81,9 @@ def main():
                           'runs/v1159_bounded_steering_load/profile.so'})
         if complete_capacity:
             names.add(str((ROOT/'CAPACITY_PLAN.json').relative_to(R)))
-            for method,assignment in (('PSF','common_02'),('PCBF','common_01')):
+            assignments=json.loads((ROOT/'AUTHORIZATION.json').read_bytes()).get(
+                'formal_assignments',{'PSF':'common_02','PCBF':'common_01'})
+            for method,assignment in assignments.items():
                 for name in ('PILOT_TASK.json','LIMITS_DRAFT.json'):
                     names.add(str((ROOT/'assignments'/method/assignment/name).relative_to(R)))
             for path in (R/'experiments/manual_native_prediction_verification').glob('*.py'):

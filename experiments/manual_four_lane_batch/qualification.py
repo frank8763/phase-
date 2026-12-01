@@ -8,12 +8,14 @@ import time
 
 from experiments.manual_four_lane.recording_qualification import change, launch_body
 from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
+from experiments.manual_four_lane_batch.production_capacity import REPAIRED_ROOT_NAME
 
 
 R = Path(__file__).resolve().parents[2]
 SOURCE_NAMES = {'':'manual_dec01_four_lane','sccr':'manual_dec01_sccr','repaired':'manual_dec01_repaired_four','sensor-owner':'manual_dec01_sensor_owner','online-filters':'manual_dec01_online_filters','unified-filters':'manual_dec01_unified_filters','progress-filters':'manual_dec01_progress_filters'}
 SOURCE_NAMES['native-filters'] = SOURCE_ROOT
 SOURCE_NAMES['morning-filters'] = 'manual_dec01_morning_filters'
+SOURCE_NAMES['morning-approval-filters'] = REPAIRED_ROOT_NAME
 selection=os.environ.get('PHASE_BATCH_SOURCE','')
 if selection not in SOURCE_NAMES:
     raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')
@@ -21,7 +23,7 @@ ROOT = R/'runs'/SOURCE_NAMES[selection]
 HERE = R/'experiments/manual_four_lane'
 CUTOFF = 1796079600
 CLOSE = 1796086800
-if selection=='morning-filters':
+if selection in {'morning-filters','morning-approval-filters'}:
     CUTOFF = 1796097600
     CLOSE = 1796104800
 

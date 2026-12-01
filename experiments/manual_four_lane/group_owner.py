@@ -39,7 +39,8 @@ def preflight(method,task_id):
  I=c.frozen(c.O/'PILOT_TASK.json',D['files'])
  c.registered_task(I)
  c.frozen(c.O/'LIMITS_DRAFT.json',D['files'])
- for G in('PILOT_ONCE_CLAIM.json','OWNED_CHILD.json','COMPLETION.json'):
+ for G in('PILOT_ONCE_CLAIM.json','PILOT_WINDOW.json','PILOT_ADMISSION.json',
+          'APPROVAL.json','execution.lock','OWNED_CHILD.json','COMPLETION.json'):
   if(c.O/G).exists():
    raise ValueError('NO_RETRY_EXISTING_OWNER:'+G)
  if(c.O/'actual').exists()and any((c.O/'actual').iterdir()):
@@ -56,6 +57,18 @@ def preflight(method,task_id):
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
   raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
  return(c,D,q,m,I,s)
+def physical_approval(context, assignment, deadline):
+ registered_id=assignment['task_id']
+ if registered_id!=context.TASK_ID:
+  raise ValueError('PHYSICAL_APPROVAL_DOES_NOT_MATCH_FROZEN_ASSIGNMENT')
+ return dict(models_authorized=True,absolute_deadline_unix=deadline,
+             allowed_task_ids=[registered_id])
+
+def require_unconsumed_formal(method, assignment):
+ for path in sorted((R/'runs').glob(f'*/assignments/{method}/{assignment}/PILOT_ONCE_CLAIM.json')):
+  if U.loads(path.read_bytes()).get('formal_assignment') is True:
+   raise ValueError('REGISTERED_FORMAL_ASSIGNMENT_ALREADY_CONSUMED:'+str(path.relative_to(R)))
+
 def quiesce(process):
  for S in(Y.SIGINT,Y.SIGTERM,Y.SIGKILL):
   if process.poll()is not None:
@@ -109,12 +122,8 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
  assignments = batch_assignments if batch else dict.fromkeys(('PSF',) if unified_first else LANES, task_id)
  for method,assignment in assignments.items():
   try:
-   if batch and method=='PSF' and assignment=='common_01':
-    # Exact previously consumed formal assignment. Re-running it requires a
-    # distinct registered design and cannot replace the technical censor.
-    old=R/'runs/manual_four_lane_production_wire/assignments/PSF/common_01/PILOT_ONCE_CLAIM.json'
-    if U.loads(old.read_bytes())['formal_assignment'] is True:
-     raise ValueError('PSF_COMMON01_FORMAL_ONCE_ALREADY_CONSUMED')
+   if batch:
+    require_unconsumed_formal(method,assignment)
    C[method]=preflight(method,assignment)
   except Exception as e:
    o[method]=str(e) if isinstance(e,FileNotFoundError) else repr(e)
@@ -153,6 +162,9 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
    E=min(N+5400,close_cutoff)
    if E-N<5400:
     raise ValueError('FULL_ORIGINAL5400S_ROUND_NO_LONGER_FITS')
+   if batch:
+    require_unconsumed_formal(method,c.TASK_ID)
+   approval=physical_approval(c,I,E)
    O=c.O/'actual'
    O.mkdir(exist_ok=True)
    with (c.O/'execution.lock').open('xb') as local_lock:
@@ -162,7 +174,7 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
    save(c.O/'PILOT_ONCE_CLAIM.json',A,exclusive=True)
    save(c.O/'PILOT_WINDOW.json',y,exclusive=True)
    save(c.O/'PILOT_ADMISSION.json',dict(scope='MANUAL_FOUR_LANE_SCIENTIFIC_RUN',models_authorized=True,runtime_exec_binding_admitted=True,assignment=I,source_freeze_sha256=A['source_freeze_sha256'],qualification_sha256=c.sha(c.METHOD_SOURCE/'SOURCE_QUALIFICATION.json'),ready_receipt_sha256=c.sha(c.METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')),exclusive=True)
-   save(c.O/'APPROVAL.json',dict(models_authorized=True,absolute_deadline_unix=E,allowed_task_ids=[task_id]),exclusive=True)
+   save(c.O/'APPROVAL.json',approval,exclusive=True)
    j=B.endpoint(method)
    J=['taskset','-c',str(LANES[method]),'nice','-n','19',*namespace(R,HERE/'entry.py',O)]
    K=dict(V.environ,PHASE_FILTER_METHOD=method,PHASE_TASK_ID=c.TASK_ID,PHASE_REPO=str(R),CUDA_VISIBLE_DEVICES='',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1')

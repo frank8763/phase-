@@ -17,7 +17,8 @@ def production_root():
         'batch-dec01':'manual_dec01_four_lane','batch-sccr':'manual_dec01_sccr','batch-repaired':'manual_dec01_repaired_four',
         'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters','batch-progress-filters':'manual_dec01_progress_filters',
         'batch-native-filters':'manual_dec01_native_filters',
-        'batch-morning-filters':'manual_dec01_morning_filters'}
+        'batch-morning-filters':'manual_dec01_morning_filters',
+        'batch-morning-approval-filters':'manual_dec01_morning_approval_filters'}
  if selected not in roots:
   raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
  return R/'runs'/roots[selected]
@@ -205,8 +206,8 @@ def derived(path):
  return selected.get(Path(path).absolute())
 def native_prediction_selected():
  from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
- from experiments.manual_four_lane_batch.production_capacity import ROOT_NAME
- return SOURCE.name in {SOURCE_ROOT,ROOT_NAME} and METHOD in {'PSF','PCBF'}
+ from experiments.manual_four_lane_batch.production_capacity import CAPACITY_ROOTS
+ return SOURCE.name in {SOURCE_ROOT,*CAPACITY_ROOTS} and METHOD in {'PSF','PCBF'}
 def load(name,path):
  p=safe_path(path)
  if ACTIVE_EXEC_GUARD is not None:

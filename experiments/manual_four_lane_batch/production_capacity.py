@@ -13,6 +13,8 @@ from experiments.v2333_manual_four_cpu.budget import (
 )
 
 ROOT_NAME='manual_dec01_morning_filters'
+REPAIRED_ROOT_NAME='manual_dec01_morning_approval_filters'
+CAPACITY_ROOTS={ROOT_NAME,REPAIRED_ROOT_NAME}
 TASK_BYTES=14*1024**3
 GLOBAL_BYTES=44*1024**3
 QUERIES=11520
@@ -43,7 +45,7 @@ def bound():
 
 
 def selected(context):
-    return context.SOURCE.name==ROOT_NAME and context.METHOD in ('PSF','PCBF')
+    return context.SOURCE.name in CAPACITY_ROOTS and context.METHOD in ('PSF','PCBF')
 
 
 class ProductionBudget(GroupBudget):
