@@ -30,8 +30,12 @@ def read(path):
 
 
 def prepare_inputs(root, *, next_common=False):
+    departure_round = root.name == 'manual_dec01_priest_departure_production'
+    cutoff, close = (CUTOFF, CLOSE) if not departure_round else (
+        int(datetime(2026, 12, 1, 21, 30, tzinfo=ZONE).timestamp()),
+        int(datetime(2026, 12, 1, 23, 30, tzinfo=ZONE).timestamp()))
     method = REMAINING_METHODS[root.name]
-    if os.sched_getaffinity(0) != {5} or datetime.now(tz=ZONE).timestamp() >= CUTOFF:
+    if os.sched_getaffinity(0) != {5} or datetime.now(tz=ZONE).timestamp() >= cutoff:
         raise ValueError('FOLLOW_ON_CPU5_AND_OPEN_CUTOFF_REQUIRED')
     ledger = pairing()
     if COHORT.exists():
@@ -45,30 +49,43 @@ def prepare_inputs(root, *, next_common=False):
             prior_formal48=ledger['formal48'], setup_time=datetime.now(tz=ZONE).isoformat())
         COHORT.parent.mkdir(exist_ok=False)
         save(COHORT,enc(cohort))
-    if next_common:
+    if next_common or departure_round:
         candidates = set(ledger['untouched_for_all_four'])
         task_id = next(task for task in cohort['tasks'] if task in candidates)
     else:
         task_id = cohort['first_task']
     assert task_id not in ledger['per_method'][method]['consumed']
-    initial = next(row['task'] for row in read(REGISTRY)['tasks'] if row['task']['task_id']==task_id)
     root.mkdir(exist_ok=False)
-    owner = root/'assignments'/method/task_id
-    owner.mkdir(parents=True)
-    save(owner/'PILOT_TASK.json',enc(dict(initial,method=method,run_id=f'dec01-afternoon-{method}-{task_id}',
-                                        run_root=str(owner),output=str(owner/'actual'))))
     template = RUNS/'manual_dec01_morning_approval_filters/assignments/PSF/common_03/LIMITS_DRAFT.json'
     limits = dict(read(template),maximum_task_evidence_bytes=task_limit(method),storage_limit_bytes=GLOBAL_BYTES)
-    save(owner/'LIMITS_DRAFT.json',enc(limits))
+    tasks = {row['task']['task_id']: row['task'] for row in read(REGISTRY)['tasks']}
+
+    def prepare_assignment(folder, identifier):
+        owner = root/folder/method/identifier
+        owner.mkdir(parents=True)
+        save(owner/'PILOT_TASK.json',enc(dict(tasks[identifier],method=method,
+             run_id=f'dec01-{folder}-{method}-{identifier}',run_root=str(owner),output=str(owner/'actual'))))
+        save(owner/'LIMITS_DRAFT.json',enc(limits))
+
+    prepare_assignment('assignments',task_id)
     save(root/'CAPACITY_PLAN.json',enc(dict(remaining_bound(method), method=method,
                                       capacity_gate_passed=False, approved_task_bytes=task_limit(method))))
     authority = dict(scope='DEC01_AFTERNOON_FRESH_REMAINING_LANE',methods=[method],
         one_lane_at_a_time=True,user_explicitly_authorized=True,all_six_actual_gates_required=True,
         new_repaired_source_qualifications_per_method=1,qualification_maximum_seconds=5400,
-        new_vehicle_cutoff_unix=CUTOFF,latest_close_unix=CLOSE,task_cap_bytes=task_limit(method),
+        new_vehicle_cutoff_unix=cutoff,latest_close_unix=close,task_cap_bytes=task_limit(method),
         global_cap_bytes=GLOBAL_BYTES,formal_assignments={method:task_id},
         cohort_path=str(COHORT.relative_to(REPO)),cohort_sha256=sha256(COHORT.read_bytes()).hexdigest(),
         automation_stays_cancelled=True,old_once_or_window_reopened=False)
+    if departure_round:
+        from experiments.manual_dec01_remaining import priest_departure
+        prepare_assignment('departure_qualification',priest_departure.QUALIFICATION_TASK)
+        authority.update(scope='DEC01_PRIEST_DEPARTURE_FRESH_QUALIFICATION',
+            departure_qualification_task=priest_departure.QUALIFICATION_TASK,
+            departure_qualification_maximum_queries=priest_departure.QUALIFICATION_QUERIES,
+            minimum_signed_displacement_m=priest_departure.MINIMUM_FORWARD_DISPLACEMENT_M,
+            minimum_signed_speed_m_s=priest_departure.MINIMUM_FORWARD_SPEED_M_S,
+            authority_text='先验证能实际起步，完整记录、重放和独审通过后用 CPU3 跑下一项共同任务。21:30 停止新增，23:30 收尾。')
     save(root/'AUTHORIZATION.json',enc(authority))
     return authority
 

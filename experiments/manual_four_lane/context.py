@@ -31,6 +31,12 @@ LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}
 if METHOD not in LANES or not re.fullmatch('common_(0[1-9]|1[0-2])',TASK_ID):
  raise ValueError('NEW_REGISTERED_METHOD_AND_TASK_REQUIRED')
 O=SOURCE/'assignments'/METHOD/TASK_ID
+DEPARTURE_QUALIFICATION=os.environ.get('PHASE_PRIEST_DEPARTURE_QUALIFICATION')=='1'
+if DEPARTURE_QUALIFICATION:
+ from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_TASK
+ if (SOURCE.name,METHOD,TASK_ID)!=('manual_dec01_priest_departure_production','PRIEST',QUALIFICATION_TASK):
+  raise ValueError('PRIEST_DEPARTURE_QUALIFICATION_SCOPE')
+ O=SOURCE/'departure_qualification'/METHOD/TASK_ID
 METHOD_SOURCE=SOURCE/'methods'/METHOD
 RID=TASK_ID
 PRODUCTION_QUALIFIED=False

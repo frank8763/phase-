@@ -60,6 +60,9 @@ def driver():
     raw=replace_once(raw,
         b"method_identity=METHOD+'_IDEAL_KINEMATIC_PSF_PCBF_SHARED_PP_0P6_SPEED_0P08_ORIGINAL_PHYSICAL_GATE'",
         b"method_identity=METHOD+'_DECLARED_MODULE_UNDER_ORIGINAL_PHYSICAL_GATE'")
+    raw=replace_once(raw,
+        b'full_fresh_t0_navigation=True,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=True,actual_original_goal_reached=True',
+        b"full_fresh_t0_navigation=True,current_interface_component=False,final_stop_executed=True,whole_navigation_passed=result['navigation']['whole_goal_with_original_stop'],actual_original_goal_reached=result['navigation']['actual_original_goal_reached']")
 
     raw=replace_once(raw,b' with caches.TaskLocalCaches(out),guards.bind_original_guard(out):',b' with caches.TaskLocalCaches(out):')
     raw=replace_once(raw,b"result['parallel_resource_report']=__import__('cpu_policy').report()",

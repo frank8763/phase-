@@ -8,7 +8,7 @@ def aa(packet,selected):
  p=selected['poses'][-1]
  return Z.dist(W,p[:2])<=0.08 and abs(Z.atan2(Z.sin(b[2]-p[2]),Z.cos(b[2]-p[2])))<=0.15
 def run(v,binding,task,source,out,save,quota,refresh,*,provider):
- from context import R,C,read,load,digest,METHOD
+ from context import R,C,read,load,digest,METHOD,DEPARTURE_QUALIFICATION
  if provider.method!=METHOD or provider.run_id!=task['run_id']:
   raise ValueError('PROVIDER_METHOD_OR_EPISODE_MISMATCH')
  (q,np)=(binding['q'],binding['q'].np)
@@ -31,6 +31,8 @@ def run(v,binding,task,source,out,save,quota,refresh,*,provider):
  s=A=N=0
  I=[]
  (r,d)=(-1,0)
+ departure_start=None
+ departure_gear=None
  def ab():
   nonlocal S
   S=c.scan_only(v.scan(),v.count,float(v.d.time))
@@ -108,18 +110,32 @@ def run(v,binding,task,source,out,save,quota,refresh,*,provider):
   ac()
   assert v.count==0 and(not t['packet']['dynamic_discovered'])
   ag()
+  if DEPARTURE_QUALIFICATION:
+   from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_QUERIES, movement
+   departure_start=t['packet']['body']
+   departure_gear=I[0][0]['gear']
   while s<MAX_QUERIES:
    assert v.count<=57600 and A<=57600,'COMMON_PHYSICAL_NATIVE_LIMIT'
    if s and s%50==0:
     refresh('STOPPED_EVENT_PREPARATION')
    if t['packet']['native_tick']!=v.count:
     ac()
+   if DEPARTURE_QUALIFICATION and s==QUALIFICATION_QUERIES:
+    departure=movement(departure_start,t['packet']['body'],departure_gear)
+    af()
+    return dict(passed=departure['passed'],departure_qualification=True,departure=departure,
+                component_complete_original_stop=True,whole_goal_with_original_stop=False,
+                actual_original_goal_reached=False,whole_navigation_passed=False,complete_zero_stop_native=2200,
+                actual_native=v.count,normal_native=A,continuous_current_queries=s,plans=len(I),
+                segment_stops=N,formal_trial=False,exposed_development=True,method=METHOD,provider=provider.summary())
    if Z.dist(t['packet']['body'][:2],task['goal_xy'])<=0.3:
     af(True)
     h=Z.dist(binding['packet'](v)['body'][:2],task['goal_xy'])
     assert h<=0.45,'COMMON_ORIGINAL_ACTUAL_GOAL_DISTANCE_REFUSED'
     return dict(passed=True,component_complete_original_stop=True,whole_goal_with_original_stop=True,actual_original_goal_reached=True,whole_navigation_passed=True,complete_zero_stop_native=2200,actual_native=v.count,normal_native=A,continuous_current_queries=s,plans=len(I),segment_stops=N,original_goal_distance_m=h,formal_trial=False,exposed_development=True,method=METHOD,provider=provider.summary())
    selected=I[r][d]
+   if DEPARTURE_QUALIFICATION:
+    assert selected['gear']==departure_gear and N==0,'PRIEST_DEPARTURE_UNCHANGED_GEAR_REQUIRED'
    if aa(t['packet'],selected):
     af()
     ac()

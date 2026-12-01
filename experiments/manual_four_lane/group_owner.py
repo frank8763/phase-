@@ -53,14 +53,19 @@ def preflight(method,task_id):
  from experiments.manual_four_lane.owner_budget import require_reservation
  authority=c.frozen(c.SOURCE/'AUTHORIZATION.json',D['files']) if d.get('selected_method') else None
  s=require_reservation(d,remaining_authority=authority)
- if authority is not None and (d['selected_method']!=method or authority.get('formal_assignments')!={method:task_id}):
+ intended=(authority.get('departure_qualification_task') if c.DEPARTURE_QUALIFICATION
+           else (authority.get('formal_assignments')or{}).get(method)) if authority else None
+ if authority is not None and (d['selected_method']!=method or intended!=task_id):
   raise ValueError('REMAINING_ROUND_EXACT_ASSIGNMENT_REQUIRED')
  if authority is not None:
   cohort_path=R/authority['cohort_path']
   cohort=c.frozen(cohort_path,D['files'])
   if (c.sha(cohort_path)!=authority['cohort_sha256'] or cohort.get('scope')!='FRESH_MATCHED_FOUR_METHOD_COHORT'
-      or method not in cohort['methods'] or task_id not in cohort['tasks']):
+      or method not in cohort['methods'] or (not c.DEPARTURE_QUALIFICATION and task_id not in cohort['tasks'])):
    raise ValueError('REMAINING_FORMAL_MATCHED_COHORT_REQUIRED')
+  if c.SOURCE.name=='manual_dec01_priest_departure_production' and not c.DEPARTURE_QUALIFICATION:
+   from experiments.manual_dec01_remaining.departure_gate import verify_admission
+   verify_admission(c.SOURCE,D['snapshot_sha256'])
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
   raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
  return(c,D,q,m,I,s)
@@ -121,7 +126,7 @@ def batch_deadlines(prepared, now):
   raise ValueError('FULL_FORMAL_BATCH_WINDOW_CLOSED')
  return CUTOFF,CLOSE
 
-def run(task_id, *, unified_first=False, batch_assignments=None):
+def run(task_id, *, unified_first=False, batch_assignments=None, departure_qualification=False):
  if V.sched_getaffinity(0)!={5}:
   raise ValueError('GROUP_OWNER_CPU5_ONLY')
  N=time.time()
@@ -137,6 +142,18 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
   raise ValueError('EXACT_FORMAL_BATCH_ASSIGNMENT_SELECTION')
  if not (unified_first or batch) and N>=NEW_VEHICLE_CUTOFF:
   raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
+ if departure_qualification:
+  from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_TASK
+  if selection!='batch-remaining-priest-departure' or batch_assignments!={'PRIEST':QUALIFICATION_TASK}:
+   raise ValueError('EXACT_PRIEST_DEPARTURE_QUALIFICATION_ASSIGNMENT_REQUIRED')
+ if selection=='batch-remaining-priest-departure':
+  from experiments.manual_dec01_remaining.departure_supervisor import require_service
+  require_service()
+ if departure_qualification:
+  V.environ['PHASE_PRIEST_DEPARTURE_QUALIFICATION']='1'
+ else:
+  V.environ.pop('PHASE_PRIEST_DEPARTURE_QUALIFICATION',None)
+ formal=unified_first or (batch and not departure_qualification)
  def stop_signal(signum,frame):
   raise KeyboardInterrupt('GROUP_OWNER_SIGNAL:'+str(signum))
  Y.signal(Y.SIGTERM,stop_signal)
@@ -145,7 +162,7 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
  assignments = batch_assignments if batch else dict.fromkeys(('PSF',) if unified_first else LANES, task_id)
  for method,assignment in assignments.items():
   try:
-   if batch:
+   if batch and formal:
     require_unconsumed_formal(method,assignment)
    C[method]=preflight(method,assignment)
   except Exception as e:
@@ -185,7 +202,7 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
    E=min(N+5400,close_cutoff)
    if E-N<5400:
     raise ValueError('FULL_ORIGINAL5400S_ROUND_NO_LONGER_FITS')
-   if batch:
+   if batch and formal:
     require_unconsumed_formal(method,c.TASK_ID)
    approval=physical_approval(c,I,E)
    O=c.O/'actual'
@@ -193,7 +210,7 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
    with (c.O/'execution.lock').open('xb') as local_lock:
     V.fsync(local_lock.fileno())
    y=dict(started_unix=N,started_monotonic=F,normal_end_unix=N+4200,absolute_deadline_unix=E,hard_stop_monotonic=F+(E-N),boot_id=identity(V.getpid())['boot_id'])
-   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=c.TASK_ID,source_freeze_sha256=c.sha(c.SOURCE/'SOURCE_FREEZE.json'),formal_assignment=unified_first or batch)
+   A=dict(**identity(V.getpid()),created_unix=N,attempts=1,method=method,task_id=c.TASK_ID,source_freeze_sha256=c.sha(c.SOURCE/'SOURCE_FREEZE.json'),formal_assignment=formal)
    save(c.O/'PILOT_ONCE_CLAIM.json',A,exclusive=True)
    save(c.O/'PILOT_WINDOW.json',y,exclusive=True)
    save(c.O/'PILOT_ADMISSION.json',dict(scope='MANUAL_FOUR_LANE_SCIENTIFIC_RUN',models_authorized=True,runtime_exec_binding_admitted=True,assignment=I,source_freeze_sha256=A['source_freeze_sha256'],qualification_sha256=c.sha(c.METHOD_SOURCE/'SOURCE_QUALIFICATION.json'),ready_receipt_sha256=c.sha(c.METHOD_SOURCE/'REMOTE_READY_RECEIPT.json')),exclusive=True)
@@ -248,7 +265,7 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
     process=Q['process']
     path=c.O/'actual/RESULT.json'
     x=c.read(path)if path.is_file()else None
-    save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=c.TASK_ID,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_assignment=unified_first or batch,formal_completion_not_claimed=True))
+    save(c.O/'COMPLETION.json',dict(closed=True,returncode=process.returncode,host_error=l,method=method,task_id=c.TASK_ID,owner_identity=Q['identity'],console_bytes=Q['bytes'],console_cap_exceeded=Q['console_cap_exceeded'],hard_deadline_termination=Q.get('hard_deadline_termination',False),source_unchanged=all((c.sha(R/n)==h for(n,h)in Q['source'].items())),result_sha256=c.sha(path)if x else None,passed=bool(not l and process.returncode==0 and x and x.get('passed')),actual_native=x.get('new_actual_native')if x else None,replay_native=x.get('own_replay_native')if x else None,whole_navigation_passed=x.get('whole_navigation_passed')if x else None,remote_barrier_closed=False,formal_assignment=formal,formal_completion_not_claimed=True))
   finally:
    for(u,z)in B.pending.values():
     u.close()
@@ -269,8 +286,10 @@ if __name__=='__main__':
  w.add_argument('--batch-pcbf',choices=registered)
  w.add_argument('--batch-sccr',choices=registered)
  w.add_argument('--batch-priest',choices=registered)
+ w.add_argument('--priest-departure-qualification',action='store_true')
  args=w.parse_args()
  selected={method:assignment for method in LANES if (assignment:=getattr(args,'batch_'+method.lower()))}
  if bool(selected)==bool(args.task):
   w.error('Select --task or explicit batch assignments')
- raise SystemExit(run(args.task,unified_first=args.unified_first,batch_assignments=selected or None))
+ raise SystemExit(run(args.task,unified_first=args.unified_first,batch_assignments=selected or None,
+                      departure_qualification=args.priest_departure_qualification))

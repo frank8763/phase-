@@ -2,13 +2,49 @@
 
 from hashlib import sha256
 import json
+from math import cos, sin
 
-from experiments.manual_dec01_remaining import priest_online
+from experiments.manual_dec01_remaining import priest_departure, priest_online
 from experiments.manual_dec01_remaining.priest_transport import projection_input_receipt
-from experiments.manual_four_lane.priest_projection import IDENTITY, SIGNED_ORIGIN_IDENTITY, Problem, first_control
+from experiments.manual_four_lane.priest_projection import (
+    IDENTITY, MIN_ROTATING_SPEED, REST_BODY_LIMIT, SIGNED_ORIGIN_IDENTITY, Problem, first_control,
+)
 from experiments.v1288_baseline_interface.contract import twist
 from experiments.v2176_sccr_common_plant_component import geometry
 from experiments.v2177_priest_vector_orientation.collocation import arc
+
+
+def audit_departure(np, nav, states, commands, normal, stop_covered, out, read):
+    from context import DEPARTURE_QUALIFICATION
+
+    n = priest_departure.QUALIFICATION_NATIVE
+    if (not DEPARTURE_QUALIFICATION or nav['normal_native'] != n or nav['complete_zero_stop_native'] != 2200
+            or nav['continuous_current_queries'] != priest_departure.QUALIFICATION_QUERIES
+            or nav['whole_goal_with_original_stop'] or normal != set(range(n))
+            or stop_covered != set(range(n,n+2200)) or len(states) != n+2201
+            or not np.array_equal(commands[n:][:,[1,2,5]], np.zeros((2200,3)))):
+        raise ValueError('PRIEST_DEPARTURE_AUDIT_CAPTURE_AND_STOP')
+    gear = read(out/'FILTER_QUERY_0000_ROUTE.json')['selected']['gear']
+    if any(read(out/f'FILTER_QUERY_{i:04d}_ROUTE.json')['selected']['gear'] != gear
+           for i in range(priest_departure.QUALIFICATION_QUERIES)):
+        raise ValueError('PRIEST_DEPARTURE_AUDIT_GEAR')
+    if np.max(gear*commands[:n,1]) < MIN_ROTATING_SPEED:
+        raise ValueError('PRIEST_DEPARTURE_AUDIT_NO_ADMITTED_DRIVE')
+    # The generic audit binds states to physical qpos/qvel and N+1 replay.
+    start, finish = states[0], states[n]
+    expected = nav['departure']
+    dx, dy = float(finish[0]-start[0]), float(finish[1]-start[1])
+    forward_distance = gear*(dx*cos(float(start[2]))+dy*sin(float(start[2])))
+    forward_speed = gear*float(finish[3])
+    passed = (abs(float(start[3])) <= REST_BODY_LIMIT
+              and forward_distance >= priest_departure.MINIMUM_FORWARD_DISPLACEMENT_M
+              and forward_speed >= priest_departure.MINIMUM_FORWARD_SPEED_M_S)
+    if (expected['passed'] is not passed or nav['passed'] is not passed
+            or abs(expected['forward_distance_m']-forward_distance) > 1e-8
+            or abs(expected['forward_speed_m_s']-forward_speed) > 1e-8):
+        raise ValueError('PRIEST_DEPARTURE_AUDIT_MOVEMENT')
+    return dict(passed=passed,forward_distance_m=forward_distance,forward_speed_m_s=forward_speed,
+                normal_native=n,stop_native=2200,original_admission_and_replay_required=True)
 
 
 def verify_reply(np, message, wrapper, *, source=None):
@@ -18,7 +54,7 @@ def verify_reply(np, message, wrapper, *, source=None):
         raise ValueError('PRIEST_AUDIT_ACK')
     identity = priest_online.projection_identity(source if source is not None else {})
     low_speed_gate = identity != IDENTITY
-    signed_origin = identity == SIGNED_ORIGIN_IDENTITY
+    signed_origin = identity in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY)
     proposal = priest_online.proposal(message, answer, identity=identity)
     bundle = message['bundle']
     evidence = value['evidence']
@@ -70,7 +106,11 @@ def verify_reply(np, message, wrapper, *, source=None):
                     and check['inequalities'].min() >= -1e-8 and clearance >= geometry.REQUIRED
                     and (coords >= lo).all() and (coords <= hi).all())
     if eligible:
-        command = first_control(check['speeds'], check['curvatures'], author['gear'])
+        gear = author['gear']
+        command = first_control(check['speeds'], check['curvatures'], gear)
+        if (identity == priest_departure.IDENTITY and 0.0 < gear*command[0] < MIN_ROTATING_SPEED
+                and -REST_BODY_LIMIT <= gear*projection['body'][3] < gear*command[0]):
+            command = [gear*MIN_ROTATING_SPEED, gear*MIN_ROTATING_SPEED*(command[1]/command[0]), False]
         if signed_origin and command[0]*author['gear'] < 0.:
             eligible = False
         if low_speed_gate:

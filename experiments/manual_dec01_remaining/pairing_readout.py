@@ -26,7 +26,7 @@ def run():
     afternoon = ['manual_dec01_sccr16_production', 'manual_dec01_priest_callback_production',
                  'manual_dec01_priest_stream_production', 'manual_dec01_priest_low_speed_production',
                  'manual_dec01_priest_low_speed_dependency_production',
-                 'manual_dec01_priest_signed_origin_production']
+                 'manual_dec01_priest_signed_origin_production', 'manual_dec01_priest_departure_production']
     additions = {}
     remote_reports = {}
     for folder in afternoon:

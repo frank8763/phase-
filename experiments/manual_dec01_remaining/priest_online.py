@@ -6,6 +6,7 @@ import math
 import struct
 
 from experiments.manual_four_lane.method_artifacts import verify_shared_frame
+from experiments.manual_dec01_remaining import priest_departure
 from experiments.manual_four_lane.priest_author import author_call_body
 from experiments.manual_four_lane.priest_projection import (
     IDENTITY, LOW_SPEED_IDENTITY, SIGNED_ORIGIN_AUTHORIZATION, SIGNED_ORIGIN_IDENTITY, digest, project,
@@ -22,6 +23,8 @@ LOW_SPEED_AUTHORIZATIONS = {
 
 
 def projection_identity(source):
+    if priest_departure.AUTHORIZATION in source:
+        return priest_departure.IDENTITY
     if SIGNED_ORIGIN_AUTHORIZATION in source:
         return SIGNED_ORIGIN_IDENTITY
     return LOW_SPEED_IDENTITY if LOW_SPEED_AUTHORIZATIONS.intersection(source) else IDENTITY
@@ -82,7 +85,8 @@ def solve(message, *, expected_sequence, source, port, kernel, jnp, jax, np, min
     projected = project(bundle['projection'], result['candidate']['reply'], np=np,
                         minimize=minimize, load=load, admission=projection_authority,
                         record=record, low_speed_gate=projection_version != IDENTITY,
-                        signed_origin=projection_version == SIGNED_ORIGIN_IDENTITY)
+                        signed_origin=projection_version in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY),
+                        departure=projection_version == priest_departure.IDENTITY)
     return reply(message, projected, ack=ack)
 
 
@@ -118,7 +122,7 @@ def proposal(message, answer, *, identity=IDENTITY):
     speed, yaw_rate = twist(*control[:2])
     if abs(speed) > .1 or abs(yaw_rate) > abs(speed)/1.32 + 1e-12:
         raise ValueError('PRIEST_ONLINE_STRICT_COMMAND_DOMAIN')
-    if identity == SIGNED_ORIGIN_IDENTITY and speed*origin['gear'] < 0.:
+    if identity in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY) and speed*origin['gear'] < 0.:
         raise ValueError('PRIEST_ONLINE_COMMAND_OPPOSES_SELECTED_GEAR')
     return dict(value, input_sha256=origin['input_sha256'], method='PRIEST')
 

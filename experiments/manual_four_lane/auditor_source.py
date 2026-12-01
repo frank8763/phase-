@@ -66,12 +66,23 @@ def priest_auditor():
     raw = filter_auditor()
     start = raw.index(b' query_audit=dict(query_records=0,')
     end = raw.index(b' console_path=out/', start)
-    return raw[:start] + (
+    raw = raw[:start] + (
         b' from experiments.manual_dec01_remaining.priest_formal_audit import audit_queries\n'
         b" query_audit=audit_queries(np,out,task,source,batch_records,read,load,causal,"
         b"generic['setup']['known'],seen,normal,commands,"
         b"fixed_stop=bool(nav.get('recording_qualification_only')))\n"
     ) + raw[end:]
+    raw = change(raw,
+        b" if nav.get('passed'):assert whole and nav['normal_native']==len(normal)",
+        b" departure=None\n"
+        b" if nav.get('departure_qualification'):\n"
+        b"  from experiments.manual_dec01_remaining.priest_formal_audit import audit_departure\n"
+        b"  departure=audit_departure(np,nav,states,commands,normal,stop_covered,out,read)\n"
+        b" if nav.get('passed') and departure is None:assert whole and nav['normal_native']==len(normal)")
+    raw = change(raw, b'component_complete_original_stop=whole,actual_native=',
+                 b"component_complete_original_stop=whole or bool(departure and departure['passed']),departure_qualification=departure,actual_native=")
+    compile(raw,str(FILTER/'audit_component.py'),'exec',dont_inherit=True)
+    return raw
 
 
 def all_bodies(method):

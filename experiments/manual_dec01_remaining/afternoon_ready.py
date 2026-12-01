@@ -73,6 +73,8 @@ def complete(root, method):
             actual_remote_git_blob_bytes=source_receipt['actual_remote_Git_blobs']))))
     selected=[p for owner in (peer_owner,capacity_owner) for p in owner.rglob('*') if p.is_file()]
     tag_method=method.lower()
+    if root.name=='manual_dec01_priest_departure_production':
+        tag_method='priest-departure'
     from experiments.manual_dec01_remaining.priest_online import LOW_SPEED_AUTHORIZATIONS
     if LOW_SPEED_AUTHORIZATIONS.intersection(files):
         regression=root/'low_speed_regression/RESULT.json'
