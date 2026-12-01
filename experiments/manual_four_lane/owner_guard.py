@@ -109,11 +109,8 @@ def register_wire_fragments(guard):
 def build(context, source):
  if context.ACTIVE_EXEC_GUARD is not None:
   raise ValueError('FRESH_SOURCE_CHECKER_REQUIRED')
- canonical = R / 'runs/manual_overnight_source_scope/methods' / context.METHOD
- if context.METHOD=='PRIEST':
-  # These physical recipes are byte-identical across the three prior methods.
-  # The PRIEST optimizer is a separately pinned model-free peer.
-  canonical = canonical.parent/'SCCR'
+ from experiments.manual_four_lane.method_artifacts import physical_bindings
+ canonical = physical_bindings(context.METHOD)
  recipes = context.frozen(canonical / 'DERIVED_CODE_RECIPES.json', source)
  recipes = initializer_recipe(context, source, recipes)
  from experiments.manual_four_lane.production_source import select_bodies
@@ -268,6 +265,7 @@ def build(context, source):
     loaded.write_guard = hook
    return super().restore()
  guard = Guard(R, source, recipes)
+ guard.pinned(canonical/'NATIVE_CALLBACK_ELF_BINDING.json')
  shift_recipe(guard)
  register_wire_fragments(guard)
  records = body_record(context,source)

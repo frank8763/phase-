@@ -167,7 +167,9 @@ def owner(root, method):
         endpoint=group.endpoint('PRIEST')
         outgoing=group.pending['PRIEST'][0].dup()
         command=['taskset','-c','3','nice','-n','19',*namespace(REPO,Path(__file__).resolve(),actual),'worker',str(root)]
-        env=dict(os.environ,PHASE_FILTER_METHOD='PRIEST',PHASE_UNIFIED_PSF_ROOT='batch-remaining-priest',
+        from experiments.manual_four_lane_batch.production_capacity import REMAINING_SOURCES
+        selection=next(key for key,name in REMAINING_SOURCES.items() if name==root.name)
+        env=dict(os.environ,PHASE_FILTER_METHOD='PRIEST',PHASE_UNIFIED_PSF_ROOT='batch-'+selection,
                  JAX_ENABLE_X64='1',JAX_PLATFORMS='cpu',PYTHONDONTWRITEBYTECODE='1',OMP_NUM_THREADS='1',
                  OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',CUDA_VISIBLE_DEVICES='')
         child=subprocess.Popen(command,cwd=REPO,env=env,stdin=endpoint,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
@@ -199,6 +201,13 @@ def owner(root, method):
         save(actual/'RESULT.json',report)
         save(out/'COMPLETION.json',dict(passed=True,closed=True,method=method,result_sha256=sha(actual/'RESULT.json')))
         return report
+    except BaseException as error:
+        if child is not None:
+            stop(child)
+        if (out/'ONCE.json').exists() and not (out/'COMPLETION.json').exists():
+            save(out/'COMPLETION.json',dict(passed=False,closed=True,method=method,error=repr(error),
+                                          returncode=child.returncode if child is not None else None))
+        raise
     finally:
         if child is not None:
             stop(child)

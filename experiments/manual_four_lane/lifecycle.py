@@ -20,7 +20,8 @@ def validate(np,mj,guard):
  sys.modules[alias]=runtime
  package.runtime_domain=runtime
  try:
-  canonical=R/'runs/manual_overnight_source_scope/methods'/context.METHOD/'NATIVE_CALLBACK_ELF_BINDING.json'
+  from experiments.manual_four_lane.method_artifacts import physical_bindings
+  canonical=physical_bindings(context.METHOD)/'NATIVE_CALLBACK_ELF_BINDING.json'
   return callback.validate(np,mj,guard,canonical,context.GLOBAL_LOCK_FDS)
  finally:
   if old is None:

@@ -67,7 +67,7 @@ def archive(root):
     paths.extend(root/name for name in ('ACTUAL_INPUT_RECOVERY.json','INITIALIZER_GROUP_ONCE.json',
                                        'QUALIFICATION_LAUNCHER_CONSOLE.bin','ROUND_RESULT.json'))
     code=[str(p.relative_to(REPO)) for p in (Path(__file__).resolve(),report,owner/'COMPLETION.json')]
-    kind=method.lower()
+    kind='priest-callback' if root.name.endswith('_priest_callback_production') else method.lower()
     transport=root.with_name(root.name+'_stop_sync')
     try:
         proof=publish(root=transport,tag=f'phase-dec01-afternoon-{kind}-fixed-stop-20261201',

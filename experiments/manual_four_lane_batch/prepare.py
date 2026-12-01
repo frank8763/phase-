@@ -96,7 +96,7 @@ def main():
             names.add('runs/manual_dec01_follow_on_comparison/COHORT.json')
             names.add('experiments/manual_dec01_remaining/follow_on.py')
             for filename in ('priest_provider.py','priest_transport.py','priest_worker.py','priest_formal_audit.py',
-                             'priest_online.py','sccr_budget.py'):
+                             'priest_online.py','sccr_budget.py','afternoon_peer.py','afternoon_capacity.py'):
                 name='experiments/manual_dec01_remaining/'+filename
                 names.add(name)
                 seeds.add(name)

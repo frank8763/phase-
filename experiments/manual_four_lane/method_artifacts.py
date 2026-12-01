@@ -11,6 +11,13 @@ HERE=Path(__file__).resolve().parent
 METHODS=('PSF','PCBF','SCCR','PRIEST')
 
 
+def physical_bindings(method):
+    """Use the identical physical recipe and ELF descriptor for the new lane."""
+    if method not in METHODS:
+        raise ValueError('REGISTERED_METHOD_REQUIRED')
+    return R/'runs/manual_overnight_source_scope/methods'/('SCCR' if method=='PRIEST' else method)
+
+
 def directory(method):
     if method not in METHODS:raise ValueError('REGISTERED_METHOD_REQUIRED')
     return R/'runs/manual_four_lane_production/methods'/method

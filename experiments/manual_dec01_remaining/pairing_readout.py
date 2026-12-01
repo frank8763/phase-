@@ -22,6 +22,18 @@ def run():
     formal = RUNS/'manual_dec01_morning_approval_filters/CORRECTED_FORMAL_RESULT.json'
     reference = read(formal)
     valid = {method:(row['task'],row['result_sha256']) for method,row in reference['outcomes'].items()}
+    new_outcomes = {'VALID_REFUSAL':'valid_refusal','WHOLE_ARRIVAL':'whole_arrival','TECHNICAL_CENSOR':'technical'}
+    afternoon = ['manual_dec01_sccr16_production', 'manual_dec01_priest_callback_production']
+    additions = {}
+    for folder in afternoon:
+        root = RUNS/folder
+        if not (root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json').is_file():
+            continue
+        report = read(root/'AFTERNOON_FORMAL_RESULT.json')
+        closure = read(root/'AFTERNOON_FORMAL_REMOTE_CLOSURE.json')
+        assert closure['all_actual_Git_block_member_whole_index_SHA'] is True
+        assert closure['snapshot_sha256']==report['snapshot_sha256']
+        additions[(folder, report['method'], report['task'])] = new_outcomes[report['classification']]
     results = {}
     for method in METHODS:
         consumed = {}
@@ -38,18 +50,27 @@ def run():
             assert completion['closed'] is True and completion['result_sha256'] == digest
             registered = read(owner/'PILOT_TASK.json')
             assert all(registered[key] == tasks[task_id][key] for key in ('case_id','phase','seed','phase_design'))
-            consumed[task_id] = ('valid_refusal' if valid.get(method) == (task_id,digest) else 'technical')
+            key=(owner.parents[2].name, method, task_id)
+            consumed[task_id] = additions.get(key, 'valid_refusal' if valid.get(method) == (task_id,digest) else 'technical')
         results[method] = dict(closed=len(consumed), unexecuted=len(tasks)-len(consumed),
             consumed=consumed, valid_refusals=sum(v=='valid_refusal' for v in consumed.values()),
-            technical=sum(v=='technical' for v in consumed.values()), whole_arrivals=0)
-    assert sum(row['closed'] for row in results.values()) == reference['formal48']['closed']
-    assert sum(row['technical'] for row in results.values()) == reference['formal48']['technical']
+            technical=sum(v=='technical' for v in consumed.values()),
+            whole_arrivals=sum(v=='whole_arrival' for v in consumed.values()))
+    closed = sum(row['closed'] for row in results.values())
+    technical = sum(row['technical'] for row in results.values())
+    whole = sum(row['whole_arrivals'] for row in results.values())
+    refused = sum(row['valid_refusals'] for row in results.values())
+    assert closed == reference['formal48']['closed']+len(additions)
+    assert technical == reference['formal48']['technical']+sum(v=='technical' for v in additions.values())
     untouched = sorted(set(tasks).difference(*(row['consumed'] for row in results.values())))
     valid_sets = [{key for key,value in row['consumed'].items() if value=='valid_refusal'} for row in results.values()]
     return dict(per_method=results, matched_valid_filter_pairs=sorted(valid_sets[0]&valid_sets[1]),
                 untouched_for_all_four=untouched,
                 untouched_course_counts=Counter(tasks[key]['case_id'] for key in untouched),
-                formal48=reference['formal48'], common120=reference['common120'],
+                formal48=dict(started=closed,closed=closed,whole=whole,technical=technical,
+                              valid_refusals=refused,unexecuted=48-closed),
+                common120=dict(closed=72+closed,whole=7+whole,technical=12+technical,
+                               valid_refusals=53+refused,unexecuted=48-closed),
                 mechanism20=reference['mechanism20'], rank_supported=False)
 
 
