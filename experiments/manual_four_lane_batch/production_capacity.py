@@ -15,8 +15,11 @@ from experiments.v2333_manual_four_cpu.budget import (
 ROOT_NAME='manual_dec01_morning_filters'
 REPAIRED_ROOT_NAME='manual_dec01_morning_approval_filters'
 CAPACITY_ROOTS={ROOT_NAME,REPAIRED_ROOT_NAME}
-REMAINING_ROOT_NAME='manual_dec01_remaining_production'
+REMAINING_SOURCES={'remaining-sccr':'manual_dec01_sccr16_production',
+                   'remaining-priest':'manual_dec01_priest_production'}
+REMAINING_METHODS=dict(zip(REMAINING_SOURCES.values(), ('SCCR','PRIEST')))
 TASK_BYTES=14*1024**3
+SCCR_TASK_BYTES=16*1024**3
 GLOBAL_BYTES=44*1024**3
 QUERIES=11520
 QUERY_METADATA_BYTES=256*1024
@@ -46,10 +49,14 @@ def bound():
 
 
 def selected(context):
-    if context.SOURCE.name == REMAINING_ROOT_NAME and context.METHOD in ('SCCR','PRIEST'):
+    if REMAINING_METHODS.get(context.SOURCE.name) == context.METHOD:
         _, core = context.frozen_core()
         return core.get('complete_record_capacity') is True and core.get('native_prediction_evidence') is True
     return context.SOURCE.name in CAPACITY_ROOTS and context.METHOD in ('PSF','PCBF')
+
+
+def task_limit(method):
+    return SCCR_TASK_BYTES if method=='SCCR' else TASK_BYTES
 
 
 def remaining_bound(method):
@@ -60,7 +67,8 @@ def remaining_bound(method):
     if method == 'SCCR':
         certificate['items']['console_bytes'] = 0
         certificate['total_bytes'] = sum(certificate['items'].values())
-        certificate['margin_bytes'] = TASK_BYTES-certificate['total_bytes']
+    certificate['task_cap_bytes'] = task_limit(method)
+    certificate['margin_bytes'] = certificate['task_cap_bytes']-certificate['total_bytes']
     return certificate
 
 
@@ -98,7 +106,8 @@ class RemainingProductionBudget:
             raise ValueError('REMAINING_PRODUCTION_ONE_LANE_REQUIRED')
         self.method = method
         self.charged_before_group = byte_count(charged_before_group)
-        self.peak = self.charged_before_group + TASK_BYTES + TRANSPORT + ROOT_RESERVE
+        self.task_cap = task_limit(method)
+        self.peak = self.charged_before_group + self.task_cap + TRANSPORT + ROOT_RESERVE
         if self.peak > GLOBAL_BYTES:
             raise ValueError('REMAINING_PRODUCTION_TOTAL_RESERVATION')
 
@@ -106,13 +115,13 @@ class RemainingProductionBudget:
         if method != self.method:
             raise ValueError('REMAINING_PRODUCTION_WRONG_METHOD')
         used = byte_count(own_allocated)+byte_count(pending_and_held)
-        if used > TASK_BYTES:
+        if used > self.task_cap:
             raise ValueError('REMAINING_PRODUCTION_TASK_RESERVATION')
-        return self.peak-TASK_BYTES+used
+        return self.peak-self.task_cap+used
 
     def report(self):
         return dict(cpu_by_method={self.method:LANES[self.method]}, global_cap=GLOBAL_BYTES,
-                    charged_before_group=self.charged_before_group, each_task_cap=TASK_BYTES,
-                    total_task_reservation=TASK_BYTES, one_serial_transport_reserve=TRANSPORT,
+                    charged_before_group=self.charged_before_group, each_task_cap=self.task_cap,
+                    total_task_reservation=self.task_cap, one_serial_transport_reserve=TRANSPORT,
                     root_reserve=ROOT_RESERVE, joint_peak=self.peak,
                     margin=GLOBAL_BYTES-self.peak, model_admission=False)

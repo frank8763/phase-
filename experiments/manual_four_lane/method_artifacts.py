@@ -40,8 +40,9 @@ def body_record(context,source):
     if hashlib.sha256(b).hexdigest()!=source[str(p.relative_to(R))]:
         raise ValueError('NEW_METHOD_BODY_BUNDLE_SHA')
     v=json.loads(gzip.decompress(b))
-    from experiments.manual_four_lane_batch.production_capacity import REMAINING_ROOT_NAME
-    expected=({'SCCR','PRIEST'} if context.SOURCE.name==REMAINING_ROOT_NAME else {'PSF','PCBF','SCCR'})
+    from experiments.manual_four_lane_batch.production_capacity import REMAINING_METHODS
+    expected=({REMAINING_METHODS[context.SOURCE.name]} if context.SOURCE.name in REMAINING_METHODS
+              else {'PSF','PCBF','SCCR'})
     if set(v)!=expected:raise ValueError('METHOD_BODY_BUNDLE_SET')
     return v[context.METHOD]
 

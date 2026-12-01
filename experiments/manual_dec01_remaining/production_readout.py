@@ -22,7 +22,7 @@ from experiments.manual_four_lane.source_snapshot import load_snapshot
 from experiments.manual_four_lane_batch.compact_paths import CompactPaths
 from experiments.manual_four_lane_batch.native_response import case_work_bound
 from experiments.manual_four_lane_batch.production_capacity import (
-    GLOBAL_BYTES, TASK_BYTES, RemainingProductionBudget, remaining_bound,
+    GLOBAL_BYTES, SCCR_TASK_BYTES, RemainingProductionBudget, remaining_bound,
 )
 from experiments.manual_four_lane_batch.runtime import Session
 from experiments.v2333_manual_four_cpu.budget import TASK
@@ -47,9 +47,9 @@ def capacity():
     assert sccr['formal_capacity']['partial_required_bytes'] > TASK
     assert certificate['items']['console_bytes'] == 0
     budget = RemainingProductionBudget(usage, 'SCCR')
-    assert budget.admit_lane('SCCR', own_allocated=0, pending_and_held=TASK_BYTES) == budget.peak
+    assert budget.admit_lane('SCCR', own_allocated=0, pending_and_held=SCCR_TASK_BYTES) == budget.peak
     try:
-        budget.admit_lane('SCCR', own_allocated=0, pending_and_held=TASK_BYTES+1)
+        budget.admit_lane('SCCR', own_allocated=0, pending_and_held=SCCR_TASK_BYTES+1)
     except ValueError:
         pass
     else:

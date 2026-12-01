@@ -18,8 +18,9 @@ def production_root():
         'batch-sensor-owner':'manual_dec01_sensor_owner','batch-online-filters':'manual_dec01_online_filters','batch-unified-filters':'manual_dec01_unified_filters','batch-progress-filters':'manual_dec01_progress_filters',
         'batch-native-filters':'manual_dec01_native_filters',
         'batch-morning-filters':'manual_dec01_morning_filters',
-        'batch-morning-approval-filters':'manual_dec01_morning_approval_filters',
-        'batch-remaining-production':'manual_dec01_remaining_production'}
+        'batch-morning-approval-filters':'manual_dec01_morning_approval_filters'}
+ from experiments.manual_four_lane_batch.production_capacity import REMAINING_SOURCES
+ roots.update({'batch-'+key:value for key,value in REMAINING_SOURCES.items()})
  if selected not in roots:
   raise ValueError('UNKNOWN_PHASE_PRODUCTION_ROOT')
  return R/'runs'/roots[selected]
@@ -207,8 +208,8 @@ def derived(path):
  return selected.get(Path(path).absolute())
 def native_prediction_selected():
  from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
- from experiments.manual_four_lane_batch.production_capacity import CAPACITY_ROOTS, REMAINING_ROOT_NAME
- if SOURCE.name==REMAINING_ROOT_NAME and METHOD in {'SCCR','PRIEST'}:
+ from experiments.manual_four_lane_batch.production_capacity import CAPACITY_ROOTS, REMAINING_METHODS
+ if REMAINING_METHODS.get(SOURCE.name)==METHOD:
   _,core=frozen_core()
   return core.get('complete_record_capacity') is True and core.get('native_prediction_evidence') is True
  return SOURCE.name in {SOURCE_ROOT,*CAPACITY_ROOTS} and METHOD in {'PSF','PCBF'}

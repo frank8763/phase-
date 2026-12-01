@@ -11,7 +11,7 @@ import time
 from experiments.manual_four_lane_batch.qualification import ROOT, R
 from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
 from experiments.manual_four_lane_batch.production_capacity import (
-    CAPACITY_ROOTS, ProductionBudget, REMAINING_ROOT_NAME, REPAIRED_ROOT_NAME, RemainingProductionBudget, ROOT_NAME,
+    CAPACITY_ROOTS, ProductionBudget, REMAINING_METHODS, REPAIRED_ROOT_NAME, RemainingProductionBudget, ROOT_NAME,
 )
 
 
@@ -52,7 +52,7 @@ def main():
     from experiments.v2333_manual_four_cpu.budget import GroupBudget,LANES
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
     from experiments.manual_dec01_remaining.sccr_budget import SCOPE, SCCRQualificationBudget
-    remaining = ROOT.name == REMAINING_ROOT_NAME
+    remaining = ROOT.name in REMAINING_METHODS
     active_methods = ('PSF','PCBF','SCCR')
     if remaining:
         authority = json.loads((ROOT/'AUTHORIZATION.json').read_bytes())
@@ -93,6 +93,8 @@ def main():
         if ROOT.name == 'manual_dec01_sccr_frame_quota_qualification':
             names.add('runs/manual_dec01_remaining_readout/SCCR_QUOTA_REPAIR_CHECK.json')
         if remaining:
+            names.add('runs/manual_dec01_follow_on_comparison/COHORT.json')
+            names.add('experiments/manual_dec01_remaining/follow_on.py')
             for filename in ('priest_provider.py','priest_transport.py','priest_worker.py','priest_formal_audit.py',
                              'priest_online.py','sccr_budget.py'):
                 name='experiments/manual_dec01_remaining/'+filename
@@ -163,7 +165,7 @@ def main():
         aux={str((ROOT/'GROUP_RESERVATION.json').relative_to(R)):encoded(reservation)}
         aux[str((ROOT/'METHOD_BODY_BINDINGS.json.gz').relative_to(R))]=gzip.compress(encoded({
             m:body_binding(m,'PHREC1_BATCH',native_prediction and (remaining or m in {'PSF','PCBF'}))
-            for m in (('SCCR','PRIEST') if remaining else active_methods)}),mtime=0)
+            for m in active_methods}),mtime=0)
         imports={}
         for method in active_methods:
             parent_method='SCCR' if method=='PRIEST' else method

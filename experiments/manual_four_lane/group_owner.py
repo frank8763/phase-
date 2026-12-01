@@ -55,6 +55,12 @@ def preflight(method,task_id):
  s=require_reservation(d,remaining_authority=authority)
  if authority is not None and (d['selected_method']!=method or authority.get('formal_assignments')!={method:task_id}):
   raise ValueError('REMAINING_ROUND_EXACT_ASSIGNMENT_REQUIRED')
+ if authority is not None:
+  cohort_path=R/authority['cohort_path']
+  cohort=c.frozen(cohort_path,D['files'])
+  if (c.sha(cohort_path)!=authority['cohort_sha256'] or cohort.get('scope')!='FRESH_MATCHED_FOUR_METHOD_COHORT'
+      or method not in cohort['methods'] or task_id not in cohort['tasks']):
+   raise ValueError('REMAINING_FORMAL_MATCHED_COHORT_REQUIRED')
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
   raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
  return(c,D,q,m,I,s)
@@ -85,11 +91,11 @@ def quiesce(process):
  process.wait(timeout=5)
 def batch_deadlines(prepared, now):
  from experiments.manual_four_lane_batch.qualification import CLOSE, CUTOFF
- from experiments.manual_four_lane_batch.production_capacity import REMAINING_ROOT_NAME
+ from experiments.manual_four_lane_batch.production_capacity import REMAINING_METHODS
  if not prepared:
   raise ValueError('NO_ADMITTED_FILTER_FOR_FORMAL_GROUP')
  for method,(context,core,*_)in prepared.items():
-  remaining=context.SOURCE.name==REMAINING_ROOT_NAME and method in {'SCCR','PRIEST'}
+  remaining=REMAINING_METHODS.get(context.SOURCE.name)==method
   if (not (method in {'PSF','PCBF'} or remaining) or core.get('capture_layout')!='PHREC1_BATCH'
       or not context.SOURCE.name.startswith('manual_dec01_')):
    raise ValueError('FROZEN_BATCH_FILTER_OWNER_REQUIRED')
@@ -121,10 +127,12 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
  N=time.time()
  batch = batch_assignments is not None
  selection=V.environ.get('PHASE_UNIFIED_PSF_ROOT','')
- method_set={'SCCR','PRIEST'} if selection=='batch-remaining-production' else {'PSF','PCBF'}
+ from experiments.manual_four_lane_batch.production_capacity import REMAINING_METHODS, REMAINING_SOURCES
+ remaining=selection.removeprefix('batch-') in REMAINING_SOURCES
+ method_set={REMAINING_METHODS[REMAINING_SOURCES[selection.removeprefix('batch-')]]} if remaining else {'PSF','PCBF'}
  if batch and (unified_first or task_id is not None or not batch_assignments
                or not set(batch_assignments)<=method_set
-               or (selection=='batch-remaining-production' and len(batch_assignments)!=1)
+               or (remaining and len(batch_assignments)!=1)
                or not selection.startswith('batch-')):
   raise ValueError('EXACT_FORMAL_BATCH_ASSIGNMENT_SELECTION')
  if not (unified_first or batch) and N>=NEW_VEHICLE_CUTOFF:

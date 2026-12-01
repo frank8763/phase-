@@ -1,0 +1,75 @@
+"""Prepare the immutable lane inputs for the human-approved afternoon round."""
+
+from datetime import datetime
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import sys
+from zoneinfo import ZoneInfo
+
+from experiments.manual_dec01_remaining.pairing_readout import run as pairing
+from experiments.manual_four_lane.publish_initializer_inputs import enc, save
+from experiments.manual_four_lane_batch.production_capacity import (
+    GLOBAL_BYTES, REMAINING_METHODS, remaining_bound, task_limit,
+)
+from experiments.v2333_manual_four_cpu.budget import LANES
+
+
+REPO = Path(__file__).resolve().parents[2]
+RUNS = REPO/'runs'
+REGISTRY = RUNS/'v1805_common_algorithm_registry/TASKS_METHODS_LOCKED.json'
+COHORT = RUNS/'manual_dec01_follow_on_comparison/COHORT.json'
+ZONE = ZoneInfo('Asia/Shanghai')
+CUTOFF = int(datetime(2026, 12, 1, 16, tzinfo=ZONE).timestamp())
+CLOSE = int(datetime(2026, 12, 1, 18, tzinfo=ZONE).timestamp())
+
+
+def read(path):
+    return json.loads(path.read_bytes())
+
+
+def prepare_inputs(root):
+    method = REMAINING_METHODS[root.name]
+    if os.sched_getaffinity(0) != {5} or datetime.now(tz=ZONE).timestamp() >= CUTOFF:
+        raise ValueError('FOLLOW_ON_CPU5_AND_OPEN_CUTOFF_REQUIRED')
+    ledger = pairing()
+    if COHORT.exists():
+        cohort = read(COHORT)
+        assert cohort['registry_sha256']==sha256(REGISTRY.read_bytes()).hexdigest()
+    else:
+        tasks = ledger['untouched_for_all_four']
+        assert tasks and all(t not in row['consumed'] for t in tasks for row in ledger['per_method'].values())
+        cohort = dict(scope='FRESH_MATCHED_FOUR_METHOD_COHORT', methods=list(LANES), tasks=tasks,
+            first_task=tasks[0], registry_sha256=sha256(REGISTRY.read_bytes()).hexdigest(),
+            prior_formal48=ledger['formal48'], setup_time=datetime.now(tz=ZONE).isoformat())
+        COHORT.parent.mkdir(exist_ok=False)
+        save(COHORT,enc(cohort))
+    task_id = cohort['first_task']
+    assert task_id not in ledger['per_method'][method]['consumed']
+    initial = next(row['task'] for row in read(REGISTRY)['tasks'] if row['task']['task_id']==task_id)
+    root.mkdir(exist_ok=False)
+    owner = root/'assignments'/method/task_id
+    owner.mkdir(parents=True)
+    save(owner/'PILOT_TASK.json',enc(dict(initial,method=method,run_id=f'dec01-afternoon-{method}-{task_id}',
+                                        run_root=str(owner),output=str(owner/'actual'))))
+    template = RUNS/'manual_dec01_morning_approval_filters/assignments/PSF/common_03/LIMITS_DRAFT.json'
+    limits = dict(read(template),maximum_task_evidence_bytes=task_limit(method),storage_limit_bytes=GLOBAL_BYTES)
+    save(owner/'LIMITS_DRAFT.json',enc(limits))
+    save(root/'CAPACITY_PLAN.json',enc(dict(remaining_bound(method), method=method,
+                                      capacity_gate_passed=False, approved_task_bytes=task_limit(method))))
+    authority = dict(scope='DEC01_AFTERNOON_FRESH_REMAINING_LANE',methods=[method],
+        one_lane_at_a_time=True,user_explicitly_authorized=True,all_six_actual_gates_required=True,
+        new_repaired_source_qualifications_per_method=1,qualification_maximum_seconds=5400,
+        new_vehicle_cutoff_unix=CUTOFF,latest_close_unix=CLOSE,task_cap_bytes=task_limit(method),
+        global_cap_bytes=GLOBAL_BYTES,formal_assignments={method:task_id},
+        cohort_path=str(COHORT.relative_to(REPO)),cohort_sha256=sha256(COHORT.read_bytes()).hexdigest(),
+        automation_stays_cancelled=True,old_once_or_window_reopened=False)
+    save(root/'AUTHORIZATION.json',enc(authority))
+    return authority
+
+
+if __name__=='__main__':
+    from experiments.manual_four_lane_batch.qualification import ROOT
+
+    print(json.dumps(prepare_inputs(ROOT),sort_keys=True))

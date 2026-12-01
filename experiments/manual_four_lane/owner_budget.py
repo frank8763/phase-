@@ -4,7 +4,7 @@ from pathlib import Path
 from experiments.v2333_manual_four_cpu.budget import GroupBudget, LANES
 from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
 from experiments.manual_four_lane_batch.production_capacity import (
-    GLOBAL_BYTES, TASK_BYTES, ProductionBudget, RemainingProductionBudget,
+    GLOBAL_BYTES, ProductionBudget, RemainingProductionBudget, task_limit,
 )
 from experiments.manual_dec01_remaining.sccr_budget import SCOPE, SCCRQualificationBudget
 
@@ -39,7 +39,7 @@ def require_reservation(record, *, remaining_authority=None):
         if (remaining_authority is None or remaining_authority.get('user_explicitly_authorized') is not True
                 or remaining_authority.get('methods') != [method]
                 or remaining_authority.get('global_cap_bytes') != GLOBAL_BYTES
-                or remaining_authority.get('task_cap_bytes') != TASK_BYTES):
+                or remaining_authority.get('task_cap_bytes') != task_limit(method)):
             raise ValueError('REMAINING_PRODUCTION_CAPACITY_AUTHORITY_REQUIRED')
         budget = cls(record['charged_before_group'], method)
     else:

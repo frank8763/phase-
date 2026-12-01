@@ -16,8 +16,8 @@ def qualified_limits(s,m):
  assert v['maximum_actual_native']==v['maximum_replay_native']==0
  v.update(maximum_actual_native=2400,maximum_replay_native=2400)
  if s.get('complete_record_capacity') is True:
-  from experiments.manual_four_lane_batch.production_capacity import TASK_BYTES,GLOBAL_BYTES
-  v.update(maximum_task_evidence_bytes=TASK_BYTES,storage_limit_bytes=GLOBAL_BYTES)
+  from experiments.manual_four_lane_batch.production_capacity import task_limit,GLOBAL_BYTES
+  v.update(maximum_task_evidence_bytes=task_limit(m),storage_limit_bytes=GLOBAL_BYTES)
  return v
 def quota_body():
  p=H/'assembly.py'
