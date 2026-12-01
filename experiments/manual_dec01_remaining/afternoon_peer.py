@@ -85,6 +85,13 @@ def sccr_proposal(root):
     return dict(proposal=result,new_vehicle_native=0,source_record_digest=frame['sensor_packet_sha256'])
 
 
+def request_stream():
+    # receive() sets a deadline on a duplicate of stdin. O_NONBLOCK is
+    # shared by both descriptors and would make readline mistake a gap for EOF.
+    os.set_blocking(sys.stdin.fileno(), True)
+    return sys.stdin.buffer
+
+
 def worker(root):
     sys.path[:0]=[str(REPO/'experiments/manual_four_lane'),str(REPO/'experiments/v2271_joined_initializer_recording_driver')]
     import context
@@ -97,6 +104,7 @@ def worker(root):
     seal()
     locks,identity=receive('PRIEST')
     try:
+        request_stream()
         core,files=sources(root,'PRIEST')
         scope=root/'online_qualification/PRIEST'
         grant=read(scope/'WINDOW.json')
@@ -112,6 +120,37 @@ def worker(root):
     finally:
         for fd in locks:
             os.close(fd)
+
+
+def exchange(group, child, outgoing, raw, actual):
+    from experiments.manual_four_lane.launch_initializer_qualification import stop
+    from experiments.manual_four_lane.publish_initializer_inputs import save as save_bytes
+
+    failure=None
+    try:
+        group.attach('PRIEST',child)
+        outgoing.settimeout(30)
+        for offset in range(0,len(raw),4096):
+            outgoing.sendall(raw[offset:offset+4096])
+        outgoing.shutdown(socket.SHUT_WR)
+    except (OSError, ValueError) as error:
+        failure=error
+    finally:
+        outgoing.close()
+    try:
+        stdout,stderr=child.communicate(timeout=5 if failure else 605)
+    except subprocess.TimeoutExpired as error:
+        if failure is None:
+            failure=error
+        stop(child)
+        stdout,stderr=child.communicate(timeout=5)
+    for name,body in [('STDOUT.bin',stdout),('STDERR.bin',stderr)]:
+        if len(body)>2*1024**2:
+            raise ValueError('AFTERNOON_PEER_TRANSCRIPT_LIMIT') from failure
+        save_bytes(actual/name,body)
+    if failure is not None:
+        raise failure
+    return stdout
 
 
 def owner(root, method):
@@ -174,20 +213,9 @@ def owner(root, method):
                  OPENBLAS_NUM_THREADS='1',MKL_NUM_THREADS='1',NUMEXPR_NUM_THREADS='1',CUDA_VISIBLE_DEVICES='')
         child=subprocess.Popen(command,cwd=REPO,env=env,stdin=endpoint,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
                                start_new_session=True)
-        try:
+        with outgoing:
             save(out/'OWNED_CHILD.json',identity(child.pid))
-            group.attach('PRIEST',child)
-            outgoing.settimeout(30)
-            for offset in range(0,len(raw),4096):
-                outgoing.sendall(raw[offset:offset+4096])
-            outgoing.shutdown(socket.SHUT_WR)
-            stdout,stderr=child.communicate(timeout=605)
-        finally:
-            outgoing.close()
-        for name,body in [('STDOUT.bin',stdout),('STDERR.bin',stderr)]:
-            if len(body)>2*1024**2:
-                raise ValueError('AFTERNOON_PEER_TRANSCRIPT_LIMIT')
-            save_bytes(actual/name,body)
+            stdout=exchange(group,child,outgoing,raw,actual)
         replies=[json.loads(line[13:]) for line in stdout.splitlines() if line.startswith(b'FILTER_REPLY ')]
         closes=[json.loads(line[14:]) for line in stdout.splitlines() if line.startswith(b'FILTER_CLOSED ')]
         if child.returncode!=0 or len(replies)!=1 or len(closes)!=1 or replies[0]['transport_ack']!=ack:
