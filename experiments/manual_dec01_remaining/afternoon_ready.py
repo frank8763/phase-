@@ -86,6 +86,19 @@ def complete(root, method):
             raise ValueError('PRIEST_REQUIRES_VERIFIED_ACTUAL_SECOND_FRAME_REGRESSION')
         tag_method='priest-low-speed'
         selected.extend((regression,receipt))
+    from experiments.manual_four_lane.priest_projection import SIGNED_ORIGIN_AUTHORIZATION
+    if SIGNED_ORIGIN_AUTHORIZATION in files:
+        retained=root/'retained_online/PRIEST'
+        retained_result=retained/'actual/RESULT.json'
+        report=read(retained_result)
+        completion=read(retained/'COMPLETION.json')
+        if (completion['result_sha256']!=sha(retained_result) or completion['passed'] is not True
+                or report['snapshot_sha256']!=core['snapshot_sha256'] or report['retained_origin_native']!=15
+                or report['independent_projection_readback'] is not True
+                or report['worker_close']['NLP_returns']!=1):
+            raise ValueError('PRIEST_REQUIRES_ACTUAL_SIGNED_ORIGIN_AND_CLOSE_COUNTER')
+        tag_method='priest-signed-origin'
+        selected.extend(p for p in retained.rglob('*') if p.is_file())
     code=[Path(__file__).resolve(),Path(__file__).with_name('afternoon_peer.py'),Path(__file__).with_name('afternoon_capacity.py'),
           Path(__file__).with_name('recover_publication.py'),
           certificate,qualification,peer,load]

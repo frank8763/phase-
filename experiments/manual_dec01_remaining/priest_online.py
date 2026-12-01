@@ -7,7 +7,9 @@ import struct
 
 from experiments.manual_four_lane.method_artifacts import verify_shared_frame
 from experiments.manual_four_lane.priest_author import author_call_body
-from experiments.manual_four_lane.priest_projection import LOW_SPEED_IDENTITY, IDENTITY, digest, project
+from experiments.manual_four_lane.priest_projection import (
+    IDENTITY, LOW_SPEED_IDENTITY, SIGNED_ORIGIN_AUTHORIZATION, SIGNED_ORIGIN_IDENTITY, digest, project,
+)
 from experiments.manual_four_lane_batch.priest_current import build
 from experiments.manual_four_lane.navigation import MAX_QUERIES
 from experiments.v1288_baseline_interface.contract import twist
@@ -20,6 +22,8 @@ LOW_SPEED_AUTHORIZATIONS = {
 
 
 def projection_identity(source):
+    if SIGNED_ORIGIN_AUTHORIZATION in source:
+        return SIGNED_ORIGIN_IDENTITY
     return LOW_SPEED_IDENTITY if LOW_SPEED_AUTHORIZATIONS.intersection(source) else IDENTITY
 
 
@@ -74,9 +78,11 @@ def solve(message, *, expected_sequence, source, port, kernel, jnp, jax, np, min
                     jax=jax, np=np, budget=budget, authority=author_authority,
                     verify_fresh=verify_author)
     record('AUTHOR_RETURN.json', result)
+    projection_version = projection_identity(source)
     projected = project(bundle['projection'], result['candidate']['reply'], np=np,
                         minimize=minimize, load=load, admission=projection_authority,
-                        record=record, low_speed_gate=projection_identity(source)==LOW_SPEED_IDENTITY)
+                        record=record, low_speed_gate=projection_version != IDENTITY,
+                        signed_origin=projection_version == SIGNED_ORIGIN_IDENTITY)
     return reply(message, projected, ack=ack)
 
 
@@ -112,6 +118,8 @@ def proposal(message, answer, *, identity=IDENTITY):
     speed, yaw_rate = twist(*control[:2])
     if abs(speed) > .1 or abs(yaw_rate) > abs(speed)/1.32 + 1e-12:
         raise ValueError('PRIEST_ONLINE_STRICT_COMMAND_DOMAIN')
+    if identity == SIGNED_ORIGIN_IDENTITY and speed*origin['gear'] < 0.:
+        raise ValueError('PRIEST_ONLINE_COMMAND_OPPOSES_SELECTED_GEAR')
     return dict(value, input_sha256=origin['input_sha256'], method='PRIEST')
 
 

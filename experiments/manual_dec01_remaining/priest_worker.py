@@ -60,6 +60,7 @@ def serve(context, source, grant):
     kernel = SimpleNamespace(module=module, **identity)
     runner = priest_online.author_runner(original.HERE/'priest_author.py')
     count, last_native = 0, -1
+    nlp_returns = 0
     for raw in iter(lambda:sys.stdin.buffer.readline(WIRE_LIMIT+1), b''):
         start = time.monotonic()
         if count >= MAX_QUERIES or len(raw) > WIRE_LIMIT or not raw.endswith(b'\n'):
@@ -116,13 +117,17 @@ def serve(context, source, grant):
         # The auditor restores the exact projection input from the request,
         # author coefficients and initial vector using the retained digest.
         reply = dict(reply=answer, evidence=evidence, stages=stages, wall_s=time.monotonic()-start)
+        raw_projection = evidence['PROJECTION_RAW_RETURN.json']
+        if raw_projection['calls'] != 1 or answer['projection']['projection_calls'] != 1:
+            raise ValueError('PRIEST_FORMAL_PROJECTION_RETURN_ACCOUNTING')
         output('REPLY', dict(passed=True, answer=reply, transport_ack=ack))
+        nlp_returns += raw_projection['calls']
         count += 1
         last_native = current['native']
     unchanged = all(context.sha(REPO/name) == expected for name, expected in source.items())
     if not unchanged:
         raise ValueError('PRIEST_FORMAL_PEER_SOURCE_CHANGED')
-    output('CLOSED', dict(optimizer_calls=count, projection_calls=count,
+    output('CLOSED', dict(optimizer_calls=count, projection_calls=nlp_returns, NLP_returns=nlp_returns,
                           all_source_SHA_after=True, inflight_unknown=False, models=0))
 
 

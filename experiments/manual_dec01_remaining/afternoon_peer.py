@@ -92,7 +92,7 @@ def request_stream():
     return sys.stdin.buffer
 
 
-def worker(root):
+def worker(root, *, retained=False):
     sys.path[:0]=[str(REPO/'experiments/manual_four_lane'),str(REPO/'experiments/v2271_joined_initializer_recording_driver')]
     import context
     from experiments.manual_dec01_remaining.priest_worker import serve
@@ -106,7 +106,7 @@ def worker(root):
     try:
         request_stream()
         core,files=sources(root,'PRIEST')
-        scope=root/'online_qualification/PRIEST'
+        scope=root/('retained_online/PRIEST' if retained else 'online_qualification/PRIEST')
         grant=read(scope/'WINDOW.json')
         claim=read(scope/'ONCE.json')
         if (claim['snapshot_sha256']!=core['snapshot_sha256'] or claim['attempts']!=1
@@ -153,7 +153,7 @@ def exchange(group, child, outgoing, raw, actual):
     return stdout
 
 
-def owner(root, method):
+def owner(root, method, *, retained=False):
     from experiments.manual_four_lane.launch_initializer_qualification import identity, save, stop
     from experiments.manual_four_lane.publish_initializer_inputs import save as save_bytes
     from experiments.v2334_four_lane_io.entry_support import Group
@@ -162,7 +162,7 @@ def owner(root, method):
     if os.sched_getaffinity(0)!={5}:
         raise ValueError('AFTERNOON_PEER_OWNER_CPU5')
     core,source=sources(root,method)
-    out=root/'online_qualification'/method
+    out=root/('retained_online' if retained else 'online_qualification')/method
     if out.exists():
         raise ValueError('AFTERNOON_PEER_ONCE_ALREADY_USED')
     group=Group()
@@ -190,7 +190,19 @@ def owner(root, method):
         from experiments.manual_dec01_remaining.priest_online import frame_ack, request
         from experiments.manual_dec01_remaining.priest_transport import SCOPE, selected_port
 
-        frame=saved_frame(root,'PRIEST','FILTER_QUERY_0000_INPUT.json')
+        if retained:
+            from experiments.manual_four_lane.priest_projection import SIGNED_ORIGIN_AUTHORIZATION
+            record=root/'RETAINED_ORIGIN_WIRE.json'
+            grant=read(root/'AUTHORIZATION.json')
+            if (SIGNED_ORIGIN_AUTHORIZATION not in source
+                    or grant.get('retained_native_15_max_queries')!=1
+                    or sha(record)!=source[str(record.relative_to(REPO))]):
+                raise ValueError('PRIEST_ACTUAL_RETAINED_ORIGIN_AUTHORITY')
+            frame=read(record)
+            if frame['bundle']['current']['signed_initial_speed_m_s']>=0. or frame['frame']['current']['native']!=15:
+                raise ValueError('PRIEST_ACTUAL_RETAINED_NEGATIVE_SPEED_REQUIRED')
+        else:
+            frame=saved_frame(root,'PRIEST','FILTER_QUERY_0000_INPUT.json')
         if frame != request(frame['frame'],frame['selected'],selected_port(source),source,sequence=0):
             raise ValueError('AFTERNOON_PEER_FIXED_STOP_SHARED_REQUEST_CHANGED')
         ack=frame_ack(frame)
@@ -206,6 +218,8 @@ def owner(root, method):
         endpoint=group.endpoint('PRIEST')
         outgoing=group.pending['PRIEST'][0].dup()
         command=['taskset','-c','3','nice','-n','19',*namespace(REPO,Path(__file__).resolve(),actual),'worker',str(root)]
+        if retained:
+            command.append('retained')
         from experiments.manual_four_lane_batch.production_capacity import REMAINING_SOURCES
         selection=next(key for key,name in REMAINING_SOURCES.items() if name==root.name)
         env=dict(os.environ,PHASE_FILTER_METHOD='PRIEST',PHASE_UNIFIED_PSF_ROOT='batch-'+selection,
@@ -221,11 +235,13 @@ def owner(root, method):
         if child.returncode!=0 or len(replies)!=1 or len(closes)!=1 or replies[0]['transport_ack']!=ack:
             raise ValueError('AFTERNOON_REAL_PEER_RETURN_AND_CLOSE_REQUIRED')
         proposal=verify_reply(np,frame,replies[0],source=source)
-        if proposal is None or closes[0]['optimizer_calls']!=1 or closes[0]['models']!=0:
+        if (proposal is None or closes[0]['optimizer_calls']!=1 or closes[0]['models']!=0
+                or closes[0]['NLP_returns']!=replies[0]['answer']['evidence']['PROJECTION_RAW_RETURN.json']['calls']):
             raise ValueError('AFTERNOON_PEER_COMMAND_OR_WORK_MISSING')
         report=dict(passed=True,method=method,snapshot_sha256=core['snapshot_sha256'],
           scientific_source_sha256=core['scientific_source_sha256'],new_vehicle_native=0,
-          proposal=proposal,reply=replies[0],worker_close=closes[0],independent_projection_readback=True)
+          proposal=proposal,reply=replies[0],worker_close=closes[0],independent_projection_readback=True,
+          retained_origin_native=frame['frame']['current']['native'] if retained else None)
         save(actual/'RESULT.json',report)
         save(out/'COMPLETION.json',dict(passed=True,closed=True,method=method,result_sha256=sha(actual/'RESULT.json')))
         return report
@@ -247,6 +263,6 @@ def owner(root, method):
 
 if __name__=='__main__':
     if sys.argv[1]=='worker':
-        worker(Path(sys.argv[2]))
+        worker(Path(sys.argv[2]),retained=len(sys.argv)>3 and sys.argv[3]=='retained')
     else:
-        print(json.dumps(owner(Path(sys.argv[2]).absolute(),sys.argv[3]),sort_keys=True))
+        print(json.dumps(owner(Path(sys.argv[2]).absolute(),sys.argv[3],retained=sys.argv[1]=='retained'),sort_keys=True))

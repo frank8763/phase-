@@ -5,7 +5,7 @@ import json
 
 from experiments.manual_dec01_remaining import priest_online
 from experiments.manual_dec01_remaining.priest_transport import projection_input_receipt
-from experiments.manual_four_lane.priest_projection import LOW_SPEED_IDENTITY, Problem, first_control
+from experiments.manual_four_lane.priest_projection import IDENTITY, SIGNED_ORIGIN_IDENTITY, Problem, first_control
 from experiments.v1288_baseline_interface.contract import twist
 from experiments.v2176_sccr_common_plant_component import geometry
 from experiments.v2177_priest_vector_orientation.collocation import arc
@@ -17,7 +17,8 @@ def verify_reply(np, message, wrapper, *, source=None):
     if wrapper['passed'] is not True or wrapper['transport_ack'] != answer['transport_ack']:
         raise ValueError('PRIEST_AUDIT_ACK')
     identity = priest_online.projection_identity(source if source is not None else {})
-    low_speed_gate = identity == LOW_SPEED_IDENTITY
+    low_speed_gate = identity != IDENTITY
+    signed_origin = identity == SIGNED_ORIGIN_IDENTITY
     proposal = priest_online.proposal(message, answer, identity=identity)
     bundle = message['bundle']
     evidence = value['evidence']
@@ -49,7 +50,8 @@ def verify_reply(np, message, wrapper, *, source=None):
                 or end['pending_stage'] is not None or end['counts']['inflight_unknown'] is not False):
             raise ValueError('PRIEST_AUDIT_AUTHOR_STAGE_ORDER')
     projection = bundle['projection']
-    problem = Problem(np, projection, author, arc, geometry, low_speed_gate=low_speed_gate)
+    problem = Problem(np, projection, author, arc, geometry,
+                      low_speed_gate=low_speed_gate, signed_origin=signed_origin)
     rebuilt = dict(request=projection, author=author, initial=problem.initial.tolist(),
                    maximum_calls=1, physical_authority=False)
     if (evidence['PROJECTION_INPUT.json'] != projection_input_receipt(rebuilt)
@@ -69,6 +71,8 @@ def verify_reply(np, message, wrapper, *, source=None):
                     and (coords >= lo).all() and (coords <= hi).all())
     if eligible:
         command = first_control(check['speeds'], check['curvatures'], author['gear'])
+        if signed_origin and command[0]*author['gear'] < 0.:
+            eligible = False
         if low_speed_gate:
             try:
                 twist(*command[:2])

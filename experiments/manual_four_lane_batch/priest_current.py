@@ -5,7 +5,8 @@ import math
 from experiments.manual_four_lane.method_artifacts import verify_shared_frame
 from experiments.manual_four_lane.priest_author import CELL_RADIUS, occupied_cells
 from experiments.manual_four_lane.priest_projection import (
-    AMAX, AUTHOR_SHA, H, KMAX, VMAX, digest, reachable_author_path,
+    AMAX, AUTHOR_SHA, H, KMAX, VMAX, REST_BODY_LIMIT, REST_STEERING_RATE_LIMIT,
+    SIGNED_ORIGIN_AUTHORIZATION, digest, reachable_author_path,
 )
 from experiments.v1487_priest_optimizer_contract.optimizer_request import path_arrays
 from experiments.v2176_sccr_common_plant_component.geometry import REQUIRED, feature, support_at
@@ -46,12 +47,21 @@ def build(frame, selected, port_identity, source):
     x, y, yaw, speed, yaw_rate = packet['body']
     lateral = packet['body_lateral']
     gear = current['gear']
+    signed_speed = gear*speed
+    residual = (
+        SIGNED_ORIGIN_AUTHORIZATION in source
+        and -REST_BODY_LIMIT <= signed_speed < 0.
+        and abs(lateral) <= REST_BODY_LIMIT
+        and abs(yaw_rate) <= REST_BODY_LIMIT
+        and all(abs(x) <= REST_STEERING_RATE_LIMIT for x in packet['steering']['velocity'])
+        and packet['controller_memory']['last_ctrl'][2:] == [0., 0.]
+    )
     if (port_identity['author_sha256'] != AUTHOR_SHA
             or gear not in (-1, 1) or selected['gear'] != gear
             or type(native) is not int or not 0 <= native <= 60000
             or not all(math.isfinite(v) for v in (x, y, yaw, speed, yaw_rate, lateral, sim_time))
             or abs(sim_time - .01*native) > 1e-8
-            or not 0 <= gear*speed <= VMAX
+            or not (0 <= signed_speed <= VMAX or residual)
             or abs(yaw_rate) > abs(speed)*KMAX + 1e-12
             or abs(lateral) > .03 or (abs(speed) < 1e-8 and abs(yaw_rate) > 1e-8)):
         raise ValueError('PRIEST_CURRENT_ORIGIN_DOMAIN')
@@ -72,7 +82,8 @@ def build(frame, selected, port_identity, source):
     # the unchanged measured full state and independently checks every command.
     acceleration_hint = [0., 0.]
     rear_state = [*rear, *world_velocity, *acceleration_hint]
-    path = reachable_author_path(selected['poses'], rear_state, path_arrays)
+    path = reachable_author_path(selected['poses'], rear_state, path_arrays,
+                                 signed_initial_speed=signed_speed if residual else None)
     cells = occupied_cells(known, rear)
     if len(cells) != 50 or cells[0][0] <= CELL_RADIUS:
         raise ValueError('PRIEST_CURRENT_STATIC_CELL_DOMAIN')
@@ -84,6 +95,8 @@ def build(frame, selected, port_identity, source):
                                                     instantaneous_acceleration_measured=False),
                   next_segment=dict(gear=gear),
                   core_identity=dict(author_members=[dict(sha256=AUTHOR_SHA)], port=port_identity))
+    if residual:
+        origin['signed_initial_speed_m_s'] = signed_speed
     origin['core_identity_sha256'] = digest(origin['core_identity'])
     origin['input_sha256'] = digest(origin)
     radius = CELL_RADIUS if disk is None else disk['radius']

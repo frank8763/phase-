@@ -25,7 +25,8 @@ def run():
     new_outcomes = {'VALID_REFUSAL':'valid_refusal','WHOLE_ARRIVAL':'whole_arrival','TECHNICAL_CENSOR':'technical'}
     afternoon = ['manual_dec01_sccr16_production', 'manual_dec01_priest_callback_production',
                  'manual_dec01_priest_stream_production', 'manual_dec01_priest_low_speed_production',
-                 'manual_dec01_priest_low_speed_dependency_production']
+                 'manual_dec01_priest_low_speed_dependency_production',
+                 'manual_dec01_priest_signed_origin_production']
     additions = {}
     for folder in afternoon:
         root = RUNS/folder

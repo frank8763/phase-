@@ -109,6 +109,12 @@ def main():
                 name='experiments/manual_dec01_remaining/priest_low_speed_regression.py'
                 names.add(name)
                 seeds.add(name)
+            if ROOT.name=='manual_dec01_priest_signed_origin_production':
+                name='experiments/manual_dec01_remaining/priest_signed_origin_regression.py'
+                names.add(name)
+                seeds.add(name)
+                names.update(str((ROOT/name).relative_to(R)) for name in
+                             ('RETAINED_ORIGIN_WIRE.json','RETAINED_ORIGIN_DIAGNOSIS.json'))
         elif native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
