@@ -15,7 +15,7 @@ class StatelessTransitions:
 class Filter(StatelessTransitions):
 
  def __init__(self, *, method, task, source, np, save, build_request, client_factory, v=None, out=None):
-  if method not in ('PSF', 'PCBF'):
+  if method not in ('PSF', 'PCBF', 'PRIEST'):
    raise ValueError('EXACT_FILTER_METHOD_REQUIRED')
   (self.method, self.run_id) = (method, task['run_id'])
   (self.task, self.source, self.np, self.save) = (task, source, np, save)

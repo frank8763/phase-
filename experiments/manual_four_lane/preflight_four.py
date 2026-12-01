@@ -96,6 +96,10 @@ def save_initial_request(c,np,task,source,out,save,receipt,record):
  frame=c.load('fixed_stop_request',c.C/'current_request.py').build(np,receipt,None,selected,source,run_id=task['run_id'],causal=None)
  frame=shared_frame(frame,receipt,record,np,source)
  verify_shared_frame(frame,source)
+ if c.METHOD=='PRIEST':
+  from experiments.manual_dec01_remaining.priest_online import request
+  from experiments.manual_dec01_remaining.priest_transport import selected_port
+  frame=request(frame,selected,selected_port(source),source,sequence=0)
  save('FILTER_PLAN_00.json',dict(origin_native=0,body=receipt['packet']['body'],path=path.tolist(),segments=segments,validation=route['revalidation']))
  save('FILTER_QUERY_0000_ROUTE.json',dict(selected=selected,plan=0,segment=0))
  save('FILTER_QUERY_0000_INPUT.json',frame)

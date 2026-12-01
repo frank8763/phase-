@@ -55,8 +55,9 @@ def bodies(method, *, task_cap=TASK, global_cap=16*1024**3):
 def build(method, budget, output, *, measure_own):
     from experiments.manual_dec01_remaining.sccr_budget import SCCRQualificationBudget
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
-    from experiments.manual_four_lane_batch.production_capacity import ProductionBudget
-    if type(budget) not in {GroupBudget, DualFilterBudget, ProductionBudget, SCCRQualificationBudget} or not callable(measure_own):
+    from experiments.manual_four_lane_batch.production_capacity import ProductionBudget, RemainingProductionBudget
+    if type(budget) not in {GroupBudget, DualFilterBudget, ProductionBudget, SCCRQualificationBudget,
+                            RemainingProductionBudget} or not callable(measure_own):
         raise ValueError('GROUP_RESERVATION_AND_REAL_OWN_CENSUS_REQUIRED')
     output = Path(output).absolute()
     if ('..' in output.parts or not output.is_relative_to(R / 'runs')

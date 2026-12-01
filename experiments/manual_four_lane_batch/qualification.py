@@ -8,7 +8,7 @@ import time
 
 from experiments.manual_four_lane.recording_qualification import change, launch_body
 from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
-from experiments.manual_four_lane_batch.production_capacity import REPAIRED_ROOT_NAME
+from experiments.manual_four_lane_batch.production_capacity import REMAINING_ROOT_NAME, REPAIRED_ROOT_NAME
 
 
 R = Path(__file__).resolve().parents[2]
@@ -18,6 +18,7 @@ SOURCE_NAMES['morning-filters'] = 'manual_dec01_morning_filters'
 SOURCE_NAMES['morning-approval-filters'] = REPAIRED_ROOT_NAME
 SOURCE_NAMES['sccr-frame'] = 'manual_dec01_sccr_frame_qualification'
 SOURCE_NAMES['sccr-frame-quota'] = 'manual_dec01_sccr_frame_quota_qualification'
+SOURCE_NAMES['remaining-production'] = REMAINING_ROOT_NAME
 selection=os.environ.get('PHASE_BATCH_SOURCE','')
 if selection not in SOURCE_NAMES:
     raise ValueError('UNREGISTERED_FRESH_BATCH_SOURCE_SELECTION')
@@ -25,17 +26,36 @@ ROOT = R/'runs'/SOURCE_NAMES[selection]
 HERE = R/'experiments/manual_four_lane'
 CUTOFF = 1796079600
 CLOSE = 1796086800
-if selection in {'morning-filters','morning-approval-filters','sccr-frame','sccr-frame-quota'}:
+if selection in {'morning-filters','morning-approval-filters','sccr-frame','sccr-frame-quota','remaining-production'}:
     CUTOFF = 1796097600
     CLOSE = 1796104800
 
 
+def window(auth):
+    if selection != 'remaining-production':
+        return CUTOFF, CLOSE
+    start, close = auth['new_vehicle_cutoff_unix'], auth['latest_close_unix']
+    from experiments.manual_four_lane_batch.production_capacity import GLOBAL_BYTES, TASK_BYTES
+    if (auth.get('user_explicitly_authorized') is not True or auth.get('one_lane_at_a_time') is not True
+            or auth.get('all_six_actual_gates_required') is not True
+            or auth.get('methods') not in (['SCCR'], ['PRIEST'])
+            or auth.get('task_cap_bytes') != TASK_BYTES or auth.get('global_cap_bytes') != GLOBAL_BYTES
+            or type(start) is not int or type(close) is not int or start <= CUTOFF or close <= start):
+        raise ValueError('REMAINING_PRODUCTION_FRESH_CAPACITY_AND_WINDOW_REQUIRED')
+    return start, close
+
+
 def launcher():
+    start, close = (CUTOFF, CLOSE) if selection != 'remaining-production' else window(
+        json.loads((ROOT/'AUTHORIZATION.json').read_bytes()))
     raw = launch_body()
     raw = change(raw, b'if now+5410>1796011200:',
-                 ('if now>=%d or now+5410>%d:' % (CUTOFF,CLOSE)).encode())
+                 ('if now>=%d or now+5410>%d:' % (start,close)).encode())
     raw = change(raw, b'if time.time()+5410>1796011200:',
-                 ('if time.time()>=%d or time.time()+5410>%d:' % (CUTOFF,CLOSE)).encode())
+                 ('if time.time()>=%d or time.time()+5410>%d:' % (start,close)).encode())
+    if selection == 'remaining-production':
+        raw = change(raw,b"METHODS={'PSF':0,'PCBF':1,'SCCR':2}",
+                     b"METHODS={'SCCR':2,'PRIEST':3}")
     raw = change(raw,
         b"   group.attach(method,process)\n   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)",
         b"   logs[method]=(own/'OWNER_CONSOLE.bin').open('xb')\n   sel.register(process.stdout,selectors.EVENT_READ,method)\n"
@@ -48,16 +68,18 @@ def launcher():
 
 def main():
     methods = sys.argv[1:]
+    available = {'SCCR','PRIEST'} if selection == 'remaining-production' else {'PSF','PCBF','SCCR'}
     if (os.sched_getaffinity(0)!={5} or not methods
             or len(set(methods))!=len(methods)
-            or any(m not in {'PSF','PCBF','SCCR'} for m in methods)
+            or any(m not in available for m in methods)
             or os.getsid(0)!=os.getpid()):
         raise ValueError('NEW_DISTINCT_QUALIFICATION_SESSION_AND_METHODS_REQUIRED')
     auth = json.loads((ROOT/'AUTHORIZATION.json').read_bytes())
-    if (auth['new_vehicle_cutoff_unix']!=CUTOFF or auth['latest_close_unix']!=CLOSE
+    start, close = window(auth)
+    if (auth['new_vehicle_cutoff_unix']!=start or auth['latest_close_unix']!=close
             or auth['new_repaired_source_qualifications_per_method']!=1
             or any(m not in auth['methods'] for m in methods)
-            or time.time()>=CUTOFF or time.time()+5410>CLOSE):
+            or time.time()>=start or time.time()+5410>close):
         raise ValueError('NEW_AUTHORIZED_QUALIFICATION_DOES_NOT_FIT')
     sys.argv[1:] = ['--source-root',str(ROOT),'--methods',*methods]
     file = str(HERE/'launch_initializer_qualification.py')

@@ -10,7 +10,9 @@ import time
 
 from experiments.manual_four_lane_batch.qualification import ROOT, R
 from experiments.manual_four_lane_batch.native_response import SOURCE_ROOT
-from experiments.manual_four_lane_batch.production_capacity import CAPACITY_ROOTS, ProductionBudget, REPAIRED_ROOT_NAME, ROOT_NAME
+from experiments.manual_four_lane_batch.production_capacity import (
+    CAPACITY_ROOTS, ProductionBudget, REMAINING_ROOT_NAME, REPAIRED_ROOT_NAME, RemainingProductionBudget, ROOT_NAME,
+)
 
 
 def encoded(value):
@@ -44,13 +46,21 @@ def main():
     from experiments.manual_four_lane.method_artifacts import body_binding
     from experiments.manual_four_lane.import_sources import descriptors,uncompilable_inputs
     from experiments.manual_four_lane.owner_budget import PREPARATION_CAP,SHARED_METADATA_CAP
-    from experiments.manual_four_lane_batch.qualification import launcher
+    from experiments.manual_four_lane_batch.qualification import launcher, window
     from experiments.manual_four_lane.recording_qualification import driver_body,entry_body,quota_body
     from experiments.v2242_current_census_binding.census import verify_inventory
     from experiments.v2333_manual_four_cpu.budget import GroupBudget,LANES
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
     from experiments.manual_dec01_remaining.sccr_budget import SCOPE, SCCRQualificationBudget
-    complete_capacity = ROOT.name in CAPACITY_ROOTS
+    remaining = ROOT.name == REMAINING_ROOT_NAME
+    active_methods = ('PSF','PCBF','SCCR')
+    if remaining:
+        authority = json.loads((ROOT/'AUTHORIZATION.json').read_bytes())
+        start, close = window(authority)
+        if time.time() >= start or time.time()+5410 > close:
+            raise ValueError('REMAINING_PRODUCTION_QUALIFICATION_CANNOT_FIT')
+        active_methods = tuple(authority['methods'])
+    complete_capacity = ROOT.name in CAPACITY_ROOTS or remaining
     native_prediction = ROOT.name==SOURCE_ROOT or complete_capacity
     sccr_frame_qualification = ROOT.name in {
         'manual_dec01_sccr_frame_qualification', 'manual_dec01_sccr_frame_quota_qualification',
@@ -68,6 +78,8 @@ def main():
             parent=R/'runs/manual_dec01_native_filters/FROZEN_SOURCE_INPUTS.json.gz'
         if ROOT.name==REPAIRED_ROOT_NAME:
             parent=R/'runs'/ROOT_NAME/'FROZEN_SOURCE_INPUTS.json.gz'
+        if remaining:
+            parent=R/'runs'/REPAIRED_ROOT_NAME/'FROZEN_SOURCE_INPUTS.json.gz'
         old=load_snapshot(parent)
         names=set(old['files'])
         seeds=set()
@@ -80,7 +92,17 @@ def main():
             seeds.add(name)
         if ROOT.name == 'manual_dec01_sccr_frame_quota_qualification':
             names.add('runs/manual_dec01_remaining_readout/SCCR_QUOTA_REPAIR_CHECK.json')
-        if native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
+        if remaining:
+            for filename in ('priest_provider.py','priest_transport.py','priest_worker.py','priest_formal_audit.py',
+                             'priest_online.py','sccr_budget.py'):
+                name='experiments/manual_dec01_remaining/'+filename
+                names.add(name)
+                seeds.add(name)
+            dependency=R/'runs/manual_dec01_priest_causal_online_bootstrap/PRIEST_SOURCE.json'
+            names.add(str(dependency.relative_to(R)))
+            names.update(name for name in json.loads(stable(dependency))['files']
+                         if name.startswith(('experiments/','runs/v14')))
+        elif native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:
             path=ROOT/'QUALIFICATION_AUTHORIZATION.json'
             grant=json.loads(path.read_bytes())
             names.add(str(path.relative_to(R)))
@@ -121,10 +143,13 @@ def main():
         inventory=verify_inventory()
         actual=int(subprocess.check_output(['du','-sx','-B1',str(R/'runs')],timeout=30).split()[0])
         charged=max(actual,15011893248+PREPARATION_CAP+SHARED_METADATA_CAP)
-        cls=(SCCRQualificationBudget if sccr_frame_qualification else ProductionBudget if complete_capacity
-             else DualFilterBudget if native_prediction else GroupBudget)
-        budget=cls(charged)
-        reservation=dict(scope=(SCOPE if sccr_frame_qualification else
+        if remaining:
+            budget=RemainingProductionBudget(charged,active_methods[0])
+        else:
+            cls=(SCCRQualificationBudget if sccr_frame_qualification else ProductionBudget if complete_capacity
+                 else DualFilterBudget if native_prediction else GroupBudget)
+            budget=cls(charged)
+        reservation=dict(scope=('FRESH_ACTUAL_REMAINING_ONE_LANE_RESERVATION' if remaining else SCOPE if sccr_frame_qualification else
                                 'FRESH_ACTUAL_MORNING_CAPACITY_RESERVATION' if complete_capacity else
                                 'FRESH_ACTUAL_DUAL_FILTER_CAPACITY_RESERVATION' if native_prediction
                                 else 'FRESH_ACTUAL_FOUR_LANE_CAPACITY_RESERVATION'),
@@ -133,13 +158,16 @@ def main():
             preparation_cap_bytes=PREPARATION_CAP,shared_metadata_cap_bytes=SHARED_METADATA_CAP,
             boot_id=Path('/proc/sys/kernel/random/boot_id').read_text().strip(),
             cpu_by_method=LANES,budget=budget.report(),new_global_credit=0,algorithm_admission=False)
+        if remaining:
+            reservation['selected_method']=active_methods[0]
         aux={str((ROOT/'GROUP_RESERVATION.json').relative_to(R)):encoded(reservation)}
         aux[str((ROOT/'METHOD_BODY_BINDINGS.json.gz').relative_to(R))]=gzip.compress(encoded({
-            m:body_binding(m,'PHREC1_BATCH',native_prediction and m in {'PSF','PCBF'})
-            for m in ('PSF','PCBF','SCCR')}),mtime=0)
+            m:body_binding(m,'PHREC1_BATCH',native_prediction and (remaining or m in {'PSF','PCBF'}))
+            for m in (('SCCR','PRIEST') if remaining else active_methods)}),mtime=0)
         imports={}
-        for method in ('PSF','PCBF','SCCR'):
-            p=R/'runs/manual_resource_pipe_source/methods'/method/'IMPORT_BODY_BINDING.json'
+        for method in active_methods:
+            parent_method='SCCR' if method=='PRIEST' else method
+            p=R/'runs/manual_resource_pipe_source/methods'/parent_method/'IMPORT_BODY_BINDING.json'
             previous=json.loads(p.read_bytes())
             before={row['path']:row for row in previous['bodies']}
             after={row['path']:row for row in descriptors(method,files)}
@@ -152,13 +180,18 @@ def main():
         authority=ROOT/'AUTHORIZATION.json'
         files[str(authority.relative_to(R))]=sha256(authority.read_bytes()).hexdigest()
         identity=sha256(encoded(dict(files=files,aliases=aliases))).hexdigest()
+        binding_roots=old['method_binding_roots'].copy()
+        qualification_limits=old['qualification_limits_paths'].copy()
+        if remaining:
+            binding_roots['PRIEST']=binding_roots['SCCR']
+            qualification_limits['PRIEST']=qualification_limits['SCCR']
         snapshot=dict(scope='UNIFIED_BATCH_PRODUCTION_CANDIDATE',files=files,aliases=aliases,
             scientific_source_sha256=identity,capture_layout='PHREC1_BATCH',
             qualification_role='FIXED2200_PACKED_CAPTURE_REPLAY_PREFIX_AUDIT',
             online_algorithm_calls_allowed=0,task_metadata_generated_from_frozen_registry=True,
-            method_binding_roots=old['method_binding_roots'],
-            qualification_limits_paths=old['qualification_limits_paths'],
-            qualification_bodies_sha256=dict(driver=sha256(driver_body('SCCR' if sccr_frame_qualification else 'PSF','PHREC1_BATCH',native_prediction)).hexdigest(),
+            method_binding_roots=binding_roots,
+            qualification_limits_paths=qualification_limits,
+            qualification_bodies_sha256=dict(driver=sha256(driver_body(active_methods[0] if remaining else 'SCCR' if sccr_frame_qualification else 'PSF','PHREC1_BATCH',native_prediction)).hexdigest(),
                 entry=sha256(entry_body()).hexdigest(),quota=sha256(quota_body()).hexdigest(),
                 launcher=sha256(launcher()).hexdigest()),
             source_qualified=False,complete_runtime_closure_qualified=False,
@@ -201,10 +234,14 @@ def main():
             return path
         context.safe_path=safe_path
         context.SOURCE=ROOT;context.CAPTURE_LAYOUT='PHREC1_BATCH'
+        if remaining:
+            # The inactive guard selects the same layout as the pending core.
+            # A live owner reads and verifies the actual frozen core on disk.
+            context.frozen_core=lambda:(None,dict(complete_record_capacity=True,native_prediction_evidence=True))
         checks=[]
-        for method in (('SCCR',) if sccr_frame_qualification else ('PSF','PCBF','SCCR')):
+        for method in (('SCCR',) if sccr_frame_qualification else active_methods):
             context.METHOD=method
-            context.METHOD_SOURCE=R/old['method_binding_roots'][method]
+            context.METHOD_SOURCE=R/binding_roots[method]
             guard=build(context,files)
             checks.append(dict(method=method,derived_bodies=len(guard.derived),
                                inactive_guard_built=True))
@@ -214,7 +251,7 @@ def main():
         put(ROOT/'FROZEN_SOURCE_INPUTS.json.gz',packed)
         core=dict(scope='MANUAL_FOUR_LANE_COMPLETE_SOURCE',index_format='sha256_bound_gzip',
             snapshot_sha256=sha256(packed).hexdigest(),scientific_source_sha256=identity,
-            methods=['SCCR'] if sccr_frame_qualification else ['PSF','PCBF','SCCR'],capture_layout='PHREC1_BATCH',
+            methods=['SCCR'] if sccr_frame_qualification else list(active_methods),capture_layout='PHREC1_BATCH',
             six_actual_gates_required=True,source_qualified=False)
         if native_prediction or ROOT.name=='manual_dec01_progress_filters':
             core['append_progress_records']=True

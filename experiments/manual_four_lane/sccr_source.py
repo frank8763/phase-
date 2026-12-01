@@ -19,7 +19,7 @@ def change(raw, old, new):
 
 
 def bodies(method='SCCR'):
-    if method not in ('PSF','PCBF','SCCR'):raise ValueError('NO_UNQUALIFIED_SHARED_SENSOR_METHOD')
+    if method not in ('PSF','PCBF','SCCR','PRIEST'):raise ValueError('NO_UNQUALIFIED_SHARED_SENSOR_METHOD')
     union = (PARENT/'union_sampler.py').read_bytes()
     union = change(union, b"METHODS=['RP-CCR'", b"C=R/'experiments/v2176_sccr_common_plant_component'\nMETHODS=['RP-CCR'")
     union = change(union,

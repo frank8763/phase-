@@ -62,10 +62,23 @@ def sccr_auditor():
     return raw
 
 
+def priest_auditor():
+    raw = filter_auditor()
+    start = raw.index(b' query_audit=dict(query_records=0,')
+    end = raw.index(b' console_path=out/', start)
+    return raw[:start] + (
+        b' from experiments.manual_dec01_remaining.priest_formal_audit import audit_queries\n'
+        b" query_audit=audit_queries(np,out,task,source,batch_records,read,load,causal,"
+        b"generic['setup']['known'],seen,normal,commands,"
+        b"fixed_stop=bool(nav.get('recording_qualification_only')))\n"
+    ) + raw[end:]
+
+
 def all_bodies(method):
-    if method in ('PSF','PCBF'):
+    if method in ('PSF','PCBF','PRIEST'):
         from experiments.manual_four_lane.audit_console import filter_union_body
-        return {FILTER/'audit_component.py':filter_auditor(),SCCR/'union_audit.py':filter_union_body()}
+        audit=priest_auditor() if method=='PRIEST' else filter_auditor()
+        return {FILTER/'audit_component.py':audit,SCCR/'union_audit.py':filter_union_body()}
     if method=='SCCR':
         return {SCCR/'audit_component.py':sccr_auditor(),SCCR/'union_audit.py':union_auditor()}
-    raise ValueError('NO_PRIEST_SCIENTIFIC_AUDITOR_WITHOUT_APPLICABLE_SOLVER')
+    raise ValueError('UNREGISTERED_SCIENTIFIC_AUDITOR')

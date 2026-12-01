@@ -25,6 +25,12 @@ def cold_case_check(quota):
     from experiments.manual_four_lane_batch.production_capacity import GLOBAL_BYTES, bound
     if quota.limits['storage_limit_bytes']==GLOBAL_BYTES:
         proof=bound()
+        import context
+        if context.METHOD in ('SCCR','PRIEST'):
+            from experiments.manual_four_lane_batch.production_capacity import remaining_bound, selected
+            if not selected(context):
+                raise ValueError('REMAINING_METHOD_STORAGE_SOURCE_NOT_SELECTED')
+            proof=remaining_bound(context.METHOD)
         if quota.grant is not None or quota.holds or quota.spending:
             raise ValueError('COMPLETE_CASE_PREHOLD_BEFORE_INITIALIZER')
         return quota.admit(proof['total_bytes']-65536,'COMPLETE_CASE_ALL_WRITERS_BEFORE_INITIALIZER')
@@ -140,7 +146,11 @@ def bodies(method, native_prediction=False):
             node.id = 'batch_records'
     chosen[SCCR/'depth.py'] = (ast.unparse(ast.fix_missing_locations(tree))+'\n').encode()
     path = R/'experiments/manual_four_lane/audit_console.py'
-    chosen[path] = batch_audit(console_source.audit_body(), path)
+    console = console_source.audit_body()
+    if method == 'PRIEST':
+        console = edit(console, b'frame=read(path);shared=verify_shared_frame(frame,source)',
+                       b"frame=read(path)['frame'];shared=verify_shared_frame(frame,source)")
+    chosen[path] = batch_audit(console, path)
     chosen[R/'experiments/manual_four_lane/filter_client.py'] = console_source.factory_body()
     path = R/'experiments/manual_four_lane/assembly.py'
     raw = path.read_bytes()

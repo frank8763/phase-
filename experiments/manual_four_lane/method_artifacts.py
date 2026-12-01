@@ -19,7 +19,7 @@ def directory(method):
 def body_binding(method,layout='legacy',native_prediction=False):
     from experiments.manual_four_lane.production_source import descriptor
     fragments=[]
-    if method in ('PSF','PCBF','SCCR'):
+    if method in METHODS:
         from experiments.manual_four_lane.sccr_policy import actor_body,ACTOR
         raw=actor_body()
         fragments.append(dict(role='manual_full_route_frozen_actor',
@@ -40,7 +40,9 @@ def body_record(context,source):
     if hashlib.sha256(b).hexdigest()!=source[str(p.relative_to(R))]:
         raise ValueError('NEW_METHOD_BODY_BUNDLE_SHA')
     v=json.loads(gzip.decompress(b))
-    if set(v)!={'PSF','PCBF','SCCR'}:raise ValueError('METHOD_BODY_BUNDLE_SET')
+    from experiments.manual_four_lane_batch.production_capacity import REMAINING_ROOT_NAME
+    expected=({'SCCR','PRIEST'} if context.SOURCE.name==REMAINING_ROOT_NAME else {'PSF','PCBF','SCCR'})
+    if set(v)!=expected:raise ValueError('METHOD_BODY_BUNDLE_SET')
     return v[context.METHOD]
 
 

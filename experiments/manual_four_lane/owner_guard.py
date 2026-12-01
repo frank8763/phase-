@@ -110,6 +110,10 @@ def build(context, source):
  if context.ACTIVE_EXEC_GUARD is not None:
   raise ValueError('FRESH_SOURCE_CHECKER_REQUIRED')
  canonical = R / 'runs/manual_overnight_source_scope/methods' / context.METHOD
+ if context.METHOD=='PRIEST':
+  # These physical recipes are byte-identical across the three prior methods.
+  # The PRIEST optimizer is a separately pinned model-free peer.
+  canonical = canonical.parent/'SCCR'
  recipes = context.frozen(canonical / 'DERIVED_CODE_RECIPES.json', source)
  recipes = initializer_recipe(context, source, recipes)
  from experiments.manual_four_lane.production_source import select_bodies
@@ -303,7 +307,11 @@ def build(context, source):
  if context.METHOD in ('PSF', 'PCBF'):
   producer=R/'experiments/manual_four_lane_batch/console_source.py' if context.CAPTURE_LAYOUT=='PHREC1_BATCH' else HERE/'client_source.py'
   guard.add_body('manual_full_filter_client', body(), str(HERE / 'client_source.py') + ':client', BASE / 'native_client.py', producer)
- if context.METHOD in ('PSF','PCBF','SCCR'):
+ if context.METHOD=='PRIEST':
+  from experiments.manual_dec01_remaining import priest_transport
+  guard.add_body('priest_persistent_readonly_client', priest_transport.body(), priest_transport.FILENAME,
+                 BASE/'native_client.py', Path(priest_transport.__file__).resolve())
+ if context.METHOD in ('PSF','PCBF','SCCR','PRIEST'):
   from experiments.manual_four_lane.sccr_policy import actor_body, ACTOR
   guard.add_body('manual_full_route_frozen_actor', actor_body(), str(ACTOR), ACTOR, HERE / 'sccr_policy.py')
  from experiments.manual_four_lane.dataclass_binding import prepare_all, descriptor

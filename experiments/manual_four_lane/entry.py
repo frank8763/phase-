@@ -28,8 +28,8 @@ def main():
     RUN_STAGE='SOURCE_ADMITTED_BEFORE_PHYSICAL_DRIVER'
     task=context.read(context.O/'PILOT_TASK.json')
     authority,window,source=context.admission(task)
-    if context.METHOD=='PRIEST':
-        raise ValueError('AUTHOR_PRIEST_APPLICABILITY_UNRESOLVED_NO_SUBSTITUTE')
+    if context.METHOD=='PRIEST' and not context.native_prediction_selected():
+        raise ValueError('PRIEST_FORMAL_COMPLETE_RECORD_SOURCE_REQUIRED')
     from experiments.v2334_four_lane_io.entry_support import receive,verify
     fds,ack=receive(context.METHOD)
     context.GLOBAL_LOCK_FDS=fds

@@ -32,8 +32,6 @@ def context(method,task_id):
  H.loader.exec_module(t)
  return t
 def preflight(method,task_id):
- if method=='PRIEST':
-  raise ValueError('NO_APPLICABLE_AUTHOR_PRIEST_PROVIDER_NO_SUBSTITUTE')
  c=context(method,task_id)
  (D,q,m)=c.source_prerequisites()
  I=c.frozen(c.O/'PILOT_TASK.json',D['files'])
@@ -53,7 +51,10 @@ def preflight(method,task_id):
   raise ValueError('METHOD_DERIVED_BODY_DESCRIPTOR_CHANGED')
  d=c.frozen(c.SOURCE/'GROUP_RESERVATION.json',D['files'])
  from experiments.manual_four_lane.owner_budget import require_reservation
- s=require_reservation(d)
+ authority=c.frozen(c.SOURCE/'AUTHORIZATION.json',D['files']) if d.get('selected_method') else None
+ s=require_reservation(d,remaining_authority=authority)
+ if authority is not None and (d['selected_method']!=method or authority.get('formal_assignments')!={method:task_id}):
+  raise ValueError('REMAINING_ROUND_EXACT_ASSIGNMENT_REQUIRED')
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
   raise ValueError('FRESH_FOUR_LANE_CAPACITY_PROOF_REQUIRED')
  return(c,D,q,m,I,s)
@@ -84,13 +85,24 @@ def quiesce(process):
  process.wait(timeout=5)
 def batch_deadlines(prepared, now):
  from experiments.manual_four_lane_batch.qualification import CLOSE, CUTOFF
+ from experiments.manual_four_lane_batch.production_capacity import REMAINING_ROOT_NAME
  if not prepared:
   raise ValueError('NO_ADMITTED_FILTER_FOR_FORMAL_GROUP')
  for method,(context,core,*_)in prepared.items():
-  if (method not in {'PSF','PCBF'} or core.get('capture_layout')!='PHREC1_BATCH'
+  remaining=context.SOURCE.name==REMAINING_ROOT_NAME and method in {'SCCR','PRIEST'}
+  if (not (method in {'PSF','PCBF'} or remaining) or core.get('capture_layout')!='PHREC1_BATCH'
       or not context.SOURCE.name.startswith('manual_dec01_')):
    raise ValueError('FROZEN_BATCH_FILTER_OWNER_REQUIRED')
   authority=context.frozen(context.SOURCE/'AUTHORIZATION.json',core['files'])
+  if remaining:
+   start=authority.get('new_vehicle_cutoff_unix')
+   end=authority.get('latest_close_unix')
+   if (len(prepared)!=1 or authority.get('user_explicitly_authorized') is not True
+       or authority.get('all_six_actual_gates_required') is not True
+       or authority.get('one_lane_at_a_time') is not True or authority.get('methods')!=[method]
+       or type(start) is not int or type(end) is not int or not now<start<end or now+5400>end):
+    raise ValueError('REMAINING_ROUND_FRESH_BOUNDED_AUTHORITY_REQUIRED')
+   return start,end
   if (authority.get('user_explicitly_authorized') is not True
       or authority.get('all_six_actual_gates_required') is not True
       or authority.get('start_first_admitted_method') is not True
@@ -108,9 +120,12 @@ def run(task_id, *, unified_first=False, batch_assignments=None):
   raise ValueError('GROUP_OWNER_CPU5_ONLY')
  N=time.time()
  batch = batch_assignments is not None
+ selection=V.environ.get('PHASE_UNIFIED_PSF_ROOT','')
+ method_set={'SCCR','PRIEST'} if selection=='batch-remaining-production' else {'PSF','PCBF'}
  if batch and (unified_first or task_id is not None or not batch_assignments
-               or not set(batch_assignments)<={'PSF','PCBF'}
-               or not V.environ.get('PHASE_UNIFIED_PSF_ROOT','').startswith('batch-')):
+               or not set(batch_assignments)<=method_set
+               or (selection=='batch-remaining-production' and len(batch_assignments)!=1)
+               or not selection.startswith('batch-')):
   raise ValueError('EXACT_FORMAL_BATCH_ASSIGNMENT_SELECTION')
  if not (unified_first or batch) and N>=NEW_VEHICLE_CUTOFF:
   raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
@@ -244,8 +259,10 @@ if __name__=='__main__':
  w.add_argument('--unified-first',action='store_true')
  w.add_argument('--batch-psf',choices=registered)
  w.add_argument('--batch-pcbf',choices=registered)
+ w.add_argument('--batch-sccr',choices=registered)
+ w.add_argument('--batch-priest',choices=registered)
  args=w.parse_args()
- selected={method:assignment for method,assignment in (('PSF',args.batch_psf),('PCBF',args.batch_pcbf)) if assignment}
+ selected={method:assignment for method in LANES if (assignment:=getattr(args,'batch_'+method.lower()))}
  if bool(selected)==bool(args.task):
-  w.error('Select --task or explicit batch filter assignments')
+  w.error('Select --task or explicit batch assignments')
  raise SystemExit(run(args.task,unified_first=args.unified_first,batch_assignments=selected or None))

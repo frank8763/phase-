@@ -70,8 +70,8 @@ def driver():
 
 @lru_cache(maxsize=4)
 def bodies(method):
-    if method not in ('PSF','PCBF','SCCR'):
-        raise ValueError('PRIEST_AUTHOR_APPLICABILITY_UNRESOLVED_NO_SUBSTITUTE')
+    if method not in ('PSF','PCBF','SCCR','PRIEST'):
+        raise ValueError('UNREGISTERED_PRODUCTION_METHOD')
     out={BASE/'driver.py':driver()}
     out.update(all_bodies(method))
     out.update({SCCR/name:raw for name,raw in sccr_bodies(method).items()})
@@ -106,6 +106,8 @@ def bodies(method):
 
 
 def select_bodies(method,layout,native_prediction=False):
+    if method=='PRIEST' and (layout!='PHREC1_BATCH' or not native_prediction):
+        raise ValueError('PRIEST_REQUIRES_COMPLETE_QUALIFIED_NATIVE_RECORD_SOURCE')
     if layout=='legacy':return bodies(method)
     if layout=='PHREC1':
         from experiments.manual_four_lane.packed_driver_source import bodies as packed_bodies

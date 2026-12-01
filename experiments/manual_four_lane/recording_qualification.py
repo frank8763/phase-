@@ -57,7 +57,7 @@ def fixed_stop(v,binding,task,source,out,save,quota,refresh):
   from experiments.manual_four_lane.preflight_four import capture_live
   # Reuse this exact native-zero receipt rather than emit another scan.
   sensor=capture_live(N,N.ACTIVE_EXEC_GUARD,v,np,task,source,quota,out,N.read(N.O/'WINDOW.json'),binding,
-                      receipt=k,save_request=N.METHOD in {'PSF','PCBF'},owner_save=save)
+                      receipt=k,save_request=N.METHOD in {'PSF','PCBF','PRIEST'},owner_save=save)
   save('UNIFIED_LIVE_INPUT_QUALIFICATION.json',sensor)
  g=[[0.0,0.0,False]for _ in range(2200)]
  prove=getattr(binding['predictive_arrays'],'prove',h.prove)
@@ -124,6 +124,7 @@ def install_scope(c,files,window,task,guard):
 def entry_body():
  p=H/'qualify_initializer.py'
  raw=p.read_text()
+ raw=change(raw,"LANES={'PSF':0,'PCBF':1,'SCCR':2}","LANES={'PSF':0,'PCBF':1,'SCCR':2,'PRIEST':3}")
  raw=change(raw,"    c.SOURCE=ROOT;c.O=ROOT/'qualification'/method",
             "    if snapshot.get('capture_layout')in {'PHREC1','PHREC1_BATCH'}:\n"
             "        from experiments.manual_four_lane.native_affinity import install as seal_affinity\n"

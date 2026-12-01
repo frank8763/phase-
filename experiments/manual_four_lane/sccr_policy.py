@@ -34,7 +34,7 @@ def actor_body():
 def policy_body(method='SCCR'):
     raw=(SCCR/'policy.py').read_bytes()
     old=b"assert task['scope']=='SCCR_CP_SHARED_ROUTE_NONZERO_COMPONENT'and task['maximum_control_native']==10 and os.environ.get('CUDA_VISIBLE_DEVICES')==''"
-    if method not in ('PSF','PCBF','SCCR'):raise ValueError('UNREGISTERED_SHARED_SENSOR_POLICY')
+    if method not in ('PSF','PCBF','SCCR','PRIEST'):raise ValueError('UNREGISTERED_SHARED_SENSOR_POLICY')
     new=("assert task['method']=="+repr(method)+"and task['native_limit']==60000 and task['stop_native']==2200 and os.environ.get('CUDA_VISIBLE_DEVICES')==''").encode()
     if raw.count(old)!=1:raise ValueError('EXACT_POLICY_CLOSED_FIXTURE_TASK_SEAM')
     raw=raw.replace(old,new,1)

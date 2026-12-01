@@ -1,0 +1,36 @@
+"""Adapted PRIEST provider for the unchanged Phase vehicle supervisor."""
+
+from experiments.manual_dec01_remaining import priest_online
+from experiments.manual_four_lane.providers import Filter, shared_frame
+from experiments.v2271_joined_initializer_recording_driver.metadata_pack import serialized
+
+import json
+
+
+class Priest(Filter):
+    def __init__(self, *, port, **kwargs):
+        super().__init__(method='PRIEST', **kwargs)
+        self.port = port
+
+    def propose(self, receipt, selected, *, causal, query):
+        if query != self.queries or self.pending is not None or self.capture_shared is None:
+            raise ValueError('PRIEST_PROVIDER_QUERY_OR_SENSOR_LIFETIME')
+        frame = self.build_request(self.np, receipt, None, selected, self.source,
+                                   run_id=self.run_id, causal=causal)
+        frame = shared_frame(frame, receipt, self.capture_shared(receipt), self.np, self.source)
+        # Use the same field order the lossless wire reader restores from INPUT.
+        message = json.loads(serialized(priest_online.request(
+            frame, selected, self.port, self.source, sequence=query)))
+        self.save(f'FILTER_QUERY_{query:04d}_INPUT.json', message)
+        if self.client is None:
+            self.client = self.client_factory(self.save, message)
+            answer = self.client.query()
+        else:
+            answer = self.client.query(message)
+        self.pending = priest_online.proposal(message, answer['reply'])
+        self.queries += 1
+        return self.pending
+
+    def summary(self):
+        return dict(method=self.method, adapted_author_identity=priest_online.IDENTITY,
+                    native_optimizer_queries=self.queries, physical_authority=False)

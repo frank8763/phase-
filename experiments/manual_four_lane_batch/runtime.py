@@ -14,6 +14,14 @@ from experiments.manual_four_lane_batch.progress_records import ProgressRecords,
 from experiments.manual_four_lane_batch.wire_records import DepthWireRecords
 
 
+def file_sha256(path):
+    digest = sha256()
+    with path.open('rb') as stream:
+        for block in iter(lambda:stream.read(1024**2), b''):
+            digest.update(block)
+    return digest.hexdigest()
+
+
 class Session:
     def __init__(self, context, numpy, quota, *, append_progress=False, compact_paths=False):
         if getattr(context, 'BATCH_ACCESS', None) is not None:
@@ -97,8 +105,7 @@ class Session:
             raise ValueError('INDEPENDENT_BATCH_SEAL_CHANGED')
         self.access = self.context.BATCH_ACCESS = access
         self.sealed = True
-        result = dict(receipt, independent=proof,
-                      file_sha256=sha256(self.path.read_bytes()).hexdigest())
+        result = dict(receipt, independent=proof, file_sha256=file_sha256(self.path))
         if self.progress is not None:
             stamp = self.progress.close()
             self.progress_write.close()

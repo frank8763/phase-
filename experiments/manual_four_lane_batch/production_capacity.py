@@ -15,6 +15,7 @@ from experiments.v2333_manual_four_cpu.budget import (
 ROOT_NAME='manual_dec01_morning_filters'
 REPAIRED_ROOT_NAME='manual_dec01_morning_approval_filters'
 CAPACITY_ROOTS={ROOT_NAME,REPAIRED_ROOT_NAME}
+REMAINING_ROOT_NAME='manual_dec01_remaining_production'
 TASK_BYTES=14*1024**3
 GLOBAL_BYTES=44*1024**3
 QUERIES=11520
@@ -45,7 +46,22 @@ def bound():
 
 
 def selected(context):
+    if context.SOURCE.name == REMAINING_ROOT_NAME and context.METHOD in ('SCCR','PRIEST'):
+        _, core = context.frozen_core()
+        return core.get('complete_record_capacity') is True and core.get('native_prediction_evidence') is True
     return context.SOURCE.name in CAPACITY_ROOTS and context.METHOD in ('PSF','PCBF')
+
+
+def remaining_bound(method):
+    """Reuse the formal recorder limits; SCCR has no solver subprocess."""
+    if method not in ('SCCR','PRIEST'):
+        raise ValueError('REMAINING_METHOD_CAPACITY_REQUIRED')
+    certificate = bound()
+    if method == 'SCCR':
+        certificate['items']['console_bytes'] = 0
+        certificate['total_bytes'] = sum(certificate['items'].values())
+        certificate['margin_bytes'] = TASK_BYTES-certificate['total_bytes']
+    return certificate
 
 
 class ProductionBudget(GroupBudget):
@@ -72,3 +88,31 @@ class ProductionBudget(GroupBudget):
             each_task_cap=TASK_BYTES,total_task_reservation=2*TASK_BYTES,
             one_serial_transport_reserve=TRANSPORT,root_reserve=ROOT_RESERVE,
             joint_peak=self.peak,margin=GLOBAL_BYTES-self.peak,model_admission=False)
+
+
+class RemainingProductionBudget:
+    """One SCCR or PRIEST assignment at a time, with no compression credit."""
+
+    def __init__(self, charged_before_group, method):
+        if method not in ('SCCR','PRIEST'):
+            raise ValueError('REMAINING_PRODUCTION_ONE_LANE_REQUIRED')
+        self.method = method
+        self.charged_before_group = byte_count(charged_before_group)
+        self.peak = self.charged_before_group + TASK_BYTES + TRANSPORT + ROOT_RESERVE
+        if self.peak > GLOBAL_BYTES:
+            raise ValueError('REMAINING_PRODUCTION_TOTAL_RESERVATION')
+
+    def admit_lane(self, method, *, own_allocated, pending_and_held):
+        if method != self.method:
+            raise ValueError('REMAINING_PRODUCTION_WRONG_METHOD')
+        used = byte_count(own_allocated)+byte_count(pending_and_held)
+        if used > TASK_BYTES:
+            raise ValueError('REMAINING_PRODUCTION_TASK_RESERVATION')
+        return self.peak-TASK_BYTES+used
+
+    def report(self):
+        return dict(cpu_by_method={self.method:LANES[self.method]}, global_cap=GLOBAL_BYTES,
+                    charged_before_group=self.charged_before_group, each_task_cap=TASK_BYTES,
+                    total_task_reservation=TASK_BYTES, one_serial_transport_reserve=TRANSPORT,
+                    root_reserve=ROOT_RESERVE, joint_peak=self.peak,
+                    margin=GLOBAL_BYTES-self.peak, model_admission=False)

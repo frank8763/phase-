@@ -42,8 +42,9 @@ def register_derived_bodies(guard,method):
    guard.add_body('manual_scientific_'+path.name,raw,str(path),path,HERE/'auditor_source.py')
 def cold_reservations(method,quota):
  if method=='PRIEST':
-  raise ValueError('PRIEST_APPLICABLE_ORIENTATION_SOLVER_NOT_IMPLEMENTED_BEFORE_MODEL')
- if method in('PSF','PCBF'):
+  from experiments.manual_four_lane_batch.large_console import reserve
+  reserve(quota)
+ elif method in('PSF','PCBF'):
   reserve_before_model(quota)
  elif method not in LANES:
   raise ValueError('UNREGISTERED_METHOD')
@@ -52,9 +53,14 @@ def cold_reservations(method,quota):
 def make_provider(v,binding,task,source,out,save,quota):
  (context,guard)=require_owner(task,source)
  (method,np)=(context.METHOD,binding['q'].np)
- if method=='PRIEST':raise ValueError('PRIEST_APPLICABLE_ORIENTATION_SOLVER_NOT_IMPLEMENTED')
- filtered=method in ('PSF','PCBF')
- if filtered:
+ shared=method in ('PSF','PCBF','PRIEST')
+ if method=='PRIEST':
+  from experiments.manual_dec01_remaining.priest_provider import Priest
+  from experiments.manual_dec01_remaining.priest_transport import PriestClient, selected_port
+  build=context.load('manual_fresh_priest_frame',FILTER/'current_request.py').build
+  controller=Priest(task=task,source=source,np=np,save=save,build_request=build,
+   client_factory=PriestClient(quota,out),port=selected_port(source),v=v,out=out)
+ elif shared:
   for name in ('client_source.py','filter_client.py','peer.py','worker.py','channel.py'):guard.pinned(HERE/name)
   build=context.load('manual_fresh_filter_frame',FILTER/'current_request.py').build
   controller=providers.Filter(method=method,task=task,source=source,np=np,save=save,build_request=build,client_factory=ClientFactory(quota,out),v=v,out=out)
@@ -75,7 +81,7 @@ def make_provider(v,binding,task,source,out,save,quota):
  try:sampler=scoped_load('manual_recurrent_shared_sampler',SCCR/'union_sampler.py').Sampler(v,np,save,quota,source,out,task,binding,controller)
  except BaseException:
   controller.close();raise
- if filtered:
+ if shared:
   controller.sampler=sampler;controller.bind_shared_sensor(sampler.capture);return controller
  return providers.SCCR(task=task,controller=controller,sampler=sampler,save=save,np=np)
 def run(v,binding,task,source,out,save,quota,refresh):
@@ -93,7 +99,10 @@ def make_quota(output,limits,source):
  from experiments.manual_four_lane.owner_budget import require_reservation
  import subprocess
  record=context.frozen(context.SOURCE/'GROUP_RESERVATION.json',source)
- budget=require_reservation(record)
+ authority=None
+ if record.get('scope')=='FRESH_ACTUAL_REMAINING_ONE_LANE_RESERVATION':
+  authority=context.frozen(context.SOURCE/'AUTHORIZATION.json',source)
+ budget=require_reservation(record,remaining_authority=authority)
  if Path(output).absolute()!=context.O/'actual':
   raise ValueError('FOREIGN_LANE_QUOTA_OUTPUT')
  def allocated(path):
@@ -113,7 +122,10 @@ def make_quota(output,limits,source):
  from experiments.manual_four_lane_batch.production_capacity import selected as capacity_selected,bound
  normal_pool=NORMAL_POOL-OWNER_HOLD
  if capacity_selected(context):
-  complete=bound()
+  if context.METHOD in ('SCCR','PRIEST'):
+   from experiments.manual_four_lane_batch.production_capacity import remaining_bound
+   complete=remaining_bound(context.METHOD)
+  else:complete=bound()
   normal_pool=complete['total_bytes']-complete['items']['physical_error_and_terminal_bytes']
  class Quota(parent):
   def __init__(self,*args,**kwargs):
@@ -165,7 +177,7 @@ def shared_frame(frame, receipt, record, np, source):
  if (sensor['native'] != k or sensor['sim_time'] != p['sim_time'] or sensor['body'] != p['body']
      or c['native'] != r['origin_native'] or c['native'] != k or c['sim_time'] != p['sim_time']
      or c['pose'] != p['body'][:3] or c['run_id'] != r['run_id'] or c['run_id'] != proof['episode_id']
-     or c['method'] != r['method'] or c['method'] not in ('PSF','PCBF')
+     or c['method'] != r['method'] or c['method'] not in ('PSF','PCBF','PRIEST')
      or not record['actual_state_qpos_qvel_ctrl_mocap_time_byte_exact']
      or not proof['actual_fresh_sensor'] or not proof['no_hidden_actor_truth'] or proof['native'] != k):
   raise ValueError('SHARED_SENSOR_FRESH_EPISODE_MEASURED_ORIGIN')
