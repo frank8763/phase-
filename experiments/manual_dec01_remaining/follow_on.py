@@ -30,7 +30,8 @@ def read(path):
 
 
 def prepare_inputs(root, *, next_common=False):
-    departure_round = root.name == 'manual_dec01_priest_departure_production'
+    from experiments.manual_dec01_remaining import priest_departure
+    departure_round = root.name in priest_departure.SOURCE_NAMES
     cutoff, close = (CUTOFF, CLOSE) if not departure_round else (
         int(datetime(2026, 12, 1, 21, 30, tzinfo=ZONE).timestamp()),
         int(datetime(2026, 12, 1, 23, 30, tzinfo=ZONE).timestamp()))
@@ -78,7 +79,6 @@ def prepare_inputs(root, *, next_common=False):
         cohort_path=str(COHORT.relative_to(REPO)),cohort_sha256=sha256(COHORT.read_bytes()).hexdigest(),
         automation_stays_cancelled=True,old_once_or_window_reopened=False)
     if departure_round:
-        from experiments.manual_dec01_remaining import priest_departure
         prepare_assignment('departure_qualification',priest_departure.QUALIFICATION_TASK)
         authority.update(scope='DEC01_PRIEST_DEPARTURE_FRESH_QUALIFICATION',
             departure_qualification_task=priest_departure.QUALIFICATION_TASK,

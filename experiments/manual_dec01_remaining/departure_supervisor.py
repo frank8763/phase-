@@ -11,14 +11,16 @@ import time
 
 
 REPO = Path(__file__).resolve().parents[2]
-ROOT = REPO/'runs/manual_dec01_priest_departure_production'
-SERVICE = 'phase-priest-departure-20261201.service'
+ROOT = REPO/'runs/manual_dec01_priest_departure_profile_production'
+SERVICE = 'phase-priest-departure-profile-20261201.service'
+APPARMOR_PROFILE = 'chatgpt'
 TERMINATION = {signal.SIGTERM}
 
 
 def require_service(unit=SERVICE):
     cgroup = Path('/proc/self/cgroup').read_text().strip().splitlines()
     if (os.sched_getaffinity(0) != {5} or not os.environ.get('INVOCATION_ID')
+            or Path('/proc/self/attr/current').read_text().split()[0] != APPARMOR_PROFILE
             or not any(line.endswith('/'+unit) for line in cgroup)):
         raise ValueError('PHASE_DETACHED_OWNED_CPU5_SERVICE_REQUIRED')
 
@@ -36,13 +38,14 @@ def launch(root):
             '--property=StandardOutput=append:'+str(root/'SERVICE_CONSOLE.bin'),
             '--property=StandardError=inherit']
     for name, value in {
-        'PHASE_BATCH_SOURCE':'remaining-priest-departure',
-        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure', 'PYTHONDONTWRITEBYTECODE':'1',
+        'PHASE_BATCH_SOURCE':'remaining-priest-departure-profile',
+        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-profile', 'PYTHONDONTWRITEBYTECODE':'1',
         'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1',
         'CUDA_VISIBLE_DEVICES':'', 'MUJOCO_GL':'osmesa',
     }.items():
         argv.append(f'--setenv={name}={value}')
-    subprocess.run([*argv, sys.executable, '-B', '-m', __spec__.name, 'run'], check=True, timeout=15)
+    subprocess.run([*argv, '/usr/bin/aa-exec', '-p', APPARMOR_PROFILE, '--',
+                    sys.executable, '-B', '-m', __spec__.name, 'run'], check=True, timeout=15)
 
 
 def run():
@@ -58,9 +61,12 @@ def run():
     index = root/'FROZEN_SOURCE_INPUTS.json.gz'
     snapshot = sha256(index.read_bytes()).hexdigest()
     recovery = json.loads((root/'ACTUAL_INPUT_RECOVERY.json').read_bytes())
+    probe = json.loads((root/'PROFILE_ISOLATION_RESULT.json').read_bytes())
     task = auth['formal_assignments']['PRIEST']
     if (auth['scope'] != 'DEC01_PRIEST_DEPARTURE_FRESH_QUALIFICATION'
             or recovery['snapshot_sha256'] != snapshot or not recovery['all_actual_Git_block_member_whole_index_SHA']
+            or probe['passed'] is not True or probe['cpu'] != [3] or probe['two_locks'] is not True
+            or probe['separate_network_namespace'] is not True or probe['source_mount_read_only'] is not True
             or auth['departure_qualification_task'] != priest_departure.QUALIFICATION_TASK
             or auth['departure_qualification_maximum_queries'] != priest_departure.QUALIFICATION_QUERIES
             or not time.time() < cutoff or time.time()+5410 >= close):

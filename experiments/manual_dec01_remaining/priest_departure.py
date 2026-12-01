@@ -6,6 +6,10 @@ from experiments.manual_four_lane.priest_projection import MIN_ROTATING_SPEED, R
 
 
 AUTHORIZATION = 'runs/manual_dec01_priest_departure_production/AUTHORIZATION.json'
+PROFILE_AUTHORIZATION = 'runs/manual_dec01_priest_departure_profile_production/AUTHORIZATION.json'
+AUTHORIZATIONS = {AUTHORIZATION, PROFILE_AUTHORIZATION}
+SOURCE_NAMES = {'manual_dec01_priest_departure_production','manual_dec01_priest_departure_profile_production'}
+SELECTIONS = {'batch-remaining-priest-departure','batch-remaining-priest-departure-profile'}
 IDENTITY = 'AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_DEPARTURE_V4'
 QUALIFICATION_TASK = 'common_01'
 QUALIFICATION_QUERIES = 12

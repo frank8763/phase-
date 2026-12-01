@@ -115,7 +115,7 @@ def main():
                 seeds.add(name)
                 names.update(str((ROOT/name).relative_to(R)) for name in
                              ('RETAINED_ORIGIN_WIRE.json','RETAINED_ORIGIN_DIAGNOSIS.json'))
-            if ROOT.name=='manual_dec01_priest_departure_production':
+            if ROOT.name in {'manual_dec01_priest_departure_production','manual_dec01_priest_departure_profile_production'}:
                 for filename in ('priest_departure.py','departure_gate.py','departure_supervisor.py'):
                     name='experiments/manual_dec01_remaining/'+filename
                     names.add(name)
@@ -124,6 +124,10 @@ def main():
                              ('DEPARTURE_PROTOCOL.md','priest_departure_readout.py'))
                 names.update(str((ROOT/name).relative_to(R)) for name in
                              ('ADAPTER_DEPARTURE_READBACK.json','SIGTERM_PROVENANCE.json','SERVICE_ISOLATION_RESULT.json'))
+                if ROOT.name.endswith('_profile_production'):
+                    names.add('experiments/manual_dec01_remaining/departure_isolation_probe.py')
+                    names.update(str((ROOT/name).relative_to(R)) for name in
+                                 ('PROFILE_ISOLATION_RESULT.json','PRIOR_HOST_REFUSAL.json'))
                 departure=ROOT/'departure_qualification/PRIEST'/authority['departure_qualification_task']
                 names.update(str((departure/name).relative_to(R)) for name in ('PILOT_TASK.json','LIMITS_DRAFT.json'))
         elif native_prediction or ROOT.name in {'manual_dec01_unified_filters','manual_dec01_progress_filters'}:

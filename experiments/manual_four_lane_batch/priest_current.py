@@ -3,7 +3,7 @@
 import math
 
 from experiments.manual_four_lane.method_artifacts import verify_shared_frame
-from experiments.manual_dec01_remaining.priest_departure import AUTHORIZATION as DEPARTURE_AUTHORIZATION
+from experiments.manual_dec01_remaining.priest_departure import AUTHORIZATIONS as DEPARTURE_AUTHORIZATIONS
 from experiments.manual_four_lane.priest_author import CELL_RADIUS, occupied_cells
 from experiments.manual_four_lane.priest_projection import (
     AMAX, AUTHOR_SHA, H, KMAX, VMAX, REST_BODY_LIMIT, REST_STEERING_RATE_LIMIT,
@@ -50,7 +50,7 @@ def build(frame, selected, port_identity, source):
     gear = current['gear']
     signed_speed = gear*speed
     residual = (
-        (SIGNED_ORIGIN_AUTHORIZATION in source or DEPARTURE_AUTHORIZATION in source)
+        (SIGNED_ORIGIN_AUTHORIZATION in source or DEPARTURE_AUTHORIZATIONS.intersection(source))
         and -REST_BODY_LIMIT <= signed_speed < 0.
         and abs(lateral) <= REST_BODY_LIMIT
         and abs(yaw_rate) <= REST_BODY_LIMIT

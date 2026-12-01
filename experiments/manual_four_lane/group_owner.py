@@ -63,7 +63,8 @@ def preflight(method,task_id):
   if (c.sha(cohort_path)!=authority['cohort_sha256'] or cohort.get('scope')!='FRESH_MATCHED_FOUR_METHOD_COHORT'
       or method not in cohort['methods'] or (not c.DEPARTURE_QUALIFICATION and task_id not in cohort['tasks'])):
    raise ValueError('REMAINING_FORMAL_MATCHED_COHORT_REQUIRED')
-  if c.SOURCE.name=='manual_dec01_priest_departure_production' and not c.DEPARTURE_QUALIFICATION:
+  from experiments.manual_dec01_remaining.priest_departure import SOURCE_NAMES
+  if c.SOURCE.name in SOURCE_NAMES and not c.DEPARTURE_QUALIFICATION:
    from experiments.manual_dec01_remaining.departure_gate import verify_admission
    verify_admission(c.SOURCE,D['snapshot_sha256'])
  if d.get('actual_original702_and5linktext_verified')is not True or d.get('cpu_by_method')!=LANES or d.get('boot_id')!=identity(V.getpid())['boot_id']:
@@ -142,11 +143,11 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
   raise ValueError('EXACT_FORMAL_BATCH_ASSIGNMENT_SELECTION')
  if not (unified_first or batch) and N>=NEW_VEHICLE_CUTOFF:
   raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
+ from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_TASK, SELECTIONS
  if departure_qualification:
-  from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_TASK
-  if selection!='batch-remaining-priest-departure' or batch_assignments!={'PRIEST':QUALIFICATION_TASK}:
+  if selection not in SELECTIONS or batch_assignments!={'PRIEST':QUALIFICATION_TASK}:
    raise ValueError('EXACT_PRIEST_DEPARTURE_QUALIFICATION_ASSIGNMENT_REQUIRED')
- if selection=='batch-remaining-priest-departure':
+ if selection in SELECTIONS:
   from experiments.manual_dec01_remaining.departure_supervisor import require_service
   require_service()
  if departure_qualification:
