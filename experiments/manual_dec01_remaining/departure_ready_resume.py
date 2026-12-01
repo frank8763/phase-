@@ -9,6 +9,7 @@ from experiments.manual_dec01_remaining.afternoon_peer import read, sha, sources
 from experiments.manual_dec01_remaining.afternoon_stop import stopped
 from experiments.manual_dec01_remaining.departure_archive_recovery import ready
 from experiments.manual_dec01_remaining.departure_supervisor import REPO, ROOT
+from experiments.manual_dec01_remaining.priest_departure import TRANSITION_ROOT
 from experiments.manual_four_lane import publish as transport
 from experiments.manual_four_lane.publish_initializer_inputs import enc, save
 from experiments.manual_four_lane_batch.production_capacity import remaining_bound
@@ -22,10 +23,12 @@ def run():
     prior = root/'PIPELINE_COMPLETION.json'
     error_log = root/'READY_ARCHIVE_CONSOLE.bin'
     closed = read(prior)
+    transition = root.name==TRANSITION_ROOT
+    refusal = b'ACTUAL_FRESH_READY_TAG_HTTP_404_REQUIRED' if transition else b'JSONDecodeError'
     if (os.sched_getaffinity(0) != {5} or sync.exists() or (root/'READY_REMOTE_CLOSURE.json').exists()
             or closed['stage'] != 'READY_ARCHIVE' or closed['formal_once'] is not False
             or closed['outcomes'] != {'capacity':True,'fixed_stop':True,'online':True}
-            or b'JSONDecodeError' not in error_log.read_bytes()):
+            or refusal not in error_log.read_bytes()):
         raise ValueError('EXPECTED_FAILURE_BEFORE_READY_PUBLICATION_CLAIM')
     Group().close()
     core, files = sources(root,method)
@@ -58,7 +61,8 @@ def run():
     evidence.extend(p for owner in owners for p in owner.rglob('*') if p.is_file() and not p.is_symlink())
     summary = dict(snapshot_sha256=core['snapshot_sha256'],actual_capacity_queries=capacity['queries'],
                    original_prepublication_failure_preserved=True,formal_starts=0,departure_started=False)
-    return publish_prepared(root,tag='phase-dec01-afternoon-priest-departure-straight-ready-20261201',
+    kind = 'steering-transition' if transition else 'departure-straight'
+    return publish_prepared(root,tag=f'phase-dec01-afternoon-priest-{kind}-ready-20261201',
                             code=tracked,members=evidence,summary=summary)
 
 
@@ -74,10 +78,16 @@ def publish_prepared(root, *, tag, code, members, summary):
     if 3*(len(archive)+len(index))+1024**2 > 272*1024**2:
         raise ValueError('READY_ARCHIVE_TRANSPORT_BOUND')
     repo='repos/'+transport.REPO
-    response=transport.run([str(transport.GH),'api','--include',
-        repo+'/releases/tags/'+tag+'?phase_absence='+str(time.time_ns())],check=False)
-    header=response.stdout.splitlines()[0].split() if response.stdout else ()
-    if not response.returncode or len(header)<2 or not header[0].startswith(b'HTTP/') or header[1]!=b'404':
+    for attempt in range(3):
+        response=transport.run([str(transport.GH),'api','--include',
+            repo+'/releases/tags/'+tag+'?phase_absence='+str(time.time_ns())],check=False)
+        header=response.stdout.splitlines()[0].split() if response.stdout else ()
+        if response.returncode and len(header)>=2 and header[0].startswith(b'HTTP/') and header[1]==b'404':
+            break
+        if not response.returncode:
+            raise RuntimeError('READY_TAG_ALREADY_EXISTS')
+        time.sleep(.5*(attempt+1))
+    else:
         raise RuntimeError('ACTUAL_FRESH_READY_TAG_HTTP_404_REQUIRED')
     assert not transport.run(['git','diff','--cached','--name-only']).stdout.strip()
     parent=transport.run(['git','rev-parse','HEAD']).stdout.decode().strip()

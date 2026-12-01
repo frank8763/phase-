@@ -25,7 +25,7 @@ def pending():
     auth = read(ROOT/'AUTHORIZATION.json')
     source = read(ROOT/'ACTUAL_INPUT_RECOVERY.json')
     task = auth['formal_assignments']['PRIEST']
-    departure = ROOT/'departure_qualification'/'PRIEST'/priest_departure.QUALIFICATION_TASK
+    departure = ROOT/'departure_qualification'/'PRIEST'/priest_departure.qualification(ROOT.name)[0]
     formal = ROOT/'assignments'/'PRIEST'/task
     if (prior['stage'] != 'READY_ARCHIVE' or prior['formal_once'] is not False
             or set(prior['outcomes']) != {'fixed_stop','online','capacity'}
@@ -49,8 +49,8 @@ def launch():
             '--property=RuntimeMaxSec='+str(int(auth['latest_close_unix']-time.time())),
             '--property=StandardOutput=append:'+str(ROOT/'CONTINUATION_CONSOLE.bin'),
             '--property=StandardError=inherit']
-    for name, value in {'PHASE_BATCH_SOURCE':'remaining-priest-departure-straight',
-        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-straight','PYTHONDONTWRITEBYTECODE':'1',
+    for name, value in {'PHASE_BATCH_SOURCE':priest_departure.TRANSITION_SELECTION,
+        'PHASE_UNIFIED_PSF_ROOT':'batch-'+priest_departure.TRANSITION_SELECTION,'PYTHONDONTWRITEBYTECODE':'1',
         'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1',
         'CUDA_VISIBLE_DEVICES':'','MUJOCO_GL':'osmesa'}.items():
         argv.append(f'--setenv={name}={value}')
@@ -99,7 +99,7 @@ def run():
     stage='DEPARTURE'
     outcomes={}
     try:
-        code=invoke(stage,'--batch-priest',priest_departure.QUALIFICATION_TASK,
+        code=invoke(stage,'--batch-priest',departure.name,
                     '--priest-departure-qualification',log_name='DEPARTURE_CONSOLE.bin')
         if (departure/'COMPLETION.json').is_file():
             stage='DEPARTURE_ARCHIVE'
