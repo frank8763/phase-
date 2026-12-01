@@ -160,7 +160,7 @@ class Problem:
     clear.extend(self.geometry.feature(body,self.request['public_known'],support)[0])
   return dict(equalities=np.asarray(eq),equality_jacobian=np.asarray(je)[:,self.free],inequalities=np.asarray(ineq),inequality_jacobian=np.asarray(ji)[:,self.free],minimum_clearance=min(clear),poses=p,speeds=v,curvatures=k)
 def project(request,author,*,np,minimize,load,admission,record,low_speed_gate=False,signed_origin=False,departure=False,
-            straight_departure=False):
+            straight_departure=False,steering_transition=False):
  a=admission()
  if (a.get('scope')!='FRESH_AUTHOR_PRIEST_ORIENTATION_POSTPROJECTION_ONLY'or a.get('models_authorized')is not False
      or a.get('actual_remote_source_verified')is not True or a.get('maximum_projection_calls')!=1
@@ -188,6 +188,8 @@ def project(request,author,*,np,minimize,load,admission,record,low_speed_gate=Fa
   if not signed_origin or not low_speed_gate:
    raise ValueError('PRIEST_DEPARTURE_REQUIRES_ORIGINAL_SIGN_AND_YAW_GATES')
   identity=priest_departure.STRAIGHT_IDENTITY if straight_departure else priest_departure.IDENTITY
+  if steering_transition:
+   identity=priest_departure.TRANSITION_IDENTITY
  record('PROJECTION_ATTEMPT.json',dict(calls=1,inflight=True,identity=identity))
  answer=minimize(lambda z:p.objective(z)[0],p.initial,jac=lambda z:p.objective(z)[1],bounds=list(zip(lo,hi)),
   constraints=[dict(type='eq',fun=lambda z:evaluate(z)['equalities'],jac=lambda z:evaluate(z)['equality_jacobian']),dict(type='ineq',fun=lambda z:evaluate(z)['inequalities'],jac=lambda z:evaluate(z)['inequality_jacobian'])],
@@ -201,7 +203,10 @@ def project(request,author,*,np,minimize,load,admission,record,low_speed_gate=Fa
   command=first_control(check['speeds'],check['curvatures'],request['gear'])
   if departure:
    command=priest_departure.drive_setpoint(command,gear=request['gear'],measured_speed=request['body'][3])
-   if straight_departure:
+   if steering_transition:
+    command=priest_departure.steering_transition(command,request['native_tick'],request['body'][3],
+                                                request['previous_front_steering_rad'],check['curvatures'][1])
+   elif straight_departure:
     command=priest_departure.straight_departure(command,request['native_tick'])
   if signed_origin and command[0]*request['gear']<0.:
    passed=False

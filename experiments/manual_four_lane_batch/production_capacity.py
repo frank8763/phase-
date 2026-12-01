@@ -24,7 +24,8 @@ REMAINING_SOURCES={'remaining-sccr':'manual_dec01_sccr16_production',
                    'remaining-priest-signed-origin':'manual_dec01_priest_signed_origin_production',
                    'remaining-priest-departure':'manual_dec01_priest_departure_production',
                    'remaining-priest-departure-profile':'manual_dec01_priest_departure_profile_production',
-                   'remaining-priest-departure-straight':'manual_dec01_priest_departure_straight_production'}
+                   'remaining-priest-departure-straight':'manual_dec01_priest_departure_straight_production',
+                   'remaining-priest-steering-transition':'manual_dec01_priest_steering_transition_production'}
 REMAINING_METHODS={name:('SCCR' if key=='remaining-sccr' else 'PRIEST')
                    for key,name in REMAINING_SOURCES.items()}
 TASK_BYTES=14*1024**3

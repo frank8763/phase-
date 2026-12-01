@@ -22,7 +22,7 @@ class Priest(Filter):
         try:
             message = priest_online.request(frame,selected,self.port,self.source,sequence=query)
         except ValueError as error:
-            if (priest_departure.STRAIGHT_AUTHORIZATION in self.source
+            if (priest_departure.ORIGIN_REFUSAL_AUTHORIZATIONS.intersection(self.source)
                     and str(error) == 'PRIEST_CURRENT_ORIGIN_DOMAIN'):
                 self.save(f'FILTER_QUERY_{query:04d}_ORIGIN_REFUSAL.json',
                           dict(sequence=query,frame=frame,error=str(error),sent_to_peer=False))

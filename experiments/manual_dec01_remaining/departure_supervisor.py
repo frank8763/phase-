@@ -9,10 +9,12 @@ import subprocess
 import sys
 import time
 
+from experiments.manual_dec01_remaining.priest_departure import TRANSITION_ROOT, TRANSITION_SELECTION, qualification
+
 
 REPO = Path(__file__).resolve().parents[2]
-ROOT = REPO/'runs/manual_dec01_priest_departure_straight_production'
-SERVICE = 'phase-priest-departure-straight-20261201.service'
+ROOT = REPO/'runs'/TRANSITION_ROOT
+SERVICE = 'phase-priest-steering-transition-20261201.service'
 APPARMOR_PROFILE = 'chatgpt'
 TERMINATION = {signal.SIGTERM}
 
@@ -38,8 +40,8 @@ def launch(root):
             '--property=StandardOutput=append:'+str(root/'SERVICE_CONSOLE.bin'),
             '--property=StandardError=inherit']
     for name, value in {
-        'PHASE_BATCH_SOURCE':'remaining-priest-departure-straight',
-        'PHASE_UNIFIED_PSF_ROOT':'batch-remaining-priest-departure-straight', 'PYTHONDONTWRITEBYTECODE':'1',
+        'PHASE_BATCH_SOURCE':TRANSITION_SELECTION,
+        'PHASE_UNIFIED_PSF_ROOT':'batch-'+TRANSITION_SELECTION, 'PYTHONDONTWRITEBYTECODE':'1',
         'OMP_NUM_THREADS':'1','OPENBLAS_NUM_THREADS':'1','MKL_NUM_THREADS':'1','NUMEXPR_NUM_THREADS':'1',
         'CUDA_VISIBLE_DEVICES':'', 'MUJOCO_GL':'osmesa',
     }.items():
@@ -63,12 +65,13 @@ def run():
     recovery = json.loads((root/'ACTUAL_INPUT_RECOVERY.json').read_bytes())
     probe = json.loads((root/'PROFILE_ISOLATION_RESULT.json').read_bytes())
     task = auth['formal_assignments']['PRIEST']
+    exposed, queries = qualification(root.name)
     if (auth['scope'] != 'DEC01_PRIEST_DEPARTURE_FRESH_QUALIFICATION'
             or recovery['snapshot_sha256'] != snapshot or not recovery['all_actual_Git_block_member_whole_index_SHA']
             or probe['passed'] is not True or probe['cpu'] != [3] or probe['two_locks'] is not True
             or probe['separate_network_namespace'] is not True or probe['source_mount_read_only'] is not True
-            or auth['departure_qualification_task'] != priest_departure.QUALIFICATION_TASK
-            or auth['departure_qualification_maximum_queries'] != priest_departure.QUALIFICATION_QUERIES
+            or auth['departure_qualification_task'] != exposed
+            or auth['departure_qualification_maximum_queries'] != queries
             or not time.time() < cutoff or time.time()+5410 >= close):
         raise ValueError('PRIEST_DEPARTURE_NEW_FROZEN_RECOVERY_AND_WINDOW_REQUIRED')
     require_unconsumed_formal('PRIEST',task)
@@ -132,8 +135,8 @@ def run():
             outcomes[phase.lower()] = True
 
         phase = 'DEPARTURE'
-        dep = root/'departure_qualification/PRIEST'/priest_departure.QUALIFICATION_TASK
-        code = invoke(phase,owner_module,'--batch-priest',priest_departure.QUALIFICATION_TASK,
+        dep = root/'departure_qualification/PRIEST'/exposed
+        code = invoke(phase,owner_module,'--batch-priest',exposed,
                       '--priest-departure-qualification')
         if (dep/'COMPLETION.json').is_file():
             outcomes['departure'] = departure_gate.archive(root)

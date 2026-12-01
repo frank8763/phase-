@@ -2,12 +2,12 @@
 
 from hashlib import sha256
 import json
-from math import cos, sin
+from math import atan, cos, sin, tan
 
 from experiments.manual_dec01_remaining import priest_departure, priest_online
 from experiments.manual_dec01_remaining.priest_transport import projection_input_receipt
 from experiments.manual_four_lane.priest_projection import (
-    IDENTITY, MIN_ROTATING_SPEED, REST_BODY_LIMIT, SIGNED_ORIGIN_IDENTITY, Problem, first_control,
+    IDENTITY, KMAX, MIN_ROTATING_SPEED, REST_BODY_LIMIT, SIGNED_ORIGIN_IDENTITY, Problem, first_control,
 )
 from experiments.v1288_baseline_interface.contract import twist
 from experiments.v2176_sccr_common_plant_component import geometry
@@ -15,18 +15,19 @@ from experiments.v2177_priest_vector_orientation.collocation import arc
 
 
 def audit_departure(np, nav, states, commands, normal, stop_covered, out, read):
-    from context import DEPARTURE_QUALIFICATION
+    from context import DEPARTURE_QUALIFICATION, SOURCE
 
-    n = priest_departure.QUALIFICATION_NATIVE
+    _, queries = priest_departure.qualification(SOURCE.name)
+    n = 5*queries
     if (not DEPARTURE_QUALIFICATION or nav['normal_native'] != n or nav['complete_zero_stop_native'] != 2200
-            or nav['continuous_current_queries'] != priest_departure.QUALIFICATION_QUERIES
+            or nav['continuous_current_queries'] != queries
             or nav['whole_goal_with_original_stop'] or normal != set(range(n))
             or stop_covered != set(range(n,n+2200)) or len(states) != n+2201
             or not np.array_equal(commands[n:][:,[1,2,5]], np.zeros((2200,3)))):
         raise ValueError('PRIEST_DEPARTURE_AUDIT_CAPTURE_AND_STOP')
     gear = read(out/'FILTER_QUERY_0000_ROUTE.json')['selected']['gear']
     if any(read(out/f'FILTER_QUERY_{i:04d}_ROUTE.json')['selected']['gear'] != gear
-           for i in range(priest_departure.QUALIFICATION_QUERIES)):
+           for i in range(queries)):
         raise ValueError('PRIEST_DEPARTURE_AUDIT_GEAR')
     if np.max(gear*commands[:n,1]) < MIN_ROTATING_SPEED:
         raise ValueError('PRIEST_DEPARTURE_AUDIT_NO_ADMITTED_DRIVE')
@@ -39,11 +40,20 @@ def audit_departure(np, nav, states, commands, normal, stop_covered, out, read):
     passed = (abs(float(start[3])) <= REST_BODY_LIMIT
               and forward_distance >= priest_departure.MINIMUM_FORWARD_DISPLACEMENT_M
               and forward_speed >= priest_departure.MINIMUM_FORWARD_SPEED_M_S)
+    transition = SOURCE.name==priest_departure.TRANSITION_ROOT
+    turn_commands = 0
+    if transition:
+        turn_commands = int(np.count_nonzero(commands[60:n:5,2]))
+        origins = [read(out/f'cycle_{tick:06d}_origin.json')['receipt']['packet']['body'] for tick in range(60,n+1,5)]
+        passed = bool(passed and turn_commands and all(abs(body[4])<=KMAX*abs(body[3])+1e-12 for body in origins))
+        if expected['nonzero_turn_commands'] != turn_commands:
+            raise ValueError('PRIEST_TRANSITION_AUDIT_ACTUAL_TURN_COUNT')
     if (expected['passed'] is not passed or nav['passed'] is not passed
             or abs(expected['forward_distance_m']-forward_distance) > 1e-8
             or abs(expected['forward_speed_m_s']-forward_speed) > 1e-8):
         raise ValueError('PRIEST_DEPARTURE_AUDIT_MOVEMENT')
     return dict(passed=passed,forward_distance_m=forward_distance,forward_speed_m_s=forward_speed,
+                nonzero_turn_commands=turn_commands,
                 normal_native=n,stop_native=2200,original_admission_and_replay_required=True)
 
 
@@ -54,7 +64,8 @@ def verify_reply(np, message, wrapper, *, source=None):
         raise ValueError('PRIEST_AUDIT_ACK')
     identity = priest_online.projection_identity(source if source is not None else {})
     low_speed_gate = identity != IDENTITY
-    departure = identity in (priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY)
+    departure = identity in (priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY,
+                             priest_departure.TRANSITION_IDENTITY)
     signed_origin = identity == SIGNED_ORIGIN_IDENTITY or departure
     proposal = priest_online.proposal(message, answer, identity=identity)
     bundle = message['bundle']
@@ -114,6 +125,17 @@ def verify_reply(np, message, wrapper, *, source=None):
             command = [gear*MIN_ROTATING_SPEED, gear*MIN_ROTATING_SPEED*(command[1]/command[0]), False]
         if identity == priest_departure.STRAIGHT_IDENTITY and 0 <= projection['native_tick'] < priest_departure.QUALIFICATION_NATIVE:
             command[1] = 0.0
+        if identity == priest_departure.TRANSITION_IDENTITY:
+            if projection['native_tick'] < priest_departure.QUALIFICATION_NATIVE or abs(command[0]) < MIN_ROTATING_SPEED:
+                command[1] = 0.0
+            else:
+                left,right = projection['previous_front_steering_rad']
+                l,r = tan(left),tan(right)
+                previous = atan(.60*.5*(l/(.60+.27*l)+r/(.60-.27*r)))
+                desired = atan(.60*check['curvatures'][1])
+                step = priest_departure.STEERING_STEP_PER_SPEED*abs(projection['body'][3])
+                angle = previous+max(-step,min(step,desired-previous))
+                command[1] = command[0]*max(-KMAX,min(KMAX,tan(angle)/.60))
         if signed_origin and command[0]*author['gear'] < 0.:
             eligible = False
         if low_speed_gate:
@@ -157,7 +179,7 @@ def audit_queries(np, out, task, source, records, read, load, causal, known, sca
     processed = initial_frames = 0
     inputs = sorted(records.glob('FILTER_QUERY_*_INPUT.json'))
     refusals = sorted(records.glob('FILTER_QUERY_*_ORIGIN_REFUSAL.json'))
-    if refusals and (len(refusals)!=1 or fixed_stop or priest_departure.STRAIGHT_AUTHORIZATION not in source):
+    if refusals and (len(refusals)!=1 or fixed_stop or not priest_departure.ORIGIN_REFUSAL_AUTHORIZATIONS.intersection(source)):
         raise ValueError('PRIEST_AUDIT_TERMINAL_ORIGIN_REFUSAL_SCOPE')
     for i, path in enumerate(inputs+refusals):
         stem = f'FILTER_QUERY_{i:04d}'

@@ -79,6 +79,8 @@ def complete(root, method):
         tag_method='priest-departure-profile'
     if root.name=='manual_dec01_priest_departure_straight_production':
         tag_method='priest-departure-straight'
+    if root.name=='manual_dec01_priest_steering_transition_production':
+        tag_method='priest-steering-transition'
     from experiments.manual_dec01_remaining.priest_online import LOW_SPEED_AUTHORIZATIONS
     if LOW_SPEED_AUTHORIZATIONS.intersection(files):
         regression=root/'low_speed_regression/RESULT.json'
@@ -109,9 +111,17 @@ def complete(root, method):
           Path(__file__).with_name('recover_publication.py'),
           certificate,qualification,peer,load]
     members=sorted({str(p.relative_to(R)) for p in set(code+selected+[fixed,root/'RESULT_REMOTE_CLOSURE.json'])})
+    tag=f'phase-dec01-afternoon-{tag_method}-ready-20261201'
+    if tag_method=='priest-steering-transition':
+        from experiments.manual_dec01_remaining.departure_ready_resume import publish_prepared
+        receipt=publish_prepared(root,tag=tag,code=[p for p in code if p.is_relative_to(root)],
+            members=[R/name for name in members],
+            summary=dict(snapshot_sha256=core['snapshot_sha256'],actual_capacity_queries=load_report['queries'],formal_starts=0))
+        return dict(method=method,qualification_release=receipt['release_id'],task=read(root/'AUTHORIZATION.json')['formal_assignments'][method],
+                    before_formal_cutoff=time.time()<read(root/'AUTHORIZATION.json')['new_vehicle_cutoff_unix'])
     name=str(qualification.relative_to(R))
     receipt=publish_fresh(root=root.with_name(root.name+'_ready_sync'),
-       tag=f'phase-dec01-afternoon-{tag_method}-ready-20261201',
+       tag=tag,
        code=[str(p.relative_to(R)) for p in code],members=members,standalone=[name],
        summary=dict(commit_message=f'Verify the same-source {method} formal prerequisites',
           release_name=f'Afternoon {method} admission evidence',

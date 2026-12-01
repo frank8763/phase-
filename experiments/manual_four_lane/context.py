@@ -33,8 +33,8 @@ if METHOD not in LANES or not re.fullmatch('common_(0[1-9]|1[0-2])',TASK_ID):
 O=SOURCE/'assignments'/METHOD/TASK_ID
 DEPARTURE_QUALIFICATION=os.environ.get('PHASE_PRIEST_DEPARTURE_QUALIFICATION')=='1'
 if DEPARTURE_QUALIFICATION:
- from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_TASK, SOURCE_NAMES
- if SOURCE.name not in SOURCE_NAMES or (METHOD,TASK_ID)!=('PRIEST',QUALIFICATION_TASK):
+ from experiments.manual_dec01_remaining.priest_departure import qualification, SOURCE_NAMES
+ if SOURCE.name not in SOURCE_NAMES or (METHOD,TASK_ID)!=('PRIEST',qualification(SOURCE.name)[0]):
   raise ValueError('PRIEST_DEPARTURE_QUALIFICATION_SCOPE')
  O=SOURCE/'departure_qualification'/METHOD/TASK_ID
 METHOD_SOURCE=SOURCE/'methods'/METHOD

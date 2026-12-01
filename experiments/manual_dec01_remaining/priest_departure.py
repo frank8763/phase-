@@ -1,25 +1,41 @@
 """Map an accelerating PRIEST departure to the unchanged drive setpoint domain."""
 
-from math import cos, sin
+from math import atan, cos, isfinite, sin, tan
 
-from experiments.manual_four_lane.priest_projection import MIN_ROTATING_SPEED, REST_BODY_LIMIT
+from experiments.manual_four_lane.priest_projection import KMAX, MIN_ROTATING_SPEED, REST_BODY_LIMIT
 
 
 AUTHORIZATION = 'runs/manual_dec01_priest_departure_production/AUTHORIZATION.json'
 PROFILE_AUTHORIZATION = 'runs/manual_dec01_priest_departure_profile_production/AUTHORIZATION.json'
 STRAIGHT_AUTHORIZATION = 'runs/manual_dec01_priest_departure_straight_production/AUTHORIZATION.json'
-AUTHORIZATIONS = {AUTHORIZATION, PROFILE_AUTHORIZATION, STRAIGHT_AUTHORIZATION}
+TRANSITION_ROOT = 'manual_dec01_priest_steering_transition_production'
+TRANSITION_SELECTION = 'remaining-priest-steering-transition'
+TRANSITION_AUTHORIZATION = f'runs/{TRANSITION_ROOT}/AUTHORIZATION.json'
+AUTHORIZATIONS = {AUTHORIZATION, PROFILE_AUTHORIZATION, STRAIGHT_AUTHORIZATION, TRANSITION_AUTHORIZATION}
+ORIGIN_REFUSAL_AUTHORIZATIONS = {STRAIGHT_AUTHORIZATION, TRANSITION_AUTHORIZATION}
 SOURCE_NAMES = {'manual_dec01_priest_departure_production','manual_dec01_priest_departure_profile_production',
-                'manual_dec01_priest_departure_straight_production'}
+                'manual_dec01_priest_departure_straight_production', TRANSITION_ROOT}
 SELECTIONS = {'batch-remaining-priest-departure','batch-remaining-priest-departure-profile',
-              'batch-remaining-priest-departure-straight'}
+              'batch-remaining-priest-departure-straight', 'batch-'+TRANSITION_SELECTION}
 IDENTITY = 'AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_DEPARTURE_V4'
 STRAIGHT_IDENTITY = 'AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_STRAIGHT_DEPARTURE_V5'
+TRANSITION_IDENTITY = 'AUTHOR_PRIEST_PLUS_ORIENTATION_POSTPROJECTION_STEERING_TRANSITION_V6'
 QUALIFICATION_TASK = 'common_01'
 QUALIFICATION_QUERIES = 12
 QUALIFICATION_NATIVE = 5 * QUALIFICATION_QUERIES
 MINIMUM_FORWARD_DISPLACEMENT_M = 0.001
 MINIMUM_FORWARD_SPEED_M_S = 0.001
+TRANSITION_QUALIFICATION_TASK = 'common_07'
+TRANSITION_QUALIFICATION_QUERIES = 24
+WHEELBASE_M = .60
+HALF_TRACK_M = .27
+STEERING_STEP_PER_SPEED = .02
+
+
+def qualification(root_name):
+    if root_name == TRANSITION_ROOT:
+        return TRANSITION_QUALIFICATION_TASK, TRANSITION_QUALIFICATION_QUERIES
+    return QUALIFICATION_TASK, QUALIFICATION_QUERIES
 
 
 def drive_setpoint(command, *, gear, measured_speed):
@@ -44,6 +60,23 @@ def straight_departure(command, native):
     if 0 <= native < QUALIFICATION_NATIVE:
         return [command[0], 0.0, command[2]]
     return command
+
+
+def steering_transition(command, native, measured_speed, prior_steering, desired_curvature):
+    """Slew the Ackermann setpoint from the last actuator targets to the free curvature knot."""
+    if native < QUALIFICATION_NATIVE or abs(command[0]) < MIN_ROTATING_SPEED:
+        return [command[0], 0.0, command[2]]
+    left, right = prior_steering
+    if not all(map(isfinite, (left, right, measured_speed, desired_curvature))) or max(abs(left),abs(right)) > .52:
+        raise ValueError('PRIEST_TRANSITION_STEERING_MEMORY_DOMAIN')
+    # The constructor uses the original 0.60 m wheelbase and 0.54 m track.
+    l, r = tan(left), tan(right)
+    previous = atan(WHEELBASE_M*.5*(l/(WHEELBASE_M+HALF_TRACK_M*l)+r/(WHEELBASE_M-HALF_TRACK_M*r)))
+    desired = atan(WHEELBASE_M*desired_curvature)
+    maximum_step = STEERING_STEP_PER_SPEED*abs(measured_speed)
+    target = previous+max(-maximum_step,min(maximum_step,desired-previous))
+    curvature = max(-KMAX,min(KMAX,tan(target)/WHEELBASE_M))
+    return [command[0],command[0]*curvature,command[2]]
 
 
 def movement(start, finish, gear):

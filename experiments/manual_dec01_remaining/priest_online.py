@@ -23,6 +23,8 @@ LOW_SPEED_AUTHORIZATIONS = {
 
 
 def projection_identity(source):
+    if priest_departure.TRANSITION_AUTHORIZATION in source:
+        return priest_departure.TRANSITION_IDENTITY
     if priest_departure.STRAIGHT_AUTHORIZATION in source:
         return priest_departure.STRAIGHT_IDENTITY
     if priest_departure.AUTHORIZATIONS.intersection(source):
@@ -84,13 +86,14 @@ def solve(message, *, expected_sequence, source, port, kernel, jnp, jax, np, min
                     verify_fresh=verify_author)
     record('AUTHOR_RETURN.json', result)
     projection_version = projection_identity(source)
+    departure = projection_version in (priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY,
+                                       priest_departure.TRANSITION_IDENTITY)
     projected = project(bundle['projection'], result['candidate']['reply'], np=np,
                         minimize=minimize, load=load, admission=projection_authority,
                         record=record, low_speed_gate=projection_version != IDENTITY,
-                        signed_origin=projection_version in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY,
-                                                             priest_departure.STRAIGHT_IDENTITY),
-                        departure=projection_version in (priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY),
-                        straight_departure=projection_version == priest_departure.STRAIGHT_IDENTITY)
+                        signed_origin=projection_version == SIGNED_ORIGIN_IDENTITY or departure,
+                        departure=departure, straight_departure=projection_version == priest_departure.STRAIGHT_IDENTITY,
+                        steering_transition=projection_version == priest_departure.TRANSITION_IDENTITY)
     return reply(message, projected, ack=ack)
 
 
@@ -126,7 +129,8 @@ def proposal(message, answer, *, identity=IDENTITY):
     speed, yaw_rate = twist(*control[:2])
     if abs(speed) > .1 or abs(yaw_rate) > abs(speed)/1.32 + 1e-12:
         raise ValueError('PRIEST_ONLINE_STRICT_COMMAND_DOMAIN')
-    if identity in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY) and speed*origin['gear'] < 0.:
+    if identity in (SIGNED_ORIGIN_IDENTITY, priest_departure.IDENTITY, priest_departure.STRAIGHT_IDENTITY,
+                    priest_departure.TRANSITION_IDENTITY) and speed*origin['gear'] < 0.:
         raise ValueError('PRIEST_ONLINE_COMMAND_OPPOSES_SELECTED_GEAR')
     return dict(value, input_sha256=origin['input_sha256'], method='PRIEST')
 

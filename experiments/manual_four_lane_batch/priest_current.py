@@ -3,7 +3,7 @@
 import math
 
 from experiments.manual_four_lane.method_artifacts import verify_shared_frame
-from experiments.manual_dec01_remaining.priest_departure import AUTHORIZATIONS as DEPARTURE_AUTHORIZATIONS
+from experiments.manual_dec01_remaining.priest_departure import AUTHORIZATIONS as DEPARTURE_AUTHORIZATIONS, TRANSITION_AUTHORIZATION
 from experiments.manual_four_lane.priest_author import CELL_RADIUS, occupied_cells
 from experiments.manual_four_lane.priest_projection import (
     AMAX, AUTHOR_SHA, H, KMAX, VMAX, REST_BODY_LIMIT, REST_STEERING_RATE_LIMIT,
@@ -118,5 +118,7 @@ def build(frame, selected, port_identity, source):
     projection = dict(run_id=origin['run_id'], native_tick=native, sim_time=sim_time,
                       gear=gear, body=packet['body'].copy(), public_known=known,
                       causal=causal, author_input_sha256=origin['input_sha256'])
+    if TRANSITION_AUTHORIZATION in source:
+        projection['previous_front_steering_rad'] = packet['controller_memory']['last_ctrl'][:2]
     return dict(current=origin, author=author, projection=projection, causal_swept_disk=disk,
                 physical_authority=False)

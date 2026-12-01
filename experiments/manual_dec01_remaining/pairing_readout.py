@@ -27,7 +27,8 @@ def run():
                  'manual_dec01_priest_stream_production', 'manual_dec01_priest_low_speed_production',
                  'manual_dec01_priest_low_speed_dependency_production',
                  'manual_dec01_priest_signed_origin_production', 'manual_dec01_priest_departure_production',
-                 'manual_dec01_priest_departure_profile_production','manual_dec01_priest_departure_straight_production']
+                 'manual_dec01_priest_departure_profile_production','manual_dec01_priest_departure_straight_production',
+                 'manual_dec01_priest_steering_transition_production']
     additions = {}
     remote_reports = {}
     for folder in afternoon:

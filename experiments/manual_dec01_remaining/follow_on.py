@@ -79,13 +79,17 @@ def prepare_inputs(root, *, next_common=False):
         cohort_path=str(COHORT.relative_to(REPO)),cohort_sha256=sha256(COHORT.read_bytes()).hexdigest(),
         automation_stays_cancelled=True,old_once_or_window_reopened=False)
     if departure_round:
-        prepare_assignment('departure_qualification',priest_departure.QUALIFICATION_TASK)
+        exposed, queries = priest_departure.qualification(root.name)
+        prepare_assignment('departure_qualification',exposed)
         authority.update(scope='DEC01_PRIEST_DEPARTURE_FRESH_QUALIFICATION',
-            departure_qualification_task=priest_departure.QUALIFICATION_TASK,
-            departure_qualification_maximum_queries=priest_departure.QUALIFICATION_QUERIES,
+            departure_qualification_task=exposed,departure_qualification_maximum_queries=queries,
             minimum_signed_displacement_m=priest_departure.MINIMUM_FORWARD_DISPLACEMENT_M,
             minimum_signed_speed_m_s=priest_departure.MINIMUM_FORWARD_SPEED_M_S,
             authority_text='先验证能实际起步，完整记录、重放和独审通过后用 CPU3 跑下一项共同任务。21:30 停止新增，23:30 收尾。')
+        if root.name==priest_departure.TRANSITION_ROOT:
+            assert task_id=='common_08'
+            authority.update(authority_text='修复转向过渡，保留 common_07 删失；验证完整记录、重放和独审后用 CPU3 后台跑 common_08。',
+                             prior_formal_censor_release=464700205)
     save(root/'AUTHORIZATION.json',enc(authority))
     return authority
 

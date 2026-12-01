@@ -143,9 +143,9 @@ def run(task_id, *, unified_first=False, batch_assignments=None, departure_quali
   raise ValueError('EXACT_FORMAL_BATCH_ASSIGNMENT_SELECTION')
  if not (unified_first or batch) and N>=NEW_VEHICLE_CUTOFF:
   raise ValueError('NO_NEW_VEHICLES_AFTER_MONDAY12')
- from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_TASK, SELECTIONS
+ from experiments.manual_dec01_remaining.priest_departure import qualification, SELECTIONS
  if departure_qualification:
-  if selection not in SELECTIONS or batch_assignments!={'PRIEST':QUALIFICATION_TASK}:
+  if selection not in SELECTIONS or batch_assignments!={'PRIEST':qualification(REMAINING_SOURCES[selection.removeprefix('batch-')])[0]}:
    raise ValueError('EXACT_PRIEST_DEPARTURE_QUALIFICATION_ASSIGNMENT_REQUIRED')
  if selection in SELECTIONS:
   from experiments.manual_dec01_remaining.departure_supervisor import require_service

@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 
 from experiments.manual_dec01_remaining.afternoon_peer import read, sha
-from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_NATIVE, QUALIFICATION_TASK
+from experiments.manual_dec01_remaining.priest_departure import qualification
 from experiments.manual_dec01_remaining.recover_publication import publish_fresh
 from experiments.manual_four_lane.publish_initializer_inputs import enc, save
 from experiments.v2334_four_lane_io.entry_support import Group
@@ -14,7 +14,9 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def evidence(root):
-    owner = root/'departure_qualification'/'PRIEST'/QUALIFICATION_TASK
+    task, queries = qualification(root.name)
+    normal = 5*queries
+    owner = root/'departure_qualification'/'PRIEST'/task
     completion_path = owner/'COMPLETION.json'
     completion = read(completion_path)
     once = read(owner/'PILOT_ONCE_CLAIM.json')
@@ -23,14 +25,14 @@ def evidence(root):
     digest = sha(result_path) if result else None
     if (completion['closed'] is not True or completion['owner_identity'] != read(owner/'OWNED_CHILD.json')
             or completion['result_sha256'] != digest or once['attempts'] != 1
-            or once['formal_assignment'] is not False or once['task_id'] != QUALIFICATION_TASK
+            or once['formal_assignment'] is not False or once['task_id'] != task
             or once['source_freeze_sha256'] != sha(root/'SOURCE_FREEZE.json')):
         raise ValueError('PRIEST_DEPARTURE_COMPLETION_CHAIN')
     audit = result.get('independent_audit') or {}
     replay = result.get('replay') or {}
     movement = audit.get('departure_qualification') or {}
     physical = result.get('physical') or {}
-    total = QUALIFICATION_NATIVE + 2200
+    total = normal + 2200
     complete = bool(completion['passed'] and completion['host_error'] is None
         and completion['source_unchanged'] and result.get('passed') is True
         and result.get('whole_navigation_passed') is False and not result.get('secondary_errors')
@@ -38,9 +40,9 @@ def evidence(root):
         and result.get('new_actual_native') == result.get('fully_recorded_native') == result.get('own_replay_native') == total
         and replay.get('passed') is True and replay['maximum_qpos_qvel_ctrl_mocap_error'] <= 1e-8
         and replay['contact_mismatched_ticks'] == 0 and audit.get('passed') is True
-        and movement.get('passed') is True and movement['normal_native'] == QUALIFICATION_NATIVE
+        and movement.get('passed') is True and movement['normal_native'] == normal
         and movement['stop_native'] == 2200)
-    return owner, dict(passed=complete, task=QUALIFICATION_TASK, method='PRIEST', formal_starts=0,
+    return owner, dict(passed=complete, task=task, method='PRIEST', formal_starts=0,
         result_sha256=digest, completion_sha256=sha(completion_path), first_error=result.get('first_error'),
         secondary_errors=result.get('secondary_errors'), host_error=completion['host_error'], movement=movement,
         actual_native=result.get('new_actual_native'), exact_replay=replay, bad_contacts=physical.get('bad_contacts'),
@@ -60,7 +62,8 @@ def archive(root):
     tracked = [report, owner/'COMPLETION.json', owner/'PILOT_ONCE_CLAIM.json', owner/'OWNED_CHILD.json']
     selected = items + tracked + [root/'DEPARTURE_CONSOLE.bin', root/'READY_REMOTE_CLOSURE.json']
     output = root.with_name(root.name+'_movement_sync')
-    kind = 'straight' if root.name.endswith('_straight_production') else 'profile'
+    kind = {'manual_dec01_priest_departure_straight_production':'straight',
+            'manual_dec01_priest_steering_transition_production':'steering-transition'}.get(root.name,'profile')
     try:
         proof = publish_fresh(root=output,tag=f'phase-dec01-priest-departure-{kind}-movement-20261201',
             code=[str(p.relative_to(REPO)) for p in tracked],

@@ -56,15 +56,23 @@ def run():
     tracked = [*helpers,prior,cert,qpath,peer,load]
     evidence = tracked+[fixed,error_log,root/'RESULT_REMOTE_CLOSURE.json']
     evidence.extend(p for owner in owners for p in owner.rglob('*') if p.is_file() and not p.is_symlink())
-    payload = {str(p.relative_to(REPO)):p.read_bytes() for p in evidence}
     summary = dict(snapshot_sha256=core['snapshot_sha256'],actual_capacity_queries=capacity['queries'],
                    original_prepublication_failure_preserved=True,formal_starts=0,departure_started=False)
+    return publish_prepared(root,tag='phase-dec01-afternoon-priest-departure-straight-ready-20261201',
+                            code=tracked,members=evidence,summary=summary)
+
+
+def publish_prepared(root, *, tag, code, members, summary):
+    sync = root.with_name(root.name+'_ready_sync')
+    if os.sched_getaffinity(0) != {5} or sync.exists() or (root/'READY_REMOTE_CLOSURE.json').exists():
+        raise ValueError('FRESH_PARTITIONED_READY_CPU5_SCOPE')
+    Group().close()
+    payload = {str(p.relative_to(REPO)):p.read_bytes() for p in members}
     payload['RESULTS/ROUND_SUMMARY.json'] = enc(summary)
     transport.ARCHIVE = 'ROUND.tar.gz'
     archive,index = transport.package(payload)
     if 3*(len(archive)+len(index))+1024**2 > 272*1024**2:
         raise ValueError('READY_ARCHIVE_TRANSPORT_BOUND')
-    tag='phase-dec01-afternoon-priest-departure-straight-ready-20261201'
     repo='repos/'+transport.REPO
     response=transport.run([str(transport.GH),'api','--include',
         repo+'/releases/tags/'+tag+'?phase_absence='+str(time.time_ns())],check=False)
@@ -73,7 +81,7 @@ def run():
         raise RuntimeError('ACTUAL_FRESH_READY_TAG_HTTP_404_REQUIRED')
     assert not transport.run(['git','diff','--cached','--name-only']).stdout.strip()
     parent=transport.run(['git','rev-parse','HEAD']).stdout.decode().strip()
-    names=sorted(str(p.relative_to(REPO)) for p in tracked)
+    names=sorted(str(p.relative_to(REPO)) for p in code)
     changes=[]
     for name in names:
         previous=transport.run(['git','show','HEAD:'+name],check=False)
@@ -87,12 +95,12 @@ def run():
     save(sync/'ROUND.INDEX.json',index)
     transport.run(['git','add','-f','--',*changes])
     assert set(transport.run(['git','diff','--cached','--name-only']).stdout.decode().splitlines())==set(changes)
-    transport.run(['git','commit','-m','Archive verified straight-departure PRIEST readiness'])
+    transport.run(['git','commit','-m','Archive verified PRIEST readiness'])
     commit=transport.run(['git','rev-parse','HEAD']).stdout.decode().strip()
     transport.run(['git','push','origin','HEAD:refs/heads/main'],timeout=30)
     assert transport.run(['git','ls-remote','--heads','origin','refs/heads/main'],timeout=5).stdout.decode().split()[0]==commit
     release=transport.api(repo+'/releases',value=dict(tag_name=tag,target_commitish=commit,
-        name='PRIEST straight-departure admission evidence',draft=False,prerelease=False,
+        name='PRIEST admission evidence',draft=False,prerelease=False,
         body='Same-source vehicle record, replay, independent audit, online reply, and worst-case prediction evidence. Use ROUND.PARTS.json to reconstruct.'))
     save(sync/'RELEASE_RESPONSE.json',enc(dict(id=release['id'],url=release['html_url'],commit=commit,tag=tag)))
     return ready(root)

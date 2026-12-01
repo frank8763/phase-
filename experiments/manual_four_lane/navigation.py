@@ -8,7 +8,7 @@ def aa(packet,selected):
  p=selected['poses'][-1]
  return Z.dist(W,p[:2])<=0.08 and abs(Z.atan2(Z.sin(b[2]-p[2]),Z.cos(b[2]-p[2])))<=0.15
 def run(v,binding,task,source,out,save,quota,refresh,*,provider):
- from context import R,C,read,load,digest,METHOD,DEPARTURE_QUALIFICATION
+ from context import R,C,read,load,digest,METHOD,SOURCE,DEPARTURE_QUALIFICATION
  if provider.method!=METHOD or provider.run_id!=task['run_id']:
   raise ValueError('PROVIDER_METHOD_OR_EPISODE_MISMATCH')
  (q,np)=(binding['q'],binding['q'].np)
@@ -111,7 +111,8 @@ def run(v,binding,task,source,out,save,quota,refresh,*,provider):
   assert v.count==0 and(not t['packet']['dynamic_discovered'])
   ag()
   if DEPARTURE_QUALIFICATION:
-   from experiments.manual_dec01_remaining.priest_departure import QUALIFICATION_QUERIES, movement
+   from experiments.manual_dec01_remaining.priest_departure import TRANSITION_ROOT, qualification, movement, KMAX
+   _, departure_queries=qualification(SOURCE.name)
    departure_start=t['packet']['body']
    departure_gear=I[0][0]['gear']
   while s<MAX_QUERIES:
@@ -120,8 +121,13 @@ def run(v,binding,task,source,out,save,quota,refresh,*,provider):
     refresh('STOPPED_EVENT_PREPARATION')
    if t['packet']['native_tick']!=v.count:
     ac()
-   if DEPARTURE_QUALIFICATION and s==QUALIFICATION_QUERIES:
+   if DEPARTURE_QUALIFICATION and s==departure_queries:
     departure=movement(departure_start,t['packet']['body'],departure_gear)
+    if SOURCE.name==TRANSITION_ROOT:
+     turns=sum(v.commands[tick][2]!=0.0 for tick in range(60,v.count,5))
+     body=t['packet']['body']
+     departure.update(nonzero_turn_commands=turns,
+                      passed=bool(departure['passed'] and turns and abs(body[4])<=abs(body[3])*KMAX+1e-12))
     af()
     return dict(passed=departure['passed'],departure_qualification=True,departure=departure,
                 component_complete_original_stop=True,whole_goal_with_original_stop=False,

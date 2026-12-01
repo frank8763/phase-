@@ -153,8 +153,8 @@ def bodies(method, native_prediction=False):
         console = edit(console, b" assert len(inputs)==len(sensors),'UNCOMMITTED_FILTER_SENSOR_RECORD'",
                        b" refusals=sorted(out.glob('FILTER_QUERY_*_ORIGIN_REFUSAL.json'))\n"
                        b" if refusals:\n"
-                       b"  from experiments.manual_dec01_remaining.priest_departure import STRAIGHT_AUTHORIZATION\n"
-                       b"  assert STRAIGHT_AUTHORIZATION in source and len(refusals)==1 and refusals[0].name==f'FILTER_QUERY_{len(inputs):04d}_ORIGIN_REFUSAL.json','TERMINAL_FILTER_SENSOR_ONLY_AFTER_PROVEN_REFUSAL'\n"
+                       b"  from experiments.manual_dec01_remaining.priest_departure import ORIGIN_REFUSAL_AUTHORIZATIONS\n"
+                       b"  assert ORIGIN_REFUSAL_AUTHORIZATIONS.intersection(source) and len(refusals)==1 and refusals[0].name==f'FILTER_QUERY_{len(inputs):04d}_ORIGIN_REFUSAL.json','TERMINAL_FILTER_SENSOR_ONLY_AFTER_PROVEN_REFUSAL'\n"
                        b"  inputs.extend(refusals)\n"
                        b" assert len(inputs)==len(sensors),'UNCOMMITTED_FILTER_SENSOR_RECORD'")
     chosen[path] = batch_audit(console, path)
