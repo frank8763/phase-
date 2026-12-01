@@ -53,9 +53,10 @@ def bodies(method, *, task_cap=TASK, global_cap=16*1024**3):
 
 
 def build(method, budget, output, *, measure_own):
+    from experiments.manual_dec01_remaining.sccr_budget import SCCRQualificationBudget
     from experiments.manual_four_lane_batch.dual_budget import DualFilterBudget
     from experiments.manual_four_lane_batch.production_capacity import ProductionBudget
-    if type(budget) not in {GroupBudget, DualFilterBudget, ProductionBudget} or not callable(measure_own):
+    if type(budget) not in {GroupBudget, DualFilterBudget, ProductionBudget, SCCRQualificationBudget} or not callable(measure_own):
         raise ValueError('GROUP_RESERVATION_AND_REAL_OWN_CENSUS_REQUIRED')
     output = Path(output).absolute()
     if ('..' in output.parts or not output.is_relative_to(R / 'runs')
@@ -65,6 +66,8 @@ def build(method, budget, output, *, measure_own):
     if method not in LANES or os.sched_getaffinity(0) != {LANES[method]}:
         raise ValueError('QUOTA_WRONG_ACTUAL_CPU')
     reservation = budget.report()
+    if method not in reservation['cpu_by_method']:
+        raise ValueError('METHOD_NOT_IN_SELECTED_GROUP_RESERVATION')
     raw = bodies(method,task_cap=reservation['each_task_cap'],global_cap=reservation['global_cap'])
     modules = {}
     for name in ('base_quota.py', 'granted_quota.py'):
