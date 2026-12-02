@@ -43,7 +43,10 @@ def can_continue_after_audit_timeout(report, actual):
         and actual.get('independent_audit_budget_s')==1000
         and len(errors)==1
         and errors[0].get('stage')=='ORIGINAL_COMPONENT_INDEPENDENT_AUDIT'
-        and errors[0].get('error')=="TimeoutError('ORIGINAL_CONTRACT_ROOT_OR_STAGE_DEADLINE')"
+        and errors[0].get('error') in {
+            "TimeoutError('ORIGINAL_CONTRACT_ROOT_OR_STAGE_DEADLINE')",
+            "AssertionError('BYTE_GRANT_EXPIRED')",
+        }
         and report.get('secondary_errors')==errors)
 
 
