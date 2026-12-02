@@ -1,0 +1,91 @@
+{
+  "checked": "2026-12-02T17:27:38.577050+08:00",
+  "methods": [
+    {
+      "method": "PSF",
+      "task": "batch02_01",
+      "batch_sha256": "fadb4047c1e182ea12b04bd9ce669f03e6fe383bb907ca40a23647d125a1382d",
+      "record": "FILTER_QUERY_1310_RESULT.json",
+      "passed": false,
+      "hard_static_passed": true,
+      "maximum_residual": 0.001114831352229978,
+      "returns": [
+        {
+          "stage": "PERFORMANCE",
+          "success": false,
+          "status": 4,
+          "message": "Inequality constraints incompatible",
+          "maximum_constraint_residual": 0.001114831352229978
+        }
+      ]
+    },
+    {
+      "method": "PCBF",
+      "task": "batch02_01",
+      "batch_sha256": "6ffdfb46a3c2c4fa75ed61bb4551ad84c5e2db99d919173e133baa833a174158",
+      "record": "FILTER_QUERY_1313_RESULT.json",
+      "passed": false,
+      "hard_static_passed": true,
+      "maximum_residual": 4.982993184743378e-16,
+      "returns": [
+        {
+          "stage": "AUXILIARY",
+          "success": true,
+          "status": 0,
+          "message": "Optimization terminated successfully",
+          "maximum_constraint_residual": 4.982993184743378e-16
+        },
+        {
+          "stage": "PERFORMANCE",
+          "success": false,
+          "status": 8,
+          "message": "Positive directional derivative for linesearch",
+          "maximum_constraint_residual": 4.982993184743378e-16
+        }
+      ]
+    },
+    {
+      "method": "SCCR",
+      "task": "batch02_01",
+      "batch_sha256": "009dd2048d7c6c051b0904e7d29c79b120a178e6cf2f586338c364bdc51aa653",
+      "record": "cycle_000000_shadow.json",
+      "failed_checks": [
+        "full_raw_geometry",
+        "terminal_full_cycle_hold"
+      ],
+      "minimum_raw_m": 0.24300174789934914,
+      "terminal_raw_m": 0.24300174804016372
+    }
+  ],
+  "phase_binding": [
+    {
+      "task": "batch02_01",
+      "phase": 3.3067924143250185,
+      "mocap_sha256": "6ad29fbbef7746c3225eb478dd45e9cb2dd2369043edc56644ab9882e3e63b13",
+      "qpos_sha256": "7f89de72c8304a6fd37d317837829d2ca49fa49cd94d26a0ce549113898af648",
+      "ctrl_sha256": "5c530faf643d412e198d9e60f022c60955faeef10d4ace0370ab78220a1e5a54"
+    },
+    {
+      "task": "batch02_02",
+      "phase": 2.1563778953243515,
+      "mocap_sha256": "2afed11619d81ed926125e3522aab61a242be0847353d73658b86b08be90a9b8",
+      "qpos_sha256": "7f89de72c8304a6fd37d317837829d2ca49fa49cd94d26a0ce549113898af648",
+      "ctrl_sha256": "5c530faf643d412e198d9e60f022c60955faeef10d4ace0370ab78220a1e5a54"
+    },
+    {
+      "task": "batch02_03",
+      "phase": 6.2549374447600385,
+      "mocap_sha256": "8796f0ee3770a02ab340e7b391624e04c7830ac217eeb32ab5b6ca24723eadf1",
+      "qpos_sha256": "7f89de72c8304a6fd37d317837829d2ca49fa49cd94d26a0ce549113898af648",
+      "ctrl_sha256": "5c530faf643d412e198d9e60f022c60955faeef10d4ace0370ab78220a1e5a54"
+    }
+  ],
+  "new_model_calls": 0,
+  "new_replay": 0,
+  "conclusions": [
+    "Different stored actor motion, but identical PSF vehicle and control traces across first three phases.",
+    "Last PSF and PCBF queries were solver eligibility refusals; hard static geometry passed. Failed optimization is not a proof of infeasibility.",
+    "SCCR first proposal failed the full response geometry and terminal holding predicates.",
+    "These adapted-system failure observations do not establish original algorithm inferiority, four-way superiority, or publication readiness."
+  ]
+}
