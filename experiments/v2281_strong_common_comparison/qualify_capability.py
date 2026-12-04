@@ -89,7 +89,7 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
         return {"attempted": False, "solver_calls": 0,
                 "status": "OUTPUT_INTERFACE_NOT_YET_QUALIFIED"}
     libpath = (ROOT / "runs/v1943_rpp_synchronous_native_api/libphase_rpp_sync.so"
-               if method == "RPP" else ROOT / "runs/v1976_mppi_plugin_sync_api/libphase_mppi_sync.so")
+               if method == "RPP" else ROOT / "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so")
     if method in {"RPP", "MPPI"}:
         rootlib = ROOT / "runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib"
         systemlib = ROOT / "runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu"
@@ -141,6 +141,22 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
         # This is a genuine one-call C ABI probe.  The request is bound to the
         # live packet and public map; it is never used as a formal task.
         solve = getattr(lib, f"phase_{method.lower()}_solve")
+        solve.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_longlong,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_ubyte),
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_double),
+        ]
         solve.restype = ctypes.c_int
         pose = (ctypes.c_double * 5)(*map(float, packet["body"]))
         # A short, fixed public-route probe is sufficient for interface
