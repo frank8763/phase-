@@ -1,0 +1,94 @@
+{
+  "protocol": "v2281_strong_common_comparison",
+  "checkpoint_type": "END_OF_WINDOW_LOCAL_CLOSURE",
+  "created_at": "2026-12-04T20:36:15.088356+08:00",
+  "deadline_note": "User window ended at 2026-12-04 20:00 Asia/Shanghai; no new vehicle task started after cutoff.",
+  "stage_accessed": false,
+  "phase_processes_running": false,
+  "formal_holdout_frozen": false,
+  "formal_start_authorized": false,
+  "gate_status": "NO_METHOD_READY_FOR_FORMAL_START",
+  "dwa_development_tasks_closed": 12,
+  "dwa_development_classification": "TECHNICAL_CENSOR",
+  "methods": {
+    "RP-CCR": {
+      "evidence_root": "runs/v2281_strong_common_comparison/capability/RP_CCR",
+      "result_sha256": "09fb8120cceec7af857450c97e6a29e6e24f283b91166229b1078699e223cf7c",
+      "replay_sha256": "a177bad5b21bcc318d713c9ba338a4cdfbdcd53dcf8030779df234935659b403",
+      "audit_sha256": "a135cddcaf3196bb0d1af3af95b11554651d55c184c447c355baa1ebe2b27990",
+      "local_result_passed": true,
+      "output_mapping_qualified": false,
+      "remote_source_barrier": false,
+      "solver_calls": 0,
+      "actual_native": 2200,
+      "replay_native": 2200,
+      "replay_passed": true,
+      "independent_audit_passed": true,
+      "bad_contacts": 0
+    },
+    "DWA": {
+      "evidence_root": "runs/v2281_strong_common_comparison/capability/DWA_attempt05",
+      "result_sha256": "89519d776394f2fc081eee80172bca3734d8cca5321470bf72cf8ca83df0bf05",
+      "replay_sha256": "a9cf6057435c3f2e629a6ff635e14d43cdf1be15d1c3962ad75cc258162d356d",
+      "audit_sha256": "b755370e80a080b0595f2b4b024411c4589689dc1787a9e49711e18ec48f82bd",
+      "local_result_passed": true,
+      "output_mapping_qualified": true,
+      "remote_source_barrier": false,
+      "solver_calls": 12,
+      "actual_native": 2212,
+      "replay_native": 2212,
+      "replay_passed": true,
+      "independent_audit_passed": true,
+      "bad_contacts": 0
+    },
+    "RPP": {
+      "evidence_root": "runs/v2281_strong_common_comparison/capability/RPP_attempt10",
+      "result_sha256": "c5b03886c034f8fc7a3ee27a1899369e271dbf9ed90b18f078a797f1787107f2",
+      "replay_sha256": "a9cf6057435c3f2e629a6ff635e14d43cdf1be15d1c3962ad75cc258162d356d",
+      "audit_sha256": "93d80e4d5185d9f222cfc3418946bded1ebb0eba2981c6b51323b80bf97ae7db",
+      "local_result_passed": true,
+      "output_mapping_qualified": true,
+      "remote_source_barrier": false,
+      "solver_calls": 12,
+      "actual_native": 2212,
+      "replay_native": 2212,
+      "replay_passed": true,
+      "independent_audit_passed": true,
+      "bad_contacts": 0
+    },
+    "MPPI": {
+      "evidence_root": "runs/v2281_strong_common_comparison/capability/MPPI_attempt13",
+      "result_sha256": "7182fadb3c3a0ea75de2db0c7de065336211ceaa29dc35bdecc406f9e743187e",
+      "replay_sha256": "a9cf6057435c3f2e629a6ff635e14d43cdf1be15d1c3962ad75cc258162d356d",
+      "audit_sha256": "54a938b723cb10d1131c577409dc977ee96c429c2e7fc2462367a61b56251cbc",
+      "local_result_passed": true,
+      "output_mapping_qualified": true,
+      "remote_source_barrier": false,
+      "solver_calls": 12,
+      "actual_native": 2212,
+      "replay_native": 2212,
+      "replay_passed": true,
+      "independent_audit_passed": true,
+      "bad_contacts": 0
+    }
+  },
+  "remote_probe": {
+    "command": "git ls-remote origin refs/heads/main",
+    "timeout_seconds": 8,
+    "result": "TIMEOUT",
+    "remote_readback_completed": false
+  },
+  "next_gate": [
+    "restore network",
+    "push current V2281 commits",
+    "remote read back every block/member/whole/index SHA",
+    "register at least two fully qualified methods",
+    "freeze holdout before any new formal task"
+  ],
+  "retained_paths": [
+    "experiments/v2281_strong_common_comparison/PROTOCOL.md",
+    "runs/v2281_strong_common_comparison/METHOD_GATE_MATRIX.json",
+    "runs/v2281_strong_common_comparison/CAPABILITY_LATEST.json",
+    "runs/v2281_strong_common_comparison/REMOTE_CLOSURE.json"
+  ]
+}
