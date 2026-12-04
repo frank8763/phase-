@@ -88,7 +88,7 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
     if method not in {"RPP", "MPPI"}:
         return {"attempted": False, "solver_calls": 0,
                 "status": "OUTPUT_INTERFACE_NOT_YET_QUALIFIED"}
-    libpath = (ROOT / "runs/v1943_rpp_synchronous_native_api/libphase_rpp_sync.so"
+    libpath = (ROOT / "runs/v2281_strong_common_comparison/libphase_rpp_sync_v3.so"
                if method == "RPP" else ROOT / "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so")
     if method in {"RPP", "MPPI"}:
         rootlib = ROOT / "runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib"
