@@ -88,9 +88,9 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
     if method not in {"RPP", "MPPI"}:
         return {"attempted": False, "solver_calls": 0,
                 "status": "OUTPUT_INTERFACE_NOT_YET_QUALIFIED"}
-    libpath = (ROOT / "runs/v1943_rpp_synchronous_native_api/libphase_rpp_sync.so"
-               if method == "RPP" else ROOT / "runs/v1976_mppi_plugin_sync_api/libphase_mppi_sync.so")
-    if method == "RPP":
+    libpath = (ROOT / "runs/v2281_strong_common_comparison/libphase_rpp_sync_v3.so"
+               if method == "RPP" else ROOT / "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so")
+    if method in {"RPP", "MPPI"}:
         rootlib = ROOT / "runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib"
         systemlib = ROOT / "runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu"
         # The wrapper was built against the isolated ROS rootfs.  Load its
@@ -112,8 +112,12 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
                 progress = True
             if not progress:
                 break
+        if method == "RPP":
+            target_library = rootlib / "libnav2_regulated_pure_pursuit_controller.so"
+        else:
+            target_library = ROOT / "runs/v1976_mppi_plugin_sync_api/libphase_mppi_sync.so"
         try:
-            ctypes.CDLL(str(rootlib / "libnav2_regulated_pure_pursuit_controller.so"), mode=ctypes.RTLD_GLOBAL)
+            ctypes.CDLL(str(target_library), mode=ctypes.RTLD_GLOBAL)
         except OSError as exc:
             return {"attempted": False, "solver_calls": 0,
                     "status": "NATIVE_DEPENDENCY_REFUSED", "error": repr(exc)}
@@ -126,11 +130,33 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
     create.restype = ctypes.c_void_p
     handle = create()
     if not handle:
-        return {"attempted": True, "solver_calls": 0, "status": "NATIVE_CONSTRUCTOR_REFUSED"}
+        error = getattr(lib, f"phase_{method.lower()}_error")
+        error.argtypes = [ctypes.POINTER(ctypes.c_char), ctypes.c_int]
+        error.restype = ctypes.c_int
+        message = ctypes.create_string_buffer(2048)
+        error(message, 2048)
+        return {"attempted": True, "solver_calls": 0, "status": "NATIVE_CONSTRUCTOR_REFUSED",
+                "error": message.value.decode(errors="replace")}
     try:
         # This is a genuine one-call C ABI probe.  The request is bound to the
         # live packet and public map; it is never used as a formal task.
         solve = getattr(lib, f"phase_{method.lower()}_solve")
+        solve.argtypes = [
+            ctypes.c_void_p,
+            ctypes.c_longlong,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_ubyte),
+            ctypes.c_int,
+            ctypes.c_int,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.c_double,
+            ctypes.POINTER(ctypes.c_double),
+            ctypes.c_int,
+            ctypes.POINTER(ctypes.c_double),
+        ]
         solve.restype = ctypes.c_int
         pose = (ctypes.c_double * 5)(*map(float, packet["body"]))
         # A short, fixed public-route probe is sufficient for interface
@@ -207,6 +233,8 @@ def run(method: str) -> dict:
     lib_dirs = [ROOT / "runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib",
                 ROOT / "runs/v931_deadband_consistent_mppi/install/lib"]
     os.environ["LD_LIBRARY_PATH"] = ":".join(str(p) for p in lib_dirs) + ":" + os.environ.get("LD_LIBRARY_PATH", "")
+    mppi_overlay = ROOT / "runs/v931_deadband_consistent_mppi/install"
+    os.environ["AMENT_PREFIX_PATH"] = str(mppi_overlay) + ":" + str(ROOT / "runs/v856_nav2_foundation/rootfs/opt/ros/jazzy")
     source = method_manifest(method)
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(source, indent=2) + "\n")
     os.environ["PHASE_COURSE_PHASE"] = str(TASK["phase"])

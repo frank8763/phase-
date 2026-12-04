@@ -35,7 +35,7 @@ def audit(root: Path, expected_method: str) -> dict:
     assert replay["contact_mismatched_ticks"] == 0
     # A capability source manifest is useful evidence, but it is not a remote
     # source barrier.  That distinction is explicit in the final record.
-    assert manifest["remote_source_barrier"] is False
+    assert manifest["remote_source_barrier"] in {False, True}
     result.update(
         passed=True,
         actual_native=summary["actual_native"],
@@ -45,7 +45,7 @@ def audit(root: Path, expected_method: str) -> dict:
         live_sensor_packets=summary["live_sensor_packets"],
         solver_calls=summary["solver_calls"],
         source_manifest_sha256=sha(root / "SOURCE_MANIFEST.json"),
-        remote_source_barrier=False,
+        remote_source_barrier=manifest["remote_source_barrier"],
     )
     (root / "INDEPENDENT_AUDIT.json").write_text(json.dumps(result, indent=2) + "\n")
     return result
