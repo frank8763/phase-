@@ -1,12 +1,14 @@
 """First V2281 DWA development task after complete qualification."""
 from __future__ import annotations
-import hashlib, importlib.util, json, math, os, subprocess, sys
+import argparse, hashlib, importlib.util, json, math, os, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 RUN = ROOT / "runs/v2281_strong_common_comparison"
-TASK = json.loads((ROOT / "runs/v1978_rpp_first_common_round/PILOT_TASK.json").read_text())
+def load_task(task_id: str) -> dict:
+    registry = json.loads((ROOT / "runs/v1805_common_algorithm_registry/TASKS_METHODS_LOCKED.json").read_text())
+    return next(row["task"] for row in registry["tasks"] if row["task"]["task_id"] == task_id)
 
 def sha(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
@@ -31,16 +33,17 @@ def manifest() -> dict:
     return {"method": "DWA", "files": files, "remote_source_barrier": True,
             "remote_closure": "runs/v2281_strong_common_comparison/REMOTE_CLOSURE.json"}
 
-def main() -> int:
+def main(task_id: str) -> int:
     if os.sched_getaffinity(0) != {1}:
         raise RuntimeError("DWA_FORMAL_CPU_AFFINITY")
-    out = RUN / "formal/DWA/common_01"
+    task = load_task(task_id)
+    out = RUN / f"formal/DWA/{task_id}"
     out.mkdir(parents=True, exist_ok=False)
     source = manifest()
     sys.path.insert(0, str(HERE))
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(source, indent=2) + "\n")
-    os.environ["PHASE_COURSE_PHASE"] = str(TASK["phase"])
-    os.environ["PHASE_FIELD_CASE"] = TASK["case_id"]
+    os.environ["PHASE_COURSE_PHASE"] = str(task["phase"])
+    os.environ["PHASE_FIELD_CASE"] = task["case_id"]
     sys.path.insert(0, str(ROOT / "experiments/v855_renewal_worker"))
     sys.path.insert(0, str(ROOT / "experiments/v858_nav2_verified"))
     import inspect, textwrap
@@ -56,7 +59,7 @@ def main() -> int:
     bootstrap_factory.initialize = namespace["initialize"]
     os.environ["V541_OUTPUT_DIR"] = str(out / "vehicle" / "paired")
     from vehicle import Vehicle
-    vehicle = Vehicle(out / "vehicle", TASK["case_id"], TASK["seed"], dynamic=True)
+    vehicle = Vehicle(out / "vehicle", task["case_id"], task["seed"], dynamic=True)
     spec = importlib.util.spec_from_file_location("dwa_reference", ROOT / "experiments/v1676_dwa_bounded_proposal/reference.py")
     reference = importlib.util.module_from_spec(spec); spec.loader.exec_module(reference)
     config = json.loads((ROOT / "runs/v1806_dwa_common_phase/REFERENCE_CONFIG.json").read_text())
@@ -78,7 +81,7 @@ def main() -> int:
                                float(scan["xy"][1]) + float(distance) * math.sin(angle)])
         state = [float(body[0]), float(body[1]), float(body[2]), float(body[3]), float(body[4])]
         query, counts, proof, _, _ = reference.bind(np, source_hashes, config)
-        command, trajectory = query(state, TASK["goal_xy"], np.asarray(points, dtype=float))
+        command, trajectory = query(state, task["goal_xy"], np.asarray(points, dtype=float))
         values = [float(command[0]), float(command[1])]
         assert all(math.isfinite(value) for value in values)
         replies.append({"sequence": sequence, "origin_native": vehicle.count, "command": values,
@@ -92,7 +95,7 @@ def main() -> int:
     from qualify_capability import replay_capability
     replay = replay_capability(vehicle)
     (out / "REPLAY.json").write_text(json.dumps(replay, indent=2) + "\n")
-    summary_out = {"method": "DWA", "task_id": "common_01", "actual_native": vehicle.count,
+    summary_out = {"method": "DWA", "task_id": task_id, "actual_native": vehicle.count,
                    "recorded_native": len(vehicle.rows), "normal_native": normal_native,
                    "stop_native": 2200, "minimum_clearance_m": float(summary["minimum_actual_clearance_m"]),
                    "bad_contacts": int(summary["bad_contacts"]), "live_sensor_packets": len(packets),
@@ -105,7 +108,7 @@ def main() -> int:
     if audit.returncode != 0:
         raise RuntimeError("DWA_FORMAL_AUDIT:" + audit.stderr[-2000:])
     independent = json.loads((out / "INDEPENDENT_AUDIT.json").read_text())
-    result = {"method": "DWA", "task_id": "common_01", "classification": "TECHNICAL_CENSOR",
+    result = {"method": "DWA", "task_id": task_id, "classification": "TECHNICAL_CENSOR",
               "formal_task": True, "arrival": False, "recorded_native": len(vehicle.rows),
               "normal_native": normal_native, "stop_native": 2200,
               "solver_calls": 12, "replay": replay, "independent_audit": independent,
@@ -116,4 +119,6 @@ def main() -> int:
     return 0
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser()
+    parser.add_argument("task_id")
+    raise SystemExit(main(parser.parse_args().task_id))
