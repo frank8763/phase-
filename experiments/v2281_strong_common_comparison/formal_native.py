@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 HERE = Path(__file__).resolve().parent
 RUN = ROOT / "runs/v2281_strong_common_comparison"
-CPUS = {"RPP": 2, "MPPI": 3}
+CPUS = {"RP-CCR": 0, "RPP": 2, "MPPI": 3}
 
 
 def load_task(task_id: str) -> dict:
@@ -26,7 +26,11 @@ def load_task(task_id: str) -> dict:
 
 
 def source_manifest(method: str) -> dict:
-    attempt = "RPP_attempt10" if method == "RPP" else "MPPI_attempt13"
+    attempt = {
+        "RP-CCR": "RP_CCR_attempt05",
+        "RPP": "RPP_attempt10",
+        "MPPI": "MPPI_attempt13",
+    }[method]
     path = RUN / "capability" / attempt / "SOURCE_MANIFEST.json"
     manifest = json.loads(path.read_text())
     manifest["remote_source_barrier"] = True
@@ -69,6 +73,7 @@ def run(method: str, task_id: str) -> None:
 
     sys.path.insert(0, str(HERE))
     sys.path.insert(0, str(ROOT / "experiments/v858_nav2_verified"))
+    sys.path.insert(0, str(HERE))
     for module_name in (
         "action_snapshot_worker",
         "b64_b8_support",
@@ -224,7 +229,7 @@ def run(method: str, task_id: str) -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("method", choices=["RPP", "MPPI"])
+    parser.add_argument("method", choices=["RP-CCR", "RPP", "MPPI"])
     parser.add_argument("task_id")
     args = parser.parse_args()
     run(args.method, args.task_id)
