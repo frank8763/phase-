@@ -1,0 +1,53 @@
+{
+  "protocol": "v2281_strong_common_comparison",
+  "scope": "paired_full_horizon_development_diagnostic",
+  "task_id": "common_09",
+  "normal_step_cap": 6000,
+  "stop_native": 2200,
+  "formal_denominator_changed": false,
+  "methods": {
+    "RP-CCR": {
+      "status": "COMPLETE",
+      "normal_native": 6000,
+      "recorded_native": 8200,
+      "arrival": false,
+      "goal_distance_m": 4.878988569318089,
+      "minimum_clearance_m": 0.2834772521401754,
+      "replay_passed": true,
+      "independent_audit_passed": true
+    },
+    "DWA": {
+      "status": "COMPLETE",
+      "normal_native": 6000,
+      "recorded_native": 8200,
+      "arrival": false,
+      "goal_distance_m": 4.870826619725405,
+      "minimum_clearance_m": 0.2874273987412267,
+      "replay_passed": true,
+      "independent_audit_passed": true,
+      "solver_calls": 6000,
+      "run": "diagnostic/DWA/full_horizon_common_09_13"
+    },
+    "MPPI": {
+      "status": "COMPLETE",
+      "normal_native": 6000,
+      "recorded_native": 8200,
+      "arrival": false,
+      "goal_distance_m": 7.489028532189541,
+      "minimum_clearance_m": 0.2806905339276198,
+      "replay_passed": true,
+      "independent_audit_passed": true
+    },
+    "RPP": {
+      "status": "TECHNICAL_SAFETY_FAILURE",
+      "normal_native": "failed_before_completion",
+      "arrival": false,
+      "replay_passed": false,
+      "independent_audit_passed": false,
+      "failure_state": "diagnostic/RPP/full_horizon_common_09_reuse_02/vehicle/FAILED_NATIVE_STATE.npz",
+      "failure_time_s": 33.99000000000181,
+      "failure_reason": "NATIVE_SAFETY_ANOMALY"
+    }
+  },
+  "interpretation": "Bounded development diagnostics only. Original formal denominator and technical-censor accounting unchanged."
+}

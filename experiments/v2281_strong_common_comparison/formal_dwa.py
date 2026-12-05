@@ -50,16 +50,62 @@ def main(task_id: str, output_dir: str | None = None,
     os.environ["PHASE_TASK_START_YAW"] = str(task["start_yaw"])
     sys.path.insert(0, str(ROOT / "experiments/v855_renewal_worker"))
     sys.path.insert(0, str(ROOT / "experiments/v858_nav2_verified"))
-    import types
-    action_module = types.ModuleType("action_snapshot_worker")
-    action_module.__file__ = str(ROOT / "runtime/mk-mini/experiments/phase_rpccr_p0b64_v1/action_snapshot_worker.py")
-    sys.modules["action_snapshot_worker"] = action_module
     import inspect, textwrap
-    import factory as bootstrap_factory
+    # Load the frozen bootstrap support module instead of installing a blank
+    # placeholder.  The placeholder used by the first diagnostic failed when
+    # the bootstrap imported its search worker, before any vehicle step.
+    for module_name in (
+        "action_snapshot_worker", "b64_b8_support", "b7_branch_support",
+        "rpccr_b7_audit_support", "rpccr_b6_support", "rpccr_b5_frozen_support",
+        "factory",
+    ):
+        sys.modules.pop(module_name, None)
+    runtime_root = ROOT / "runtime/mk-mini"
+    patched_root = Path(f"/tmp/v2281_patched_runtime_dwa_{task_id}")
+    original_spec = importlib.util.spec_from_file_location
+
+    def patched_spec(name, location=None, *args, **kwargs):
+        if location is not None:
+            location = Path(location)
+            try:
+                relative = location.relative_to(runtime_root)
+            except ValueError:
+                pass
+            else:
+                destination = patched_root / relative
+                destination.parent.mkdir(parents=True, exist_ok=True)
+                source_text = location.read_text()
+                source_text = source_text.replace(
+                    "/home/linghu/catkin_ws/src/mk-mini", str(runtime_root)
+                )
+                source_text = source_text.replace(
+                    "/home/linghu/mkmini_g11b_budget162_confirmatory_v1_1",
+                    str(ROOT / "runtime/home/mkmini_g11b_budget162_confirmatory_v1_1"),
+                )
+                destination.write_text(source_text)
+                location = destination
+        return original_spec(name, str(location) if location is not None else None, *args, **kwargs)
+
+    importlib.util.spec_from_file_location = patched_spec
+    action_path = runtime_root / "experiments/phase_rpccr_p0b64_v1/action_snapshot_worker.py"
+    action_spec = patched_spec("action_snapshot_worker", action_path)
+    action_module = importlib.util.module_from_spec(action_spec)
+    sys.modules["action_snapshot_worker"] = action_module
+    action_spec.loader.exec_module(action_module)
+    factory_path = ROOT / "experiments/v855_renewal_worker/factory.py"
+    factory_spec = importlib.util.spec_from_file_location("factory", factory_path)
+    bootstrap_factory = importlib.util.module_from_spec(factory_spec)
+    sys.modules["factory"] = bootstrap_factory
+    factory_spec.loader.exec_module(bootstrap_factory)
     initialize_source = textwrap.dedent(inspect.getsource(bootstrap_factory.initialize))
     initialize_source = initialize_source.replace(
         "    source=(repo/'current/runner.py').read_text()\n",
-        "    source=(repo/'current/runner.py').read_text()\n    source=source.replace('    sys.addaudithook(B.write_guard)\\n','    pass\\n')\n    source=source.replace('Path.cwd().resolve() != ROOT.resolve()', 'False')\n    source=source.replace('Path.cwd().resolve()!=ROOT.resolve()', 'False')\n")
+        "    source=(repo/'current/runner.py').read_text()\n"
+        "    source=source.replace('/home/linghu/catkin_ws/src/mk-mini', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runtime/mk-mini')\n"
+        "    source=source.replace('/home/linghu/mkmini_g11b_budget162_confirmatory_v1_1', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runtime/home/mkmini_g11b_budget162_confirmatory_v1_1')\n"
+        "    source=source.replace('    sys.addaudithook(B.write_guard)\\n','    pass\\n')\n"
+        "    source=source.replace('Path.cwd().resolve() != ROOT.resolve()', 'False')\n"
+        "    source=source.replace('Path.cwd().resolve()!=ROOT.resolve()', 'False')\n")
     initialize_source = initialize_source.replace(
         "    out = __import__('pathlib').Path(__file__).resolve().parents[2] / 'output_v630'\n", ""
     )
