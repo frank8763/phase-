@@ -1,0 +1,220 @@
+{
+  "replan_index": 2,
+  "allow_replan": true,
+  "max_replans": 2,
+  "status": "FINITE_PROGRESS_SOURCE_NOT_ARRIVAL",
+  "functional_goal_source": false,
+  "minimum_raw_m": 0.24456189442435006,
+  "checks": {
+    "finite": true,
+    "full_states": true,
+    "full_raw_geometry": true,
+    "full_200_stop": true,
+    "speed_yaw": true,
+    "legal_ctrl": true,
+    "legal_slew": true,
+    "terminal_full_cycle_hold": true,
+    "all_gear_switches_stopped": true,
+    "terminal_additional_observation_reserve": true
+  },
+  "actions": [
+    {
+      "kind": "move",
+      "gear": -1,
+      "target": -0.21361068671286063,
+      "speed": -0.03,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": -1,
+      "target": -0.42722137342572125,
+      "speed": -0.03,
+      "ticks": 750
+    },
+    {
+      "kind": "move",
+      "gear": -1,
+      "target": 0.42722137342572125,
+      "speed": -0.03,
+      "ticks": 125
+    },
+    {
+      "kind": "wait",
+      "gear": 0,
+      "target": 0.0,
+      "ticks": 200
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 250
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.2136106867128606,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 250
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.0,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.2136106867128606,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.0,
+      "speed": 0.08,
+      "ticks": 625
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 250
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.0,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 250
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.21361068671286063,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": 0.0,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.21361068671286063,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "wait",
+      "gear": 0,
+      "target": 0.0,
+      "ticks": 200
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 250
+    },
+    {
+      "kind": "wait",
+      "gear": 0,
+      "target": 0.0,
+      "ticks": 200
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.42722137342572125,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": 1,
+      "target": -0.21361068671286063,
+      "speed": 0.08,
+      "ticks": 125
+    },
+    {
+      "kind": "wait",
+      "gear": 0,
+      "target": 0.0,
+      "ticks": 200
+    },
+    {
+      "kind": "move",
+      "gear": -1,
+      "target": 0.0,
+      "speed": -0.03,
+      "ticks": 125
+    },
+    {
+      "kind": "move",
+      "gear": -1,
+      "target": 0.42722137342572125,
+      "speed": -0.03,
+      "ticks": 125
+    },
+    {
+      "kind": "wait",
+      "gear": 0,
+      "target": 0.0,
+      "ticks": 200
+    }
+  ],
+  "analytical_native": 5625,
+  "search_budget": {
+    "wall_s": 60.0,
+    "max_expansions": 300000
+  },
+  "source_kind": "fresh_measured_packet_and_public_map",
+  "historical_trace_read": false
+}

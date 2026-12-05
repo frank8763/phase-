@@ -42,7 +42,22 @@
       "failure_time_s": 56.469999999997334,
       "failure": "NATIVE_SAFETY_ANOMALY",
       "failure_state": "runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/MPPI/vehicle/FAILED_NATIVE_STATE.npz"
+    },
+    "RP-CCR_searchcap_60s": {
+      "status": "COMPLETE_NON_ARRIVAL",
+      "normal_native": 6000,
+      "recorded_native": 8200,
+      "stop_native": 2200,
+      "arrival": false,
+      "goal_distance_m": 4.970804615231654,
+      "minimum_clearance_m": 0.2503675947607954,
+      "solver_calls": 6000,
+      "replay_passed": true,
+      "independent_audit_passed": true,
+      "search_budget_wall_s": 60.0,
+      "search_budget_expansions": 300000,
+      "formal_task": false
     }
   },
-  "interpretation": "The original 12-step formal horizon was insufficient for a 7-8 m route. This pilot measures horizon adequacy and failure modes only. It does not support algorithm ranking or change the formal denominator."
+  "interpretation": "The initial 20-second RP-CCR entry refusal was separated from the method by a bounded search-cap diagnostic. DWA and RP-CCR now have complete non-arrival long-horizon records. RPP and MPPI stop at the unchanged safety guard. This remains one task with unequal completion and is not an algorithm ranking."
 }
