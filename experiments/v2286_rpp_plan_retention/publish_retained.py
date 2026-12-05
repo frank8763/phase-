@@ -50,6 +50,10 @@ def close():
         paired, check, refusal, ROOT / "docs/V2286_RPP_CLOSED_LOOP_20261205.md",
         ROOT / "experiments/v2287_common_route_input_check/check.py",
         ROOT / "experiments/v2288_rpp_terminal_refusal/check.py",
+        ROOT / "experiments/v2289_mppi_shared_route_entry/check.py",
+        ROOT / "runs/v2289_mppi_shared_route_entry/RESULT.json",
+        ROOT / "runs/v2289_mppi_shared_route_entry/CHECK.console",
+        ROOT / "experiments/v2283_rpp_parameter_binding/publish.py",
     ]
     sync(evidence + supplements + [Path(__file__)],
          "Close the retained-plan diagnostic and verify common controller inputs")

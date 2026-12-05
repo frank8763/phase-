@@ -47,3 +47,8 @@ counts retain their original scope. The RPP/MPPI sensor-front-end audit
 matched the rear-axle state, footprint, raw cells and inflated cells on 48
 real saved requests. This establishes input equivalence for those requests.
 An MPPI drive on the repaired shared route has not been executed.
+
+The V2289 saved-frame MPPI component returned [0.00931034, 0.0000690053]
+at the original start. At tick 5,760 on the same measured costmap and nearby
+route suffix, it refused with EXECUTABLE_FILTERED_TRAJECTORY_COLLISION.
+Two component requests were attempted and neither moved a vehicle.

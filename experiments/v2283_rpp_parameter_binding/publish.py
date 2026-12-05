@@ -10,7 +10,8 @@ import sys
 import tarfile
 from urllib.parse import urlencode
 
-from build import OUT, ROOT
+ROOT = Path(__file__).resolve().parents[2]
+OUT = ROOT / "runs/v2283_rpp_parameter_binding"
 
 sys.path.insert(0, str(ROOT))
 from experiments.manual_four_lane import publish as transport
