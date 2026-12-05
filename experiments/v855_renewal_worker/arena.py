@@ -19,7 +19,20 @@ def prepare(context,mj):
         if int(m.geom_bodyid[gid])==0 and name.startswith(('real_rect_obs_','real_circle_obs_')) and name not in env.HIDDEN_GEOM_NAMES:
             known.append({'name':name,'pos':m.geom_pos[gid].tolist(),'size':m.geom_size[gid].tolist(),'contype':int(m.geom_contype[gid]),'conaffinity':int(m.geom_conaffinity[gid])})
     assert len(known)==19 and all(x['contype'] or x['conaffinity'] for x in known),'KNOWN_FIELD_COLLISION_GEOMETRY_INCOMPLETE'
-    start=np.asarray(case['start_xy']);goal=np.asarray(case['goal_xy']);yaw=case['yaw']
+    start=np.asarray(case['start_xy'],dtype=float);goal=np.asarray(case['goal_xy'],dtype=float);yaw=float(case['yaw'])
+    # V2281 binds each common task to its declared origin before dynamic
+    # scene construction.  The legacy case remains the default for all older
+    # callers.  This gate is deliberately explicit so a task cannot silently
+    # inherit the case origin when its declared start delta is nonzero.
+    task_start=os.environ.get('PHASE_TASK_START_XY')
+    if task_start is not None:
+        declared=np.asarray(json.loads(task_start),dtype=float)
+        if declared.shape != (2,) or not np.all(np.isfinite(declared)):
+            raise RuntimeError('INVALID_PHASE_TASK_START_XY')
+        start=declared
+        yaw=float(os.environ.get('PHASE_TASK_START_YAW',yaw))
+        if not np.isfinite(yaw):
+            raise RuntimeError('INVALID_PHASE_TASK_START_YAW')
     route=np.c_[np.linspace(start[0],goal[0],161),np.linspace(start[1],goal[1],161)]
     before=d.qpos.copy();d.qpos[:2]=start;d.qpos[3:7]=[math.cos(yaw/2),0.,0.,math.sin(yaw/2)];d.qvel[:]=0.;d.ctrl[:]=0.
     changed=[]
@@ -34,5 +47,5 @@ def prepare(context,mj):
     set_public_origin(start)
     mj.mj_forward(m,d)
     assert np.array_equal(d.qpos[:2],start) and float(d.time)==0.
-    record={'task':'V706_ORIGINAL_FIELD_RANGE_ENTRY','case':case,'known_static_geometries_preserved':known,'known_rectangles':np.asarray(rect).tolist(),'known_circles':np.asarray(circ).tolist(),'removed_known_static_geometries':[],'changed_initial_attributes':changed,'initial_root_qpos_before':before[:7].tolist(),'initial_root_qpos_after':d.qpos[:7].tolist(),'construction_before_first_physics_step':True,'root_reset_during_navigation':False,'empty_course':False,'bootstrap_known_layout_seed':95000011,'training_updates':0,'public_prior_origin_source':'initial robot state only, no actor truth'}
+    record={'task':'V706_ORIGINAL_FIELD_RANGE_ENTRY','case':case,'known_static_geometries_preserved':known,'known_rectangles':np.asarray(rect).tolist(),'known_circles':np.asarray(circ).tolist(),'removed_known_static_geometries':[],'changed_initial_attributes':changed,'initial_root_qpos_before':before[:7].tolist(),'initial_root_qpos_after':d.qpos[:7].tolist(),'construction_before_first_physics_step':True,'root_reset_during_navigation':False,'empty_course':False,'bootstrap_known_layout_seed':95000011,'training_updates':0,'public_prior_origin_source':'initial robot state only, no actor truth','task_origin_binding':{'declared_start_xy':start.tolist(),'declared_start_yaw':yaw,'legacy_case_start_xy':case['start_xy'],'legacy_case_start_yaw':case['yaw'],'override_applied':task_start is not None}}
     (Path(context['out'])/'ARENA_CONSTRUCTION.json').write_text(json.dumps(record,indent=2)+'\n')

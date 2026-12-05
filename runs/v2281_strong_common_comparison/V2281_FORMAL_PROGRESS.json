@@ -1,0 +1,134 @@
+{
+  "protocol": "v2281_strong_common_comparison",
+  "updated_at": "2026-12-05T12:47:31.669401+08:00",
+  "stage_accessed": false,
+  "phase_processes_running": false,
+  "task_origin_binding_fix": {
+    "enabled": true,
+    "source": "experiments/v855_renewal_worker/arena.py",
+    "scope": "V2281 formal entry only",
+    "common_09_initial_xy": [
+      4.0,
+      -1.9
+    ]
+  },
+  "methods": {
+    "RP-CCR": {
+      "attempted": 8,
+      "strict_arrivals": 0,
+      "technical_censors": 8,
+      "valid_refusals": 0,
+      "entry_failures": 1,
+      "unexecuted": 3,
+      "binding_mismatches": [],
+      "complete_records": 8,
+      "replay_passes": 8,
+      "independent_audit_passes": 8
+    },
+    "DWA": {
+      "attempted": 12,
+      "strict_arrivals": 0,
+      "technical_censors": 12,
+      "valid_refusals": 0,
+      "entry_failures": 0,
+      "unexecuted": 0,
+      "binding_mismatches": [
+        "common_09",
+        "common_10",
+        "common_11",
+        "common_12"
+      ],
+      "complete_records": 8,
+      "replay_passes": 12,
+      "independent_audit_passes": 12
+    },
+    "RPP": {
+      "attempted": 12,
+      "strict_arrivals": 0,
+      "technical_censors": 12,
+      "valid_refusals": 0,
+      "entry_failures": 0,
+      "unexecuted": 0,
+      "binding_mismatches": [
+        "common_09",
+        "common_10",
+        "common_11",
+        "common_12"
+      ],
+      "complete_records": 8,
+      "replay_passes": 12,
+      "independent_audit_passes": 12
+    },
+    "MPPI": {
+      "attempted": 12,
+      "strict_arrivals": 0,
+      "technical_censors": 12,
+      "valid_refusals": 0,
+      "entry_failures": 0,
+      "unexecuted": 0,
+      "binding_mismatches": [
+        "common_09",
+        "common_10",
+        "common_11",
+        "common_12"
+      ],
+      "complete_records": 8,
+      "replay_passes": 12,
+      "independent_audit_passes": 12
+    }
+  },
+  "rpccr_capability": {
+    "mapping": "qualified",
+    "solver_calls": 12,
+    "recorded_native": 2212,
+    "replay_native": 2212,
+    "independent_audit_passed": true,
+    "remote_source_barrier": true,
+    "formal_task": false
+  },
+  "rpccr_common_09_failure": {
+    "method": "RP-CCR",
+    "task_id": "common_09",
+    "classification": "TECHNICAL_ENTRY_FAILURE",
+    "formal_task": false,
+    "physics_steps": 0,
+    "solver_calls": 0,
+    "stage": "analytical_profile_generation",
+    "reason": "declared task origin [4.0, -1.9] was bound correctly, but the fixed RP-CCR analytical search reached its finite wall-clock cap before producing a safe candidate",
+    "search_budget": {
+      "wall_s": 90.0,
+      "max_expansions": 1000000
+    },
+    "search_observed": {
+      "status": "ANALYTICAL_SEARCH_WALL_EXCEPTION",
+      "expanded": 292816,
+      "search_wall_s": 90.000011435,
+      "generated": 504247,
+      "rejected": 709664,
+      "best_goal_distance_m": 4.764721692924186,
+      "root_native_tick": 0,
+      "source_native_tick": null
+    },
+    "initial_origin": {
+      "start_xy": [
+        4.0,
+        -1.9
+      ],
+      "start_yaw": 3.141592653589793,
+      "initial_static_clearance_m": 0.2749998927116395,
+      "goal_xy": [
+        -4.0,
+        -2.0
+      ]
+    },
+    "safety_contract_unchanged": true,
+    "output_mapping_qualification_reused": true,
+    "preserved_partial_path": "runs/v2281_strong_common_comparison/formal/RP-CCR/common_09_retry_09",
+    "remaining_tasks_unexecuted": [
+      "common_10",
+      "common_11",
+      "common_12"
+    ]
+  },
+  "next_gate": "RP-CCR branch closed after bounded common_09 entry failure. Do not count technical censors as arrivals."
+}

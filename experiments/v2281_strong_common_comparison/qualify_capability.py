@@ -34,7 +34,10 @@ def method_manifest(method: str) -> dict:
     files = {}
     for rel in [roots[method], "experiments/v858_nav2_verified/vehicle.py",
                 "experiments/v2155_sccr_full_observation_assembly/assemble.py",
+                str(HERE / "rpccr_bridge.py") if method == "RP-CCR" else "",
                 str(HERE / "PROTOCOL.md")]:
+        if not rel:
+            continue
         path = ROOT / rel
         if path.is_dir():
             for child in sorted(path.rglob("*.py")):
@@ -59,6 +62,17 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
     DWA have no V2281-admitted live output adapter yet, so they are recorded as
     explicit interface blockers rather than receiving a fabricated command.
     """
+    if method == "RP-CCR":
+        if not hasattr(vehicle, "v2281_rpccr_adapter"):
+            from rpccr_bridge import LiveRPCCR
+
+            vehicle.v2281_rpccr_adapter = LiveRPCCR(
+                ROOT,
+                TASK,
+                vehicle,
+                root / "vehicle" / "paired",
+            )
+        return vehicle.v2281_rpccr_adapter.solve(packet)
     if method == "DWA":
         import importlib.util
         spec = importlib.util.spec_from_file_location(
@@ -170,8 +184,15 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
         cells = (ctypes.c_ubyte * len(cells))(*cells)
         foot = [(0.0,0.0)] * 4; fp = (ctypes.c_double * 8)(*[v for p in foot for v in p])
         out = (ctypes.c_double * 2)(float("nan"), float("nan"))
+        grid_width = int(grid["width"])
+        grid_height = int(grid["height"])
+        if len(cells) != grid_width * grid_height:
+            return {"attempted": True, "solver_calls": 1,
+                    "status": "PUBLIC_GRID_SCHEMA_REFUSED",
+                    "error": "grid data length does not match declared dimensions"}
         code = solve(handle, int(packet["native_tick"]), pose, pp, len(path), cells,
-                     120, 120, 0.05, float(grid["origin"][0]), float(grid["origin"][1]),
+                     grid_width, grid_height, float(grid["resolution"]),
+                     float(grid["origin"][0]), float(grid["origin"][1]),
                      fp, len(foot), out)
         values = [float(out[0]), float(out[1])]
         return {"attempted": True, "solver_calls": 1, "returncode": int(code),
@@ -279,6 +300,8 @@ def run(method: str) -> dict:
             # neutral command under the name of an algorithm.
             break
         vehicle.step(float(command[0]), float(command[1]), False)
+    if hasattr(vehicle, "v2281_rpccr_adapter"):
+        vehicle.v2281_rpccr_adapter.close()
     normal_native = vehicle.count
     for _ in range(2200):
         vehicle.step(0.0, 0.0, False)
