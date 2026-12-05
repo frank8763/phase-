@@ -140,9 +140,19 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
     except OSError as exc:
         return {"attempted": False, "solver_calls": 0,
                 "status": "NATIVE_DEPENDENCY_REFUSED", "error": repr(exc)}
-    create = getattr(lib, f"phase_{method.lower()}_create")
-    create.restype = ctypes.c_void_p
-    handle = create()
+    handles = getattr(vehicle, "_v2281_native_handles", None)
+    if handles is None:
+        handles = {}
+        vehicle._v2281_native_handles = handles
+    created = method not in handles
+    if created:
+        create = getattr(lib, f"phase_{method.lower()}_create")
+        create.restype = ctypes.c_void_p
+        handle = create()
+        if handle:
+            handles[method] = (lib, handle)
+    else:
+        lib, handle = handles[method]
     if not handle:
         error = getattr(lib, f"phase_{method.lower()}_error")
         error.argtypes = [ctypes.POINTER(ctypes.c_char), ctypes.c_int]
@@ -199,8 +209,22 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
                 "command": values if all(math.isfinite(v) for v in values) else None,
                 "status": "SOLVER_REPLY" if code == 0 else "SOLVER_REFUSED"}
     finally:
+        if created:
+            # Keep the handle alive for full-horizon diagnostics only when the
+            # caller explicitly requests it.  The default bounded capability
+            # path retains its original create/solve/destroy lifecycle.
+            if not getattr(vehicle, "v2281_reuse_native_handle", False):
+                destroy = getattr(lib, f"phase_{method.lower()}_destroy")
+                destroy(handle)
+                handles.pop(method, None)
+
+
+def close_native_solvers(vehicle) -> None:
+    handles = getattr(vehicle, "_v2281_native_handles", {})
+    for method, (lib, handle) in list(handles.items()):
         destroy = getattr(lib, f"phase_{method.lower()}_destroy")
         destroy(handle)
+    handles.clear()
 
 def replay_capability(vehicle) -> dict:
     """Replay the saved prefix with the V2281 qualification clock."""

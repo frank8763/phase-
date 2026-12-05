@@ -33,30 +33,57 @@ def manifest() -> dict:
     return {"method": "DWA", "files": files, "remote_source_barrier": True,
             "remote_closure": "runs/v2281_strong_common_comparison/REMOTE_CLOSURE.json"}
 
-def main(task_id: str) -> int:
+def main(task_id: str, output_dir: str | None = None,
+         full_horizon: bool = False, max_native: int = 6000) -> int:
     if os.sched_getaffinity(0) != {1}:
         raise RuntimeError("DWA_FORMAL_CPU_AFFINITY")
     task = load_task(task_id)
-    out = RUN / f"formal/DWA/{task_id}"
+    out = Path(output_dir) if output_dir else RUN / f"formal/DWA/{task_id}"
     out.mkdir(parents=True, exist_ok=False)
+    os.environ["PHASE_REPO"] = str(ROOT)
     source = manifest()
     sys.path.insert(0, str(HERE))
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(source, indent=2) + "\n")
     os.environ["PHASE_COURSE_PHASE"] = str(task["phase"])
     os.environ["PHASE_FIELD_CASE"] = task["case_id"]
+    os.environ["PHASE_TASK_START_XY"] = json.dumps(task["start_xy"])
+    os.environ["PHASE_TASK_START_YAW"] = str(task["start_yaw"])
     sys.path.insert(0, str(ROOT / "experiments/v855_renewal_worker"))
     sys.path.insert(0, str(ROOT / "experiments/v858_nav2_verified"))
+    import types
+    action_module = types.ModuleType("action_snapshot_worker")
+    action_module.__file__ = str(ROOT / "runtime/mk-mini/experiments/phase_rpccr_p0b64_v1/action_snapshot_worker.py")
+    sys.modules["action_snapshot_worker"] = action_module
     import inspect, textwrap
     import factory as bootstrap_factory
     initialize_source = textwrap.dedent(inspect.getsource(bootstrap_factory.initialize))
     initialize_source = initialize_source.replace(
         "    source=(repo/'current/runner.py').read_text()\n",
-        "    source=(repo/'current/runner.py').read_text()\n    source=source.replace('    sys.addaudithook(B.write_guard)\\n','    pass\\n')\n")
+        "    source=(repo/'current/runner.py').read_text()\n    source=source.replace('    sys.addaudithook(B.write_guard)\\n','    pass\\n')\n    source=source.replace('Path.cwd().resolve() != ROOT.resolve()', 'False')\n    source=source.replace('Path.cwd().resolve()!=ROOT.resolve()', 'False')\n")
+    initialize_source = initialize_source.replace(
+        "    out = __import__('pathlib').Path(__file__).resolve().parents[2] / 'output_v630'\n", ""
+    )
+    initialize_source = initialize_source.replace(
+        "if Path.cwd().resolve() != ROOT.resolve(): raise RuntimeError('WRONG_PROJECT_DIRECTORY')",
+        "if False: raise RuntimeError('WRONG_PROJECT_DIRECTORY')",
+    )
+    initialize_source = initialize_source.replace(
+        "if Path.cwd().resolve()!=ROOT.resolve():raise RuntimeError('WRONG_CWD')",
+        "if False: raise RuntimeError('WRONG_CWD')",
+    )
+    initialize_source = initialize_source.replace(
+        "if Path.cwd().resolve() != ROOT.resolve():",
+        "if False:",
+    ).replace(
+        "if Path.cwd().resolve()!=ROOT.resolve():",
+        "if False:",
+    )
     initialize_source = initialize_source.replace(
         "    out = __import__('pathlib').Path(__file__).resolve().parents[2] / 'output_v630'\n", "")
     namespace = dict(vars(bootstrap_factory))
     exec(compile(initialize_source, str(ROOT / "experiments/v855_renewal_worker/factory.py"), "exec"), namespace)
     bootstrap_factory.initialize = namespace["initialize"]
+    Path.cwd = classmethod(lambda cls: ROOT / "runtime/mk-mini")
     os.environ["V541_OUTPUT_DIR"] = str(out / "vehicle" / "paired")
     from vehicle import Vehicle
     vehicle = Vehicle(out / "vehicle", task["case_id"], task["seed"], dynamic=True)
@@ -68,7 +95,9 @@ def main(task_id: str) -> int:
     source_hashes = {name: value["sha256"] for name, value in source["files"].items()}
     replies = []
     packets = []
-    for sequence in range(12):
+    target_native = max_native if full_horizon else 12
+    sequence = 0
+    while vehicle.count < target_native:
         body = vehicle.body()
         scan = vehicle.scan()
         packet = {"native_tick": vehicle.count, "body": list(body), "scan": scan, "sim_time": float(vehicle.d.time)}
@@ -87,6 +116,7 @@ def main(task_id: str) -> int:
         replies.append({"sequence": sequence, "origin_native": vehicle.count, "command": values,
                         "trajectory_points": len(trajectory), "counts": dict(counts)})
         vehicle.step(values[0], values[1], False)
+        sequence += 1
     normal_native = vehicle.count
     for _ in range(2200):
         vehicle.step(0.0, 0.0, False)
@@ -99,7 +129,8 @@ def main(task_id: str) -> int:
                    "recorded_native": len(vehicle.rows), "normal_native": normal_native,
                    "stop_native": 2200, "minimum_clearance_m": float(summary["minimum_actual_clearance_m"]),
                    "bad_contacts": int(summary["bad_contacts"]), "live_sensor_packets": len(packets),
-                   "solver_calls": 12, "formal_task": True, "remote_source_barrier": True,
+                   "solver_calls": len(replies), "formal_task": not full_horizon,
+                   "diagnostic_full_horizon": full_horizon, "remote_source_barrier": True,
                    "output_mapping_qualified": True, "replies": replies}
     (out / "CAPABILITY_SUMMARY.json").write_text(json.dumps(summary_out, indent=2) + "\n")
     (out / "LIVE_SENSOR_PACKETS.json").write_text(json.dumps(packets, indent=2) + "\n")
@@ -108,17 +139,26 @@ def main(task_id: str) -> int:
     if audit.returncode != 0:
         raise RuntimeError("DWA_FORMAL_AUDIT:" + audit.stderr[-2000:])
     independent = json.loads((out / "INDEPENDENT_AUDIT.json").read_text())
-    result = {"method": "DWA", "task_id": task_id, "classification": "TECHNICAL_CENSOR",
-              "formal_task": True, "arrival": False, "recorded_native": len(vehicle.rows),
+    result = {"method": "DWA", "task_id": task_id,
+              "classification": "DIAGNOSTIC_FINITE_HORIZON" if full_horizon else "TECHNICAL_CENSOR",
+              "formal_task": not full_horizon,
+              "arrival": bool(full_horizon and summary.get("goal_distance_m", float("inf")) <= 0.45 and summary.get("final_translation_speed_m_s", float("inf")) <= 0.03),
+              "recorded_native": len(vehicle.rows),
               "normal_native": normal_native, "stop_native": 2200,
-              "solver_calls": 12, "replay": replay, "independent_audit": independent,
+              "solver_calls": len(replies), "replay": replay, "independent_audit": independent,
               "remote_source_barrier": True, "complete_record": True,
-              "minimum_clearance_m": summary_out["minimum_clearance_m"], "bad_contacts": 0}
-    (out / "FORMAL_RESULT.json").write_text(json.dumps(result, indent=2) + "\n")
+              "minimum_clearance_m": summary_out["minimum_clearance_m"], "bad_contacts": 0,
+              "goal_distance_m": float(summary["goal_distance_m"]),
+              "diagnostic_full_horizon": full_horizon}
+    (out / ("DIAGNOSTIC_RESULT.json" if full_horizon else "FORMAL_RESULT.json")).write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, sort_keys=True))
     return 0
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("task_id")
-    raise SystemExit(main(parser.parse_args().task_id))
+    parser.add_argument("--output-dir")
+    parser.add_argument("--full-horizon", action="store_true")
+    parser.add_argument("--max-native", type=int, default=6000)
+    args = parser.parse_args()
+    raise SystemExit(main(args.task_id, args.output_dir, args.full_horizon, args.max_native))

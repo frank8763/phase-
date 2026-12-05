@@ -190,6 +190,8 @@ def run(method: str, task_id: str, output_dir: str | None = None,
 
     qualification.TASK = task
     vehicle = Vehicle(out / "vehicle", task["case_id"], task["seed"], dynamic=True)
+    if full_horizon and method in {"RPP", "MPPI"}:
+        vehicle.v2281_reuse_native_handle = True
     packets = []
     replies = []
     target_native = 12 if not full_horizon else int(max_native or task.get("native_limit", 60000))
@@ -217,6 +219,8 @@ def run(method: str, task_id: str, output_dir: str | None = None,
     for _ in range(2200):
         vehicle.step(0.0, 0.0, False)
     summary = vehicle.finish()
+    if hasattr(qualification, "close_native_solvers"):
+        qualification.close_native_solvers(vehicle)
     replay = qualification.replay_capability(vehicle)
     (out / "SOURCE_MANIFEST.json").write_text(json.dumps(source_manifest(method), indent=2) + "\n")
     (out / "LIVE_SENSOR_PACKETS.json").write_text(json.dumps(packets, indent=2) + "\n")
