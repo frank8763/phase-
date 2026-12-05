@@ -1,0 +1,5 @@
+# V2385 · Attribute every spatially shifted long-action decision
+
+Use the archived V2382 long-arm records at both fixed crossing locations. Rebuild the exact live allocator memory and stationary-to-driving tracker history before every logged long action. Match the original complete-stop certificate, predicted states and command hashes. For the same frozen predicted poses, separately evaluate clearance to the actual actor's configured trajectory, and verify that the actor trajectory stayed inside the causal forecast. Record all logged attempts, including accepted and rejected, and the original prediction floor and terminal distance. The true actor trajectory is read only for offline attribution and does not authorize a vehicle action.
+
+One zero-integration CPU2 readout under both locks and original isolation, at most 180 seconds. CPU5 validates the archive members and closes this evidence with Git and a separate Release after the V2382 and V2384 receipts. No new physical or formal work in this diagnostic.
