@@ -1,0 +1,1687 @@
+{
+  "task": "west_east_full",
+  "counts": {
+    "安全或命令域拒绝": 4
+  },
+  "actual_native_with_full_stop": 61160,
+  "exact_replayed_with_full_stop": 61160,
+  "verified_archives": 15,
+  "allocation_reclaimed": 107737088,
+  "dwa_safety_replay": {
+    "passed": true,
+    "actual_native_original": 16238,
+    "replayed_native": 16238,
+    "new_physical_navigation_steps": 0,
+    "maximum_numeric_error": 0.0,
+    "contact_mismatch_ticks": 0,
+    "failed_native_clearance_m": 0.1495254983101726,
+    "failed_native_self_margin_m": 0.009735187122100808,
+    "failed_native_x_m": 4.319339575119364,
+    "failed_native_y_m": -2.06848947560409,
+    "failed_native_yaw_rad": -0.3879857411351419,
+    "failed_step_bad_contacts": 0,
+    "complete_original_stop_tail": false
+  },
+  "rows": [
+    {
+      "version": 2323,
+      "method": "REFERENCE",
+      "terminal": {
+        "actual_native": 12685,
+        "fully_recorded_native": 12685,
+        "minimum_actual_clearance_m": 0.261597191934801,
+        "minimum_self_margin_m": 0.009324761108683355,
+        "bad_contacts": 0,
+        "final_body": [
+          3.907134882850586,
+          -1.8256113245090868,
+          -0.012040319753189036,
+          6.181354265396803e-06,
+          4.263993057052142e-06
+        ],
+        "final_translation_speed_m_s": 6.437749410618972e-06,
+        "root_guard_native_count": 12685,
+        "goal_distance_m": 0.19757363215431709,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "REFERENCE",
+        "task": "west_east_full",
+        "normal_native": 10485,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 0.19757363215431709,
+        "heading_error_rad": 0.012040319753189036,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "outcome": "到达",
+      "measurement": {
+        "track_length_m": 8.41937892188386,
+        "maximum_x_m": 3.908018386488307,
+        "cross_x0_native": 5373
+      },
+      "guard": null,
+      "bank": null,
+      "replay": {
+        "replay_native": 12685,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "REFERENCE",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 12685,
+        "replay_native": 12685,
+        "minimum_clearance_m": 0.261597191934801,
+        "bad_contacts": 0,
+        "live_sensor_packets": 2097,
+        "solver_calls": 2097,
+        "source_manifest_sha256": "3aeac491196c65a13b0294ca16d1b9301572cfd4a117965c89881791ad4702d6",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 11264271,
+        "archive_sha256": "343319c14f4ea7bfdc772f71adcb31f1889bdd568a5fbb6b68e039a0e08ac1ec",
+        "cleanup_candidates": [
+          {
+            "allocated": 11268096,
+            "bytes": 11264271,
+            "device": 66310,
+            "inode": 7217170,
+            "mtime_ns": 1796482705535254318,
+            "path": "runs/phase-v2323-west-east-full-reference-20261205-transport/ROUND.tar.gz",
+            "sha256": "343319c14f4ea7bfdc772f71adcb31f1889bdd568a5fbb6b68e039a0e08ac1ec"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6307,
+            "device": 66310,
+            "inode": 7217171,
+            "mtime_ns": 1796482705548016640,
+            "path": "runs/phase-v2323-west-east-full-reference-20261205-transport/ROUND.INDEX.json",
+            "sha256": "5ed5c4efc8821bce92b4b7cbee64fc36c48b38c7bbf31480d1ce7e620f9f5671"
+          }
+        ],
+        "git_readback": {
+          "commit": "b905d47c4f5afa9d1b92f782b25cdfe68c9fd44f",
+          "files": {
+            "experiments/v2323_global_static_pair/PROTOCOL.md": "9edbda93ebba0371a8724ef2aa2d220978c115e8c034fd7bc5ebade8b708e941",
+            "runs/v2323_global_static_pair/SOURCE_READBACK.json": "ad9ba6daa704971708ca244ca225875238ed5cd0fb95fde879a4d8ff38fdacd4",
+            "runs/v2323_global_static_pair/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2323_global_static_pair/west_east_full/REFERENCE/drive/CAPABILITY_SUMMARY.json": "d99ad880dc8ef67d63f99d34e0fba09509204be0044f316420d9c15f6e8eb011",
+            "runs/v2323_global_static_pair/west_east_full/REFERENCE/drive/INDEPENDENT_AUDIT.json": "4aa7de06c6eddf41c387642bee314a09890a1f4669316272d77b965ad19809be",
+            "runs/v2323_global_static_pair/west_east_full/REFERENCE/drive/REPLAY.json": "cb48c9416b39978114f0f82cb683b74ab6c4736ccdab2dc2114c7528e5967aaf",
+            "runs/v2323_global_static_pair/west_east_full/REFERENCE/drive/RESULT.json": "bdcfac34f719769d085eb0ae7a5ab3c5cf0d0628053223f5a04b7c5b2efbe8c8",
+            "runs/v2323_global_static_pair/west_east_full/REFERENCE/drive/TRACE_AUDIT.json": "d13051df335bb1b814287e30e2d43d19390e7fb11e7c113ba6412d9d970420cf"
+          }
+        },
+        "index_sha256": "5ed5c4efc8821bce92b4b7cbee64fc36c48b38c7bbf31480d1ce7e620f9f5671",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 11276288,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2323-west-east-full-reference-20261205",
+        "release_id": 470407967,
+        "verified_blocks": 11,
+        "verified_members": 27
+      }
+    },
+    {
+      "version": 2323,
+      "method": "RP-CCR",
+      "terminal": {
+        "actual_native": 6600,
+        "fully_recorded_native": 6600,
+        "minimum_actual_clearance_m": 0.2503675947607954,
+        "minimum_self_margin_m": 0.009325911619045335,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.9054251598640057,
+          -1.6945489214668406,
+          0.42409648671597905,
+          -1.979757009099237e-06,
+          8.463939254236391e-07
+        ],
+        "final_translation_speed_m_s": 2.080913512140835e-06,
+        "root_guard_native_count": 6600,
+        "goal_distance_m": 4.91492587537227,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR",
+        "task": "west_east_full",
+        "normal_native": 4400,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "RPCCR_PROFILE_CADENCE_OR_END",
+        "template_goal_reported_by_vehicle": 4.91492587537227,
+        "heading_error_rad": 0.42409648671597905,
+        "technical_refusal": "RPCCR_PROFILE_CADENCE_OR_END",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "未到达",
+      "measurement": {
+        "track_length_m": 3.1820496322130656,
+        "maximum_x_m": -0.904562371391891,
+        "cross_x0_native": null
+      },
+      "guard": null,
+      "bank": null,
+      "replay": {
+        "replay_native": 6600,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RP-CCR",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 6600,
+        "replay_native": 6600,
+        "minimum_clearance_m": 0.2503675947607954,
+        "bad_contacts": 0,
+        "live_sensor_packets": 881,
+        "solver_calls": 881,
+        "source_manifest_sha256": "3aeac491196c65a13b0294ca16d1b9301572cfd4a117965c89881791ad4702d6",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 7712030,
+        "archive_sha256": "f73d9479cb2ddb80cda9a1009781b2fdf8f75e00e9fed19d66f4824846425698",
+        "cleanup_candidates": [
+          {
+            "allocated": 7712768,
+            "bytes": 7712030,
+            "device": 66310,
+            "inode": 7217225,
+            "mtime_ns": 1796482808275685999,
+            "path": "runs/phase-v2323-west-east-full-rp-ccr-20261205-transport/ROUND.tar.gz",
+            "sha256": "f73d9479cb2ddb80cda9a1009781b2fdf8f75e00e9fed19d66f4824846425698"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7017,
+            "device": 66310,
+            "inode": 7217226,
+            "mtime_ns": 1796482808284485103,
+            "path": "runs/phase-v2323-west-east-full-rp-ccr-20261205-transport/ROUND.INDEX.json",
+            "sha256": "65728aa1c846517a90721eca727fdead5e8f556293284705728ed320545caf05"
+          }
+        ],
+        "git_readback": {
+          "commit": "f8b8d87ee0e5f6053d45953371adcbbd96ac3b1a",
+          "files": {
+            "experiments/v2323_global_static_pair/PROTOCOL.md": "9edbda93ebba0371a8724ef2aa2d220978c115e8c034fd7bc5ebade8b708e941",
+            "runs/v2323_global_static_pair/SOURCE_READBACK.json": "ad9ba6daa704971708ca244ca225875238ed5cd0fb95fde879a4d8ff38fdacd4",
+            "runs/v2323_global_static_pair/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR/drive/CAPABILITY_SUMMARY.json": "ff1bec8f8edffc03ad2d3160fc3338f27fa2a683f1bfab85a273dc05181d9212",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR/drive/INDEPENDENT_AUDIT.json": "d6496848de8b97a6e70d92084f3eec0292e713082f302e2fdff74884d754774b",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR/drive/PAIR_AUDIT.json": "e20af5d40055649c915d56048928df9c3b06a69680a97a9b036211d3f9fe0a39",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR/drive/REPLAY.json": "1394b99e098c9965fc1a8e087285f7b26f402a027edcd057f8586a935582b424",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR/drive/RESULT.json": "0a90c12c508d8c21b84bd7f94734ef2e9dd88e4eea2772e0a995bb5d53476893",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR/drive/TRACE_AUDIT.json": "00f4a7a837982ca1f197a8ea65c0ed2a4a3054906e4e0be8bfb56257bf3580b1"
+          }
+        },
+        "index_sha256": "65728aa1c846517a90721eca727fdead5e8f556293284705728ed320545caf05",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 7720960,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2323-west-east-full-rp-ccr-20261205",
+        "release_id": 470409525,
+        "verified_blocks": 8,
+        "verified_members": 33
+      }
+    },
+    {
+      "version": 2323,
+      "method": "RP-CCR-MARGIN",
+      "terminal": {
+        "actual_native": 6600,
+        "fully_recorded_native": 6600,
+        "minimum_actual_clearance_m": 0.2503675947607954,
+        "minimum_self_margin_m": 0.009325911619045335,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.9054251598640057,
+          -1.6945489214668406,
+          0.42409648671597905,
+          -1.979757009099237e-06,
+          8.463939254236391e-07
+        ],
+        "final_translation_speed_m_s": 2.080913512140835e-06,
+        "root_guard_native_count": 6600,
+        "goal_distance_m": 4.91492587537227,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR-MARGIN",
+        "task": "west_east_full",
+        "normal_native": 4400,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "RPCCR_PROFILE_CADENCE_OR_END",
+        "template_goal_reported_by_vehicle": 4.91492587537227,
+        "heading_error_rad": 0.42409648671597905,
+        "technical_refusal": "RPCCR_PROFILE_CADENCE_OR_END",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "未到达",
+      "measurement": {
+        "track_length_m": 3.1820496322130656,
+        "maximum_x_m": -0.904562371391891,
+        "cross_x0_native": null
+      },
+      "guard": null,
+      "bank": null,
+      "replay": {
+        "replay_native": 6600,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RP-CCR-MARGIN",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 6600,
+        "replay_native": 6600,
+        "minimum_clearance_m": 0.2503675947607954,
+        "bad_contacts": 0,
+        "live_sensor_packets": 881,
+        "solver_calls": 881,
+        "source_manifest_sha256": "3aeac491196c65a13b0294ca16d1b9301572cfd4a117965c89881791ad4702d6",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 7712253,
+        "archive_sha256": "aaa370cc75ac301fb7927e26412bdcbf409cdbc8c4a284b474b8b807b6e895ec",
+        "cleanup_candidates": [
+          {
+            "allocated": 7712768,
+            "bytes": 7712253,
+            "device": 66310,
+            "inode": 7217278,
+            "mtime_ns": 1796482914038143163,
+            "path": "runs/phase-v2323-west-east-full-rp-ccr-margin-20261205-transport/ROUND.tar.gz",
+            "sha256": "aaa370cc75ac301fb7927e26412bdcbf409cdbc8c4a284b474b8b807b6e895ec"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7220,
+            "device": 66310,
+            "inode": 7217279,
+            "mtime_ns": 1796482914047462306,
+            "path": "runs/phase-v2323-west-east-full-rp-ccr-margin-20261205-transport/ROUND.INDEX.json",
+            "sha256": "2ab03bc608878bb8e995215012a2bac20fe2e1ae633624494578c29b1f3466a4"
+          }
+        ],
+        "git_readback": {
+          "commit": "fd7f63595ac7c0e9db7724acdc8f6a84bc9de4b9",
+          "files": {
+            "experiments/v2323_global_static_pair/PROTOCOL.md": "9edbda93ebba0371a8724ef2aa2d220978c115e8c034fd7bc5ebade8b708e941",
+            "runs/v2323_global_static_pair/SOURCE_READBACK.json": "ad9ba6daa704971708ca244ca225875238ed5cd0fb95fde879a4d8ff38fdacd4",
+            "runs/v2323_global_static_pair/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR-MARGIN/drive/CAPABILITY_SUMMARY.json": "06dd0f1c146fd86173638a9086e85ab95544b3393ec558f79d2b46872a4126c2",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR-MARGIN/drive/INDEPENDENT_AUDIT.json": "afc456e84dad124f5fbf8e72097e83a83d72eddcadcc119d37d13e21e89427d6",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR-MARGIN/drive/PAIR_AUDIT.json": "e20af5d40055649c915d56048928df9c3b06a69680a97a9b036211d3f9fe0a39",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR-MARGIN/drive/REPLAY.json": "1394b99e098c9965fc1a8e087285f7b26f402a027edcd057f8586a935582b424",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR-MARGIN/drive/RESULT.json": "918ead5e53f5743d7d220917bfd2ec42c2eec33301620c3e0f65488679135e0a",
+            "runs/v2323_global_static_pair/west_east_full/RP-CCR-MARGIN/drive/TRACE_AUDIT.json": "00f4a7a837982ca1f197a8ea65c0ed2a4a3054906e4e0be8bfb56257bf3580b1"
+          }
+        },
+        "index_sha256": "2ab03bc608878bb8e995215012a2bac20fe2e1ae633624494578c29b1f3466a4",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 7720960,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2323-west-east-full-rp-ccr-margin-20261205",
+        "release_id": 470410735,
+        "verified_blocks": 8,
+        "verified_members": 33
+      }
+    },
+    {
+      "version": 2323,
+      "method": "RPP",
+      "terminal": {
+        "actual_native": 10870,
+        "fully_recorded_native": 10870,
+        "minimum_actual_clearance_m": 0.256420536374923,
+        "minimum_self_margin_m": 0.009206608760203183,
+        "bad_contacts": 0,
+        "final_body": [
+          3.8908416981844467,
+          -1.835024021608501,
+          -0.02895610307386448,
+          4.8138486572522805e-06,
+          3.1375963328971367e-06
+        ],
+        "final_translation_speed_m_s": 4.995875622392068e-06,
+        "root_guard_native_count": 10870,
+        "goal_distance_m": 0.19781963578342718,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RPP",
+        "task": "west_east_full",
+        "normal_native": 8670,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 0.19781963578342718,
+        "heading_error_rad": 0.02895610307386448,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "outcome": "到达",
+      "measurement": {
+        "track_length_m": 8.400273888409748,
+        "maximum_x_m": 3.8914400612762847,
+        "cross_x0_native": 4316
+      },
+      "guard": null,
+      "bank": null,
+      "replay": {
+        "replay_native": 10870,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RPP",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 10870,
+        "replay_native": 10870,
+        "minimum_clearance_m": 0.256420536374923,
+        "bad_contacts": 0,
+        "live_sensor_packets": 1734,
+        "solver_calls": 1734,
+        "source_manifest_sha256": "3aeac491196c65a13b0294ca16d1b9301572cfd4a117965c89881791ad4702d6",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 10497982,
+        "archive_sha256": "8b4c79d42e0ad6bc85fbef6dd8ed35e0256e0b3eb2599c18b3d9d93e213e7566",
+        "cleanup_candidates": [
+          {
+            "allocated": 10498048,
+            "bytes": 10497982,
+            "device": 66310,
+            "inode": 7217331,
+            "mtime_ns": 1796483006078695111,
+            "path": "runs/phase-v2323-west-east-full-rpp-20261205-transport/ROUND.tar.gz",
+            "sha256": "8b4c79d42e0ad6bc85fbef6dd8ed35e0256e0b3eb2599c18b3d9d93e213e7566"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6498,
+            "device": 66310,
+            "inode": 7217332,
+            "mtime_ns": 1796483006091799376,
+            "path": "runs/phase-v2323-west-east-full-rpp-20261205-transport/ROUND.INDEX.json",
+            "sha256": "19b4ef5c879f82696439e3728a983240076c22d0db51b555f783fc1d25a9787e"
+          }
+        ],
+        "git_readback": {
+          "commit": "5cda5d933645f43a5981fde3b7634565f8f3994b",
+          "files": {
+            "experiments/v2323_global_static_pair/PROTOCOL.md": "9edbda93ebba0371a8724ef2aa2d220978c115e8c034fd7bc5ebade8b708e941",
+            "runs/v2323_global_static_pair/SOURCE_READBACK.json": "ad9ba6daa704971708ca244ca225875238ed5cd0fb95fde879a4d8ff38fdacd4",
+            "runs/v2323_global_static_pair/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2323_global_static_pair/west_east_full/RPP/drive/CAPABILITY_SUMMARY.json": "ab2e8d687630842f0970ceef991070aa0d97a79fdcd4584bbb257f11604498c2",
+            "runs/v2323_global_static_pair/west_east_full/RPP/drive/INDEPENDENT_AUDIT.json": "ba03d9aeb5439128b7dc3f2c55ba70e394f08442b9ee7b41c0f2bf8411435940",
+            "runs/v2323_global_static_pair/west_east_full/RPP/drive/PAIR_AUDIT.json": "f6f4f0d1ed640b672c6eec77ef60aeadb7c08ab41c74d7cd1bcef0f2f55d7f79",
+            "runs/v2323_global_static_pair/west_east_full/RPP/drive/REPLAY.json": "7553496475f33c5b4841da81b0f1e30f519d4935231fb40c0b9912804f273415",
+            "runs/v2323_global_static_pair/west_east_full/RPP/drive/RESULT.json": "ca3a718276a43be0417a8e3dd446ce95077b76590bc7210b4d6059e70d7a581a",
+            "runs/v2323_global_static_pair/west_east_full/RPP/drive/TRACE_AUDIT.json": "402b213884628794f470ba4a42acde9941850847bf733fe3db430defa56b40e9"
+          }
+        },
+        "index_sha256": "19b4ef5c879f82696439e3728a983240076c22d0db51b555f783fc1d25a9787e",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 10506240,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2323-west-east-full-rpp-20261205",
+        "release_id": 470411766,
+        "verified_blocks": 11,
+        "verified_members": 29
+      }
+    },
+    {
+      "version": 2323,
+      "method": "DWA",
+      "terminal": null,
+      "failure": {
+        "error": "NATIVE_SAFETY_ANOMALY",
+        "actual_native": 16238,
+        "recorded_native": 16237,
+        "formal_task": false
+      },
+      "outcome": "技术删失",
+      "measurement": {},
+      "guard": null,
+      "bank": null,
+      "replay": null,
+      "audit": null,
+      "closure": {
+        "archive_bytes": 13873372,
+        "archive_sha256": "bad47f71582d33a31c921e4f2371a596201db5ed02856b60dc9abff53be590fc",
+        "cleanup_candidates": [
+          {
+            "allocated": 13877248,
+            "bytes": 13873372,
+            "device": 66310,
+            "inode": 7217376,
+            "mtime_ns": 1796483173072117326,
+            "path": "runs/phase-v2323-west-east-full-dwa-20261205-transport/ROUND.tar.gz",
+            "sha256": "bad47f71582d33a31c921e4f2371a596201db5ed02856b60dc9abff53be590fc"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6156,
+            "device": 66310,
+            "inode": 7217377,
+            "mtime_ns": 1796483173085754691,
+            "path": "runs/phase-v2323-west-east-full-dwa-20261205-transport/ROUND.INDEX.json",
+            "sha256": "abf92d171b0d8df71004f1431c9f49ee9674a4a3256d6dbe6b6639b6375ee8d4"
+          }
+        ],
+        "git_readback": {
+          "commit": "08370f878a3eafdbc333d6c415883c326003dbec",
+          "files": {
+            "experiments/v2323_global_static_pair/PROTOCOL.md": "9edbda93ebba0371a8724ef2aa2d220978c115e8c034fd7bc5ebade8b708e941",
+            "runs/v2323_global_static_pair/SOURCE_READBACK.json": "ad9ba6daa704971708ca244ca225875238ed5cd0fb95fde879a4d8ff38fdacd4",
+            "runs/v2323_global_static_pair/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2323_global_static_pair/west_east_full/DWA/drive/FAILURE.json": "9310bb52ab6df74b9dd52dff2174454c025833e96367f695c348e719d48bf5e6",
+            "runs/v2323_global_static_pair/west_east_full/DWA/drive/PAIR_AUDIT.json": "e5516961f2e3c509969dcfcd42032c5929371ba052a9b2d15a66901ab29bfc98",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28"
+          }
+        },
+        "index_sha256": "abf92d171b0d8df71004f1431c9f49ee9674a4a3256d6dbe6b6639b6375ee8d4",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 13885440,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2323-west-east-full-dwa-20261205",
+        "release_id": 470413916,
+        "verified_blocks": 14,
+        "verified_members": 25
+      }
+    },
+    {
+      "version": 2323,
+      "method": "MPPI",
+      "terminal": null,
+      "failure": null,
+      "outcome": "未执行",
+      "measurement": {},
+      "guard": null,
+      "bank": null,
+      "replay": null,
+      "audit": null,
+      "closure": null
+    },
+    {
+      "version": 2324,
+      "method": "RP-CCR-RENEWAL",
+      "terminal": {
+        "actual_native": 6600,
+        "fully_recorded_native": 6600,
+        "minimum_actual_clearance_m": 0.2503675947607954,
+        "minimum_self_margin_m": 0.009325911619045335,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.9054251598640057,
+          -1.6945489214668406,
+          0.42409648671597905,
+          -1.979757009099237e-06,
+          8.463939254236391e-07
+        ],
+        "final_translation_speed_m_s": 2.080913512140835e-06,
+        "root_guard_native_count": 6600,
+        "goal_distance_m": 4.91492587537227,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR-RENEWAL",
+        "task": "west_east_full",
+        "normal_native": 4400,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "RPCCR_LIVE_PROFILE_REJECTED:RENEWAL_ORIGINAL_DOMAIN_OR_2200_BACKUP_REFUSED",
+        "template_goal_reported_by_vehicle": 4.91492587537227,
+        "heading_error_rad": 0.42409648671597905,
+        "technical_refusal": "RPCCR_LIVE_PROFILE_REJECTED:RENEWAL_ORIGINAL_DOMAIN_OR_2200_BACKUP_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 3.1820496322130656,
+        "maximum_x_m": -0.904562371391891,
+        "cross_x0_native": null
+      },
+      "guard": null,
+      "bank": null,
+      "replay": {
+        "replay_native": 6600,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RP-CCR-RENEWAL",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 6600,
+        "replay_native": 6600,
+        "minimum_clearance_m": 0.2503675947607954,
+        "bad_contacts": 0,
+        "live_sensor_packets": 881,
+        "solver_calls": 881,
+        "source_manifest_sha256": "6a132ba629f283284180e9d901f7ede1442ea8d1ea005badb80370d774e11c64",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 8173578,
+        "archive_sha256": "e6218af69e1f2461b0f7e201194d338f9d7703b34108a48879c7b5a8e79a1ab1",
+        "cleanup_candidates": [
+          {
+            "allocated": 8175616,
+            "bytes": 8173578,
+            "device": 66310,
+            "inode": 7217447,
+            "mtime_ns": 1796483662128975781,
+            "path": "runs/phase-v2324-west-east-full-renewal-20261205-transport/ROUND.tar.gz",
+            "sha256": "e6218af69e1f2461b0f7e201194d338f9d7703b34108a48879c7b5a8e79a1ab1"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7753,
+            "device": 66310,
+            "inode": 7217448,
+            "mtime_ns": 1796483662138768658,
+            "path": "runs/phase-v2324-west-east-full-renewal-20261205-transport/ROUND.INDEX.json",
+            "sha256": "770f0db65a13657a67b95acfb476e3aa3fe440a84c9e2f3f8f22a2142129e90d"
+          }
+        ],
+        "git_readback": {
+          "commit": "dd55791b4bc9f357ef1addc4d233ec609cf7b915",
+          "files": {
+            "experiments/v2324_global_static_renewal/PROTOCOL.md": "57725c37ca50454dc3af3902712dfd3300de932d4375a40b42e12b177aaa4d20",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2324_global_static_renewal/SOURCE_READBACK.json": "0c5660e4e79f66c712efe512db651ed15f2823f2d58fbd0f1ad998729e927001",
+            "runs/v2324_global_static_renewal/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2324_global_static_renewal/west_east_full/RP-CCR-RENEWAL/drive/CAPABILITY_SUMMARY.json": "1cdc24532c057733db2f234d270d3d7a00165cd9dd5083b97b61692223c69a25",
+            "runs/v2324_global_static_renewal/west_east_full/RP-CCR-RENEWAL/drive/INDEPENDENT_AUDIT.json": "d94d81e0813d4c55319230f1ad4dc1983ab4024560a81d8ae72fa2dd2bcc4a73",
+            "runs/v2324_global_static_renewal/west_east_full/RP-CCR-RENEWAL/drive/PAIR_AUDIT.json": "e20af5d40055649c915d56048928df9c3b06a69680a97a9b036211d3f9fe0a39",
+            "runs/v2324_global_static_renewal/west_east_full/RP-CCR-RENEWAL/drive/REPLAY.json": "1394b99e098c9965fc1a8e087285f7b26f402a027edcd057f8586a935582b424",
+            "runs/v2324_global_static_renewal/west_east_full/RP-CCR-RENEWAL/drive/RESULT.json": "7a8c9f9cbf333a62e77d8e4346706cae837a6240dbd7026a237ef8483761dc87",
+            "runs/v2324_global_static_renewal/west_east_full/RP-CCR-RENEWAL/drive/TRACE_AUDIT.json": "00f4a7a837982ca1f197a8ea65c0ed2a4a3054906e4e0be8bfb56257bf3580b1"
+          }
+        },
+        "index_sha256": "770f0db65a13657a67b95acfb476e3aa3fe440a84c9e2f3f8f22a2142129e90d",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 8183808,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2324-west-east-full-renewal-20261205",
+        "release_id": 470419583,
+        "verified_blocks": 8,
+        "verified_members": 35
+      }
+    },
+    {
+      "version": 2325,
+      "method": "RP-CCR-GUIDED",
+      "terminal": null,
+      "failure": {
+        "error": "PREVIOUS_FRONT_TARGETS_NOT_COORDINATED",
+        "actual_native": 5,
+        "recorded_native": 5,
+        "formal_task": false
+      },
+      "outcome": "技术删失",
+      "measurement": {},
+      "guard": null,
+      "bank": null,
+      "replay": null,
+      "audit": null,
+      "closure": {
+        "archive_bytes": 4729987,
+        "archive_sha256": "5f9dbadd55045fcaae51e43f2222fd233f3468598c16109e9ef6e74da6d22cc3",
+        "cleanup_candidates": [
+          {
+            "allocated": 4730880,
+            "bytes": 4729987,
+            "device": 66310,
+            "inode": 7217503,
+            "mtime_ns": 1796483874474242576,
+            "path": "runs/phase-v2325-west-east-rp-ccr-guided-20261205-transport/ROUND.tar.gz",
+            "sha256": "5f9dbadd55045fcaae51e43f2222fd233f3468598c16109e9ef6e74da6d22cc3"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 5336,
+            "device": 66310,
+            "inode": 7217504,
+            "mtime_ns": 1796483874481773641,
+            "path": "runs/phase-v2325-west-east-rp-ccr-guided-20261205-transport/ROUND.INDEX.json",
+            "sha256": "2fe4e15c7a85d3ff017b562b6b156fd11b62345ccd2a1037ad8ed4ae296f0407"
+          }
+        ],
+        "git_readback": {
+          "commit": "9d1c00264718321c0a6e836ad34b62116184a34c",
+          "files": {
+            "experiments/v2325_global_static_common_guard/PROTOCOL.md": "0427facfab56f2fc2cd9bd166740f7be9b318fe933d9011b673d50df21cea2f1",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2325_global_static_common_guard/SOURCE_READBACK.json": "59c989be0b806897519e774fc623c5f913d35e892023a438b9c648a876c83cec",
+            "runs/v2325_global_static_common_guard/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2325_global_static_common_guard/west_east_full/RP-CCR-GUIDED/drive/FAILURE.json": "20c412e86fe9928beb1474bb0e9301396cc4b0559b4c3c43ea437d706b78830d",
+            "runs/v2325_global_static_common_guard/west_east_full/RP-CCR-GUIDED/drive/PAIR_AUDIT.json": "1d3abc653840310e1631eff6f58016cbb9e11fdc8f1d0e13a69e150c7305376a"
+          }
+        },
+        "index_sha256": "2fe4e15c7a85d3ff017b562b6b156fd11b62345ccd2a1037ad8ed4ae296f0407",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 4739072,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2325-west-east-rp-ccr-guided-20261205",
+        "release_id": 470422016,
+        "verified_blocks": 5,
+        "verified_members": 24
+      }
+    },
+    {
+      "version": 2326,
+      "method": "RP-CCR-GUIDED",
+      "terminal": {
+        "actual_native": 2200,
+        "fully_recorded_native": 2200,
+        "minimum_actual_clearance_m": 0.31498918194116166,
+        "minimum_self_margin_m": 0.009944851725426362,
+        "bad_contacts": 0,
+        "final_body": [
+          -4.000273794229906,
+          -1.999954460417303,
+          -1.4032781200656868e-07,
+          -1.0540437699668189e-05,
+          -3.4005722831530406e-09
+        ],
+        "final_translation_speed_m_s": 1.05404376996682e-05,
+        "root_guard_native_count": 2200,
+        "goal_distance_m": 8.000273794359517,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR-GUIDED",
+        "task": "west_east_full",
+        "normal_native": 0,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 8.000273794359517,
+        "heading_error_rad": 1.4032781200656868e-07,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.0005911581272956987,
+        "maximum_x_m": -3.9999880192962722,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "RP-CCR-GUIDED",
+        "independent_process": true,
+        "admitted_five_step_controls": 0,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 2,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.9999880192962722
+      },
+      "bank": null,
+      "replay": {
+        "replay_native": 2200,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RP-CCR-GUIDED",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2200,
+        "replay_native": 2200,
+        "minimum_clearance_m": 0.31498918194116166,
+        "bad_contacts": 0,
+        "live_sensor_packets": 1,
+        "solver_calls": 1,
+        "source_manifest_sha256": "c26bc853e91743502d4a9205b65550bcaada5a6e5007db54214ca97096f5b030",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5439815,
+        "archive_sha256": "12fa2a540e1997cb8c26d772643887bc8f79d7f3de0da2dd1120dcd8fedd5257",
+        "cleanup_candidates": [
+          {
+            "allocated": 5443584,
+            "bytes": 5439815,
+            "device": 66310,
+            "inode": 7217570,
+            "mtime_ns": 1796484218126865310,
+            "path": "runs/phase-v2326-west-east-rp-ccr-guided-20261205-transport/ROUND.tar.gz",
+            "sha256": "12fa2a540e1997cb8c26d772643887bc8f79d7f3de0da2dd1120dcd8fedd5257"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6876,
+            "device": 66310,
+            "inode": 7217571,
+            "mtime_ns": 1796484218134516292,
+            "path": "runs/phase-v2326-west-east-rp-ccr-guided-20261205-transport/ROUND.INDEX.json",
+            "sha256": "778b172d87b9c2662297785f892289f1ef1b76396d43c8dcac64cc67a38edcc4"
+          }
+        ],
+        "git_readback": {
+          "commit": "c2377431d872bf9dc9d9c57fc660e60a9a24bb32",
+          "files": {
+            "experiments/v2326_global_static_bound_allocator/PROTOCOL.md": "587112de60d6c4cdd085d2a70c6668fe06c16190775bd9e22372579f29fc0409",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2326_global_static_bound_allocator/SOURCE_READBACK.json": "f70051cff188407ec450c6a9249dd09b6bea493621b2612f3d4f97f5eb2ba20e",
+            "runs/v2326_global_static_bound_allocator/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/CAPABILITY_SUMMARY.json": "be51859727700731edc2720a585f2f8bbe52cdc38c39c07b09893ea616e75d54",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/COMMON_GUARD_AUDIT.json": "ca6b64219e96875373e166b5e26fadc2c98bccd42f9c85ce77a866318b59f604",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/INDEPENDENT_AUDIT.json": "a22994b6e4155e721190e1776e04083f2aa80632bd7226d602945ed84178935f",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/PAIR_AUDIT.json": "78d611fc45d5e9353684ec124f39b9c24e6c18e43579d7d7eaed89d8d6bafc13",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/REPLAY.json": "a177bad5b21bcc318d713c9ba338a4cdfbdcd53dcf8030779df234935659b403",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/RESULT.json": "6412851f5eacfd0adf6f08e3c03ad1f357d4aed47057a03f9b589d6a49df6699",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RP-CCR-GUIDED/drive/TRACE_AUDIT.json": "e71d4fdef92a5f2710190628658f87d8969b79217ecd5d3faf36d3ab53373fca"
+          }
+        },
+        "index_sha256": "778b172d87b9c2662297785f892289f1ef1b76396d43c8dcac64cc67a38edcc4",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5451776,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2326-west-east-rp-ccr-guided-20261205",
+        "release_id": 470426308,
+        "verified_blocks": 6,
+        "verified_members": 31
+      }
+    },
+    {
+      "version": 2326,
+      "method": "RPP",
+      "terminal": {
+        "actual_native": 2200,
+        "fully_recorded_native": 2200,
+        "minimum_actual_clearance_m": 0.31498918194116166,
+        "minimum_self_margin_m": 0.009944851725426362,
+        "bad_contacts": 0,
+        "final_body": [
+          -4.000273794229906,
+          -1.999954460417303,
+          -1.4032781200656868e-07,
+          -1.0540437699668189e-05,
+          -3.4005722831530406e-09
+        ],
+        "final_translation_speed_m_s": 1.05404376996682e-05,
+        "root_guard_native_count": 2200,
+        "goal_distance_m": 8.000273794359517,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RPP",
+        "task": "west_east_full",
+        "normal_native": 0,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 8.000273794359517,
+        "heading_error_rad": 1.4032781200656868e-07,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.0005911581272956987,
+        "maximum_x_m": -3.9999880192962722,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "RPP",
+        "independent_process": true,
+        "admitted_five_step_controls": 0,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 2,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.9999880192962722
+      },
+      "bank": null,
+      "replay": {
+        "replay_native": 2200,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RPP",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2200,
+        "replay_native": 2200,
+        "minimum_clearance_m": 0.31498918194116166,
+        "bad_contacts": 0,
+        "live_sensor_packets": 1,
+        "solver_calls": 1,
+        "source_manifest_sha256": "c26bc853e91743502d4a9205b65550bcaada5a6e5007db54214ca97096f5b030",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5439817,
+        "archive_sha256": "6d3fc99864865cff766610be3c39370f6aee274d13f3bde0475496678c04a630",
+        "cleanup_candidates": [
+          {
+            "allocated": 5443584,
+            "bytes": 5439817,
+            "device": 66310,
+            "inode": 7217621,
+            "mtime_ns": 1796484245319794846,
+            "path": "runs/phase-v2326-west-east-rpp-20261205-transport/ROUND.tar.gz",
+            "sha256": "6d3fc99864865cff766610be3c39370f6aee274d13f3bde0475496678c04a630"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6606,
+            "device": 66310,
+            "inode": 7217622,
+            "mtime_ns": 1796484245327062329,
+            "path": "runs/phase-v2326-west-east-rpp-20261205-transport/ROUND.INDEX.json",
+            "sha256": "41ae598008216cf72ddede30928606b0a0fe3a5bdddc68e04832fa56194605ae"
+          }
+        ],
+        "git_readback": {
+          "commit": "8becf52448311b38ae22b118116838e29b70138d",
+          "files": {
+            "experiments/v2326_global_static_bound_allocator/PROTOCOL.md": "587112de60d6c4cdd085d2a70c6668fe06c16190775bd9e22372579f29fc0409",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2326_global_static_bound_allocator/SOURCE_READBACK.json": "f70051cff188407ec450c6a9249dd09b6bea493621b2612f3d4f97f5eb2ba20e",
+            "runs/v2326_global_static_bound_allocator/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/CAPABILITY_SUMMARY.json": "9df2d4f97864ac56b7c9e79e8751003a9d353ea1a44c85cadd763d641c454845",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/COMMON_GUARD_AUDIT.json": "163ce1c0b558287ab550a04298d7b1a1745bd5839160f96092d3df05be223940",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/INDEPENDENT_AUDIT.json": "0dc71fb3fc9b09828921ed8989709cd65da2c605ee61a4e4881180926ee9722a",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/PAIR_AUDIT.json": "78d611fc45d5e9353684ec124f39b9c24e6c18e43579d7d7eaed89d8d6bafc13",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/REPLAY.json": "a177bad5b21bcc318d713c9ba338a4cdfbdcd53dcf8030779df234935659b403",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/RESULT.json": "7d2f6ae8f0a1ea80721b18e0f4eacfb3b3f1a79de8506fbc0b4dc4e4b3422229",
+            "runs/v2326_global_static_bound_allocator/west_east_full/RPP/drive/TRACE_AUDIT.json": "e71d4fdef92a5f2710190628658f87d8969b79217ecd5d3faf36d3ab53373fca"
+          }
+        },
+        "index_sha256": "41ae598008216cf72ddede30928606b0a0fe3a5bdddc68e04832fa56194605ae",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5451776,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2326-west-east-rpp-20261205",
+        "release_id": 470427023,
+        "verified_blocks": 6,
+        "verified_members": 31
+      }
+    },
+    {
+      "version": 2326,
+      "method": "DWA",
+      "terminal": {
+        "actual_native": 2200,
+        "fully_recorded_native": 2200,
+        "minimum_actual_clearance_m": 0.31498918194116166,
+        "minimum_self_margin_m": 0.009944851725426362,
+        "bad_contacts": 0,
+        "final_body": [
+          -4.000273794229906,
+          -1.999954460417303,
+          -1.4032781200656868e-07,
+          -1.0540437699668189e-05,
+          -3.4005722831530406e-09
+        ],
+        "final_translation_speed_m_s": 1.05404376996682e-05,
+        "root_guard_native_count": 2200,
+        "goal_distance_m": 8.000273794359517,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "DWA",
+        "task": "west_east_full",
+        "normal_native": 0,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 8.000273794359517,
+        "heading_error_rad": 1.4032781200656868e-07,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.0005911581272956987,
+        "maximum_x_m": -3.9999880192962722,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "DWA",
+        "independent_process": true,
+        "admitted_five_step_controls": 0,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 1,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.9999880192962722
+      },
+      "bank": null,
+      "replay": {
+        "replay_native": 2200,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "DWA",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2200,
+        "replay_native": 2200,
+        "minimum_clearance_m": 0.31498918194116166,
+        "bad_contacts": 0,
+        "live_sensor_packets": 1,
+        "solver_calls": 1,
+        "source_manifest_sha256": "c26bc853e91743502d4a9205b65550bcaada5a6e5007db54214ca97096f5b030",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5439528,
+        "archive_sha256": "7f01345fea054fa498479313013c5dc7fe735e8bebd47f173fad6b682a1a9e3a",
+        "cleanup_candidates": [
+          {
+            "allocated": 5443584,
+            "bytes": 5439528,
+            "device": 66310,
+            "inode": 7217671,
+            "mtime_ns": 1796484275636493082,
+            "path": "runs/phase-v2326-west-east-dwa-20261205-transport/ROUND.tar.gz",
+            "sha256": "7f01345fea054fa498479313013c5dc7fe735e8bebd47f173fad6b682a1a9e3a"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6606,
+            "device": 66310,
+            "inode": 7217672,
+            "mtime_ns": 1796484275643969531,
+            "path": "runs/phase-v2326-west-east-dwa-20261205-transport/ROUND.INDEX.json",
+            "sha256": "3f8ca9b5d408d8031fc10b3bd619c2cc29c927369b362f20b5c578768a8cf50b"
+          }
+        ],
+        "git_readback": {
+          "commit": "b2f96b6a96e02d931f5d80c6779c53306f6ce19e",
+          "files": {
+            "experiments/v2326_global_static_bound_allocator/PROTOCOL.md": "587112de60d6c4cdd085d2a70c6668fe06c16190775bd9e22372579f29fc0409",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2326_global_static_bound_allocator/SOURCE_READBACK.json": "f70051cff188407ec450c6a9249dd09b6bea493621b2612f3d4f97f5eb2ba20e",
+            "runs/v2326_global_static_bound_allocator/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/CAPABILITY_SUMMARY.json": "a2f2742b04affcb41593791e842bea237d8fa9b0728769473cee533671b0c477",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/COMMON_GUARD_AUDIT.json": "1aa4bd31961186de769dd3ff9d969dc1022558730a20157d8003cc754c306278",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/INDEPENDENT_AUDIT.json": "0c875f012ce1d50dd8b63b095c7ebe005b94c6b29978547cbe69b32d98f392db",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/PAIR_AUDIT.json": "78d611fc45d5e9353684ec124f39b9c24e6c18e43579d7d7eaed89d8d6bafc13",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/REPLAY.json": "a177bad5b21bcc318d713c9ba338a4cdfbdcd53dcf8030779df234935659b403",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/RESULT.json": "bb86f770d15116095fc98c762f54c1dc6d93902bd57a51d56c6c5ef8903b16d3",
+            "runs/v2326_global_static_bound_allocator/west_east_full/DWA/drive/TRACE_AUDIT.json": "e71d4fdef92a5f2710190628658f87d8969b79217ecd5d3faf36d3ab53373fca"
+          }
+        },
+        "index_sha256": "3f8ca9b5d408d8031fc10b3bd619c2cc29c927369b362f20b5c578768a8cf50b",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5451776,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2326-west-east-dwa-20261205",
+        "release_id": 470427833,
+        "verified_blocks": 6,
+        "verified_members": 31
+      }
+    },
+    {
+      "version": 2326,
+      "method": "MPPI",
+      "terminal": {
+        "actual_native": 2205,
+        "fully_recorded_native": 2205,
+        "minimum_actual_clearance_m": 0.31498918194116166,
+        "minimum_self_margin_m": 0.009944851725426362,
+        "bad_contacts": 0,
+        "final_body": [
+          -4.000274321252233,
+          -1.999954460417252,
+          -1.404978403511251e-07,
+          -1.0540452447170181e-05,
+          -3.400575019290748e-09
+        ],
+        "final_translation_speed_m_s": 1.0540452447170191e-05,
+        "root_guard_native_count": 2205,
+        "goal_distance_m": 8.000274321381845,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "MPPI",
+        "task": "west_east_full",
+        "normal_native": 5,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 8.000274321381843,
+        "heading_error_rad": 1.404978403511251e-07,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.0005916851496228112,
+        "maximum_x_m": -3.9999880192962722,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "MPPI",
+        "independent_process": true,
+        "admitted_five_step_controls": 1,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 2,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.9999880192962722
+      },
+      "bank": null,
+      "replay": {
+        "replay_native": 2205,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "MPPI",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2205,
+        "replay_native": 2205,
+        "minimum_clearance_m": 0.31498918194116166,
+        "bad_contacts": 0,
+        "live_sensor_packets": 2,
+        "solver_calls": 2,
+        "source_manifest_sha256": "c26bc853e91743502d4a9205b65550bcaada5a6e5007db54214ca97096f5b030",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5442167,
+        "archive_sha256": "6079eb72e569cab124bfa6483a262890cfc3daa3a3416a6d31ee89d21b75bbe3",
+        "cleanup_candidates": [
+          {
+            "allocated": 5443584,
+            "bytes": 5442167,
+            "device": 66310,
+            "inode": 7217728,
+            "mtime_ns": 1796484304746555224,
+            "path": "runs/phase-v2326-west-east-mppi-20261205-transport/ROUND.tar.gz",
+            "sha256": "6079eb72e569cab124bfa6483a262890cfc3daa3a3416a6d31ee89d21b75bbe3"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6636,
+            "device": 66310,
+            "inode": 7217729,
+            "mtime_ns": 1796484304753178002,
+            "path": "runs/phase-v2326-west-east-mppi-20261205-transport/ROUND.INDEX.json",
+            "sha256": "944d9d380b0db6b8018b24c71f227871bfcb6318fa59e982983d3a5558b2872b"
+          }
+        ],
+        "git_readback": {
+          "commit": "c523f86fdfdad16d953bbacfe82274a08a9e8d4d",
+          "files": {
+            "experiments/v2326_global_static_bound_allocator/PROTOCOL.md": "587112de60d6c4cdd085d2a70c6668fe06c16190775bd9e22372579f29fc0409",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2326_global_static_bound_allocator/SOURCE_READBACK.json": "f70051cff188407ec450c6a9249dd09b6bea493621b2612f3d4f97f5eb2ba20e",
+            "runs/v2326_global_static_bound_allocator/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/CAPABILITY_SUMMARY.json": "781e35c60f4ba590ef01145fe4d3925692165c4f6a96de4108c9dc7ebf4e4098",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/COMMON_GUARD_AUDIT.json": "eeff30aacf490dfffa058bfc973063aa55cbcb0dd4c2e50bb02e41f6d2e0bcb0",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/INDEPENDENT_AUDIT.json": "1b30289f819e5fe1c763bade9add3214a02918a9b6be7378e8e7d647f9af3914",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/PAIR_AUDIT.json": "1d3abc653840310e1631eff6f58016cbb9e11fdc8f1d0e13a69e150c7305376a",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/REPLAY.json": "e2af7f4eed4f3a6786cc3c98a21f8ef547b60600802f0a45507ca72864d1028a",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/RESULT.json": "00f2f41d5e27c9cfda1c97f10967bceca4e6974b2a9cd23bacf1e292fd3f887b",
+            "runs/v2326_global_static_bound_allocator/west_east_full/MPPI/drive/TRACE_AUDIT.json": "2e366e236487e38ce10ba4e0655ee38f73eacdc6865daba1a05f8f185dca0a2f"
+          }
+        },
+        "index_sha256": "944d9d380b0db6b8018b24c71f227871bfcb6318fa59e982983d3a5558b2872b",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5451776,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2326-west-east-mppi-20261205",
+        "release_id": 470428264,
+        "verified_blocks": 6,
+        "verified_members": 31
+      }
+    },
+    {
+      "version": 2327,
+      "method": "RP-CCR-GUIDED",
+      "terminal": {
+        "actual_native": 2210,
+        "fully_recorded_native": 2210,
+        "minimum_actual_clearance_m": 0.312034811511807,
+        "minimum_self_margin_m": 0.009433600272925557,
+        "bad_contacts": 0,
+        "final_body": [
+          -3.992321530214466,
+          -1.999955800365545,
+          -0.0017675818311618722,
+          -1.0296323965708758e-05,
+          -2.8764571207190057e-07
+        ],
+        "final_translation_speed_m_s": 1.0296991613336705e-05,
+        "root_guard_native_count": 2210,
+        "goal_distance_m": 7.992321530336684,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR-GUIDED",
+        "task": "west_east_full",
+        "normal_native": 10,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 7.992321530336684,
+        "heading_error_rad": 0.0017675818311618722,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.009831881195967285,
+        "maximum_x_m": -3.9914685497216946,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "RP-CCR-GUIDED",
+        "independent_process": true,
+        "admitted_five_step_controls": 2,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 12,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.9914685497216946
+      },
+      "bank": {
+        "passed": true,
+        "descent_options_used": 1,
+        "smaller_curvature_options_used": 1,
+        "causal_requests": 3
+      },
+      "replay": {
+        "replay_native": 2210,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RP-CCR-GUIDED",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2210,
+        "replay_native": 2210,
+        "minimum_clearance_m": 0.312034811511807,
+        "bad_contacts": 0,
+        "live_sensor_packets": 3,
+        "solver_calls": 3,
+        "source_manifest_sha256": "339f1d10db8af962f19224059c4e24e863e89f22eca5db7e64def458f7697c7b",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5436436,
+        "archive_sha256": "c730be08d5dbf09fe52b4a05547d99459b7ca3482823f096536c26e9790f1aab",
+        "cleanup_candidates": [
+          {
+            "allocated": 5439488,
+            "bytes": 5436436,
+            "device": 66310,
+            "inode": 7217788,
+            "mtime_ns": 1796484502805386109,
+            "path": "runs/phase-v2327-west-east-rp-ccr-guided-20261205-transport/ROUND.tar.gz",
+            "sha256": "c730be08d5dbf09fe52b4a05547d99459b7ca3482823f096536c26e9790f1aab"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7049,
+            "device": 66310,
+            "inode": 7217789,
+            "mtime_ns": 1796484502832857931,
+            "path": "runs/phase-v2327-west-east-rp-ccr-guided-20261205-transport/ROUND.INDEX.json",
+            "sha256": "094282941d50acf63b571e1ce5bd6d9bb9887c419231c07427d3133b8c314b51"
+          }
+        ],
+        "git_readback": {
+          "commit": "ece22d4197003f2b5ca9f9ad08af7799e740517f",
+          "files": {
+            "experiments/v2327_global_static_curvature_bank/PROTOCOL.md": "1d4283451cb4bf7b422a905f61e531ab1729aecd783b1d0a56515b43e7efed07",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2327_global_static_curvature_bank/SOURCE_READBACK.json": "992d56a9bb7091dd20b25f8a8d09896d843a76a92a94166557b0b8de25ecc457",
+            "runs/v2327_global_static_curvature_bank/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/CAPABILITY_SUMMARY.json": "c6c7767408b55d22980205eb4e39e278a8fccb1779eb1c4325f04f56dbc4e24f",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/COMMON_GUARD_AUDIT.json": "47fe7d2593005117714d0f1a38650bde4efbaca7d5b50168f3d4eaa73841d550",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/CURVATURE_BANK_AUDIT.json": "052a29547fece18f0d841273fd1989f004551ef5d4c348e9ebe1a064cb4af3e5",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/INDEPENDENT_AUDIT.json": "27208e31e871e70a5d70fc2ad06dc0c8135773f36e36461b1b70113ea3a15141",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/PAIR_AUDIT.json": "0e34ac251eb7c712fd943f462d3249327f5c91a5939ac3fb2bc53eced9f6fa48",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/REPLAY.json": "7f8152b5c20316a27723833015334e2097fa12cad5523f9d6e49be834b1af3f6",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/RESULT.json": "f49439ec7c545c0ac3eb5ff02e56e2a344db75b7e00dcb28b1a6c9279e452e17",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RP-CCR-GUIDED/drive/TRACE_AUDIT.json": "00dcb7b4af9da9c3efff39929664a6af1eb8416799c6056965f652965b9f9d7b"
+          }
+        },
+        "index_sha256": "094282941d50acf63b571e1ce5bd6d9bb9887c419231c07427d3133b8c314b51",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5447680,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2327-west-east-rp-ccr-guided-20261205",
+        "release_id": 470431332,
+        "verified_blocks": 6,
+        "verified_members": 32
+      }
+    },
+    {
+      "version": 2327,
+      "method": "RPP",
+      "terminal": {
+        "actual_native": 2210,
+        "fully_recorded_native": 2210,
+        "minimum_actual_clearance_m": 0.31185534312332164,
+        "minimum_self_margin_m": 0.009433616562260883,
+        "bad_contacts": 0,
+        "final_body": [
+          -3.992323134224469,
+          -1.999953677062509,
+          -0.0018719481735029444,
+          -1.0296275398874066e-05,
+          -3.0500347003169643e-07
+        ],
+        "final_translation_speed_m_s": 1.029702734282086e-05,
+        "root_guard_native_count": 2210,
+        "goal_distance_m": 7.992323134358711,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RPP",
+        "task": "west_east_full",
+        "normal_native": 10,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 7.992323134358711,
+        "heading_error_rad": 0.0018719481735029444,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.009831192144180998,
+        "maximum_x_m": -3.9914697115994833,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "RPP",
+        "independent_process": true,
+        "admitted_five_step_controls": 2,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 12,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.9914697115994833
+      },
+      "bank": {
+        "passed": true,
+        "descent_options_used": 1,
+        "smaller_curvature_options_used": 1,
+        "causal_requests": 3
+      },
+      "replay": {
+        "replay_native": 2210,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "RPP",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2210,
+        "replay_native": 2210,
+        "minimum_clearance_m": 0.31185534312332164,
+        "bad_contacts": 0,
+        "live_sensor_packets": 3,
+        "solver_calls": 3,
+        "source_manifest_sha256": "339f1d10db8af962f19224059c4e24e863e89f22eca5db7e64def458f7697c7b",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5437206,
+        "archive_sha256": "f33d402cee1439b69c3754330fce77b0917682524cae0d9d3c4fe8a36e93f8df",
+        "cleanup_candidates": [
+          {
+            "allocated": 5439488,
+            "bytes": 5437206,
+            "device": 66310,
+            "inode": 7217840,
+            "mtime_ns": 1796484535178668102,
+            "path": "runs/phase-v2327-west-east-rpp-20261205-transport/ROUND.tar.gz",
+            "sha256": "f33d402cee1439b69c3754330fce77b0917682524cae0d9d3c4fe8a36e93f8df"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6769,
+            "device": 66310,
+            "inode": 7217841,
+            "mtime_ns": 1796484535187568127,
+            "path": "runs/phase-v2327-west-east-rpp-20261205-transport/ROUND.INDEX.json",
+            "sha256": "feaa2c1b6fc456b600f5ad396fb8f51e226ee2f10ebe44736ca1fca796fc0fbe"
+          }
+        ],
+        "git_readback": {
+          "commit": "80591917920ac1b56131aabe0e9c82ece2d40af4",
+          "files": {
+            "experiments/v2327_global_static_curvature_bank/PROTOCOL.md": "1d4283451cb4bf7b422a905f61e531ab1729aecd783b1d0a56515b43e7efed07",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2327_global_static_curvature_bank/SOURCE_READBACK.json": "992d56a9bb7091dd20b25f8a8d09896d843a76a92a94166557b0b8de25ecc457",
+            "runs/v2327_global_static_curvature_bank/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/CAPABILITY_SUMMARY.json": "848d67bc7d53dec95f4f261e5dea84be806b9716e7690c7cde205c9711df8acf",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/COMMON_GUARD_AUDIT.json": "1e70c265c962efda826b8f45bc9c41c41b97609e8333f2fcf85b947f8881f05f",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/CURVATURE_BANK_AUDIT.json": "052a29547fece18f0d841273fd1989f004551ef5d4c348e9ebe1a064cb4af3e5",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/INDEPENDENT_AUDIT.json": "cf060c022828228d7252e63f67a24f376abc8992653e3ac449f9a0555d0a1af0",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/PAIR_AUDIT.json": "0e34ac251eb7c712fd943f462d3249327f5c91a5939ac3fb2bc53eced9f6fa48",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/REPLAY.json": "7f8152b5c20316a27723833015334e2097fa12cad5523f9d6e49be834b1af3f6",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/RESULT.json": "4e6240bf83be89b306a40fcac36b5602c9e730095216bc719fff636880fe7e34",
+            "runs/v2327_global_static_curvature_bank/west_east_full/RPP/drive/TRACE_AUDIT.json": "00dcb7b4af9da9c3efff39929664a6af1eb8416799c6056965f652965b9f9d7b"
+          }
+        },
+        "index_sha256": "feaa2c1b6fc456b600f5ad396fb8f51e226ee2f10ebe44736ca1fca796fc0fbe",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5447680,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2327-west-east-rpp-20261205",
+        "release_id": 470431724,
+        "verified_blocks": 6,
+        "verified_members": 32
+      }
+    },
+    {
+      "version": 2327,
+      "method": "DWA",
+      "terminal": {
+        "actual_native": 2295,
+        "fully_recorded_native": 2295,
+        "minimum_actual_clearance_m": 0.27709586302228817,
+        "minimum_self_margin_m": 0.009479724124613342,
+        "bad_contacts": 0,
+        "final_body": [
+          -3.9828367414552512,
+          -2.0011381341229173,
+          0.00048684453418117797,
+          -9.71266118412866e-06,
+          4.088022011079113e-07
+        ],
+        "final_translation_speed_m_s": 9.71395065335806e-06,
+        "root_guard_native_count": 2295,
+        "goal_distance_m": 7.982836822588646,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "DWA",
+        "task": "west_east_full",
+        "normal_native": 95,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 7.982836822588645,
+        "heading_error_rad": 0.00048684453418117797,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.020193555436930424,
+        "maximum_x_m": -3.981993670555296,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "DWA",
+        "independent_process": true,
+        "admitted_five_step_controls": 19,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 28,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.981993670555296
+      },
+      "bank": {
+        "passed": true,
+        "descent_options_used": 1,
+        "smaller_curvature_options_used": 0,
+        "causal_requests": 20
+      },
+      "replay": {
+        "replay_native": 2295,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "DWA",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2295,
+        "replay_native": 2295,
+        "minimum_clearance_m": 0.27709586302228817,
+        "bad_contacts": 0,
+        "live_sensor_packets": 20,
+        "solver_calls": 20,
+        "source_manifest_sha256": "339f1d10db8af962f19224059c4e24e863e89f22eca5db7e64def458f7697c7b",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5491512,
+        "archive_sha256": "7128b393d6415eeba8ffc56d3b7fb284d1e7d2e3626b9654ef4aae5b9e3979ab",
+        "cleanup_candidates": [
+          {
+            "allocated": 5492736,
+            "bytes": 5491512,
+            "device": 66310,
+            "inode": 7217891,
+            "mtime_ns": 1796484567860569389,
+            "path": "runs/phase-v2327-west-east-dwa-20261205-transport/ROUND.tar.gz",
+            "sha256": "7128b393d6415eeba8ffc56d3b7fb284d1e7d2e3626b9654ef4aae5b9e3979ab"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6771,
+            "device": 66310,
+            "inode": 7217892,
+            "mtime_ns": 1796484567869140531,
+            "path": "runs/phase-v2327-west-east-dwa-20261205-transport/ROUND.INDEX.json",
+            "sha256": "622f16d79f9d306cb7f3283f548bac83d208bab513fc5c8be91271b9dc153815"
+          }
+        ],
+        "git_readback": {
+          "commit": "7dd9ab34b4e4e635c47c8f0b898c56140bcb99fc",
+          "files": {
+            "experiments/v2327_global_static_curvature_bank/PROTOCOL.md": "1d4283451cb4bf7b422a905f61e531ab1729aecd783b1d0a56515b43e7efed07",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2327_global_static_curvature_bank/SOURCE_READBACK.json": "992d56a9bb7091dd20b25f8a8d09896d843a76a92a94166557b0b8de25ecc457",
+            "runs/v2327_global_static_curvature_bank/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/CAPABILITY_SUMMARY.json": "338287bae0a2b6ccd6391b8e6d720dbaadbf9099131e09181b8694e1537678e4",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/COMMON_GUARD_AUDIT.json": "c0e4a7ea59933f94ff79bf29d97ba569123717939705bb55b8f54f5ba97ab607",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/CURVATURE_BANK_AUDIT.json": "a9a0cff81074bb9b42bcb878df10ed7f32228effa73eafa1a5efcc00102cd932",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/INDEPENDENT_AUDIT.json": "469942ac40e2ac9eefee210fb9aa62ad243252e16b304dcd3ca9d9adaf312307",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/PAIR_AUDIT.json": "a575c9a963b2f3f577897ec6431406fc85d2b79f0f970dcd260650c3e347d68e",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/REPLAY.json": "5c6f76e9ef50f8530d01b9a6dac26646da84d8ca2aec2ef4d7bdbab51ff31b71",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/RESULT.json": "f21fe7e6bf4cab4fc51011847a3571f24fd98a994ba6b2c74d80b66107cf64c8",
+            "runs/v2327_global_static_curvature_bank/west_east_full/DWA/drive/TRACE_AUDIT.json": "0b114891484be68294fda30c6229d6fadb827f79b79bd1e5f143ccb43049c747"
+          }
+        },
+        "index_sha256": "622f16d79f9d306cb7f3283f548bac83d208bab513fc5c8be91271b9dc153815",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5500928,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2327-west-east-dwa-20261205",
+        "release_id": 470432118,
+        "verified_blocks": 6,
+        "verified_members": 32
+      }
+    },
+    {
+      "version": 2327,
+      "method": "MPPI",
+      "terminal": {
+        "actual_native": 2285,
+        "fully_recorded_native": 2285,
+        "minimum_actual_clearance_m": 0.2766196933291294,
+        "minimum_self_margin_m": 0.009659424780815329,
+        "bad_contacts": 0,
+        "final_body": [
+          -3.9823773134778055,
+          -2.0015806037332773,
+          0.00427218120208661,
+          -9.67717184284448e-06,
+          1.6646629588444588e-06
+        ],
+        "final_translation_speed_m_s": 9.698956542514892e-06,
+        "root_guard_native_count": 2285,
+        "goal_distance_m": 7.982377469966783,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "MPPI",
+        "task": "west_east_full",
+        "normal_native": 85,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "template_goal_reported_by_vehicle": 7.982377469966783,
+        "heading_error_rad": 0.00427218120208661,
+        "technical_refusal": "COMMON_STATIC_PREDICTION_AND_BRAKE_REFUSED",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "outcome": "安全或命令域拒绝",
+      "measurement": {
+        "track_length_m": 0.019467749601834623,
+        "maximum_x_m": -3.98180883446512,
+        "cross_x0_native": null
+      },
+      "guard": {
+        "passed": true,
+        "method": "MPPI",
+        "independent_process": true,
+        "admitted_five_step_controls": 17,
+        "reduced_speed_controls": 0,
+        "guard_refusals": 1,
+        "validated_predictions": 26,
+        "first_cross_x0_native": null,
+        "max_x_m": -3.98180883446512
+      },
+      "bank": {
+        "passed": true,
+        "descent_options_used": 1,
+        "smaller_curvature_options_used": 0,
+        "causal_requests": 18
+      },
+      "replay": {
+        "replay_native": 2285,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "audit": {
+        "method": "MPPI",
+        "independent_process": true,
+        "passed": true,
+        "formal_task": false,
+        "actual_native": 2285,
+        "replay_native": 2285,
+        "minimum_clearance_m": 0.2766196933291294,
+        "bad_contacts": 0,
+        "live_sensor_packets": 18,
+        "solver_calls": 18,
+        "source_manifest_sha256": "339f1d10db8af962f19224059c4e24e863e89f22eca5db7e64def458f7697c7b",
+        "remote_source_barrier": true
+      },
+      "closure": {
+        "archive_bytes": 5489446,
+        "archive_sha256": "ac73ecc7f1eab50df53f24a0e3c2229f53ca3fdf9e801c85954dad606a159dd1",
+        "cleanup_candidates": [
+          {
+            "allocated": 5492736,
+            "bytes": 5489446,
+            "device": 66310,
+            "inode": 7217947,
+            "mtime_ns": 1796484598236042714,
+            "path": "runs/phase-v2327-west-east-mppi-20261205-transport/ROUND.tar.gz",
+            "sha256": "ac73ecc7f1eab50df53f24a0e3c2229f53ca3fdf9e801c85954dad606a159dd1"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 6800,
+            "device": 66310,
+            "inode": 7217948,
+            "mtime_ns": 1796484598243357689,
+            "path": "runs/phase-v2327-west-east-mppi-20261205-transport/ROUND.INDEX.json",
+            "sha256": "262b872d0a7cda746d1c430a0ca24581c9cbfb8002649adb27f0f4a48a9ddc6b"
+          }
+        ],
+        "git_readback": {
+          "commit": "25ecc787eb347fae112b2339bbda7c80fd733ef8",
+          "files": {
+            "experiments/v2327_global_static_curvature_bank/PROTOCOL.md": "1d4283451cb4bf7b422a905f61e531ab1729aecd783b1d0a56515b43e7efed07",
+            "runs/v2323_global_static_pair/west_east_full/PAIR_READBACK.json": "da8b3e035fb6a9a5237415f1d52720ca1dd35e341285b0fe252b4f68ec3f3a28",
+            "runs/v2327_global_static_curvature_bank/SOURCE_READBACK.json": "992d56a9bb7091dd20b25f8a8d09896d843a76a92a94166557b0b8de25ecc457",
+            "runs/v2327_global_static_curvature_bank/TASKS.json": "c0b51d4700b9424812fa0fcd3401c30308e565d278771e74dbdc187d46a89aa2",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/CAPABILITY_SUMMARY.json": "a5d3aa54050d624ee964a9f545b0bfd6cb8f67cc782cae194523ec89d87aa3a7",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/COMMON_GUARD_AUDIT.json": "48e037e010f2db405d70e75473adb2c074f555badbba21e7921f929b4cfa7230",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/CURVATURE_BANK_AUDIT.json": "3c69251132b42c1fee3638d1229d1b63b7502075e0c74f48959698c3195d0f3d",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/INDEPENDENT_AUDIT.json": "ebe5ec634b6c6d7c0ebc5157cd0f23802242db3d0c4f08f0494c7c96cb876037",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/PAIR_AUDIT.json": "915163c22c1f7b577791e0b3267a07d6f129c489fe11354bf8f9775236f93bbf",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/REPLAY.json": "7b96521709b5d5d977257405ab55599f1add968ea3616c7cb52e76f3902f71ae",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/RESULT.json": "c32c75019faed4c114cf7b41be7d76e3e123cac497dc62d0438b18ca2ac4742b",
+            "runs/v2327_global_static_curvature_bank/west_east_full/MPPI/drive/TRACE_AUDIT.json": "2a37b1df9b9af69c9b36b81307994a5cf5b37793bdd04fd711d69cb578ad8db8"
+          }
+        },
+        "index_sha256": "262b872d0a7cda746d1c430a0ca24581c9cbfb8002649adb27f0f4a48a9ddc6b",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 5500928,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2327-west-east-mppi-20261205",
+        "release_id": 470432481,
+        "verified_blocks": 6,
+        "verified_members": 32
+      }
+    }
+  ],
+  "new_formal": 0,
+  "new_dynamic": 0
+}
