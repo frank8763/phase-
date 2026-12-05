@@ -1,0 +1,21 @@
+Started phase-v2323-global-static-queue.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/queue.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/queue.py", line 23, in <module>
+    spec.loader.exec_module(record)
+  File "<frozen importlib._bootstrap_external>", line 995, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2283_rpp_parameter_binding/publish.py", line 21, in <module>
+    from experiments.manual_dec02_stop_archive.disk import get_bytes
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_dec02_stop_archive/disk.py", line 3, in <module>
+    from concurrent.futures import ThreadPoolExecutor
+  File "/usr/lib/python3.12/concurrent/futures/__init__.py", line 49, in __getattr__
+    from .thread import ThreadPoolExecutor as te
+  File "/usr/lib/python3.12/concurrent/futures/thread.py", line 10, in <module>
+    import queue
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/queue.py", line 23, in <module>
+    spec.loader.exec_module(record)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2283_rpp_parameter_binding/publish.py", line 21, in <module>
+    from experiments.manual_dec02_stop_archive.disk import get_bytes
+ImportError: cannot import name 'get_bytes' from partially initialized module 'experiments.manual_dec02_stop_archive.disk' (most likely due to a circular import) (/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_dec02_stop_archive/disk.py)
+phase-v2323-global-static-queue.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2323-global-static-queue.service: Failed with result 'exit-code'.

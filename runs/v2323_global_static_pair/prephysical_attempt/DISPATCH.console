@@ -1,0 +1,13 @@
+Started phase-v2323-global-static-dispatch.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 206, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 187, in main
+    qualify()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 79, in qualify
+    proc.check_returncode()
+  File "/usr/lib/python3.12/subprocess.py", line 502, in check_returncode
+    raise CalledProcessError(self.returncode, self.args, self.stdout,
+subprocess.CalledProcessError: Command '['systemd-run', '--user', '--wait', '--pipe', '--collect', '--unit=phase-v2323-preflight-rpp', '--property=CPUAffinity=2', '--property=AllowedCPUs=0-7', '--property=RuntimeMaxSec=45s', '--property=Nice=19', '--property=SystemCallFilter=~sched_setaffinity', '--property=SystemCallErrorNumber=EPERM', '/usr/bin/env', 'LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib', 'AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy', 'RMW_IMPLEMENTATION=rmw_fastrtps_cpp', 'ROS_LOGGING_DISABLE_FILE_LOGGING=1', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'CUDA_VISIBLE_DEVICES=', 'PHASE_HOST_NET_INODE=4026531833', '/usr/bin/aa-exec', '-p', 'chatgpt', '--', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/run.py', 'preflight', 'RPP']' returned non-zero exit status 1.
+phase-v2323-global-static-dispatch.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2323-global-static-dispatch.service: Failed with result 'exit-code'.
