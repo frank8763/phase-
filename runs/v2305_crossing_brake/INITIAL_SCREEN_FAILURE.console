@@ -1,0 +1,24 @@
+Started phase-v2305-crossing-brake-screen.service - /usr/bin/env /home/linghu/miniconda3/envs/mk_mujoco/bin/python -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2305_crossing_brake/screen.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2305_crossing_brake/screen.py", line 220, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2305_crossing_brake/screen.py", line 210, in main
+    "cases": [course(scorer, kernel, motion_tracker, union_belief, pose_values, f"visible_crossing_{suffix}")
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2305_crossing_brake/screen.py", line 210, in <listcomp>
+    "cases": [course(scorer, kernel, motion_tracker, union_belief, pose_values, f"visible_crossing_{suffix}")
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2305_crossing_brake/screen.py", line 144, in course
+    states, commands, legal = brake_at(kernel, tick, scan, native, setup)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2305_crossing_brake/screen.py", line 75, in brake_at
+    state, command = predictor.step(0.0, 0.0, False)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v1044_curvature_speed_prediction/model.py", line 14, in step
+    if abs(v-.08)>1e-12 or stale:return super().step(v,w,stale)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v1003_causal_recovery_execution/predictor.py", line 43, in step
+    command=self.adapter.compute(v,w,speed,body_w,stale)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v1035_signed_timed_input_source/signed_control.py", line 19, in compute
+    return super().compute(v,w,measured_v,measured_w,stale)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v993_steering_transient_diagnosis/vehicle_control.py", line 59, in compute
+    assert np.max(abs(prior_rear-previous[2:]))<=1e-8,'PREVIOUS_REAR_TARGETS_NOT_COORDINATED'
+AssertionError: PREVIOUS_REAR_TARGETS_NOT_COORDINATED
+phase-v2305-crossing-brake-screen.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2305-crossing-brake-screen.service: Failed with result 'exit-code'.
+phase-v2305-crossing-brake-screen.service: Consumed 4.903s CPU time.
