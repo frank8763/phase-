@@ -77,10 +77,20 @@ def source():
 
 
 def members(scope):
-    paths = CODE if scope == OUT else []
+    paths = list(CODE) if scope == OUT else []
+    aliases = {}
     for base, directories, files in os.walk(scope, followlinks=False):
-        for name in directories:
-            assert not (Path(base) / name).is_symlink()
+        for name in directories.copy():
+            path = Path(base) / name
+            if path.is_symlink():
+                target = os.readlink(path)
+                assert path.relative_to(scope).parts in (
+                    ("entry", "vehicle", "paired", "assets", "meshes_fixed"),
+                    ("drive", "vehicle", "paired", "assets", "meshes_fixed"),
+                )
+                assert target == "/home/linghu/catkin_ws/src/mk-mini/training/assets/mkmini_real/meshes_fixed"
+                aliases["SOURCE_ALIAS_TEXTS/" + str(path.relative_to(ROOT))] = target.encode()
+                directories.remove(name)
         if "cache" in directories:
             directories.remove("cache")
         for file in files:
@@ -88,19 +98,27 @@ def members(scope):
             assert path.is_file() and not path.is_symlink()
             paths.append(path)
     assert sum(path.stat().st_size for path in paths) <= 128 * 1024**2
-    return {str(path.relative_to(ROOT)): path.read_bytes() for path in paths}
+    return {**aliases, **{str(path.relative_to(ROOT)): path.read_bytes() for path in paths}}
 
 
 def archive(scope, tag):
     terminal = scope / "drive"
     assert any((terminal / name).is_file() for name in CLOSURE_NAMES[:2])
     proof = ROOT / "runs" / f"{tag}-transport"
-    proof.mkdir()
+    proof.mkdir(exist_ok=True)
+    assert not any(proof.iterdir())
     paths = [terminal / name for name in CLOSURE_NAMES if (terminal / name).is_file()]
-    if scope == OUT:
-        sync(paths, "Record the repaired RPP route diagnostic outcome")
-    git = readback(paths)
     payload = members(scope)
+    if scope == OUT:
+        analysis = ROOT / "runs/v2284_rpp_refusal_analysis"
+        diagnosis = ROOT / "experiments/v2284_rpp_refusal_analysis/diagnose.py"
+        summary = ROOT / "docs/V2283_RPP_REFUSAL_20261205.md"
+        checks = [analysis / name for name in ("SOLVER.json", "REPLAY.json")]
+        paths += [HERE / "publish.py", diagnosis, summary, *checks]
+        payload.update(members(analysis))
+        payload.update({str(p.relative_to(ROOT)): p.read_bytes() for p in (diagnosis, summary)})
+        sync(paths, "Record and replay the RPP range-induced refusal")
+    git = readback(paths)
     transport.ARCHIVE = ARCHIVE
     archive, index = transport.package(payload)
     assets = {ARCHIVE: archive, "ROUND.INDEX.json": index}
