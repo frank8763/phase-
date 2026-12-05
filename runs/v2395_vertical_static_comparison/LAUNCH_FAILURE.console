@@ -1,0 +1,14 @@
+Started phase-v2395-vertical-static.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2395_vertical_static_comparison/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2395_vertical_static_comparison/dispatch.py", line 143, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2395_vertical_static_comparison/dispatch.py", line 118, in main
+    console = helper.invoke(base, next(iter(definitions)), "REFERENCE-preflight", 90)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2371_b_shifted_phase_pairs/dispatch.py", line 45, in invoke
+    subprocess.run([str(ROOT / "experiments/phase_cpu_partition/launch.sh"), "2", unit, f"{seconds}s", *command], check=True)
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/phase_cpu_partition/launch.sh', '2', 'phase-v2395-vertical-static-north_south_full_pose-reference-preflight', '90s', '/usr/bin/env', 'LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib', 'AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy', 'RMW_IMPLEMENTATION=rmw_fastrtps_cpp', 'ROS_LOGGING_DISABLE_FILE_LOGGING=1', 'OMP_NUM_THREADS=1', 'OPENBLAS_NUM_THREADS=1', 'MKL_NUM_THREADS=1', 'CUDA_VISIBLE_DEVICES=', 'PHASE_HOST_NET_INODE=4026531833', '/usr/bin/aa-exec', '-p', 'chatgpt', '--', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2395_vertical_static_comparison/run.py', 'north_south_full_pose', 'REFERENCE-preflight']' returned non-zero exit status 2.
+phase-v2395-vertical-static.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2395-vertical-static.service: Failed with result 'exit-code'.
