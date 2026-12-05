@@ -101,7 +101,7 @@ def members(scope):
     return {**aliases, **{str(path.relative_to(ROOT)): path.read_bytes() for path in paths}}
 
 
-def archive(scope, tag):
+def archive(scope, tag, extra=()):
     terminal = scope / "drive"
     assert any((terminal / name).is_file() for name in CLOSURE_NAMES[:2])
     proof = ROOT / "runs" / f"{tag}-transport"
@@ -109,6 +109,8 @@ def archive(scope, tag):
     assert not any(proof.iterdir())
     paths = [terminal / name for name in CLOSURE_NAMES if (terminal / name).is_file()]
     payload = members(scope)
+    payload.update({str(path.relative_to(ROOT)): path.read_bytes() for path in extra})
+    paths += list(extra)
     if scope == OUT:
         analysis = ROOT / "runs/v2284_rpp_refusal_analysis"
         diagnosis = ROOT / "experiments/v2284_rpp_refusal_analysis/diagnose.py"
