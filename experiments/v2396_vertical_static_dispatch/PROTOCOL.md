@@ -1,0 +1,3 @@
+# V2396 · Launch the unattempted vertical static cases with valid service names
+
+V2395 ended before the CPU2 service because the numerical task identifier was inserted without normalization into a systemd unit. Its terminal assignments are all unexecuted and no physical attempt is used. Preserve and archive that error. Use the identical V2395 tasks, order, reference and candidate implementations, gate, complete stop, the two locks and resource limits. Only normalize service labels to hyphens, then restore the original task identifier at the experiment entry. Do not rename the tasks or reopen the failed queue. At most 150 minutes from this wave's claim, with archive and cleanup barriers intact. No Stage, hardware, training or formal additions.
