@@ -1,0 +1,5 @@
+# V2392 · Transfer the unchanged dense-history rule to the two archived A starts
+
+Apply the V2390 policy retrospectively to held states from both predeclared A comparisons, including the early-forward second start. Use the original actual measurement history and exact native control memory. Use the same pulse candidates, goal test, 0.5-second causal history, periodic class, safety bounds and complete 2,200-step stop. Evaluate the measured first settled time of the final retained brake and fixed 300-step offsets through 1,800 steps within that physical record. Do not alter or exclude an earlier A outcome. The original broad certificate and offline truth coverage are reported with every chosen dense action. Readout results define a possible new experiment only after a separate physical scope is registered.
+
+Use CPU2 isolation with both locks, at most 240 seconds, zero new physical or formal steps. Start after the V2390 baseline comparison and V2391 readout close. Verify archived inputs, Git, and the independent Release using CPU5. Stage remains separate.
