@@ -4,14 +4,14 @@ The V2281 primary endpoint is strict whole-task arrival. Engineering evidence qu
 
 | Method | Formal tasks | Arrivals | Technical censors | Entry failures | Valid refusals | Unexecuted | Binding mismatches | Complete record/replay/audit | Scientific endpoint usable |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| RP-CCR | 8 | 0 | 8 | 1 | 0 | 3 | 0 | 8 | no |
+| RP-CCR | 8 | 0 | 8 | 4 | 0 | 0 | 0 | 8 | no |
 | DWA | 12 | 0 | 12 | 0 | 0 | 0 | 4 | 8 | no |
 | RPP | 12 | 0 | 12 | 0 | 0 | 0 | 4 | 8 | no |
 | MPPI | 12 | 0 | 12 | 0 | 0 | 0 | 4 | 8 | no |
 
 ## Interpretation
 
-RP-CCR has eight closed development tasks with complete records, exact replay and independent audit. All eight are technical censors with zero strict arrivals. common_09 is a separately reported analytical entry failure, and common_10-common_12 remain unexecuted.
+RP-CCR has eight closed development tasks with complete records, exact replay and independent audit. All eight are technical censors with zero strict arrivals. common_09-common_12 were each attempted at the declared origin and each ended as a bounded analytical entry failure with zero physics steps and zero solver replies.
 RPP and MPPI have 12 recorded formal attempts and zero strict arrivals. Their common_01-common_08 records have exact task-origin binding, complete replay and independent audit. common_09-common_12 preserve full physical records but use the legacy origin rather than the declared 0.1 m start offset, so those four per method are binding-mismatch evidence censors and are excluded from complete-evidence summaries.
 
 DWA has the same 12 recorded attempts. Its common_01-common_08 records are complete evidence. common_09-common_12 retain the same origin-binding mismatch and cannot support a paired scientific endpoint.

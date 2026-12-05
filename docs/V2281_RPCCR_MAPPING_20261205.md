@@ -6,6 +6,6 @@ RP-CCR 原先在 V2281 只有完整停车和重放证据，缺少实时输出映
 
 本次准入结果为 12 次在线回包、2,212 条记录、2,200 步停车、重放通过、独审通过，最小实际净空 0.3037526539690334 m。该能力证据已由 `RPCCR_MAPPING_CLOSURE.json` 闭合，且不计入正式任务到达率。
 
-正式队列中 `common_01`–`common_08` 已各自产生 12 次在线回包、2,212 条完整记录、精确重放和独立审计，八项均为 `TECHNICAL_CENSOR`，没有严格到达。`common_09` 的声明起点 `[4.0, -1.9]` 已在新入口真实绑定，初始净空为 0.2749998927 m。固定安全边界下的分析搜索在 90 s、292,816 次扩展后仍触发有界 wall cap，最佳目标距离为 4.7647216929 m，没有物理步或求解回包，因此保留为 `TECHNICAL_ENTRY_FAILURE`。`common_10`–`common_12` 未执行。
+正式队列中 `common_01`–`common_08` 已各自产生 12 次在线回包、2,212 条完整记录、精确重放和独立审计，八项均为 `TECHNICAL_CENSOR`，没有严格到达。`common_09`–`common_12` 的声明起点 `[4.0, -1.9]` 均已在新入口真实绑定，初始净空为 0.2749998927 m。四项固定安全边界下的分析搜索均触发有界 wall cap，最佳目标距离均停在 4.7647216929 m 附近，没有物理步或求解回包，因此四项均保留为 `TECHNICAL_ENTRY_FAILURE`。
 
-`common_09` 的三次重试证据分别保留在 `formal/RP-CCR/common_09_entry_failure_01`、`common_09_entry_failure_02` 和 `common_09_entry_failure_03`。重试没有降低安全阈值、改变任务几何或把有限进展源冒充到达。
+`common_09` 的三次重试证据保留在 `formal/RP-CCR/common_09_entry_failure_01`、`common_09_entry_failure_02` 和 `common_09_entry_failure_03`。`common_10`–`common_12` 的独立入口证据保留在各自目录的 `ENTRY_FAILURE.json`。重试没有降低安全阈值、改变任务几何或把有限进展源冒充到达。

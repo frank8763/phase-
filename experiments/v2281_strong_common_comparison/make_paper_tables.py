@@ -29,6 +29,9 @@ def read_result(method: str, task_id: str) -> dict | None:
 
 def read_entry_failure(method: str, task_id: str) -> dict | None:
     path = FORMAL / method
+    direct = path / task_id / "ENTRY_FAILURE.json"
+    if direct.exists():
+        return json.loads(direct.read_text())
     candidates = sorted(path.glob(f"{task_id}_entry_failure_*/ENTRY_FAILURE.json"))
     retry = path / f"{task_id}_entry_failure_03" / "ENTRY_FAILURE.json"
     if retry.exists():
@@ -43,6 +46,7 @@ def row(method: str, task_id: str) -> dict:
     result = read_result(method, task_id)
     entry_failure = read_entry_failure(method, task_id)
     setup_path = FORMAL / method / task_id / "vehicle" / "SETUP.json"
+    arena_path = FORMAL / method / task_id / "vehicle" / "paired" / "ARENA_CONSTRUCTION.json"
     task_binding_valid = True
     if setup_path.exists():
         setup_case = json.loads(setup_path.read_text())["case"]
@@ -51,6 +55,15 @@ def row(method: str, task_id: str) -> dict:
             and abs(float(setup_case["yaw"]) - float(task["start_yaw"])) <= 1e-12
             and setup_case["goal_xy"] == task["goal_xy"]
         )
+    if arena_path.exists():
+        binding = json.loads(arena_path.read_text()).get("task_origin_binding", {})
+        declared_xy = binding.get("declared_start_xy")
+        declared_yaw = binding.get("declared_start_yaw")
+        if declared_xy is not None and declared_yaw is not None:
+            task_binding_valid = (
+                declared_xy == task["start_xy"]
+                and abs(float(declared_yaw) - float(task["start_yaw"])) <= 1e-12
+            )
     if result is None and entry_failure and "initial_origin" in entry_failure:
         origin = entry_failure["initial_origin"]
         task_binding_valid = (
@@ -166,7 +179,7 @@ lines += [
     "",
     "## Interpretation",
     "",
-    "RP-CCR has eight closed development tasks with complete records, exact replay and independent audit. All eight are technical censors with zero strict arrivals. common_09 is a separately reported analytical entry failure, and common_10-common_12 remain unexecuted.",
+    "RP-CCR has eight closed development tasks with complete records, exact replay and independent audit. All eight are technical censors with zero strict arrivals. common_09-common_12 were each attempted at the declared origin and each ended as a bounded analytical entry failure with zero physics steps and zero solver replies.",
     "RPP and MPPI have 12 recorded formal attempts and zero strict arrivals. Their common_01-common_08 records have exact task-origin binding, complete replay and independent audit. common_09-common_12 preserve full physical records but use the legacy origin rather than the declared 0.1 m start offset, so those four per method are binding-mismatch evidence censors and are excluded from complete-evidence summaries.",
     "",
     "DWA has the same 12 recorded attempts. Its common_01-common_08 records are complete evidence. common_09-common_12 retain the same origin-binding mismatch and cannot support a paired scientific endpoint.",

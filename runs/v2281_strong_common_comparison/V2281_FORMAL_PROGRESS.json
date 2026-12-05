@@ -1,6 +1,6 @@
 {
   "protocol": "v2281_strong_common_comparison",
-  "updated_at": "2026-12-05T12:47:31.669401+08:00",
+  "updated_at": "2026-12-05T13:03:17.561606+08:00",
   "stage_accessed": false,
   "phase_processes_running": false,
   "task_origin_binding_fix": {
@@ -18,8 +18,8 @@
       "strict_arrivals": 0,
       "technical_censors": 8,
       "valid_refusals": 0,
-      "entry_failures": 1,
-      "unexecuted": 3,
+      "entry_failures": 4,
+      "unexecuted": 0,
       "binding_mismatches": [],
       "complete_records": 8,
       "replay_passes": 8,
@@ -130,5 +130,165 @@
       "common_12"
     ]
   },
-  "next_gate": "RP-CCR branch closed after bounded common_09 entry failure. Do not count technical censors as arrivals."
+  "next_gate": "RP-CCR bounded queue closed after four analytical entry failures. Do not count technical censors as arrivals.",
+  "rpccr_entry_failures": [
+    {
+      "method": "RP-CCR",
+      "task_id": "common_09",
+      "classification": "TECHNICAL_ENTRY_FAILURE",
+      "formal_task": false,
+      "physics_steps": 0,
+      "solver_calls": 0,
+      "stage": "analytical_profile_generation",
+      "reason": "declared task origin [4.0, -1.9] was bound correctly, but the fixed RP-CCR analytical search reached its finite wall-clock cap before producing a safe candidate",
+      "search_budget": {
+        "wall_s": 90.0,
+        "max_expansions": 1000000
+      },
+      "search_observed": {
+        "status": "ANALYTICAL_SEARCH_WALL_EXCEPTION",
+        "expanded": 292816,
+        "search_wall_s": 90.000011435,
+        "generated": 504247,
+        "rejected": 709664,
+        "best_goal_distance_m": 4.764721692924186,
+        "root_native_tick": 0,
+        "source_native_tick": null
+      },
+      "initial_origin": {
+        "start_xy": [
+          4.0,
+          -1.9
+        ],
+        "start_yaw": 3.141592653589793,
+        "initial_static_clearance_m": 0.2749998927116395,
+        "goal_xy": [
+          -4.0,
+          -2.0
+        ]
+      },
+      "safety_contract_unchanged": true,
+      "output_mapping_qualification_reused": true,
+      "preserved_partial_path": "runs/v2281_strong_common_comparison/formal/RP-CCR/common_09_retry_09",
+      "remaining_tasks_unexecuted": [
+        "common_10",
+        "common_11",
+        "common_12"
+      ]
+    },
+    {
+      "method": "RP-CCR",
+      "task_id": "common_10",
+      "classification": "TECHNICAL_ENTRY_FAILURE",
+      "formal_task": false,
+      "physics_steps": 0,
+      "solver_calls": 0,
+      "stage": "analytical_profile_generation",
+      "reason": "fixed RP-CCR analytical search reached its bounded wall-clock cap before producing a safe candidate",
+      "search_budget": {
+        "wall_s": 20.0,
+        "max_expansions": 100000
+      },
+      "search_observed": {
+        "status": "ANALYTICAL_SEARCH_WALL_EXCEPTION",
+        "expanded": 65048,
+        "search_wall_s": 20.000259139,
+        "generated": 127234,
+        "rejected": 187926,
+        "best_goal_distance_m": 4.764721692924186,
+        "root_native_tick": 0,
+        "source_native_tick": null
+      },
+      "initial_origin": {
+        "start_xy": [
+          4.0,
+          -1.9
+        ],
+        "start_yaw": 3.141592653589793,
+        "goal_xy": [
+          -4.0,
+          -2.0
+        ]
+      },
+      "safety_contract_unchanged": true,
+      "output_mapping_qualification_reused": true,
+      "preserved_partial_path": "runs/v2281_strong_common_comparison/formal/RP-CCR/common_10"
+    },
+    {
+      "method": "RP-CCR",
+      "task_id": "common_11",
+      "classification": "TECHNICAL_ENTRY_FAILURE",
+      "formal_task": false,
+      "physics_steps": 0,
+      "solver_calls": 0,
+      "stage": "analytical_profile_generation",
+      "reason": "fixed RP-CCR analytical search reached its bounded wall-clock cap before producing a safe candidate",
+      "search_budget": {
+        "wall_s": 20.0,
+        "max_expansions": 100000
+      },
+      "search_observed": {
+        "status": "ANALYTICAL_SEARCH_WALL_EXCEPTION",
+        "expanded": 65971,
+        "search_wall_s": 20.000296743,
+        "generated": 128907,
+        "rejected": 190378,
+        "best_goal_distance_m": 4.764721692924186,
+        "root_native_tick": 0,
+        "source_native_tick": null
+      },
+      "initial_origin": {
+        "start_xy": [
+          4.0,
+          -1.9
+        ],
+        "start_yaw": 3.141592653589793,
+        "goal_xy": [
+          -4.0,
+          -2.0
+        ]
+      },
+      "safety_contract_unchanged": true,
+      "output_mapping_qualification_reused": true,
+      "preserved_partial_path": "runs/v2281_strong_common_comparison/formal/RP-CCR/common_11"
+    },
+    {
+      "method": "RP-CCR",
+      "task_id": "common_12",
+      "classification": "TECHNICAL_ENTRY_FAILURE",
+      "formal_task": false,
+      "physics_steps": 0,
+      "solver_calls": 0,
+      "stage": "analytical_profile_generation",
+      "reason": "fixed RP-CCR analytical search reached its bounded wall-clock cap before producing a safe candidate",
+      "search_budget": {
+        "wall_s": 20.0,
+        "max_expansions": 100000
+      },
+      "search_observed": {
+        "status": "ANALYTICAL_SEARCH_WALL_EXCEPTION",
+        "expanded": 66666,
+        "search_wall_s": 20.000177975,
+        "generated": 130035,
+        "rejected": 192230,
+        "best_goal_distance_m": 4.764721692924186,
+        "root_native_tick": 0,
+        "source_native_tick": null
+      },
+      "initial_origin": {
+        "start_xy": [
+          4.0,
+          -1.9
+        ],
+        "start_yaw": 3.141592653589793,
+        "goal_xy": [
+          -4.0,
+          -2.0
+        ]
+      },
+      "safety_contract_unchanged": true,
+      "output_mapping_qualification_reused": true,
+      "preserved_partial_path": "runs/v2281_strong_common_comparison/formal/RP-CCR/common_12"
+    }
+  ]
 }
