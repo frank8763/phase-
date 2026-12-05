@@ -4272,3 +4272,27 @@ horizon. One exposed pair only, with no change to any formal denominator.
 Vehicle work was serial on Phase CPU2 and isolated from Stage. Report
 and actual paired evidence are documented in
 docs/V2290_RPP_MPPI_PAIRED_DIAGNOSTIC_20261205.md.
+
+## 2026-12-05 · V2291 static development controls
+
+The user authorized the next comparison-development round. The two exposed
+open-motion controls bind the existing Phase static vehicle, causal sensing,
+physical checks and the complete 2,200-step stop to the registered
+open_straight and open_turn tasks. Full-footprint static clearances were
+checked before the first model integration. A physically successful
+reference, exact replay and independent audit are required before the four
+candidate interface runs on that task. All model work is serial on Phase
+CPU2 under both locks and the Phase namespace. This scope has no formal
+or holdout count and leaves narrow and moving-obstacle designs pending.
+
+V2291–V2292 closed the first two open-motion tasks and two narrow-passage
+reference controls. All four references arrived. All four candidates met
+the straight endpoint, and RPP also met the gentle-turn endpoint. In the
+same turn, DWA and RP-CCR stopped on the common curvature domain and MPPI
+reached its horizon without pose arrival. All twelve complete stopped
+records replayed exactly, with independent and trace audits passing and
+zero bad contacts. The early RPP straight service had an affinity-widened
+middleware thread and is excluded from timing ranks. The guarded launcher
+blocks affinity changes and was verified on the resumed Phase services.
+Twelve independent remote archives were verified. Two dynamic tasks and
+the narrow-passage candidate evaluations remain unexecuted.

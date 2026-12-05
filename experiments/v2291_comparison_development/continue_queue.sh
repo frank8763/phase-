@@ -9,6 +9,7 @@ phase_overlay="$phase_root/runs/v931_deadband_consistent_mppi/install"
 phase_runs="$phase_root/runs/v2291_comparison_development"
 phase_cutoff=$(TZ=Asia/Shanghai date -d '2026-12-05 22:00' +%s)
 phase_archive=experiments/v2291_comparison_development/publish.py
+test "$(awk '/^Cpus_allowed_list:/ {print $2}' /proc/self/status)" = 5
 
 for phase_task in open_straight open_turn; do
     for phase_method in REFERENCE RPP MPPI DWA RP-CCR; do
@@ -48,6 +49,6 @@ for phase_task in open_straight open_turn; do
                 "$phase_task" "$phase_method" "$phase_scope"
             exit 1
         fi
-        taskset -c 5 nice -n 19 timeout 360 python3 -B "$phase_archive" close "$phase_task" "$phase_method"
+        timeout 360 python3 -B "$phase_archive" close "$phase_task" "$phase_method"
     done
 done
