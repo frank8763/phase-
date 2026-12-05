@@ -170,8 +170,15 @@ def build_probe(method: str, vehicle, packet: dict, root: Path) -> dict:
         cells = (ctypes.c_ubyte * len(cells))(*cells)
         foot = [(0.0,0.0)] * 4; fp = (ctypes.c_double * 8)(*[v for p in foot for v in p])
         out = (ctypes.c_double * 2)(float("nan"), float("nan"))
+        grid_width = int(grid["width"])
+        grid_height = int(grid["height"])
+        if len(cells) != grid_width * grid_height:
+            return {"attempted": True, "solver_calls": 1,
+                    "status": "PUBLIC_GRID_SCHEMA_REFUSED",
+                    "error": "grid data length does not match declared dimensions"}
         code = solve(handle, int(packet["native_tick"]), pose, pp, len(path), cells,
-                     120, 120, 0.05, float(grid["origin"][0]), float(grid["origin"][1]),
+                     grid_width, grid_height, float(grid["resolution"]),
+                     float(grid["origin"][0]), float(grid["origin"][1]),
                      fp, len(foot), out)
         values = [float(out[0]), float(out[1])]
         return {"attempted": True, "solver_calls": 1, "returncode": int(code),

@@ -79,7 +79,7 @@ def run(method: str, task_id: str) -> None:
     ):
         sys.modules.pop(module_name, None)
     runtime_root = ROOT / "runtime/mk-mini"
-    patched_root = Path("/tmp/v2281_patched_runtime")
+    patched_root = Path(f"/tmp/v2281_patched_runtime_{method.lower()}_{task_id}")
     original_spec = importlib.util.spec_from_file_location
 
     def patched_spec(name, location=None, *args, **kwargs):
