@@ -10,8 +10,10 @@ phase_ros="$phase_root/runs/v856_nav2_foundation/rootfs"
 phase_cutoff=$(TZ=Asia/Shanghai date -d '2026-12-05 22:00' +%s)
 test ! -e REVIEW_PENDING
 if (( $(date +%s) + 490 > phase_cutoff )); then exit 0; fi
+if [[ ! -s "$phase_out/QUALIFY.json" ]]; then
 experiments/phase_cpu_partition/launch.sh 2 phase-v2314-preflight 30s     /usr/bin/env "$HOME/miniconda3/envs/mk_mujoco/bin/python" -B "$phase_root/$phase_code/prepare.py"
 while systemctl --user is-active --quiet phase-v2314-preflight.service; do sleep 2; done
+fi
 test -s "$phase_out/QUALIFY.json"
 timeout 90 python3 -B "$phase_code/publish.py" source
 for phase_case in visible_crossing_B; do

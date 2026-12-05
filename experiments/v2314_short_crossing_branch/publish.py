@@ -19,7 +19,7 @@ record = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(record)
 SELECTED = [HERE / name for name in (
     "PROTOCOL.md", "prepare.py", "settings.py", "run.py", "audit.py", "publish.py", "queue.sh",
-)] + [OUT / "QUALIFY.json"]
+)] + [OUT / "QUALIFY.json", OUT / "PRELAUNCH_AUDIT_REPAIR.console"]
 SELECTED += [path for path in (OUT / f"{case}_RESUME_PREDICTION.npz" for case in CASES) if path.is_file()]
 
 

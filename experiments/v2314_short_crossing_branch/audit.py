@@ -37,7 +37,7 @@ def main(scope, parent, prediction):
     ) as old, np.load(prediction, allow_pickle=False) as forecast:
         for field in ("time", "qpos", "qvel", "ctrl", "mocap_pos", "mocap_quat"):
             assert np.array_equal(actual[field][:start], old[field][:start])
-        assert len(actual["time"]) == start+2250 and len(contacts) == start+2301
+        assert len(actual["time"]) == start+2250 and len(contacts) == start+2251
         q = actual["qpos"][start-1:]
         qv = actual["qvel"][start-1:]
         ctrl = actual["ctrl"][start-1:, setup["actuator_ids"]]
