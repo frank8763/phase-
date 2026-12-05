@@ -4250,3 +4250,25 @@ The RP-CCR search-cap follow-up then raised only its diagnostic analytical budge
 ## 2026-12-05 · V2282 RPP and MPPI continuation
 
 The user authorized RPP and MPPI alongside the active V2282 development lanes. The bounded addition is defined in `experiments/v2282_paired_long_horizon/NATIVE_LANES.md`. RPP is assigned Phase CPU2 and MPPI Phase CPU3. Both queues start at common_02 and skip common_01 and common_09, which already have long-horizon evidence. The original solver, vehicle and safety gates apply. Each lane stops on the first safety, execution, evidence or binding failure. The earlier safety stops remain archived. The V2281 formal table and the original V2282 paired cohort retain their original scopes.
+
+## 2026-12-05 · RPP/MPPI paired common-route diagnostic
+
+The V2285 brake-and-reobserve experiment resumed after three collision
+refusals and then rejected a reverse request at native tick 3765. Its
+exact saved-prefix replay passed. The RPP bridge had repeatedly reset the
+path handler despite unchanged route bytes. At the fixed failing
+request, retaining the internal path converted -0.100 to +0.100 m/s
+with the same costmap. The subsequent V2286 actual drive reached 3.258 m
+remaining and stopped after a bounded series of prediction refusals.
+
+V2290 ran actual MPPI on the same common_02, with exact model, t0 native
+state, actor motion inputs, first sensor receipt and costmap binding.
+RPP and MPPI completed 7965 and 26200 physical steps respectively,
+including 2200 terminal stop steps apiece. Full recording, exact replay,
+independent audit and brake journal audit passed for both. Both recorded
+zero bad contacts and no arrival. Minimum actual clearance was 0.246527
+and 0.214906 m respectively. MPPI remained 4.731 m from goal at its
+horizon. One exposed pair only, with no change to any formal denominator.
+Vehicle work was serial on Phase CPU2 and isolated from Stage. Report
+and actual paired evidence are documented in
+docs/V2290_RPP_MPPI_PAIRED_DIAGNOSTIC_20261205.md.

@@ -47,8 +47,15 @@ def close():
                 "REPLAY.json", "INDEPENDENT_AUDIT.json", "CAPABILITY_SUMMARY.json")
                 if (terminal / name).exists()]
     assert terminal.joinpath("RESULT.json").is_file() or terminal.joinpath("FAILURE.json").is_file()
-    record.sync(evidence, "Close MPPI on the same public route as the RPP diagnostic")
-    extra = CODE + [DRIVER] + [path for path in evidence if path.name == "BRAKE_AUDIT.json"]
+    report = ROOT / "docs/V2290_RPP_MPPI_PAIRED_DIAGNOSTIC_20261205.md"
+    figure = OUT / "COMMON_02_TRAJECTORIES.png"
+    table = OUT / "PAIRED_READOUT.json"
+    supplements = [report, figure, table, HERE / "paired_readout.py"]
+    record.sync(evidence + supplements + [Path(__file__), ROOT / "RESEARCH_STATUS.md"],
+                "Close MPPI on the same public route as the RPP diagnostic")
+    extra = CODE + [DRIVER] + supplements + [
+        path for path in evidence if path.name == "BRAKE_AUDIT.json"
+    ]
     record.archive(OUT, TAG, extra=extra)
 
 

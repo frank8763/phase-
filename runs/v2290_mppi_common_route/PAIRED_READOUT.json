@@ -1,0 +1,68 @@
+{
+  "task": "common_02",
+  "formal_task": false,
+  "input_equivalence": {
+    "identical_single_task": true,
+    "model_sha_equal": true,
+    "initial_native_state_exact": true,
+    "actor_motion_inputs_equal": true,
+    "initial_receipt_sha_equal": true,
+    "initial_costmap_sha_equal": true
+  },
+  "RPP": {
+    "native_steps": 7965,
+    "goal_distance_m": 3.258284994276374,
+    "minimum_recorded_clearance_m": 0.24652705810003997,
+    "whole_record": true,
+    "terminal": "BOUNDED_BRAKE_REOBSERVE_EXHAUSTED",
+    "normal_steps": 5765,
+    "complete_stop_steps": 2200,
+    "position_and_stop_endpoint": false,
+    "heading_error_rad": 0.08538940583674766,
+    "bad_contacts": 0,
+    "successful_resumes": 3,
+    "predicted_refusals": 36,
+    "exact_replay": {
+      "replay_native": 7965,
+      "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+      "contact_mismatched_ticks": 0,
+      "passed": true
+    },
+    "whole_run_audit": true,
+    "recovery_audit": {
+      "passed": true,
+      "brake_native": 275,
+      "refusals": 36,
+      "resumed": 3,
+      "all_stop_requests_zero": true
+    }
+  },
+  "MPPI": {
+    "native_steps": 26200,
+    "goal_distance_m": 4.730735437969942,
+    "minimum_recorded_clearance_m": 0.21490628761602543,
+    "whole_record": true,
+    "terminal": "NORMAL_HORIZON",
+    "normal_steps": 24000,
+    "complete_stop_steps": 2200,
+    "position_and_stop_endpoint": false,
+    "heading_error_rad": 0.01822749288834771,
+    "bad_contacts": 0,
+    "successful_resumes": 1178,
+    "predicted_refusals": 2121,
+    "exact_replay": {
+      "replay_native": 26200,
+      "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+      "contact_mismatched_ticks": 0,
+      "passed": true
+    },
+    "whole_run_audit": true,
+    "recovery_audit": {
+      "passed": true,
+      "brake_native": 11115,
+      "refusals": 2121,
+      "resumed": 1178,
+      "all_stop_requests_zero": true
+    }
+  }
+}
