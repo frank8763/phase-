@@ -13,4 +13,4 @@ The pilot resolves the primary diagnosis. The old zero-arrival result was struct
 
 These outcomes are engineering evidence, not a scientific ranking. The pilot has one task, unequal completion, and no common set of successful or validly refused outcomes. No parameter, geometry, safety threshold, source or formal count was changed.
 
-Readout: `runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/PILOT_READOUT.json`. Closure: `runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/PILOT_CLOSURE.json`.
+Readout: `runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/PILOT_READOUT.json`. Closure: `runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/PILOT_CLOSURE.json`. Remote SHA and byte-count verification covers 104 pilot files and 67,524,887 bytes. The proof is `runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/PILOT_REMOTE_READBACK.json`.
