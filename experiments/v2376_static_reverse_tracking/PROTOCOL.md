@@ -1,0 +1,5 @@
+# V2376 · Separate route geometry from tracking error in the static controls
+
+Analyze the two archived V2330 arriving reference traces without running either controller. At each physically measured native step, select a planned pose by nearest rear axle on the frozen public route. Map the planned axle and heading to the center of the same fixed conservative footprint. Compute clearance for the observed pose, planned pose, observed center with planned heading, and planned center with observed heading. Also report the weakest observed pose, its exact nearest-route deviation and the first step each variant crosses the unchanged predictive floor. A mixed pose is a geometric sensitivity calculation; it carries no actuator, reachability or braking certificate. Include both directions, all native samples through the full 2,200-step stop, both source receipts, and the candidate results already published by V2330.
+
+CPU4 geometry at most 45 seconds. CPU5 verified Git and Release publication after the dynamic queue releases its locks. Zero plant, solver, replay or formal steps. No replacement of the V2330 routes or safety thresholds.
