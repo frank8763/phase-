@@ -59,10 +59,10 @@ class LiveRPCCR:
     def _start_profile(self, packet: dict) -> None:
         import sys
 
-        planner_root = self.root / "experiments/v1067_causal_replan_brake_reserve"
+        planner_root = self.root / "experiments/v2281_strong_common_comparison"
         if str(planner_root) not in sys.path:
             sys.path.insert(0, str(planner_root))
-        from planner import construct
+        from rpccr_planner import construct
 
         # The default search remains the registered bounded budget.  A retry
         # may request a larger finite diagnostic budget explicitly through the

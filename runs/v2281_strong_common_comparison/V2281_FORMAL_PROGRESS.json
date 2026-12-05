@@ -1,6 +1,6 @@
 {
   "protocol": "v2281_strong_common_comparison",
-  "updated_at": "2026-12-05T13:03:17.561606+08:00",
+  "updated_at": "2026-12-05T14:30:05.571428+08:00",
   "stage_accessed": false,
   "phase_processes_running": false,
   "task_origin_binding_fix": {
@@ -14,16 +14,16 @@
   },
   "methods": {
     "RP-CCR": {
-      "attempted": 8,
+      "attempted": 12,
       "strict_arrivals": 0,
-      "technical_censors": 8,
+      "technical_censors": 12,
       "valid_refusals": 0,
-      "entry_failures": 4,
+      "entry_failures": 0,
       "unexecuted": 0,
       "binding_mismatches": [],
-      "complete_records": 8,
-      "replay_passes": 8,
-      "independent_audit_passes": 8
+      "complete_records": 12,
+      "replay_passes": 12,
+      "independent_audit_passes": 12
     },
     "DWA": {
       "attempted": 12,
@@ -130,7 +130,7 @@
       "common_12"
     ]
   },
-  "next_gate": "RP-CCR bounded queue closed after four analytical entry failures. Do not count technical censors as arrivals.",
+  "next_gate": "RP-CCR common_01-common_12 closed with complete evidence. Technical censors remain separate from strict arrival.",
   "rpccr_entry_failures": [
     {
       "method": "RP-CCR",
@@ -290,5 +290,13 @@
       "output_mapping_qualification_reused": true,
       "preserved_partial_path": "runs/v2281_strong_common_comparison/formal/RP-CCR/common_12"
     }
-  ]
+  ],
+  "rpccr_patch": {
+    "source": "experiments/v2281_strong_common_comparison/rpccr_search_v1.cpp",
+    "planner": "experiments/v2281_strong_common_comparison/rpccr_planner.py",
+    "scope": "V2281 entry only",
+    "fix": "wall-cap exception emitted only when no finite-progress candidate exists",
+    "safety_threshold_changed": false,
+    "formal_results": "formal/RP-CCR/common_09_patched_01 through common_12_patched_01"
+  }
 }

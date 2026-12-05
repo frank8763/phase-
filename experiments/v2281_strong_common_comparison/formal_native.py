@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.machinery
 import importlib.util
 import inspect
@@ -35,6 +36,25 @@ def source_manifest(method: str) -> dict:
     manifest = json.loads(path.read_text())
     manifest["remote_source_barrier"] = True
     manifest["remote_closure"] = "runs/v2281_strong_common_comparison/REMOTE_CLOSURE.json"
+    if method == "RP-CCR":
+        patch_files = [
+            HERE / "rpccr_bridge.py",
+            HERE / "rpccr_planner.py",
+            HERE / "rpccr_search_v1.cpp",
+        ]
+        manifest["v2281_adapter_revision"] = {
+            str(file.relative_to(ROOT)): {
+                "bytes": file.stat().st_size,
+                "sha256": hashlib.sha256(file.read_bytes()).hexdigest(),
+            }
+            for file in patch_files
+        }
+        manifest["v2281_adapter_contract"] = {
+            "wall_cap_branch_fix_only": True,
+            "safety_threshold_changed": False,
+            "task_geometry_changed": False,
+            "finite_progress_is_not_arrival": True,
+        }
     return manifest
 
 

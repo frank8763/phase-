@@ -21,8 +21,10 @@ METHODS = ["RP-CCR", "DWA", "RPP", "MPPI"]
 
 
 def read_result(method: str, task_id: str) -> dict | None:
-    path = FORMAL / method / task_id / "FORMAL_RESULT.json"
-    if not path.exists():
+    candidates = [FORMAL / method / task_id / "FORMAL_RESULT.json"]
+    candidates.extend(sorted((FORMAL / method).glob(f"{task_id}_patched_*/FORMAL_RESULT.json")))
+    path = next((candidate for candidate in candidates if candidate.exists()), None)
+    if path is None:
         return None
     return json.loads(path.read_text())
 
@@ -45,17 +47,21 @@ def row(method: str, task_id: str) -> dict:
     task = TASK_BY_ID[task_id]
     result = read_result(method, task_id)
     entry_failure = read_entry_failure(method, task_id)
-    setup_path = FORMAL / method / task_id / "vehicle" / "SETUP.json"
-    arena_path = FORMAL / method / task_id / "vehicle" / "paired" / "ARENA_CONSTRUCTION.json"
+    setup_candidates = sorted((FORMAL / method).glob(f"{task_id}_patched_*/vehicle/SETUP.json"))
+    setup_candidates.append(FORMAL / method / task_id / "vehicle" / "SETUP.json")
+    setup_path = next((candidate for candidate in setup_candidates if candidate.exists()), None)
+    arena_candidates = sorted((FORMAL / method).glob(f"{task_id}_patched_*/vehicle/paired/ARENA_CONSTRUCTION.json"))
+    arena_candidates.append(FORMAL / method / task_id / "vehicle" / "paired" / "ARENA_CONSTRUCTION.json")
+    arena_path = next((candidate for candidate in arena_candidates if candidate.exists()), None)
     task_binding_valid = True
-    if setup_path.exists():
+    if setup_path is not None:
         setup_case = json.loads(setup_path.read_text())["case"]
         task_binding_valid = (
             setup_case["start_xy"] == task["start_xy"]
             and abs(float(setup_case["yaw"]) - float(task["start_yaw"])) <= 1e-12
             and setup_case["goal_xy"] == task["goal_xy"]
         )
-    if arena_path.exists():
+    if arena_path is not None:
         binding = json.loads(arena_path.read_text()).get("task_origin_binding", {})
         declared_xy = binding.get("declared_start_xy")
         declared_yaw = binding.get("declared_start_yaw")
@@ -179,7 +185,7 @@ lines += [
     "",
     "## Interpretation",
     "",
-    "RP-CCR has eight closed development tasks with complete records, exact replay and independent audit. All eight are technical censors with zero strict arrivals. common_09-common_12 were each attempted at the declared origin and each ended as a bounded analytical entry failure with zero physics steps and zero solver replies.",
+    "RP-CCR has twelve closed development tasks with complete records, exact replay and independent audit. All twelve are technical censors with zero strict arrivals. The four formerly blocked analytical entries now use the V2281-only wall-cap fix and remain finite-progress evidence rather than strict arrivals.",
     "RPP and MPPI have 12 recorded formal attempts and zero strict arrivals. Their common_01-common_08 records have exact task-origin binding, complete replay and independent audit. common_09-common_12 preserve full physical records but use the legacy origin rather than the declared 0.1 m start offset, so those four per method are binding-mismatch evidence censors and are excluded from complete-evidence summaries.",
     "",
     "DWA has the same 12 recorded attempts. Its common_01-common_08 records are complete evidence. common_09-common_12 retain the same origin-binding mismatch and cannot support a paired scientific endpoint.",
