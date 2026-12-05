@@ -1,0 +1,7 @@
+# V2379 · Freeze two spatially shifted crossings on the B lane
+
+The B phase sensitivity experiments keep the crossing location fixed. Screen a different physical perturbation by moving the actor crossing location along the shared lane by −0.30 m and +0.30 m, in that order, at the original B phase and common new observation seed `10060102`. Keep the start and goal, trajectory family, actor size, physical vehicle and all safety thresholds. For the feasibility reference alone apply a compensating wait change of −shift divided by the original 0.08 m/s nominal speed. Do not choose a later shift based on an online outcome.
+
+Check actual original B ray geometry against saved first raw lidar, then report the two new first-frame visibility predictions. Compute the actor sweep clearance to the unchanged scene and protected junction with a continuous sampling bound. Evaluate known-static route clearance and the unchanged ideal reference bounds through the complete stop, including timing variation. Both members stay in the ledger even if they fail eligibility. No candidate inherits the reference wait, actor truth or geometric screen as a physical certificate. The next physical wave requires separate arriving references, actual common hold and short-action certificates and identical safety, replay and audit gates for both arms.
+
+CPU4 one geometry execution at most 45 seconds. CPU5 reads back the selected artifacts from Git and an independent Release after current physical locks become idle. This wave has zero model integrations and zero formal tasks.
