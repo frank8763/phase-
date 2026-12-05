@@ -1,0 +1,48 @@
+{
+  "protocol": "experiments/v2281_strong_common_comparison/FULL_HORIZON_PILOT_PROTOCOL.md",
+  "scope": "bounded_same_task_common_01_full_horizon_pilot",
+  "task_id": "common_01",
+  "formal_task": false,
+  "diagnostic_full_horizon": true,
+  "normal_step_cap": 6000,
+  "stop_native": 2200,
+  "formal_denominator_changed": false,
+  "methods": {
+    "RP-CCR": {
+      "status": "TECHNICAL_ENTRY_FAILURE",
+      "normal_native": "not completed",
+      "arrival": false,
+      "failure": "RPCCR_LIVE_PROFILE_REJECTED:ANALYTICAL_SEARCH_WALL_EXCEPTION",
+      "complete_record": false
+    },
+    "DWA": {
+      "status": "COMPLETE_NON_ARRIVAL",
+      "normal_native": 6000,
+      "recorded_native": 8200,
+      "stop_native": 2200,
+      "arrival": false,
+      "goal_distance_m": 5.090798736973464,
+      "minimum_clearance_m": 0.26005617824208616,
+      "solver_calls": 6000,
+      "replay_passed": true,
+      "independent_audit_passed": true
+    },
+    "RPP": {
+      "status": "TECHNICAL_SAFETY_FAILURE",
+      "normal_native": "failed_before_completion",
+      "arrival": false,
+      "failure_time_s": 34.0100000000018,
+      "failure": "NATIVE_SAFETY_ANOMALY",
+      "failure_state": "runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/RPP/vehicle/FAILED_NATIVE_STATE.npz"
+    },
+    "MPPI": {
+      "status": "TECHNICAL_SAFETY_FAILURE",
+      "normal_native": "failed_before_completion",
+      "arrival": false,
+      "failure_time_s": 56.469999999997334,
+      "failure": "NATIVE_SAFETY_ANOMALY",
+      "failure_state": "runs/v2281_strong_common_comparison/diagnostic/pilot_common_01/MPPI/vehicle/FAILED_NATIVE_STATE.npz"
+    }
+  },
+  "interpretation": "The original 12-step formal horizon was insufficient for a 7-8 m route. This pilot measures horizon adequacy and failure modes only. It does not support algorithm ranking or change the formal denominator."
+}
