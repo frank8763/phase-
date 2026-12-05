@@ -1,0 +1,5 @@
+# V2389 · Test denser causal time observations on the fixed crossing grid
+
+V2388 matched every original certificate. Knowing exact fixed x alone left all goal-reaching actions rejected, while offline perfect future y allowed eight in each shifted crossing. Test whether time sampling of the already measured noisy ranges explains any of that gap. Keep the published periodic class and refined estimator from V2387. Use a fixed 0.5-second causal history interval instead of 2.5 seconds, keeping inputs in the original 40-second history span. Run the same 56 root-and-action cells with exact original predictor hashes, pose criteria and complete 2,200-step braking. The actual actor trajectory is available only to assess forecast coverage after predicting. Report all cells, including unavailable bounds. A causal admission with coverage is development evidence for a separate prospective test.
+
+CPU2 isolation and both locks, one 240-second zero-integration execution. CPU5 closes Git and an independent Release with exact readback and transport cleanup. No new physical or formal tasks.
