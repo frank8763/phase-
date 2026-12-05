@@ -1,0 +1,1064 @@
+{
+  "counts": {
+    "到达": 6,
+    "未到达": 2
+  },
+  "actual_native": 45495,
+  "replay_native": 45495,
+  "verified_releases": 10,
+  "reclaimed_allocated_bytes": 67526656,
+  "new_formal_tasks": 0,
+  "mppi_turn_diagnosis": {
+    "nearest_native": 3082,
+    "nearest_distance_m": 0.38985018058421944,
+    "nearest_heading_error_rad": 0.3363463956779018,
+    "final_distance_m": 0.806120035774217,
+    "decision_kinds": {
+      "APPLY": 1000
+    }
+  },
+  "rpccr_turn_diagnosis": {
+    "task": "southwest_gentle_turn",
+    "method": "RP-CCR",
+    "new_physical_steps": 0,
+    "solver_searches": 0,
+    "goal_yaw_rad": 0.396,
+    "predicted_terminal_yaw_error_rad": 0.14915782294998273,
+    "actual_settled_yaw_error_rad": 0.18835480252698883,
+    "frozen_profile_analytical_ticks": 2450,
+    "replanning_enabled": false,
+    "matched_yaw_by_action_boundary": [
+      {
+        "native_tick": 0,
+        "predicted_yaw_rad": 0.0,
+        "measured_yaw_rad": 0.0
+      },
+      {
+        "native_tick": 1500,
+        "predicted_yaw_rad": 0.0,
+        "measured_yaw_rad": -0.007084958603932523
+      },
+      {
+        "native_tick": 1625,
+        "predicted_yaw_rad": 0.002094086014463817,
+        "measured_yaw_rad": -0.0036264500768909197
+      },
+      {
+        "native_tick": 1875,
+        "predicted_yaw_rad": 0.0918345260622112,
+        "measured_yaw_rad": 0.07850610772146356
+      },
+      {
+        "native_tick": 2000,
+        "predicted_yaw_rad": 0.1478935263409487,
+        "measured_yaw_rad": 0.09610123326777706
+      },
+      {
+        "native_tick": 2250,
+        "predicted_yaw_rad": 0.2395378015813834,
+        "measured_yaw_rad": 0.20381906241221961
+      },
+      {
+        "native_tick": 2450,
+        "predicted_yaw_rad": 0.2468421770500173,
+        "measured_yaw_rad": 0.20776080745564593
+      }
+    ]
+  },
+  "rows": [
+    {
+      "task": "east_passage_offset",
+      "method": "REFERENCE",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 3965,
+        "fully_recorded_native": 3965,
+        "minimum_actual_clearance_m": 0.33318640320973186,
+        "minimum_self_margin_m": 0.009325911619046001,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.5457937565204191,
+          0.5873937050612331,
+          1.552679938712675,
+          -1.0059330696287292e-06,
+          -4.237905122150726e-07
+        ],
+        "final_translation_speed_m_s": 1.0129142788752275e-06,
+        "root_guard_native_count": 3965,
+        "goal_distance_m": 0.1926522186071284,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "REFERENCE",
+        "task": "east_passage_offset",
+        "normal_native": 1765,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 5.230568521854056,
+        "heading_error_rad": 0.01811638808222149,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 3965,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6376520,
+        "archive_sha256": "f00e437ca9c4dcb18163b06b9225278119557f2d5e84baac5efb6c9346fc7293",
+        "cleanup_candidates": [
+          {
+            "allocated": 6377472,
+            "bytes": 6376520,
+            "device": 66310,
+            "inode": 7216627,
+            "mtime_ns": 1796481181314783501,
+            "path": "runs/phase-v2322-east-passage-offset-reference-20261205-transport/ROUND.tar.gz",
+            "sha256": "f00e437ca9c4dcb18163b06b9225278119557f2d5e84baac5efb6c9346fc7293"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7051,
+            "device": 66310,
+            "inode": 7216628,
+            "mtime_ns": 1796481181325551149,
+            "path": "runs/phase-v2322-east-passage-offset-reference-20261205-transport/ROUND.INDEX.json",
+            "sha256": "abf38dd2458b45c3dafeb7750ae7dc54567963912551ddfe0133303353670ac1"
+          }
+        ],
+        "git_readback": {
+          "commit": "82bbfad2df39997f21b6fc1bc847d8a6c221c39b",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/east_passage_offset/REFERENCE/drive/CAPABILITY_SUMMARY.json": "9b4eb8b2064800d9409aaa8556a2c92ba42e13edb98259c4cd80f976b85f2d62",
+            "runs/v2322_static_paired_validation/east_passage_offset/REFERENCE/drive/INDEPENDENT_AUDIT.json": "62d53d74d3bad78f42544110c7bf517d55bb2e7cdda368c930707fd69d18ce21",
+            "runs/v2322_static_paired_validation/east_passage_offset/REFERENCE/drive/REPLAY.json": "a22cb36b50a37a7a3e91cd930e3ee568838526b0eca3aa2759753b87be06e12d",
+            "runs/v2322_static_paired_validation/east_passage_offset/REFERENCE/drive/RESULT.json": "9e636e8b66698f6c7e5ebf1446ff1289f2bc437fdcda0e5547d5c83731ad6f81",
+            "runs/v2322_static_paired_validation/east_passage_offset/REFERENCE/drive/TRACE_AUDIT.json": "a64423b5b7ecbdf31855658dfc281aef80eca1b77a4f8200f4b4004cd9e9370e"
+          }
+        },
+        "index_sha256": "abf38dd2458b45c3dafeb7750ae7dc54567963912551ddfe0133303353670ac1",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6385664,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-east-passage-offset-reference-20261205",
+        "release_id": 470390501,
+        "verified_blocks": 7,
+        "verified_members": 33
+      }
+    },
+    {
+      "task": "east_passage_offset",
+      "method": "RPP",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 3810,
+        "fully_recorded_native": 3810,
+        "minimum_actual_clearance_m": 0.3332196202459469,
+        "minimum_self_margin_m": 0.009204525922288098,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.5465338362940145,
+          0.5818825189413742,
+          1.5344533753970728,
+          -1.7884671572976883e-06,
+          -1.6347069124683453e-06
+        ],
+        "final_translation_speed_m_s": 1.8804484204394893e-06,
+        "root_guard_native_count": 3810,
+        "goal_distance_m": 0.19814779986629083,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RPP",
+        "task": "east_passage_offset",
+        "normal_native": 1610,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 5.22848804781855,
+        "heading_error_rad": 0.03634295139782373,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 3810,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6339117,
+        "archive_sha256": "fc0358d113cfd3d3529701a77bd9ce87c8dbaaa5537c7ed28c5fe879780524ca",
+        "cleanup_candidates": [
+          {
+            "allocated": 6340608,
+            "bytes": 6339117,
+            "device": 66310,
+            "inode": 7216677,
+            "mtime_ns": 1796481228489075676,
+            "path": "runs/phase-v2322-east-passage-offset-rpp-20261205-transport/ROUND.tar.gz",
+            "sha256": "fc0358d113cfd3d3529701a77bd9ce87c8dbaaa5537c7ed28c5fe879780524ca"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7264,
+            "device": 66310,
+            "inode": 7216678,
+            "mtime_ns": 1796481228500473782,
+            "path": "runs/phase-v2322-east-passage-offset-rpp-20261205-transport/ROUND.INDEX.json",
+            "sha256": "b44f2690851553fc9af4a49253b18aa22d9666818f44c4615826a3d0f735a6a9"
+          }
+        ],
+        "git_readback": {
+          "commit": "fd7e88a8707d487997cc06973c31e2009d4a13c5",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/east_passage_offset/PAIR_READBACK.json": "8a99038f0e863d4cbe7f59e426ad4cdfb666248e649e6990c1adf0d218fe842c",
+            "runs/v2322_static_paired_validation/east_passage_offset/RPP/drive/CAPABILITY_SUMMARY.json": "9981a76df6b43631108676afd5fd5f8812e49b37153eb70d4c9cf97a4ed851f8",
+            "runs/v2322_static_paired_validation/east_passage_offset/RPP/drive/INDEPENDENT_AUDIT.json": "52f8d2fbe38451040b4eea41d138826377f9d499807603004828fa0a8540b2eb",
+            "runs/v2322_static_paired_validation/east_passage_offset/RPP/drive/PAIR_AUDIT.json": "c6aa46a121292660d184960cf32edae99ea34a23a981b4da68a6469800fc745a",
+            "runs/v2322_static_paired_validation/east_passage_offset/RPP/drive/REPLAY.json": "e097bfc7dba0e6a5f490c3bada0689745c3101fcd91f24c9b232241a085d62af",
+            "runs/v2322_static_paired_validation/east_passage_offset/RPP/drive/RESULT.json": "e17b507ce0994af8755f4220c2a360b1946562b6f51850167d6d16fb1d6bfbc1",
+            "runs/v2322_static_paired_validation/east_passage_offset/RPP/drive/TRACE_AUDIT.json": "97bf6e5282c6e7f5d70b37f1f3764e6e66e3380a8dcdb6a38d00021d6a04108e"
+          }
+        },
+        "index_sha256": "b44f2690851553fc9af4a49253b18aa22d9666818f44c4615826a3d0f735a6a9",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6348800,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-east-passage-offset-rpp-20261205",
+        "release_id": 470391025,
+        "verified_blocks": 7,
+        "verified_members": 35
+      }
+    },
+    {
+      "task": "east_passage_offset",
+      "method": "DWA",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4855,
+        "fully_recorded_native": 4855,
+        "minimum_actual_clearance_m": 0.32428537434414767,
+        "minimum_self_margin_m": 0.00931171254634866,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.5419705797175791,
+          0.5801204659646952,
+          1.5335706003381393,
+          -1.7212163372026941e-06,
+          -1.5527318371033666e-06
+        ],
+        "final_translation_speed_m_s": 1.8058795631172715e-06,
+        "root_guard_native_count": 4855,
+        "goal_distance_m": 0.20004074514018966,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "DWA",
+        "task": "east_passage_offset",
+        "normal_native": 2655,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 5.22364990843662,
+        "heading_error_rad": 0.03722572645675726,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4855,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6865291,
+        "archive_sha256": "2d50ceb488eca68ba8217655c0de5c492c9b01dd07f6ac08500def59d35e4bf8",
+        "cleanup_candidates": [
+          {
+            "allocated": 6868992,
+            "bytes": 6865291,
+            "device": 66310,
+            "inode": 7216730,
+            "mtime_ns": 1796481382692536233,
+            "path": "runs/phase-v2322-east-passage-offset-dwa-20261205-transport/ROUND.tar.gz",
+            "sha256": "2d50ceb488eca68ba8217655c0de5c492c9b01dd07f6ac08500def59d35e4bf8"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7265,
+            "device": 66310,
+            "inode": 7216731,
+            "mtime_ns": 1796481382702103869,
+            "path": "runs/phase-v2322-east-passage-offset-dwa-20261205-transport/ROUND.INDEX.json",
+            "sha256": "36ed6337dc479ed6e40404d2d657c2630086ab939b3d38e9746b9ef900c9ac7f"
+          }
+        ],
+        "git_readback": {
+          "commit": "442a2a046731ba813459b83f1ab95340b8d52d4c",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/east_passage_offset/DWA/drive/CAPABILITY_SUMMARY.json": "9683135618523b8b6660eafbc2d8a86ff7339e7c371622fcf3b6290183cdfc99",
+            "runs/v2322_static_paired_validation/east_passage_offset/DWA/drive/INDEPENDENT_AUDIT.json": "7aba6058da47f4682599bae2768f8ff4a7a1e92fae154f33af9109b2557ca109",
+            "runs/v2322_static_paired_validation/east_passage_offset/DWA/drive/PAIR_AUDIT.json": "1c2622a40550041391d926ed2763114483ed8403a2d95badc91a5e28e9ba0e45",
+            "runs/v2322_static_paired_validation/east_passage_offset/DWA/drive/REPLAY.json": "f868370a5303ae9ed3161fca5d7a2c7c67927f58ab5f18b35e3e5bf4d7863633",
+            "runs/v2322_static_paired_validation/east_passage_offset/DWA/drive/RESULT.json": "c469ba1f1be02376315058f0c09c808a2ebc8e03f2fe44986acd58e87c9d7fc8",
+            "runs/v2322_static_paired_validation/east_passage_offset/DWA/drive/TRACE_AUDIT.json": "1dcc4f86944b688e2b7764d6cb6b4c152c001091e6f509e73d90556a1e71ad98",
+            "runs/v2322_static_paired_validation/east_passage_offset/PAIR_READBACK.json": "8a99038f0e863d4cbe7f59e426ad4cdfb666248e649e6990c1adf0d218fe842c"
+          }
+        },
+        "index_sha256": "36ed6337dc479ed6e40404d2d657c2630086ab939b3d38e9746b9ef900c9ac7f",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6877184,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-east-passage-offset-dwa-20261205",
+        "release_id": 470392768,
+        "verified_blocks": 7,
+        "verified_members": 35
+      }
+    },
+    {
+      "task": "east_passage_offset",
+      "method": "MPPI",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4165,
+        "fully_recorded_native": 4165,
+        "minimum_actual_clearance_m": 0.31641867564856957,
+        "minimum_self_margin_m": 0.00947984382771444,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.524760793301014,
+          0.5915956851808714,
+          1.5422661502913095,
+          -2.128058480634763e-06,
+          -4.862545772065881e-07
+        ],
+        "final_translation_speed_m_s": 2.129610942861299e-06,
+        "root_guard_native_count": 4165,
+        "goal_distance_m": 0.1900873572788561,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "MPPI",
+        "task": "east_passage_offset",
+        "normal_native": 1965,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 5.214386678415989,
+        "heading_error_rad": 0.028530176503587024,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4165,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6514240,
+        "archive_sha256": "6e1c634054d0befd5fedeaa50462f740cfadbb02281978522ab1c8486bff67fb",
+        "cleanup_candidates": [
+          {
+            "allocated": 6516736,
+            "bytes": 6514240,
+            "device": 66310,
+            "inode": 7216779,
+            "mtime_ns": 1796481446837498628,
+            "path": "runs/phase-v2322-east-passage-offset-mppi-20261205-transport/ROUND.tar.gz",
+            "sha256": "6e1c634054d0befd5fedeaa50462f740cfadbb02281978522ab1c8486bff67fb"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7290,
+            "device": 66310,
+            "inode": 7216780,
+            "mtime_ns": 1796481446848045440,
+            "path": "runs/phase-v2322-east-passage-offset-mppi-20261205-transport/ROUND.INDEX.json",
+            "sha256": "9c1a12f955189165c0d316c0a1afa8cb5ddfca7b896e9204253b417ddead34f7"
+          }
+        ],
+        "git_readback": {
+          "commit": "53bf6e71339f55867aa5ff946e2a6aed776a531c",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/east_passage_offset/MPPI/drive/CAPABILITY_SUMMARY.json": "848a23d554f2de1b321294ad4da730355bbda028a6eb058f2809601c95dec1de",
+            "runs/v2322_static_paired_validation/east_passage_offset/MPPI/drive/INDEPENDENT_AUDIT.json": "01bb33b019da7a1ad75d036391734efc394bb8c269fc9ae0a8930bff2bc4b4f5",
+            "runs/v2322_static_paired_validation/east_passage_offset/MPPI/drive/PAIR_AUDIT.json": "6a651b8b893fa485cce6ae1eeb40e9da92443ff8d625e319c063bd57629cc820",
+            "runs/v2322_static_paired_validation/east_passage_offset/MPPI/drive/REPLAY.json": "235df6acf5fa9d9a0a0c2c245ee039f80f35d2b389a0f665abbabbce94f1a6fe",
+            "runs/v2322_static_paired_validation/east_passage_offset/MPPI/drive/RESULT.json": "3bcb50835feec4f6e461a66f6ac96e672beec542350e58e449e87711e56e301d",
+            "runs/v2322_static_paired_validation/east_passage_offset/MPPI/drive/TRACE_AUDIT.json": "0996bd7349d2aa846ced39cc160b16dc47be3206f7ae3d0e5d73183bd0814ca8",
+            "runs/v2322_static_paired_validation/east_passage_offset/PAIR_READBACK.json": "8a99038f0e863d4cbe7f59e426ad4cdfb666248e649e6990c1adf0d218fe842c"
+          }
+        },
+        "index_sha256": "9c1a12f955189165c0d316c0a1afa8cb5ddfca7b896e9204253b417ddead34f7",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6524928,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-east-passage-offset-mppi-20261205",
+        "release_id": 470393519,
+        "verified_blocks": 7,
+        "verified_members": 35
+      }
+    },
+    {
+      "task": "east_passage_offset",
+      "method": "RP-CCR",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4025,
+        "fully_recorded_native": 4025,
+        "minimum_actual_clearance_m": 0.33318640320973186,
+        "minimum_self_margin_m": 0.009325911619046001,
+        "bad_contacts": 0,
+        "final_body": [
+          -0.5441429602844537,
+          0.47408430016227104,
+          1.5438212437419438,
+          -9.77084250893135e-06,
+          -5.046669574074306e-06
+        ],
+        "final_translation_speed_m_s": 9.977973402594836e-06,
+        "root_guard_native_count": 4025,
+        "goal_distance_m": 0.30597176392836806,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR",
+        "task": "east_passage_offset",
+        "normal_native": 1825,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "RPCCR_PROFILE_CADENCE_OR_END",
+        "template_goal_reported_by_vehicle": 5.174005060667432,
+        "heading_error_rad": 0.02697508305295271,
+        "technical_refusal": "RPCCR_PROFILE_CADENCE_OR_END",
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4025,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6374521,
+        "archive_sha256": "dbd97f63587d16010faa4da68ad226bf9ce55cbe70f30c59f26d642f89f1f3a6",
+        "cleanup_candidates": [
+          {
+            "allocated": 6377472,
+            "bytes": 6374521,
+            "device": 66310,
+            "inode": 7216832,
+            "mtime_ns": 1796481484208356639,
+            "path": "runs/phase-v2322-east-passage-offset-rp-ccr-20261205-transport/ROUND.tar.gz",
+            "sha256": "dbd97f63587d16010faa4da68ad226bf9ce55cbe70f30c59f26d642f89f1f3a6"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 8162,
+            "device": 66310,
+            "inode": 7216833,
+            "mtime_ns": 1796481484217209169,
+            "path": "runs/phase-v2322-east-passage-offset-rp-ccr-20261205-transport/ROUND.INDEX.json",
+            "sha256": "6353093cca44da8b6e9e00f762c90539044a5e7fc85b7047778801efc1cea35e"
+          }
+        ],
+        "git_readback": {
+          "commit": "c3c859fc7aad87a23a7dbab739a972e0c80f41f4",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/east_passage_offset/PAIR_READBACK.json": "8a99038f0e863d4cbe7f59e426ad4cdfb666248e649e6990c1adf0d218fe842c",
+            "runs/v2322_static_paired_validation/east_passage_offset/RP-CCR/drive/CAPABILITY_SUMMARY.json": "ce015e7799412c0acddae41ee1fc9d33d4f80e183baa253b3026657a04111848",
+            "runs/v2322_static_paired_validation/east_passage_offset/RP-CCR/drive/INDEPENDENT_AUDIT.json": "0a7d3d78cbc41a783e16c0fbe8948ff98f98673a0e43c430e96a8aa547ce6978",
+            "runs/v2322_static_paired_validation/east_passage_offset/RP-CCR/drive/PAIR_AUDIT.json": "d54edbbfdaf7843bf0432becab2eff38ac66b67fa48fa5ca79ffb0625e4bea29",
+            "runs/v2322_static_paired_validation/east_passage_offset/RP-CCR/drive/REPLAY.json": "d7522a9c97ff88ed840b1d2e45f93d1abfd0edfa197dbe9b70f0a443abca760e",
+            "runs/v2322_static_paired_validation/east_passage_offset/RP-CCR/drive/RESULT.json": "57a472fd94e79051e20a9c419a0927d8fd9cdc5819eeccec0d92a991761a0124",
+            "runs/v2322_static_paired_validation/east_passage_offset/RP-CCR/drive/TRACE_AUDIT.json": "2325389f8d3f17f3f3c835ed241e2a5c64468b131f76b0fb97bac915172449ad"
+          }
+        },
+        "index_sha256": "6353093cca44da8b6e9e00f762c90539044a5e7fc85b7047778801efc1cea35e",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6385664,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-east-passage-offset-rp-ccr-20261205",
+        "release_id": 470393974,
+        "verified_blocks": 7,
+        "verified_members": 39
+      }
+    },
+    {
+      "task": "southwest_gentle_turn",
+      "method": "REFERENCE",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4280,
+        "fully_recorded_native": 4280,
+        "minimum_actual_clearance_m": 0.5699389221014597,
+        "minimum_self_margin_m": 0.009324761108683355,
+        "bad_contacts": 0,
+        "final_body": [
+          -2.439918573635852,
+          -1.2233538804472814,
+          0.36417810353028635,
+          2.862244960816234e-06,
+          -2.2135694333703088e-07
+        ],
+        "final_translation_speed_m_s": 2.9863137339154332e-06,
+        "root_guard_native_count": 4280,
+        "goal_distance_m": 0.1927700525983109,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "REFERENCE",
+        "task": "southwest_gentle_turn",
+        "normal_native": 2080,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 6.486580796542684,
+        "heading_error_rad": 0.03182189646971367,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4280,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6602752,
+        "archive_sha256": "7df0c5b76d54b824b2997eb123bf8884242e725850c2b5ca6a045af47e8a6f19",
+        "cleanup_candidates": [
+          {
+            "allocated": 6602752,
+            "bytes": 6602752,
+            "device": 66310,
+            "inode": 7216880,
+            "mtime_ns": 1796481523763938279,
+            "path": "runs/phase-v2322-southwest-gentle-turn-reference-20261205-transport/ROUND.tar.gz",
+            "sha256": "7df0c5b76d54b824b2997eb123bf8884242e725850c2b5ca6a045af47e8a6f19"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7101,
+            "device": 66310,
+            "inode": 7216881,
+            "mtime_ns": 1796481523774822285,
+            "path": "runs/phase-v2322-southwest-gentle-turn-reference-20261205-transport/ROUND.INDEX.json",
+            "sha256": "fbd0b511eaa527f2918517bcd8157ea21d01c7f339ab4d4dd634c56b0540b9ec"
+          }
+        ],
+        "git_readback": {
+          "commit": "be340841c6aea6985a72fe8bd90c84acb09a6cf9",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/REFERENCE/drive/CAPABILITY_SUMMARY.json": "c8f75e0cf39a6a11f3e1ce61e8643fcd85ad66e2d1d5c94bf95c53d784913976",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/REFERENCE/drive/INDEPENDENT_AUDIT.json": "65a300e9f55473a235647273109b05e1ce1f9630872a3e0054fecb4900948d27",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/REFERENCE/drive/REPLAY.json": "663a06ced597e7878585502722211cb1e451495aad911df192199d45d3a9b35f",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/REFERENCE/drive/RESULT.json": "390ef08620676af8f1339351d1225161873d7a155416ddb95487fde051ff7b54",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/REFERENCE/drive/TRACE_AUDIT.json": "33fb58a38bb8e5e9a1afdce08c77fb6af86d67d92bcb2ea7abef7feaae3bd43a"
+          }
+        },
+        "index_sha256": "fbd0b511eaa527f2918517bcd8157ea21d01c7f339ab4d4dd634c56b0540b9ec",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6610944,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-southwest-gentle-turn-reference-20261205",
+        "release_id": 470394452,
+        "verified_blocks": 7,
+        "verified_members": 33
+      }
+    },
+    {
+      "task": "southwest_gentle_turn",
+      "method": "RPP",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4065,
+        "fully_recorded_native": 4065,
+        "minimum_actual_clearance_m": 0.5699389221014597,
+        "minimum_self_margin_m": 0.009206608760203183,
+        "bad_contacts": 0,
+        "final_body": [
+          -2.442225414169675,
+          -1.2215733915264553,
+          0.37704656105424705,
+          2.83465265266023e-06,
+          -1.6773540262750783e-07
+        ],
+        "final_translation_speed_m_s": 2.9625124404904073e-06,
+        "root_guard_native_count": 4065,
+        "goal_distance_m": 0.19398387838322784,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RPP",
+        "task": "southwest_gentle_turn",
+        "normal_native": 1865,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 6.48908439394598,
+        "heading_error_rad": 0.018953438945752965,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4065,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6527287,
+        "archive_sha256": "691143e6ca4e2dcf76cdf446b4e5869afacfa2914ccc2eb69cb53cbb189982d6",
+        "cleanup_candidates": [
+          {
+            "allocated": 6529024,
+            "bytes": 6527287,
+            "device": 66310,
+            "inode": 7216929,
+            "mtime_ns": 1796481572098145601,
+            "path": "runs/phase-v2322-southwest-gentle-turn-rpp-20261205-transport/ROUND.tar.gz",
+            "sha256": "691143e6ca4e2dcf76cdf446b4e5869afacfa2914ccc2eb69cb53cbb189982d6"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7318,
+            "device": 66310,
+            "inode": 7216930,
+            "mtime_ns": 1796481572109206515,
+            "path": "runs/phase-v2322-southwest-gentle-turn-rpp-20261205-transport/ROUND.INDEX.json",
+            "sha256": "95ea4f9d720c826d349b82b6e6d45f9ad44807efbe9e22f3a4f5117786e72470"
+          }
+        ],
+        "git_readback": {
+          "commit": "8c6ec4668b0f9fb886ebb49c0c721429dad35f2d",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/PAIR_READBACK.json": "044686312a4a22bb7af675a5a061f027d18b7b2ef827f964b13c1c106b02b76a",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RPP/drive/CAPABILITY_SUMMARY.json": "24cf7d04b392ff927acc3e86be1dedbb7e205eed57adb30c9d1c68c54a2797b3",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RPP/drive/INDEPENDENT_AUDIT.json": "aa27ad0eef93c61870d9d9b0c7565a4fa6625220f4d52dc55553108af5b738b1",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RPP/drive/PAIR_AUDIT.json": "f668a598ddc80251e0742e63fca980cd796bca300677abf9c89303d5f76c6f03",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RPP/drive/REPLAY.json": "6a6b3e10e0398b9a13bf8c15bb1f9cfc627d8bf60c967f112a536f1b924635e7",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RPP/drive/RESULT.json": "f55601d6fc20a70bba9342198010e7a5b2af10f3d417825ec94b3a74dd455cd3",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RPP/drive/TRACE_AUDIT.json": "d040fd9140f3d98ea87690086cdbccd3943a22634250937593e9faabaeeefd9d"
+          }
+        },
+        "index_sha256": "95ea4f9d720c826d349b82b6e6d45f9ad44807efbe9e22f3a4f5117786e72470",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6537216,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-southwest-gentle-turn-rpp-20261205",
+        "release_id": 470395011,
+        "verified_blocks": 7,
+        "verified_members": 35
+      }
+    },
+    {
+      "task": "southwest_gentle_turn",
+      "method": "DWA",
+      "status": "到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4480,
+        "fully_recorded_native": 4480,
+        "minimum_actual_clearance_m": 0.5698759347109696,
+        "minimum_self_margin_m": 0.009476463021428683,
+        "bad_contacts": 0,
+        "final_body": [
+          -2.45185120211064,
+          -1.1961885326343014,
+          0.2807973800148839,
+          5.678821292277561e-06,
+          -2.0619266347131102e-06
+        ],
+        "final_translation_speed_m_s": 5.679484131964577e-06,
+        "root_guard_native_count": 4480,
+        "goal_distance_m": 0.19277685946206394,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "DWA",
+        "task": "southwest_gentle_turn",
+        "normal_native": 2280,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "POSE_STOP_TRIGGER",
+        "template_goal_reported_by_vehicle": 6.501730293486888,
+        "heading_error_rad": 0.1152026199851161,
+        "technical_refusal": null,
+        "development_pose_arrival": true
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4480,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6720541,
+        "archive_sha256": "62b5f9fcabd38a580069ce735424332fea089959a07262c1f9430f8f079d8aa5",
+        "cleanup_candidates": [
+          {
+            "allocated": 6721536,
+            "bytes": 6720541,
+            "device": 66310,
+            "inode": 7216977,
+            "mtime_ns": 1796481627694783638,
+            "path": "runs/phase-v2322-southwest-gentle-turn-dwa-20261205-transport/ROUND.tar.gz",
+            "sha256": "62b5f9fcabd38a580069ce735424332fea089959a07262c1f9430f8f079d8aa5"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7317,
+            "device": 66310,
+            "inode": 7216978,
+            "mtime_ns": 1796481627703701471,
+            "path": "runs/phase-v2322-southwest-gentle-turn-dwa-20261205-transport/ROUND.INDEX.json",
+            "sha256": "030c96918d9da10e844910901ffd15bf4f9f0d97f2896f1dfbe260b39deb3f82"
+          }
+        ],
+        "git_readback": {
+          "commit": "8543bddfafb0171f823f7c33ee8f7e0b86e04ec5",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/DWA/drive/CAPABILITY_SUMMARY.json": "b0192abcfc4bec723fe6d3ae6df56d2fefd35649dd661d861f28af4a0e6118e5",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/DWA/drive/INDEPENDENT_AUDIT.json": "05a9179a198fe4de57d702e540543dd2b6daeebf3aefc8607d2b8762556fb1e6",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/DWA/drive/PAIR_AUDIT.json": "71e19b144f7011ac5152a9df4601cf88eaccb49f9ffaf038337a5ab7397d0e56",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/DWA/drive/REPLAY.json": "d3345a823425516987e0a4b544e8fdfbb3ef196912047ca84459db5d29510cf2",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/DWA/drive/RESULT.json": "477ed0e3c8ec567abe7dad60ae7388f533aa1e80d935a7e3677c9346ec7a1457",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/DWA/drive/TRACE_AUDIT.json": "ac7d7d24856c2ddf01dfa214c20503a725e8f4d6bc8d5d4b9d09461db9025832",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/PAIR_READBACK.json": "044686312a4a22bb7af675a5a061f027d18b7b2ef827f964b13c1c106b02b76a"
+          }
+        },
+        "index_sha256": "030c96918d9da10e844910901ffd15bf4f9f0d97f2896f1dfbe260b39deb3f82",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6729728,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-southwest-gentle-turn-dwa-20261205",
+        "release_id": 470395630,
+        "verified_blocks": 7,
+        "verified_members": 35
+      }
+    },
+    {
+      "task": "southwest_gentle_turn",
+      "method": "MPPI",
+      "status": "未到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 7200,
+        "fully_recorded_native": 7200,
+        "minimum_actual_clearance_m": 0.5632357282586478,
+        "minimum_self_margin_m": 0.009561565503895753,
+        "bad_contacts": 0,
+        "final_body": [
+          -1.5433718195606776,
+          -1.4817919069836014,
+          0.025070180401599862,
+          -9.219493754727438e-06,
+          -5.390880602308875e-06
+        ],
+        "final_translation_speed_m_s": 9.478679398168529e-06,
+        "root_guard_native_count": 7200,
+        "goal_distance_m": 0.806120035774217,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "MPPI",
+        "task": "southwest_gentle_turn",
+        "normal_native": 5000,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "NORMAL_HORIZON",
+        "template_goal_reported_by_vehicle": 5.567540817772883,
+        "heading_error_rad": 0.37092981959840016,
+        "technical_refusal": null,
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 7200,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 8353273,
+        "archive_sha256": "94e55516689d8f52a0c102e2e86bdd065475fd7d5e6eef5f7e577a9c6989ec02",
+        "cleanup_candidates": [
+          {
+            "allocated": 8355840,
+            "bytes": 8353273,
+            "device": 66310,
+            "inode": 7217025,
+            "mtime_ns": 1796481703332169601,
+            "path": "runs/phase-v2322-southwest-gentle-turn-mppi-20261205-transport/ROUND.tar.gz",
+            "sha256": "94e55516689d8f52a0c102e2e86bdd065475fd7d5e6eef5f7e577a9c6989ec02"
+          },
+          {
+            "allocated": 8192,
+            "bytes": 7456,
+            "device": 66310,
+            "inode": 7217026,
+            "mtime_ns": 1796481703343955959,
+            "path": "runs/phase-v2322-southwest-gentle-turn-mppi-20261205-transport/ROUND.INDEX.json",
+            "sha256": "628da0ebaa94da2cb99fca2e98cbcbd213db9a2e12c7a80b943f646a037e1b31"
+          }
+        ],
+        "git_readback": {
+          "commit": "d6f68114573bb7a3e28266cefa44fc792d3a06fc",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/MPPI/drive/CAPABILITY_SUMMARY.json": "b5dadbfab3a32133f6bd52b8bfea91619ef9d7b72e5f0b3d0f79d697a08b287f",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/MPPI/drive/INDEPENDENT_AUDIT.json": "1fbe304c5bf02031d0b6ed8cf49436a141aca80635dad297f5d13aadeee15401",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/MPPI/drive/PAIR_AUDIT.json": "a134ebc4b13d4acf51dc0fccb981470eff86632a5841fd62bb44f0195df2a8af",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/MPPI/drive/REPLAY.json": "668de4946b7121052aa1d965018740b39bfdbe8532fc638aae7f1610f6d3c050",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/MPPI/drive/RESULT.json": "6ba898fd95254e4f6b76e452447b587aed61ce5bdf7c95d155a67e625620c77a",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/MPPI/drive/TRACE_AUDIT.json": "c5713fd89fc08635f570265ba4b8854c474ff98e4f0646f00f3075fb5935d2c4",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/PAIR_READBACK.json": "044686312a4a22bb7af675a5a061f027d18b7b2ef827f964b13c1c106b02b76a"
+          }
+        },
+        "index_sha256": "628da0ebaa94da2cb99fca2e98cbcbd213db9a2e12c7a80b943f646a037e1b31",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 8364032,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-southwest-gentle-turn-mppi-20261205",
+        "release_id": 470396596,
+        "verified_blocks": 8,
+        "verified_members": 35
+      }
+    },
+    {
+      "task": "southwest_gentle_turn",
+      "method": "RP-CCR",
+      "status": "未到达",
+      "checks": {
+        "REPLAY.json": true,
+        "TRACE_AUDIT.json": true,
+        "INDEPENDENT_AUDIT.json": true,
+        "PAIR_AUDIT.json": true
+      },
+      "result": {
+        "actual_native": 4650,
+        "fully_recorded_native": 4650,
+        "minimum_actual_clearance_m": 0.5700000000000003,
+        "minimum_self_margin_m": 0.009325911619045335,
+        "bad_contacts": 0,
+        "final_body": [
+          -2.2626875533741564,
+          -1.4691253235533224,
+          0.2076451974730112,
+          -6.254066159830398e-06,
+          -5.250293422307606e-06
+        ],
+        "final_translation_speed_m_s": 6.459939265265632e-06,
+        "root_guard_native_count": 4650,
+        "goal_distance_m": 0.33668859355131936,
+        "first_actor_detection": null,
+        "actual_travel_after_detection_m": 0.0,
+        "formal_task": false,
+        "method": "RP-CCR",
+        "task": "southwest_gentle_turn",
+        "normal_native": 2450,
+        "stop_native": 2200,
+        "final_stop_complete": true,
+        "termination": "RPCCR_PROFILE_CADENCE_OR_END",
+        "template_goal_reported_by_vehicle": 6.285147835435532,
+        "heading_error_rad": 0.18835480252698883,
+        "technical_refusal": "RPCCR_PROFILE_CADENCE_OR_END",
+        "development_pose_arrival": false
+      },
+      "failure": null,
+      "replay": {
+        "replay_native": 4650,
+        "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+        "contact_mismatched_ticks": 0,
+        "passed": true
+      },
+      "remote": {
+        "archive_bytes": 6748366,
+        "archive_sha256": "fa21b9f24b6a7f3b59749199213845e502b8b46b824b8afb01df75e897b31352",
+        "cleanup_candidates": [
+          {
+            "allocated": 6750208,
+            "bytes": 6748366,
+            "device": 66310,
+            "inode": 7217078,
+            "mtime_ns": 1796481739683847099,
+            "path": "runs/phase-v2322-southwest-gentle-turn-rp-ccr-20261205-transport/ROUND.tar.gz",
+            "sha256": "fa21b9f24b6a7f3b59749199213845e502b8b46b824b8afb01df75e897b31352"
+          },
+          {
+            "allocated": 12288,
+            "bytes": 8226,
+            "device": 66310,
+            "inode": 7217079,
+            "mtime_ns": 1796481739695014871,
+            "path": "runs/phase-v2322-southwest-gentle-turn-rp-ccr-20261205-transport/ROUND.INDEX.json",
+            "sha256": "7def0ebbffb2815b310639bf7c71cce6fc44c8f4673efc89c1632a07d1b9daa6"
+          }
+        ],
+        "git_readback": {
+          "commit": "e6e7f9d59ef313d70b5a7bf0e3d826effcd6088c",
+          "files": {
+            "experiments/v2322_static_paired_validation/PROTOCOL.md": "2b643d6a55d46d19a39f956787878050b464cc98ec810ba0847d1f05cff61167",
+            "experiments/v2322_static_paired_validation/prepare.py": "d686743af4f0bafbed63cb2461306edef6aa3bee53684c0bdbcfd5a8ab6a8bd4",
+            "experiments/v2322_static_paired_validation/publish.py": "d49682059a9d1999281d07f488a77e2aa9c67179c3d6ccdd3284979d83d5a013",
+            "experiments/v2322_static_paired_validation/queue.sh": "07c1898182c5a0e523e635ba7d69ee6a698757f70e467d206d77ff79abb8effa",
+            "experiments/v2322_static_paired_validation/run.py": "071ed852e8f6ad36a83d34c2aa508a5df93ca45205a48d128a527dabd8865f84",
+            "runs/v2322_static_paired_validation/GEOMETRY.json": "79278a2f7cb120e302fb671d558776b95617ed4f894213b7660a3c91a8dbb46b",
+            "runs/v2322_static_paired_validation/PREFLIGHT.jsonl": "38001ec3917e96b436cc7c8999cdc91af024ea6760be60a51015a7c58c590bd4",
+            "runs/v2322_static_paired_validation/SOURCE_READBACK.json": "dbdefca991fb81b50977e899e0f6d6c216180642a160ce3b0400f73862e6d3bd",
+            "runs/v2322_static_paired_validation/TASKS.json": "476284e5ee447c359f04c4aa49441049e32e570c9b4001bba175aeea6b308acd",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/PAIR_READBACK.json": "044686312a4a22bb7af675a5a061f027d18b7b2ef827f964b13c1c106b02b76a",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RP-CCR/drive/CAPABILITY_SUMMARY.json": "7859ec5c25808d075ffae57a4f0c8020115ec64d94e4664176c0030311aa189c",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RP-CCR/drive/INDEPENDENT_AUDIT.json": "55620ed391baa873d30c5aa03bdc491a5b566fe28782142221f212f042748dd9",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RP-CCR/drive/PAIR_AUDIT.json": "f0dc5f60610a4619c36c78d7bb18eea9392bb9f5f76a7ac67c1bcd5527ec25f4",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RP-CCR/drive/REPLAY.json": "1d3ed37d9e563d5e25bee56473affb3bcf0563b01d30e9c6d7467b2342d14666",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RP-CCR/drive/RESULT.json": "bb67400775a297522cbb368f46a10abb270c2693481a37a7d7feff5fe3de7b50",
+            "runs/v2322_static_paired_validation/southwest_gentle_turn/RP-CCR/drive/TRACE_AUDIT.json": "b9a74803c476931459bffcc6d94e6b173535c76e0082d84dadec37ca86f4724b"
+          }
+        },
+        "index_sha256": "7def0ebbffb2815b310639bf7c71cce6fc44c8f4673efc89c1632a07d1b9daa6",
+        "new_global_credit": 0,
+        "reclaimed_allocated_bytes": 6762496,
+        "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2322-southwest-gentle-turn-rp-ccr-20261205",
+        "release_id": 470397024,
+        "verified_blocks": 7,
+        "verified_members": 39
+      }
+    }
+  ]
+}
