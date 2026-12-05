@@ -60,7 +60,10 @@ def source_manifest(method: str) -> dict:
 
 def run(method: str, task_id: str, output_dir: str | None = None,
         rpccr_wall_s: float | None = None,
-        rpccr_max_expansions: int | None = None) -> None:
+        rpccr_max_expansions: int | None = None,
+        full_horizon: bool = False,
+        max_native: int | None = None,
+        max_replans: int = 0) -> None:
     assert os.sched_getaffinity(0) == {CPUS[method]}
     task = load_task(task_id)
     # Retry paths are explicit and append-only.  A previous analytical entry
@@ -88,6 +91,8 @@ def run(method: str, task_id: str, output_dir: str | None = None,
             os.environ["V2281_RPCCR_SEARCH_WALL_S"] = str(rpccr_wall_s)
         if rpccr_max_expansions is not None:
             os.environ["V2281_RPCCR_SEARCH_MAX_EXPANSIONS"] = str(rpccr_max_expansions)
+        os.environ["V2281_RPCCR_ALLOW_REPLAN"] = "1" if full_horizon else "0"
+        os.environ["V2281_RPCCR_MAX_REPLANS"] = str(max_replans if full_horizon else 0)
     os.environ["LD_LIBRARY_PATH"] = ":".join(
         str(path)
         for path in (
@@ -187,7 +192,9 @@ def run(method: str, task_id: str, output_dir: str | None = None,
     vehicle = Vehicle(out / "vehicle", task["case_id"], task["seed"], dynamic=True)
     packets = []
     replies = []
-    for sequence in range(12):
+    target_native = 12 if not full_horizon else int(max_native or task.get("native_limit", 60000))
+    sequence = 0
+    while vehicle.count < target_native:
         packet = {
             "native_tick": vehicle.count,
             "body": list(vehicle.body()),
@@ -195,10 +202,16 @@ def run(method: str, task_id: str, output_dir: str | None = None,
             "sim_time": float(vehicle.d.time),
         }
         packets.append(packet)
-        probe = qualification.build_probe(method, vehicle, packet, out)
+        try:
+            probe = qualification.build_probe(method, vehicle, packet, out)
+        except RuntimeError as exc:
+            if full_horizon and "RPCCR_LIVE_PROFILE_EXHAUSTED" in str(exc):
+                break
+            raise
         assert probe.get("status") == "SOLVER_REPLY", probe
-        replies.append({"sequence": sequence, "command": probe["command"]})
+        replies.append({"sequence": sequence, "native_tick": packet["native_tick"], "command": probe["command"]})
         vehicle.step(float(probe["command"][0]), float(probe["command"][1]), False)
+        sequence += 1
 
     normal_native = vehicle.count
     for _ in range(2200):
@@ -218,11 +231,12 @@ def run(method: str, task_id: str, output_dir: str | None = None,
                 "recorded_native": len(vehicle.rows),
                 "normal_native": normal_native,
                 "stop_native": 2200,
-                "solver_calls": 12,
+                "solver_calls": len(replies),
                 "minimum_clearance_m": float(summary["minimum_actual_clearance_m"]),
                 "bad_contacts": int(summary["bad_contacts"]),
                 "live_sensor_packets": len(packets),
-                "formal_task": True,
+                "formal_task": not full_horizon,
+                "diagnostic_full_horizon": full_horizon,
                 "remote_source_barrier": True,
                 "output_mapping_qualified": True,
             },
@@ -241,21 +255,24 @@ def run(method: str, task_id: str, output_dir: str | None = None,
     result = {
         "method": method,
         "task_id": task_id,
-        "classification": "TECHNICAL_CENSOR",
-        "formal_task": True,
-        "arrival": False,
+        "classification": "DIAGNOSTIC_FINITE_HORIZON" if full_horizon else "TECHNICAL_CENSOR",
+        "formal_task": not full_horizon,
+        "arrival": bool(full_horizon and summary.get("goal_distance_m", float("inf")) <= 0.45 and summary.get("final_translation_speed_m_s", float("inf")) <= 0.03),
         "recorded_native": len(vehicle.rows),
         "normal_native": normal_native,
         "stop_native": 2200,
-        "solver_calls": 12,
+        "solver_calls": len(replies),
         "replay": replay,
         "independent_audit": independent,
         "remote_source_barrier": True,
         "complete_record": True,
         "minimum_clearance_m": float(summary["minimum_actual_clearance_m"]),
         "bad_contacts": int(summary["bad_contacts"]),
+        "goal_distance_m": float(summary["goal_distance_m"]),
+        "diagnostic_full_horizon": full_horizon,
     }
-    (out / "FORMAL_RESULT.json").write_text(json.dumps(result, indent=2) + "\n")
+    result_name = "DIAGNOSTIC_RESULT.json" if full_horizon else "FORMAL_RESULT.json"
+    (out / result_name).write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result), flush=True)
 
 
@@ -269,6 +286,10 @@ if __name__ == "__main__":
     )
     parser.add_argument("--rpccr-wall-s", type=float)
     parser.add_argument("--rpccr-max-expansions", type=int)
+    parser.add_argument("--full-horizon", action="store_true")
+    parser.add_argument("--max-native", type=int)
+    parser.add_argument("--max-replans", type=int, default=0)
     args = parser.parse_args()
     run(args.method, args.task_id, args.output_dir,
-        args.rpccr_wall_s, args.rpccr_max_expansions)
+        args.rpccr_wall_s, args.rpccr_max_expansions,
+        args.full_horizon, args.max_native, args.max_replans)

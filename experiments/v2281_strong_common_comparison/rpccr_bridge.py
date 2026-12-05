@@ -27,6 +27,9 @@ class LiveRPCCR:
         self.last_tick = -1
         self.input_rows = []
         self.source = None
+        self.replan_count = 0
+        self.allow_replan = os.environ.get("V2281_RPCCR_ALLOW_REPLAN", "0") == "1"
+        self.max_replans = int(os.environ.get("V2281_RPCCR_MAX_REPLANS", "0"))
 
     @staticmethod
     def _packet(vehicle, packet: dict) -> dict:
@@ -89,10 +92,12 @@ class LiveRPCCR:
         self.actions = list(proposal["actions"])
         self.action_index = 0
         self.action_remaining = int(self.actions[0]["ticks"]) if self.actions else 0
+        self.replan_count += 1
         self.output.mkdir(parents=True, exist_ok=True)
-        (self.output / "RPCCR_LIVE_PROFILE_PROOF.json").write_text(
-            json.dumps(
-                {
+        proof = {
+                    "replan_index": self.replan_count,
+                    "allow_replan": self.allow_replan,
+                    "max_replans": self.max_replans,
                     "status": "FINITE_PROGRESS_SOURCE_NOT_ARRIVAL",
                     "functional_goal_source": bool(proposal.get("functional_goal_source")),
                     "minimum_raw_m": proposal.get("minimum_raw_m"),
@@ -105,7 +110,13 @@ class LiveRPCCR:
                     },
                     "source_kind": "fresh_measured_packet_and_public_map",
                     "historical_trace_read": False,
-                },
+                }
+        (self.output / f"RPCCR_LIVE_PROFILE_PROOF_{self.replan_count:02d}.json").write_text(
+            json.dumps(proof, indent=2) + "\n"
+        )
+        (self.output / "RPCCR_LIVE_PROFILE_PROOF.json").write_text(
+            json.dumps(
+                proof,
                 indent=2,
             )
             + "\n"
@@ -129,6 +140,13 @@ class LiveRPCCR:
             }
         )
         if self.actions is None:
+            self._start_profile(full)
+        elif (
+            self.allow_replan
+            and self.action_index >= len(self.actions) - 1
+            and self.action_remaining <= 0
+            and self.replan_count < self.max_replans
+        ):
             self._start_profile(full)
         while self.action_remaining <= 0 and self.action_index + 1 < len(self.actions):
             self.action_index += 1
