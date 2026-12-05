@@ -1,0 +1,24 @@
+Started phase-v2437-a-causal-full-ray-history-compute.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2437_a_causal_full_ray_history/screen.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2437_a_causal_full_ray_history/screen.py", line 158, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2437_a_causal_full_ray_history/screen.py", line 153, in main
+    json.dump({"cases": rows, "new_physical_steps": 0, "new_formal_tasks": 0}, stream, allow_nan=False, indent=2)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/__init__.py", line 179, in dump
+    for chunk in iterable:
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/encoder.py", line 431, in _iterencode
+    yield from _iterencode_dict(o, _current_indent_level)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/encoder.py", line 325, in _iterencode_list
+    yield from chunks
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/encoder.py", line 405, in _iterencode_dict
+    yield from chunks
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/encoder.py", line 438, in _iterencode
+    o = _default(o)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/json/encoder.py", line 179, in default
+    raise TypeError(f'Object of type {o.__class__.__name__} '
+TypeError: Object of type int64 is not JSON serializable
+phase-v2437-a-causal-full-ray-history-compute.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2437-a-causal-full-ray-history-compute.service: Failed with result 'exit-code'.
+phase-v2437-a-causal-full-ray-history-compute.service: Consumed 16.832s CPU time, 1.1M memory peak, 0B memory swap peak.
