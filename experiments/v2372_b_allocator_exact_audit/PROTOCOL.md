@@ -1,0 +1,7 @@
+# V2372 · Supplemental causal audit of the closed B motion
+
+Keep the original V2368 technical censor. Use only the actual 7,780-step long record already checked against its archive and the passed short record. The live `CommandMap` stores its wheel slew as the binary float for `0.70`. The archived per-second value is `8.75`. Multiplying that value by `0.08` in the saved-vehicle adapter yields the next binary float. The effect appears in independently reconstructed previous controls at nine roots and eight hold prediction witnesses. The long certificate and every long attempt already match byte for byte.
+
+Construct the replay actuator using the original production map and the exact recorded control limits and IDs. Verify that it generates every applied control exactly. Leave the predictor's own metadata interface unchanged, because that interface was used in the live rollout. Reconstruct all causal decisions, prediction hashes, actor containment and braking. Compare the two prospective arms before their first actual request divergence, excluding the acquisition wall timestamp from each requested command. Derive and report the terminal pose and clearance from the physical trace. A recovered audit supplements the archived failure and does not change formal counts or claim a new run.
+
+CPU2 under both locks for at most 180 seconds with zero vehicle integration. CPU5 source proof and separate Release verification before temporary-copy cleanup. No retrials, Stage, training, real hardware, external messages, or submission.
