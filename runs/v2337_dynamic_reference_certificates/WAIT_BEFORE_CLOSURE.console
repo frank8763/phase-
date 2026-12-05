@@ -1,0 +1,12 @@
+Started phase-v2337-reference-diagnostic.service - /usr/bin/env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2337_dynamic_reference_certificates/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2337_dynamic_reference_certificates/dispatch.py", line 112, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2337_dynamic_reference_certificates/dispatch.py", line 56, in main
+    matched = wait_for_readout()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2337_dynamic_reference_certificates/dispatch.py", line 32, in wait_for_readout
+    raise RuntimeError("The matched phase readout stopped without remote closure")
+RuntimeError: The matched phase readout stopped without remote closure
+phase-v2337-reference-diagnostic.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2337-reference-diagnostic.service: Failed with result 'exit-code'.
