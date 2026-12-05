@@ -1,0 +1,7 @@
+# V2369 · Registered symmetric phase perturbations of dynamic B
+
+Register both new conditions before observing candidate outcomes. Use the fixed B map, vehicle start and goal, actor size and motion family, and common fresh observation seed `10060101`. Shift the actor starting time by −4 and +4 simulated seconds, in this order. This changes the initial phase by ∓0.26 rad. The reference alone changes its fixed wait to 29 and 21 seconds respectively, preserving the base reference actor phase at departure. Neither fixed wait nor actor truth is a controller input.
+
+First screen both conditions with the existing V2355 rectangle, sensor and static clearance code. Confirm the sampled ranges against the archived original B first raw measurement. Keep the existing 0.24353421020226934 m static predictive requirement and 2 mm reserve. The nominal physical-reference route needs at least 0.18 m clearance, including the full 22 seconds at rest and ±0.5 seconds of timing variation. Report every registered condition and first-beam result. The ideal screen does not qualify actual motion. A later physical reference must arrive, replay exactly, pass the actor audit and confirm the real common initial hold for each separate pair. Preserve any screened-out or technically censored conditions in the ledger.
+
+One CPU4 geometry execution at most 45 seconds. CPU5 verifies Git and a separate Release before transport cleanup after the current physical pair releases its locks. No new physical or formal steps in this screen.
