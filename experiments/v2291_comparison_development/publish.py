@@ -4,6 +4,7 @@ import fcntl
 import importlib.util
 import json
 import os
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -31,9 +32,16 @@ ADDED_PINS = [
 def source():
     prior = ROOT / "runs/v2290_mppi_common_route/SOURCE_READBACK.json"
     dependencies = [ROOT / name for name in json.loads(prior.read_text())["files"]]
-    source = CODE + [OUT / "TASKS.json", ROOT / ADDED_PINS[4], ROOT / ADDED_PINS[7]]
-    record.sync(source, "Freeze two Phase static development controls and their controller interfaces")
-    evidence = record.readback(source + dependencies + [ROOT / name for name in ADDED_PINS])
+    paths = CODE + [OUT / "TASKS.json", *dependencies, *(ROOT / name for name in ADDED_PINS)]
+    unpublished = []
+    for path in sorted(set(paths)):
+        name = str(path.relative_to(ROOT))
+        committed = subprocess.run(["git", "show", f"HEAD:{name}"], cwd=ROOT, capture_output=True)
+        if committed.returncode or committed.stdout != path.read_bytes():
+            unpublished.append(path)
+    if unpublished:
+        record.sync(unpublished, "Bind exact Phase static development source inputs")
+    evidence = record.readback(paths)
     record.save(OUT / "SOURCE_READBACK.json", record.transport.encoded(evidence))
 
 
