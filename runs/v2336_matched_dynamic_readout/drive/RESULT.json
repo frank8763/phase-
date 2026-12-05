@@ -1,0 +1,1926 @@
+{
+  "new_physical_steps": 0,
+  "formal_assignments": 0,
+  "pairs": {
+    "pi_over_2": {
+      "reference": null,
+      "arms": [
+        {
+          "method": "AXIS-ABLATION",
+          "classification": "safety_refusal",
+          "verified": true,
+          "recorded": {
+            "method": "CAUSAL_REFERENCE",
+            "actual_native": 5490,
+            "recorded_native": 5490,
+            "normal_native": 3290,
+            "stop_native": 2200,
+            "bad_contacts": 0,
+            "minimum_clearance_m": 0.26171834387362825,
+            "live_sensor_packets": 1098,
+            "solver_calls": 0
+          },
+          "terminal": {
+            "passed": true,
+            "original_failure_preserved": true,
+            "new_physical_steps": 0,
+            "normal_native": 3290,
+            "stop_native": 2200,
+            "goal_distance_m": 2.0236949279072345,
+            "heading_error_rad": 0.02769646972306983,
+            "final_speed_m_s": 2.284757261694145e-06,
+            "development_pose_arrival": false,
+            "minimum_actual_clearance_m": 0.26171834387362825
+          },
+          "original_failure": {
+            "stage": "REPLAY_AND_AUDIT",
+            "error": "Command '['/home/linghu/miniconda3/envs/mk_mujoco/bin/python', '-B', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2331_dynamic_axis_ablation/audit.py', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2331_dynamic_axis_ablation/visible_crossing_B/AXIS-ABLATION/drive']' returned non-zero exit status 1.",
+            "error_type": "CalledProcessError",
+            "actual_native": 5490,
+            "recorded_native": 5490,
+            "formal_task": false
+          },
+          "recovered_on_original_record": true,
+          "replay": {
+            "replay_native": 5490,
+            "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+            "contact_mismatched_ticks": 0,
+            "passed": true
+          },
+          "physical_audit": {
+            "method": "CAUSAL_REFERENCE",
+            "independent_process": true,
+            "passed": true,
+            "formal_task": false,
+            "actual_native": 5490,
+            "replay_native": 5490,
+            "minimum_clearance_m": 0.26171834387362825,
+            "bad_contacts": 0,
+            "live_sensor_packets": 1098,
+            "solver_calls": 0,
+            "source_manifest_sha256": "b8c7a748ea298bb5f8b45bfb3ee2b2568629f67e03f785d7fe3dcce0d9da2713",
+            "remote_source_barrier": true
+          },
+          "causal_or_actor_audit": {
+            "passed": true,
+            "formal_task": false,
+            "online_causal_evidence_reconstructed": true,
+            "all_prediction_hashes_reconstructed": true,
+            "allocations_reconstructed": true,
+            "actor_forecast_coverage_failures": 0,
+            "false_oracle_source": false,
+            "max_actual_pose_envelope_error_m": 0.017851094100530273,
+            "minimum_realized_reserve_m": 0.09050037124088031,
+            "actual_sensor_frames": 1098,
+            "full_final_stop_native": 2200,
+            "parked": true,
+            "counts": {
+              "forward": 27,
+              "hold": 5,
+              "reserved_brake": 173
+            },
+            "forward_blocks_by_duration": {
+              "100": 8,
+              "50": 1,
+              "25": 5,
+              "5": 13
+            },
+            "successful_resumptions": [
+              {
+                "native_tick": 1335,
+                "brake_origin_native": 1010,
+                "braking_elapsed_native": 325,
+                "forward_native": 25,
+                "forward_lower_m": 0.2455729387709332,
+                "hold_lower_m": 0.26973529906871285
+              },
+              {
+                "native_tick": 1460,
+                "brake_origin_native": 1360,
+                "braking_elapsed_native": 100,
+                "forward_native": 5,
+                "forward_lower_m": 0.24415160748700435,
+                "hold_lower_m": 0.24400435116072847
+              },
+              {
+                "native_tick": 1815,
+                "brake_origin_native": 1465,
+                "braking_elapsed_native": 350,
+                "forward_native": 25,
+                "forward_lower_m": 0.25539499663751253,
+                "hold_lower_m": 0.2746166466426391
+              },
+              {
+                "native_tick": 2560,
+                "brake_origin_native": 1885,
+                "braking_elapsed_native": 675,
+                "forward_native": 5,
+                "forward_lower_m": 0.24519171103182927,
+                "hold_lower_m": 0.24515538913457488
+              },
+              {
+                "native_tick": 3265,
+                "brake_origin_native": 2590,
+                "braking_elapsed_native": 675,
+                "forward_native": 25,
+                "forward_lower_m": 0.24478110806248463,
+                "hold_lower_m": 0.25437917351102834
+              }
+            ],
+            "first_sensor_exact": true,
+            "method_variant": "AXIS-ABLATION",
+            "persistent_axis_interval": false
+          },
+          "archive": {
+            "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2331-visible-b-axis-ablation-20261206",
+            "release_id": 470464002,
+            "archive_sha256": "f131e087f7e5fbb11a395012cdf9ffed2fb0060fc5b32a14eced16fc9872fb44",
+            "index_sha256": "33fdbf53ae55af814d781dc5c44643174d039eda3ea10ce83bff20e59e335939",
+            "verified_blocks": 7,
+            "verified_members": 27,
+            "reclaimed_allocated_bytes": 7086080
+          }
+        },
+        {
+          "method": "RP-CCR-AXIS",
+          "classification": "safety_refusal",
+          "verified": true,
+          "recorded": {
+            "method": "CAUSAL_REFERENCE",
+            "actual_native": 5000,
+            "recorded_native": 5000,
+            "normal_native": 2800,
+            "stop_native": 2200,
+            "bad_contacts": 0,
+            "minimum_clearance_m": 0.2638192095534623,
+            "live_sensor_packets": 1000,
+            "solver_calls": 0
+          },
+          "terminal": {
+            "actual_native": 5000,
+            "fully_recorded_native": 5000,
+            "minimum_actual_clearance_m": 0.2638192095534623,
+            "minimum_self_margin_m": 0.009325911619045335,
+            "bad_contacts": 0,
+            "final_body": [
+              -3.2398095818437267,
+              -1.7078067952252227,
+              -0.01617301895320228,
+              6.830724232527167e-07,
+              -1.225861825262324e-07
+            ],
+            "final_translation_speed_m_s": 6.83110093767883e-07,
+            "root_guard_native_count": 5000,
+            "goal_distance_m": 2.0398245209412424,
+            "first_actor_detection": {
+              "native_tick": 0,
+              "sim_time": 0.0,
+              "xy": [
+                -4.0,
+                -1.7
+              ],
+              "rays": [
+                3
+              ],
+              "source": "actual physical sensor return and corrupted range; offline-only actor attribution"
+            },
+            "actual_travel_after_detection_m": 0.7702210961724038,
+            "method": "CAUSAL_REFERENCE",
+            "formal_task": false,
+            "task": "visible_crossing_B",
+            "normal_native": 2800,
+            "stop_native": 2200,
+            "full_stop_complete": true,
+            "termination": "RESERVED_STOP_EXHAUSTED",
+            "heading_error_rad": 0.01617301895320228,
+            "development_pose_arrival": false,
+            "historical_controls_used": false
+          },
+          "original_failure": null,
+          "recovered_on_original_record": false,
+          "replay": {
+            "replay_native": 5000,
+            "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+            "contact_mismatched_ticks": 0,
+            "passed": true
+          },
+          "physical_audit": {
+            "method": "CAUSAL_REFERENCE",
+            "independent_process": true,
+            "passed": true,
+            "formal_task": false,
+            "actual_native": 5000,
+            "replay_native": 5000,
+            "minimum_clearance_m": 0.2638192095534623,
+            "bad_contacts": 0,
+            "live_sensor_packets": 1000,
+            "solver_calls": 0,
+            "source_manifest_sha256": "51524fa53967281f8d35f9c12f2c985ecf9fbc03768b4aa18c8c2313f21c88e6",
+            "remote_source_barrier": true
+          },
+          "causal_or_actor_audit": {
+            "passed": true,
+            "formal_task": false,
+            "online_causal_evidence_reconstructed": true,
+            "all_prediction_hashes_reconstructed": true,
+            "allocations_reconstructed": true,
+            "actor_forecast_coverage_failures": 0,
+            "false_oracle_source": false,
+            "max_actual_pose_envelope_error_m": 0.017851094100530273,
+            "minimum_realized_reserve_m": 0.09281053153712537,
+            "actual_sensor_frames": 1000,
+            "full_final_stop_native": 2200,
+            "parked": true,
+            "counts": {
+              "forward": 21,
+              "hold": 67,
+              "reserved_brake": 92
+            },
+            "forward_blocks_by_duration": {
+              "100": 9,
+              "50": 1,
+              "25": 1,
+              "5": 10
+            },
+            "successful_resumptions": [
+              {
+                "native_tick": 2285,
+                "brake_origin_native": 2235,
+                "braking_elapsed_native": 50,
+                "forward_native": 5,
+                "forward_lower_m": 0.24726798797113517,
+                "hold_lower_m": 0.24844473505377285
+              },
+              {
+                "native_tick": 2795,
+                "brake_origin_native": 2745,
+                "braking_elapsed_native": 50,
+                "forward_native": 5,
+                "forward_lower_m": 0.24401911278893088,
+                "hold_lower_m": 0.2445094953530003
+              }
+            ],
+            "first_sensor_exact": true,
+            "method_variant": "RP-CCR-AXIS",
+            "persistent_axis_interval": true
+          },
+          "archive": {
+            "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2335-visible-b-rp-ccr-axis-20261206",
+            "release_id": 470472478,
+            "archive_sha256": "74b0552d7b01d22749c2f7cb8f18626128c66c1f4f49b611d6f0a485b64254a2",
+            "index_sha256": "3d759f62a9b1afcc0eb9b60aaa6bdc357d9b65644ae5a7cfaacbd887b415cf6a",
+            "verified_blocks": 7,
+            "verified_members": 29,
+            "reclaimed_allocated_bytes": 6868992
+          }
+        }
+      ],
+      "paired": {
+        "pairing": {
+          "same_model": true,
+          "same_actor": true,
+          "same_full_initial_state": true,
+          "same_first_scan": true
+        },
+        "first_common_forecast_difference_tick": 100,
+        "first_shared_origin_commitment_difference": [
+          {
+            "native_tick": 800,
+            "time": 7.999999999999874,
+            "origin": {
+              "state": [
+                -3.407353805710554,
+                -1.7039359880602434,
+                0.025127201262600072,
+                0.07754005372458977,
+                -0.012419725687850453,
+                -0.051855052182655854,
+                -0.3516953982671035,
+                0.2756525011429115
+              ],
+              "last_ctrl": [
+                -0.26126903023692355,
+                -0.42,
+                0.7577676905283595,
+                1.0309250291045295
+              ],
+              "integral": 0.049316372528954044,
+              "virtual_rate": 0.6
+            },
+            "forecast": {
+              "outer_cells_sha256": "edb3989276b166c5b51c8e5cc1788596b4a5b8ed52ecf531696481972ccb1aba",
+              "tracked_at_s": 7.999999999999874,
+              "track_age_s": 0.0
+            },
+            "attempts": [
+              {
+                "native": 100,
+                "admitted": false,
+                "minimum_raw_m": 0.20388726391455245,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.20388726391455245,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "8df1c734c13fca58659ee0009405030df6bfe9dcc65be32507d0e2514e2900e0",
+                "prediction_actuator_sha256": "c7af352bee7257129ed3329da50cd851454aa7ce3c8e3576c02da3b3d8fd54f9"
+              },
+              {
+                "native": 50,
+                "admitted": false,
+                "minimum_raw_m": 0.23034392940118228,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.23034392940118228,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "c0ef370aa95c607550f2f05d53f86f8a98830c0d19c9841ae06f6144ea3c7a38",
+                "prediction_actuator_sha256": "b7cf1619a04b9b4698158f2e901ae0ac1b1dc41cf444ccc0f76043bcc2f7a63b"
+              },
+              {
+                "native": 25,
+                "admitted": true,
+                "minimum_raw_m": 0.25893605066360614,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.25893605066360614,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "b063bd4578cf46f16c39bbb91b2ee5b55c97031b30cef42eb9c30c5da105eb56",
+                "prediction_actuator_sha256": "599983b06305ca3d92662b8cc4c6797081e9578aae8ce9ae557434b8a84210e9"
+              }
+            ],
+            "hold": null,
+            "proposal": "FORWARD",
+            "proposed_native": 25,
+            "selected": "FORWARD",
+            "applied_native": 25,
+            "certified_until_native": 3100,
+            "certificate_origin_native": 800,
+            "recovery_origin_before": null,
+            "recovery_origin_after": null,
+            "measured_settled": false,
+            "qualification_error": null
+          },
+          {
+            "native_tick": 800,
+            "time": 7.999999999999874,
+            "origin": {
+              "state": [
+                -3.407353805710554,
+                -1.7039359880602434,
+                0.025127201262600072,
+                0.07754005372458977,
+                -0.012419725687850453,
+                -0.051855052182655854,
+                -0.3516953982671035,
+                0.2756525011429115
+              ],
+              "last_ctrl": [
+                -0.26126903023692355,
+                -0.42,
+                0.7577676905283595,
+                1.0309250291045295
+              ],
+              "integral": 0.049316372528954044,
+              "virtual_rate": 0.6
+            },
+            "forecast": {
+              "outer_cells_sha256": "04e523ef81dba8598c9b28c2a2eec01804c23febc99d85a1e4201d840e0f554e",
+              "tracked_at_s": 7.999999999999874,
+              "track_age_s": 0.0
+            },
+            "attempts": [
+              {
+                "native": 100,
+                "admitted": true,
+                "minimum_raw_m": 0.3090865614564565,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.3090865614564565,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "8df1c734c13fca58659ee0009405030df6bfe9dcc65be32507d0e2514e2900e0",
+                "prediction_actuator_sha256": "c7af352bee7257129ed3329da50cd851454aa7ce3c8e3576c02da3b3d8fd54f9"
+              }
+            ],
+            "hold": null,
+            "proposal": "FORWARD",
+            "proposed_native": 100,
+            "selected": "FORWARD",
+            "applied_native": 100,
+            "certified_until_native": 3100,
+            "certificate_origin_native": 800,
+            "recovery_origin_before": null,
+            "recovery_origin_after": null,
+            "measured_settled": false,
+            "qualification_error": null
+          }
+        ],
+        "first_command_difference": {
+          "native_tick": 830,
+          "identical_sensor_history": true,
+          "identical_native_prefix": true,
+          "commands": [
+            [
+              0.0,
+              0.0,
+              0.08318682244100124,
+              -0.10127582245514369,
+              false
+            ],
+            [
+              0.08,
+              0.0,
+              0.08318682244100124,
+              -0.10127582245514369,
+              false
+            ]
+          ],
+          "covering_decisions": [
+            {
+              "native_tick": 830,
+              "time": 8.299999999999867,
+              "origin": {
+                "state": [
+                  -3.381457321420721,
+                  -1.7070834087097428,
+                  -0.005181753720246022,
+                  0.08318682244100124,
+                  -0.0045255312084493,
+                  -0.10127582245514369,
+                  -0.07780428479118136,
+                  1.149449233858506
+                ],
+                "last_ctrl": [
+                  0.11373096976307653,
+                  -0.04499999999999975,
+                  0.6898464766185525,
+                  0.9630038151947226
+                ],
+                "integral": 0.04751623969554384,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "3a4f4d39c079387a953358a92d13fd6631006c304f3cd1545e4121236308eb45",
+                "tracked_at_s": 8.299999999999867,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": false,
+                  "minimum_raw_m": 0.16139969780354999,
+                  "static_minimum_raw_m": 0.5301221360858805,
+                  "dynamic_minimum_raw_m": 0.16139969780354999,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "afe0a4a2166617e7dcb8c9005ca7451081ffa94cfa666a7d0f8937771d0438ce",
+                  "prediction_actuator_sha256": "79cf7660c26e48cab8b238a7a6e5b6e1f140f8d916607daaf72f7dd7ef9e9abd"
+                },
+                {
+                  "native": 50,
+                  "admitted": false,
+                  "minimum_raw_m": 0.20251745771958882,
+                  "static_minimum_raw_m": 0.537033099029814,
+                  "dynamic_minimum_raw_m": 0.20251745771958882,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "337e450f53894fd7d897921ff96a810b709988b2b5399a3188072f98b96910d9",
+                  "prediction_actuator_sha256": "fcee8244609199ebd19d69d43ee78e1b2b11c7ecf087903287e2d9b217184cbe"
+                },
+                {
+                  "native": 25,
+                  "admitted": false,
+                  "minimum_raw_m": 0.21704685437852342,
+                  "static_minimum_raw_m": 0.537033099029814,
+                  "dynamic_minimum_raw_m": 0.21704685437852342,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "3aaeff47fa06c96a5fc72810061c693788fba36522f26c9348d80f12fdae2b2d",
+                  "prediction_actuator_sha256": "ec9115a32a46e13790dd976a82fc0896db98cb4fad55a2e9d4beff08b806766f"
+                },
+                {
+                  "native": 5,
+                  "admitted": false,
+                  "minimum_raw_m": 0.23928139487841013,
+                  "static_minimum_raw_m": 0.537033099029814,
+                  "dynamic_minimum_raw_m": 0.23928139487841013,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "e786b3b5b1b556abe94b1b45935312288f2f2e441964ebc78edea21612a158a2",
+                  "prediction_actuator_sha256": "86a076385d3a50706ea128d6c766c0f87f960c11b82a66491f0d247e85d1cbc3"
+                }
+              ],
+              "hold": {
+                "native": 0,
+                "admitted": true,
+                "minimum_raw_m": 0.245177219183058,
+                "static_minimum_raw_m": 0.537033099029814,
+                "dynamic_minimum_raw_m": 0.245177219183058,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "f709dc043deb667db904e55255a5e1cc3ccc965b305c9a8b7b76f31317cc773f",
+                "prediction_actuator_sha256": "ce507785b5162e0effd5a086971a57c8a2a3654733deb84a4c5b135a4fa1760b"
+              },
+              "proposal": "HOLD",
+              "proposed_native": 25,
+              "selected": "HOLD",
+              "applied_native": 25,
+              "certified_until_native": 3130,
+              "certificate_origin_native": 830,
+              "recovery_origin_before": null,
+              "recovery_origin_after": null,
+              "measured_settled": false,
+              "qualification_error": null
+            },
+            {
+              "native_tick": 800,
+              "time": 7.999999999999874,
+              "origin": {
+                "state": [
+                  -3.407353805710554,
+                  -1.7039359880602434,
+                  0.025127201262600072,
+                  0.07754005372458977,
+                  -0.012419725687850453,
+                  -0.051855052182655854,
+                  -0.3516953982671035,
+                  0.2756525011429115
+                ],
+                "last_ctrl": [
+                  -0.26126903023692355,
+                  -0.42,
+                  0.7577676905283595,
+                  1.0309250291045295
+                ],
+                "integral": 0.049316372528954044,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "04e523ef81dba8598c9b28c2a2eec01804c23febc99d85a1e4201d840e0f554e",
+                "tracked_at_s": 7.999999999999874,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": true,
+                  "minimum_raw_m": 0.3090865614564565,
+                  "static_minimum_raw_m": 0.5338463948128855,
+                  "dynamic_minimum_raw_m": 0.3090865614564565,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "8df1c734c13fca58659ee0009405030df6bfe9dcc65be32507d0e2514e2900e0",
+                  "prediction_actuator_sha256": "c7af352bee7257129ed3329da50cd851454aa7ce3c8e3576c02da3b3d8fd54f9"
+                }
+              ],
+              "hold": null,
+              "proposal": "FORWARD",
+              "proposed_native": 100,
+              "selected": "FORWARD",
+              "applied_native": 100,
+              "certified_until_native": 3100,
+              "certificate_origin_native": 800,
+              "recovery_origin_before": null,
+              "recovery_origin_after": null,
+              "measured_settled": false,
+              "qualification_error": null
+            }
+          ]
+        },
+        "common_command_overlap_ticks": 5000,
+        "terminal_brake_evidence": [
+          {
+            "entry": {
+              "native_tick": 3290,
+              "time": 32.900000000002024,
+              "origin": {
+                "state": [
+                  -3.2295681046715967,
+                  -1.707194897318654,
+                  -0.018021851902034123,
+                  0.07330323231248742,
+                  0.0007754260431734722,
+                  -0.08482109346285169,
+                  0.038502405034631336,
+                  1.0956925079470108
+                ],
+                "last_ctrl": [
+                  0.23249999999999985,
+                  0.07805053792142393,
+                  0.6179207644942143,
+                  0.8910781030703844
+                ],
+                "integral": 0.008454033358803776,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "79bfba293f4eaf5638393fa7cf483b1003af0ba5ac9527a3436cc2dabe489aed",
+                "tracked_at_s": 32.900000000002024,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": false,
+                  "minimum_raw_m": 0.09512941110174408,
+                  "static_minimum_raw_m": 0.5240435278366431,
+                  "dynamic_minimum_raw_m": 0.09512941110174408,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "2ee32c4bee06ecaa3579c823ad90a2f38edd91b4276e216bd60b6cf122a1efda",
+                  "prediction_actuator_sha256": "091d9dff43b7c229fe826f10950d7d497a150f1f15094b0e6c96a00fb0de35ff"
+                },
+                {
+                  "native": 50,
+                  "admitted": false,
+                  "minimum_raw_m": 0.14433856359104372,
+                  "static_minimum_raw_m": 0.5422870038732832,
+                  "dynamic_minimum_raw_m": 0.14433856359104372,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "b356c4eeb89f8f0eb726d1ab5c80aa7ceeb3a81ecabca6b89a1d94c58d2d3980",
+                  "prediction_actuator_sha256": "9521f607bf274d2e659664494218280c1f83f3bdb374f8dd783cfdf6743954d1"
+                },
+                {
+                  "native": 25,
+                  "admitted": false,
+                  "minimum_raw_m": 0.1624994013991269,
+                  "static_minimum_raw_m": 0.5422870038732832,
+                  "dynamic_minimum_raw_m": 0.1624994013991269,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "53174a001635506595023d6e23b7b174290fb163de01d6633a5109ce354be80e",
+                  "prediction_actuator_sha256": "0075178ac6fbb026e0d8272719cfef01690596fd253eda8264d2ebb1b404dc38"
+                },
+                {
+                  "native": 5,
+                  "admitted": false,
+                  "minimum_raw_m": 0.17649175181546942,
+                  "static_minimum_raw_m": 0.5422870038732832,
+                  "dynamic_minimum_raw_m": 0.17649175181546942,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "74b4dbfd98c16b24ed9baa1572228530b952d7ee8cff9e6898da4d5719d078bb",
+                  "prediction_actuator_sha256": "2531fffabb9fd5c96fd32eae1766bde36e5d409805340071bdbe5cdc0983d7d6"
+                }
+              ],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.1799798125218837,
+                "static_minimum_raw_m": 0.5422870038732832,
+                "dynamic_minimum_raw_m": 0.1799798125218837,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "836ff717ab32ea77daecab41579af8a0aadd9f3fe4a96cf59773ca9577ca99fe",
+                "prediction_actuator_sha256": "7caa9c4ae478d57778ba46051d7102d0d02dc0a112d89e821c04ba34079c94c2"
+              },
+              "proposal": "TERMINAL_STOP",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5565,
+              "certificate_origin_native": 3265,
+              "recovery_origin_before": null,
+              "recovery_origin_after": 3290,
+              "measured_settled": false,
+              "qualification_error": null
+            },
+            "last_observation": {
+              "native_tick": 5465,
+              "time": 54.649999999997696,
+              "origin": {
+                "state": [
+                  -3.2236832629725254,
+                  -1.7070370961601582,
+                  -0.02769653515622576,
+                  2.2762483545210284e-06,
+                  1.9629677914297296e-07,
+                  2.617254427249236e-07,
+                  0.14646565211002277,
+                  -5.463128099687543e-12
+                ],
+                "last_ctrl": [
+                  0.23249999999999985,
+                  0.07805053792142393,
+                  0.0,
+                  0.0
+                ],
+                "integral": 0.0,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "3fcdad285feaeee5b71a57496468b61d21a05fefb322a913fe7ad1dd0e4731b0",
+                "tracked_at_s": 54.649999999997696,
+                "track_age_s": 1.7999999999996419
+              },
+              "attempts": [],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.01059998472469967,
+                "static_minimum_raw_m": 0.5459268020750008,
+                "dynamic_minimum_raw_m": 0.01059998472469967,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "942a3ca321de0161325d43366c23c924c03be278ab95b2d41e7d1e89571b69ae",
+                "prediction_actuator_sha256": "040bd4eb99b04bb514c90e29fcea2c5694cc0d5b5459f39e244f1450cc9fa4e1"
+              },
+              "proposal": "REFUSE",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5565,
+              "certificate_origin_native": 3265,
+              "recovery_origin_before": 3290,
+              "recovery_origin_after": 3290,
+              "measured_settled": true,
+              "qualification_error": null
+            }
+          },
+          {
+            "entry": {
+              "native_tick": 2800,
+              "time": 28.000000000001577,
+              "origin": {
+                "state": [
+                  -3.241432834513426,
+                  -1.7077752535047717,
+                  -0.011526418139707728,
+                  0.01693114470581281,
+                  -0.00015963060632089742,
+                  -0.040356603267227786,
+                  -0.02442830411863406,
+                  0.44908215123911305
+                ],
+                "last_ctrl": [
+                  0.02567220843978919,
+                  0.021328130096176342,
+                  0.4375,
+                  0.4375
+                ],
+                "integral": 0.0037160979617858456,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "7c5bd1871236aec32935f7d36032ca4f9d9f55b7d9c93c808fc14e0c3bc22e03",
+                "tracked_at_s": 28.000000000001577,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": false,
+                  "minimum_raw_m": 0.1548444334073585,
+                  "static_minimum_raw_m": 0.526785201057596,
+                  "dynamic_minimum_raw_m": 0.1548444334073585,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "4827462db4c8af59416e4be777aeb85a951f5c5018bb6005069a2b2f147fb8db",
+                  "prediction_actuator_sha256": "67a46255f0c78d3ea215a001ed957b451cf898e37e792e7f19bffcc395b29f32"
+                },
+                {
+                  "native": 50,
+                  "admitted": false,
+                  "minimum_raw_m": 0.20744712393977985,
+                  "static_minimum_raw_m": 0.5392785455203657,
+                  "dynamic_minimum_raw_m": 0.20744712393977985,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "edd42085453a115cd09ca6d1ae14c66456774cadcc64718a13dc258a1f4fbb47",
+                  "prediction_actuator_sha256": "f1da69ab71aac47a001b0dc81ff5de3dbec3ca3038e4af016df188d8499de838"
+                },
+                {
+                  "native": 25,
+                  "admitted": false,
+                  "minimum_raw_m": 0.2281294492079923,
+                  "static_minimum_raw_m": 0.5392785455203657,
+                  "dynamic_minimum_raw_m": 0.2281294492079923,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "583b37e8fd4506df6596f2095baf571068ac5a27800106e7ef0a4d7ed4777e1e",
+                  "prediction_actuator_sha256": "1ed8b7e95b5a1ff1ef0023cea3d0404fa92ec7c893b9db8317e07e9a532b00c6"
+                },
+                {
+                  "native": 5,
+                  "admitted": false,
+                  "minimum_raw_m": 0.23845878526829314,
+                  "static_minimum_raw_m": 0.5392785455203657,
+                  "dynamic_minimum_raw_m": 0.23845878526829314,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "8a8bd3136dc35e756a1e73d8e79e3ebe52f51a2baca8e6b9ac874a7f41d6a80a",
+                  "prediction_actuator_sha256": "beed53f25e83dd27020ea3390f12bebf73fae7d28a2ed04a65a607e6f46bb497"
+                }
+              ],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.24322976353792783,
+                "static_minimum_raw_m": 0.5392785455203657,
+                "dynamic_minimum_raw_m": 0.24322976353792783,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "32a1e6f14e1276f73c0c2be51db832cddfc86347bfea321e1bcefb928e052fbe",
+                "prediction_actuator_sha256": "dccad3486b64129b192ee9b7668e858531f08cea5b174e59f6138ce493596607"
+              },
+              "proposal": "TERMINAL_STOP",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5095,
+              "certificate_origin_native": 2795,
+              "recovery_origin_before": null,
+              "recovery_origin_after": 2800,
+              "measured_settled": false,
+              "qualification_error": null
+            },
+            "last_observation": {
+              "native_tick": 4975,
+              "time": 49.74999999999867,
+              "origin": {
+                "state": [
+                  -3.2398097526163485,
+                  -1.7078067942567547,
+                  -0.0161729883066984,
+                  6.830544648951513e-07,
+                  7.173649352292311e-09,
+                  -1.2258581839190418e-07,
+                  0.023457037331999702,
+                  1.7191439160916109e-13
+                ],
+                "last_ctrl": [
+                  0.02567220843978919,
+                  0.021328130096176342,
+                  0.0,
+                  0.0
+                ],
+                "integral": 0.0,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "4e21a1ad52bb9ee5ae0109e9f4d632b36d7ed363b78fc188dc31e5ba58a32cd4",
+                "tracked_at_s": 49.74999999999867,
+                "track_age_s": 0.0
+              },
+              "attempts": [],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.23394346108304317,
+                "static_minimum_raw_m": 0.5408624815650775,
+                "dynamic_minimum_raw_m": 0.23394346108304317,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "be00194a342ef662158ade7586dbe3015ba8c9451da694bb0ac49c12a227342b",
+                "prediction_actuator_sha256": "d239d9c17a51fbb0281aaa30bd53abc227c61541a96a2e595025c61f21f5db2c"
+              },
+              "proposal": "REFUSE",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5095,
+              "certificate_origin_native": 2795,
+              "recovery_origin_before": 2800,
+              "recovery_origin_after": 2800,
+              "measured_settled": true,
+              "qualification_error": null
+            }
+          }
+        ],
+        "forward_ticks": [
+          1040,
+          1025
+        ],
+        "terminal_distance_memory_minus_ablation_m": 0.01612959303400796,
+        "resumptions_memory_minus_ablation": -3,
+        "arrivals": [
+          false,
+          false
+        ]
+      }
+    },
+    "three_pi_over_2": {
+      "reference": {
+        "method": "REFERENCE",
+        "classification": "arrived",
+        "verified": true,
+        "recorded": {
+          "method": "REFERENCE",
+          "actual_native": 8020,
+          "recorded_native": 8020,
+          "normal_native": 5820,
+          "stop_native": 2200,
+          "bad_contacts": 0,
+          "minimum_clearance_m": 0.4141894551996639,
+          "live_sensor_packets": 1164,
+          "solver_calls": 1164
+        },
+        "terminal": {
+          "actual_native": 8020,
+          "fully_recorded_native": 8020,
+          "minimum_actual_clearance_m": 0.4141894551996639,
+          "minimum_self_margin_m": 0.009343761103424941,
+          "bad_contacts": 0,
+          "final_body": [
+            -1.3887923575319199,
+            -1.698745454616586,
+            -0.021351214469770684,
+            -1.3108247551219036e-06,
+            -1.0877674044537643e-06
+          ],
+          "final_translation_speed_m_s": 1.368083599197296e-06,
+          "root_guard_native_count": 8020,
+          "goal_distance_m": 0.18879652577995,
+          "first_actor_detection": {
+            "native_tick": 0,
+            "sim_time": 0.0,
+            "xy": [
+              -4.0,
+              -1.7
+            ],
+            "rays": [
+              29
+            ],
+            "source": "actual physical sensor return and corrupted range; offline-only actor attribution"
+          },
+          "actual_travel_after_detection_m": 2.6291167648310267,
+          "formal_task": false,
+          "method": "REFERENCE",
+          "task": "visible_crossing_B",
+          "normal_native": 5820,
+          "stop_native": 2200,
+          "final_stop_complete": true,
+          "termination": "POSE_STOP_TRIGGER",
+          "template_goal_reported_by_vehicle": 5.397206441642621,
+          "heading_error_rad": 0.021351214469770684,
+          "technical_refusal": null,
+          "development_pose_arrival": true
+        },
+        "original_failure": null,
+        "recovered_on_original_record": false,
+        "replay": {
+          "replay_native": 8020,
+          "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+          "contact_mismatched_ticks": 0,
+          "passed": true
+        },
+        "physical_audit": {
+          "method": "REFERENCE",
+          "independent_process": true,
+          "passed": true,
+          "formal_task": false,
+          "actual_native": 8020,
+          "replay_native": 8020,
+          "minimum_clearance_m": 0.4141894551996639,
+          "bad_contacts": 0,
+          "live_sensor_packets": 1164,
+          "solver_calls": 1164,
+          "source_manifest_sha256": "cfc76286687f5c5c4b0c3a89e5be40cbea16ae1bdaebfd173168acb198bd7e99",
+          "remote_source_barrier": true
+        },
+        "causal_or_actor_audit": {
+          "passed": true,
+          "formal_task": false,
+          "oracle_wait_ticks": 2500,
+          "actual_pose_arrival": true,
+          "actor_initial_range_to_center_m": 1.900657780874821,
+          "actor_position_max_error_m": 3.9968028886505635e-15,
+          "actor_max_native_speed_m_s": 0.07149999855944333,
+          "first_actor_detection": {
+            "native_tick": 0,
+            "sim_time": 0.0,
+            "xy": [
+              -4.0,
+              -1.7
+            ],
+            "rays": [
+              29
+            ],
+            "source": "actual physical sensor return and corrupted range; offline-only actor attribution"
+          },
+          "actual_native": 8020
+        },
+        "archive": {
+          "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2332-visible-b-alt-reference-20261206",
+          "release_id": 470473169,
+          "archive_sha256": "ee0cdc4a65c9e6a8847b4ea69ac6cf460b51c7544a66758238b16950aa81afc4",
+          "index_sha256": "48f068efb37019d1692401cb43218a7e7cde3eddc39bff595c46b8e09ef4d728",
+          "verified_blocks": 9,
+          "verified_members": 29,
+          "reclaimed_allocated_bytes": 8462336
+        }
+      },
+      "arms": [
+        {
+          "method": "AXIS-ABLATION",
+          "classification": "safety_refusal",
+          "verified": true,
+          "recorded": {
+            "method": "CAUSAL_REFERENCE",
+            "actual_native": 5600,
+            "recorded_native": 5600,
+            "normal_native": 3400,
+            "stop_native": 2200,
+            "bad_contacts": 0,
+            "minimum_clearance_m": 0.26466870239158247,
+            "live_sensor_packets": 1120,
+            "solver_calls": 0
+          },
+          "terminal": {
+            "actual_native": 5600,
+            "fully_recorded_native": 5600,
+            "minimum_actual_clearance_m": 0.26466870239158247,
+            "minimum_self_margin_m": 0.00925331392825679,
+            "bad_contacts": 0,
+            "final_body": [
+              -3.237522119069382,
+              -1.709347475627578,
+              -0.002674850754287928,
+              9.204773827623496e-07,
+              -1.0912675614568363e-07
+            ],
+            "final_translation_speed_m_s": 9.212587562651214e-07,
+            "root_guard_native_count": 5600,
+            "goal_distance_m": 2.037543560515356,
+            "first_actor_detection": {
+              "native_tick": 0,
+              "sim_time": 0.0,
+              "xy": [
+                -4.0,
+                -1.7
+              ],
+              "rays": [
+                29
+              ],
+              "source": "actual physical sensor return and corrupted range; offline-only actor attribution"
+            },
+            "actual_travel_after_detection_m": 0.7754111773930898,
+            "method": "CAUSAL_REFERENCE",
+            "formal_task": false,
+            "task": "visible_crossing_B",
+            "normal_native": 3400,
+            "stop_native": 2200,
+            "full_stop_complete": true,
+            "termination": "RESERVED_STOP_EXHAUSTED",
+            "heading_error_rad": 0.002674850754287928,
+            "development_pose_arrival": false,
+            "historical_controls_used": false
+          },
+          "original_failure": null,
+          "recovered_on_original_record": false,
+          "replay": {
+            "replay_native": 5600,
+            "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+            "contact_mismatched_ticks": 0,
+            "passed": true
+          },
+          "physical_audit": {
+            "method": "CAUSAL_REFERENCE",
+            "independent_process": true,
+            "passed": true,
+            "formal_task": false,
+            "actual_native": 5600,
+            "replay_native": 5600,
+            "minimum_clearance_m": 0.26466870239158247,
+            "bad_contacts": 0,
+            "live_sensor_packets": 1120,
+            "solver_calls": 0,
+            "source_manifest_sha256": "747aa6835a0e44956cb4b37e11991c53a878df63f7094555eb8a3b60fb88c193",
+            "remote_source_barrier": true
+          },
+          "causal_or_actor_audit": {
+            "passed": true,
+            "formal_task": false,
+            "online_causal_evidence_reconstructed": true,
+            "all_prediction_hashes_reconstructed": true,
+            "allocations_reconstructed": true,
+            "actor_forecast_coverage_failures": 0,
+            "false_oracle_source": false,
+            "max_actual_pose_envelope_error_m": 0.017851094100530273,
+            "minimum_realized_reserve_m": 0.0914005742835648,
+            "actual_sensor_frames": 1120,
+            "full_final_stop_native": 2200,
+            "parked": true,
+            "counts": {
+              "forward": 22,
+              "hold": 8,
+              "reserved_brake": 175
+            },
+            "forward_blocks_by_duration": {
+              "100": 9,
+              "50": 0,
+              "25": 3,
+              "5": 10
+            },
+            "successful_resumptions": [
+              {
+                "native_tick": 1235,
+                "brake_origin_native": 835,
+                "braking_elapsed_native": 400,
+                "forward_native": 100,
+                "forward_lower_m": 0.2672222508206711,
+                "hold_lower_m": 0.34824196702232013
+              },
+              {
+                "native_tick": 1995,
+                "brake_origin_native": 1370,
+                "braking_elapsed_native": 625,
+                "forward_native": 25,
+                "forward_lower_m": 0.24689175555304108,
+                "hold_lower_m": 0.2549175003455021
+              },
+              {
+                "native_tick": 2555,
+                "brake_origin_native": 2105,
+                "braking_elapsed_native": 450,
+                "forward_native": 5,
+                "forward_lower_m": 0.2466353877289794,
+                "hold_lower_m": 0.25086301061672234
+              },
+              {
+                "native_tick": 3235,
+                "brake_origin_native": 2660,
+                "braking_elapsed_native": 575,
+                "forward_native": 5,
+                "forward_lower_m": 0.2464915048889185,
+                "hold_lower_m": 0.25022807358848
+              },
+              {
+                "native_tick": 3365,
+                "brake_origin_native": 3240,
+                "braking_elapsed_native": 125,
+                "forward_native": 5,
+                "forward_lower_m": 0.2515336482311711,
+                "hold_lower_m": 0.2520837985122927
+              }
+            ],
+            "method_variant": "AXIS-ABLATION",
+            "persistent_axis_interval": false
+          },
+          "archive": {
+            "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2332-visible-b-alt-axis-ablation-20261206",
+            "release_id": 470474542,
+            "archive_sha256": "574fb8aeaaea3e6282be1812918bf59b4fae75aab0fb4a7db2ca673543c9fddc",
+            "index_sha256": "643e31f4d454d1d6bee06a25fe9f8bda67c4e8492edeaddc029b9430aa9e6769",
+            "verified_blocks": 7,
+            "verified_members": 30,
+            "reclaimed_allocated_bytes": 7122944
+          }
+        },
+        {
+          "method": "RP-CCR-AXIS",
+          "classification": "safety_refusal",
+          "verified": true,
+          "recorded": {
+            "method": "CAUSAL_REFERENCE",
+            "actual_native": 5605,
+            "recorded_native": 5605,
+            "normal_native": 3405,
+            "stop_native": 2200,
+            "bad_contacts": 0,
+            "minimum_clearance_m": 0.2621807928662929,
+            "live_sensor_packets": 1121,
+            "solver_calls": 0
+          },
+          "terminal": {
+            "actual_native": 5605,
+            "fully_recorded_native": 5605,
+            "minimum_actual_clearance_m": 0.2621807928662929,
+            "minimum_self_margin_m": 0.009325911619045335,
+            "bad_contacts": 0,
+            "final_body": [
+              -3.23270295703264,
+              -1.707754875404176,
+              -0.00022418892146765948,
+              1.4282161694102196e-06,
+              -2.2214431430582636e-07
+            ],
+            "final_translation_speed_m_s": 1.4316283323737218e-06,
+            "root_guard_native_count": 5605,
+            "goal_distance_m": 2.032717749620388,
+            "first_actor_detection": {
+              "native_tick": 0,
+              "sim_time": 0.0,
+              "xy": [
+                -4.0,
+                -1.7
+              ],
+              "rays": [
+                29
+              ],
+              "source": "actual physical sensor return and corrupted range; offline-only actor attribution"
+            },
+            "actual_travel_after_detection_m": 0.7738890374201497,
+            "method": "CAUSAL_REFERENCE",
+            "formal_task": false,
+            "task": "visible_crossing_B",
+            "normal_native": 3405,
+            "stop_native": 2200,
+            "full_stop_complete": true,
+            "termination": "RESERVED_STOP_EXHAUSTED",
+            "heading_error_rad": 0.00022418892146765948,
+            "development_pose_arrival": false,
+            "historical_controls_used": false
+          },
+          "original_failure": null,
+          "recovered_on_original_record": false,
+          "replay": {
+            "replay_native": 5605,
+            "maximum_qpos_qvel_ctrl_mocap_error": 0.0,
+            "contact_mismatched_ticks": 0,
+            "passed": true
+          },
+          "physical_audit": {
+            "method": "CAUSAL_REFERENCE",
+            "independent_process": true,
+            "passed": true,
+            "formal_task": false,
+            "actual_native": 5605,
+            "replay_native": 5605,
+            "minimum_clearance_m": 0.2621807928662929,
+            "bad_contacts": 0,
+            "live_sensor_packets": 1121,
+            "solver_calls": 0,
+            "source_manifest_sha256": "747aa6835a0e44956cb4b37e11991c53a878df63f7094555eb8a3b60fb88c193",
+            "remote_source_barrier": true
+          },
+          "causal_or_actor_audit": {
+            "passed": true,
+            "formal_task": false,
+            "online_causal_evidence_reconstructed": true,
+            "all_prediction_hashes_reconstructed": true,
+            "allocations_reconstructed": true,
+            "actor_forecast_coverage_failures": 0,
+            "false_oracle_source": false,
+            "max_actual_pose_envelope_error_m": 0.017851094100530273,
+            "minimum_realized_reserve_m": 0.09184843498854252,
+            "actual_sensor_frames": 1121,
+            "full_final_stop_native": 2200,
+            "parked": true,
+            "counts": {
+              "forward": 22,
+              "hold": 81,
+              "reserved_brake": 102
+            },
+            "forward_blocks_by_duration": {
+              "100": 9,
+              "50": 1,
+              "25": 1,
+              "5": 11
+            },
+            "successful_resumptions": [
+              {
+                "native_tick": 3235,
+                "brake_origin_native": 2985,
+                "braking_elapsed_native": 250,
+                "forward_native": 5,
+                "forward_lower_m": 0.24505494893529453,
+                "hold_lower_m": 0.2489810381409222
+              },
+              {
+                "native_tick": 3365,
+                "brake_origin_native": 3265,
+                "braking_elapsed_native": 100,
+                "forward_native": 5,
+                "forward_lower_m": 0.25381257136431445,
+                "hold_lower_m": 0.2544340452568641
+              }
+            ],
+            "method_variant": "RP-CCR-AXIS",
+            "persistent_axis_interval": true
+          },
+          "archive": {
+            "release": "https://github.com/frank8763/phase-/releases/tag/phase-v2332-visible-b-alt-rp-ccr-axis-20261206",
+            "release_id": 470476212,
+            "archive_sha256": "6358a5268b6af84b4bfb5278e38d9d45f9b89d269dcdf082bfc5034534ae6966",
+            "index_sha256": "e6670cd9d32d90a743c9c9e6b7b46a55da9901c42c1d44e82a138492b149acf4",
+            "verified_blocks": 7,
+            "verified_members": 30,
+            "reclaimed_allocated_bytes": 7110656
+          }
+        }
+      ],
+      "paired": {
+        "pairing": {
+          "same_model": true,
+          "same_actor": true,
+          "same_full_initial_state": true,
+          "same_first_scan": true
+        },
+        "first_common_forecast_difference_tick": 100,
+        "first_shared_origin_commitment_difference": [
+          {
+            "native_tick": 800,
+            "time": 7.999999999999874,
+            "origin": {
+              "state": [
+                -3.407353805710554,
+                -1.7039359880602434,
+                0.025127201262600072,
+                0.07754005372458977,
+                -0.012419725687850453,
+                -0.051855052182655854,
+                -0.3516953982671035,
+                0.2756525011429115
+              ],
+              "last_ctrl": [
+                -0.26126903023692355,
+                -0.42,
+                0.7577676905283595,
+                1.0309250291045295
+              ],
+              "integral": 0.049316372528954044,
+              "virtual_rate": 0.6
+            },
+            "forecast": {
+              "outer_cells_sha256": "0c13b474d41663c4aa1cd4f72c14678c7964d8d2a2bdd68ef59dd03947ae7fa4",
+              "tracked_at_s": 7.999999999999874,
+              "track_age_s": 0.0
+            },
+            "attempts": [
+              {
+                "native": 100,
+                "admitted": false,
+                "minimum_raw_m": 0.20286303513398182,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.20286303513398182,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "8df1c734c13fca58659ee0009405030df6bfe9dcc65be32507d0e2514e2900e0",
+                "prediction_actuator_sha256": "c7af352bee7257129ed3329da50cd851454aa7ce3c8e3576c02da3b3d8fd54f9"
+              },
+              {
+                "native": 50,
+                "admitted": false,
+                "minimum_raw_m": 0.22931970062061166,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.22931970062061166,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "c0ef370aa95c607550f2f05d53f86f8a98830c0d19c9841ae06f6144ea3c7a38",
+                "prediction_actuator_sha256": "b7cf1619a04b9b4698158f2e901ae0ac1b1dc41cf444ccc0f76043bcc2f7a63b"
+              },
+              {
+                "native": 25,
+                "admitted": true,
+                "minimum_raw_m": 0.2579118218830355,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.2579118218830355,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "b063bd4578cf46f16c39bbb91b2ee5b55c97031b30cef42eb9c30c5da105eb56",
+                "prediction_actuator_sha256": "599983b06305ca3d92662b8cc4c6797081e9578aae8ce9ae557434b8a84210e9"
+              }
+            ],
+            "hold": null,
+            "proposal": "FORWARD",
+            "proposed_native": 25,
+            "selected": "FORWARD",
+            "applied_native": 25,
+            "certified_until_native": 3100,
+            "certificate_origin_native": 800,
+            "recovery_origin_before": null,
+            "recovery_origin_after": null,
+            "measured_settled": false,
+            "qualification_error": null
+          },
+          {
+            "native_tick": 800,
+            "time": 7.999999999999874,
+            "origin": {
+              "state": [
+                -3.407353805710554,
+                -1.7039359880602434,
+                0.025127201262600072,
+                0.07754005372458977,
+                -0.012419725687850453,
+                -0.051855052182655854,
+                -0.3516953982671035,
+                0.2756525011429115
+              ],
+              "last_ctrl": [
+                -0.26126903023692355,
+                -0.42,
+                0.7577676905283595,
+                1.0309250291045295
+              ],
+              "integral": 0.049316372528954044,
+              "virtual_rate": 0.6
+            },
+            "forecast": {
+              "outer_cells_sha256": "dd9739fbe0ec4ae744b722c2004b3011b17979e3d9640cf5afa7a0cf59171124",
+              "tracked_at_s": 7.999999999999874,
+              "track_age_s": 0.0
+            },
+            "attempts": [
+              {
+                "native": 100,
+                "admitted": true,
+                "minimum_raw_m": 0.3171075656391843,
+                "static_minimum_raw_m": 0.5338463948128855,
+                "dynamic_minimum_raw_m": 0.3171075656391843,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "8df1c734c13fca58659ee0009405030df6bfe9dcc65be32507d0e2514e2900e0",
+                "prediction_actuator_sha256": "c7af352bee7257129ed3329da50cd851454aa7ce3c8e3576c02da3b3d8fd54f9"
+              }
+            ],
+            "hold": null,
+            "proposal": "FORWARD",
+            "proposed_native": 100,
+            "selected": "FORWARD",
+            "applied_native": 100,
+            "certified_until_native": 3100,
+            "certificate_origin_native": 800,
+            "recovery_origin_before": null,
+            "recovery_origin_after": null,
+            "measured_settled": false,
+            "qualification_error": null
+          }
+        ],
+        "first_command_difference": {
+          "native_tick": 835,
+          "identical_sensor_history": true,
+          "identical_native_prefix": true,
+          "commands": [
+            [
+              0.0,
+              0.0,
+              0.08027729477518229,
+              -0.09464398054908398,
+              false
+            ],
+            [
+              0.08,
+              0.0,
+              0.08027729477518229,
+              -0.09464398054908398,
+              false
+            ]
+          ],
+          "covering_decisions": [
+            {
+              "native_tick": 835,
+              "time": 8.349999999999866,
+              "origin": {
+                "state": [
+                  -3.377387080846389,
+                  -1.7072335950001594,
+                  -0.010046698082086119,
+                  0.08027729477518229,
+                  -0.0009131649919333994,
+                  -0.09464398054908398,
+                  -0.020046392135786732,
+                  1.1575192307024647
+                ],
+                "last_ctrl": [
+                  0.1762309697630766,
+                  0.01750000000000025,
+                  0.7130107657114632,
+                  0.9861681042876332
+                ],
+                "integral": 0.04741588344914738,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "13c431b56157d83a7481c92fe1df005ac77a529697e65adde28f62739cc8ae30",
+                "tracked_at_s": 8.349999999999866,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": false,
+                  "minimum_raw_m": 0.1585184394743467,
+                  "static_minimum_raw_m": 0.527907673838119,
+                  "dynamic_minimum_raw_m": 0.1585184394743467,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "94ac0c68b53ef50636a3ba0f1ecc351dbd083f6b52b35d19f1f2c3b716e231f9",
+                  "prediction_actuator_sha256": "ce225e8dbffc4e2947e170f6abb037bfc4ad028793c602f66bcbd9a28b9935d4"
+                },
+                {
+                  "native": 50,
+                  "admitted": false,
+                  "minimum_raw_m": 0.20427677194534652,
+                  "static_minimum_raw_m": 0.5379427892624973,
+                  "dynamic_minimum_raw_m": 0.20427677194534652,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "17f29ce42788ecdad69a946da2da634eb8f498cb5d9ff019d501a052c289d888",
+                  "prediction_actuator_sha256": "9c425c477970a68c99f42a67824ae931a74310429d87345662bc857a8c5514c8"
+                },
+                {
+                  "native": 25,
+                  "admitted": false,
+                  "minimum_raw_m": 0.21487651685167738,
+                  "static_minimum_raw_m": 0.5379427892624973,
+                  "dynamic_minimum_raw_m": 0.21487651685167738,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "7e919024ee016572f2943320af71247a8562bb5be9bdef7c9d36f5fd3a4af77c",
+                  "prediction_actuator_sha256": "2010dbbebbd59d3108cadeb6709ec01e010ce3cf5e525891f811bae296a82097"
+                },
+                {
+                  "native": 5,
+                  "admitted": false,
+                  "minimum_raw_m": 0.2366418512998286,
+                  "static_minimum_raw_m": 0.5379427892624973,
+                  "dynamic_minimum_raw_m": 0.2366418512998286,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "3f508ebfbeec4f443d15875b81267a89fc080276db52cddb13a3ea081569f351",
+                  "prediction_actuator_sha256": "c0ec61b1aac46d0c18a864d12aaa81f5918241fa02a3464f4238a38707dc9bad"
+                }
+              ],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.2423908417449355,
+                "static_minimum_raw_m": 0.5379427892624973,
+                "dynamic_minimum_raw_m": 0.2423908417449355,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "c8019aa2282dfbecd29731daa5e10004917bc7874aab615a03829e218634fbc8",
+                "prediction_actuator_sha256": "aa54d5e3501c48776932bba8f3e7a14cea51dffc7a190c7b8ac8a83728ad95d8"
+              },
+              "proposal": "TERMINAL_STOP",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 3130,
+              "certificate_origin_native": 830,
+              "recovery_origin_before": null,
+              "recovery_origin_after": 835,
+              "measured_settled": false,
+              "qualification_error": null
+            },
+            {
+              "native_tick": 800,
+              "time": 7.999999999999874,
+              "origin": {
+                "state": [
+                  -3.407353805710554,
+                  -1.7039359880602434,
+                  0.025127201262600072,
+                  0.07754005372458977,
+                  -0.012419725687850453,
+                  -0.051855052182655854,
+                  -0.3516953982671035,
+                  0.2756525011429115
+                ],
+                "last_ctrl": [
+                  -0.26126903023692355,
+                  -0.42,
+                  0.7577676905283595,
+                  1.0309250291045295
+                ],
+                "integral": 0.049316372528954044,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "dd9739fbe0ec4ae744b722c2004b3011b17979e3d9640cf5afa7a0cf59171124",
+                "tracked_at_s": 7.999999999999874,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": true,
+                  "minimum_raw_m": 0.3171075656391843,
+                  "static_minimum_raw_m": 0.5338463948128855,
+                  "dynamic_minimum_raw_m": 0.3171075656391843,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "8df1c734c13fca58659ee0009405030df6bfe9dcc65be32507d0e2514e2900e0",
+                  "prediction_actuator_sha256": "c7af352bee7257129ed3329da50cd851454aa7ce3c8e3576c02da3b3d8fd54f9"
+                }
+              ],
+              "hold": null,
+              "proposal": "FORWARD",
+              "proposed_native": 100,
+              "selected": "FORWARD",
+              "applied_native": 100,
+              "certified_until_native": 3100,
+              "certificate_origin_native": 800,
+              "recovery_origin_before": null,
+              "recovery_origin_after": null,
+              "measured_settled": false,
+              "qualification_error": null
+            }
+          ]
+        },
+        "common_command_overlap_ticks": 5600,
+        "terminal_brake_evidence": [
+          {
+            "entry": {
+              "native_tick": 3400,
+              "time": 34.000000000001805,
+              "origin": {
+                "state": [
+                  -3.2368392148050855,
+                  -1.7093547608524522,
+                  -0.003515030001271407,
+                  0.004508025052028053,
+                  -9.418272754986072e-05,
+                  0.007227732376877319,
+                  -0.07690229543411146,
+                  -0.08046417793095409
+                ],
+                "last_ctrl": [
+                  -0.07499928541318042,
+                  -0.09799006232779468,
+                  0.0,
+                  0.0
+                ],
+                "integral": 0.0,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "a1a2f0373a285ea67c482d1f69e3dbeee6fd32b186f6bf455f88fff8cc37f0a8",
+                "tracked_at_s": 34.000000000001805,
+                "track_age_s": 0.04999999999999005
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": false,
+                  "minimum_raw_m": 0.1747273007322078,
+                  "static_minimum_raw_m": 0.5281079325875728,
+                  "dynamic_minimum_raw_m": 0.1747273007322078,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "23b5685e8e5c338a2015e8aaa5ca2c065aba2b0a9f4cdd9be1b5e9c9cdff2588",
+                  "prediction_actuator_sha256": "044548705dfac62c5fa3ed4e26ac8d02061f2fc731719c81cb38268da650f90d"
+                },
+                {
+                  "native": 50,
+                  "admitted": false,
+                  "minimum_raw_m": 0.19437879382039489,
+                  "static_minimum_raw_m": 0.5348842147094646,
+                  "dynamic_minimum_raw_m": 0.19437879382039489,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "480f410978130eb5e4ad35ae2bf9551afc95338bd278a9e00efe99ee7bf531e8",
+                  "prediction_actuator_sha256": "b5b006adf7bcbb8b0e59a2735b4aae0a0445bf98a2599930f868ea7dc9dda6fb"
+                },
+                {
+                  "native": 25,
+                  "admitted": false,
+                  "minimum_raw_m": 0.21402464259358198,
+                  "static_minimum_raw_m": 0.5348842147094646,
+                  "dynamic_minimum_raw_m": 0.21402464259358198,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "e4a1ab68681dda2891dd0cb961dd2673c49d837eb7501989aef5a9129359a2ec",
+                  "prediction_actuator_sha256": "8103d8241a218e1f03362ea8b7cc87bc3caf9a85649c73f418e9f7c954695d4a"
+                },
+                {
+                  "native": 5,
+                  "admitted": false,
+                  "minimum_raw_m": 0.23655771070073675,
+                  "static_minimum_raw_m": 0.5348842147094646,
+                  "dynamic_minimum_raw_m": 0.23655771070073675,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "9b3819b4f168f239a1e291ce56540001d4c23bc85be93836fd1aacfa9e8ad340",
+                  "prediction_actuator_sha256": "ca3ea76c6ba2d781ab9e52b03d0485c13cc70762d3bc56a34b7f1268ee96c490"
+                }
+              ],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.23996851955994683,
+                "static_minimum_raw_m": 0.5346212059409619,
+                "dynamic_minimum_raw_m": 0.23996851955994683,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "745a3ae22aab567395235a683ede88e67d56c51f81fed174ed9529d73bfb2319",
+                "prediction_actuator_sha256": "9d7026dd1560e8fba21e569d383219f1a2d2b849b74af52867c3f44836c69123"
+              },
+              "proposal": "TERMINAL_STOP",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5675,
+              "certificate_origin_native": 3375,
+              "recovery_origin_before": null,
+              "recovery_origin_after": 3400,
+              "measured_settled": false,
+              "qualification_error": null
+            },
+            "last_observation": {
+              "native_tick": 5575,
+              "time": 55.74999999999748,
+              "origin": {
+                "state": [
+                  -3.2375223491595886,
+                  -1.7093474655284246,
+                  -0.00267482347299718,
+                  9.204528088405647e-07,
+                  -3.7934002194569266e-08,
+                  -1.0912342094931282e-07,
+                  -0.08574435918054488,
+                  1.4238718116355186e-12
+                ],
+                "last_ctrl": [
+                  -0.07499928541318042,
+                  -0.09799006232779468,
+                  0.0,
+                  0.0
+                ],
+                "integral": 0.0,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "8f3a3d127e7ef488dc5b11cf6dbf0522ed16b95873a2c1ff3138e4d5c54512e0",
+                "tracked_at_s": 55.74999999999748,
+                "track_age_s": 0.34999999999993037
+              },
+              "attempts": [],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.061411914635309456,
+                "static_minimum_raw_m": 0.5346179309482517,
+                "dynamic_minimum_raw_m": 0.061411914635309456,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "51fa9738e85eab9dbe1fac7f37374390e8fd6f8b73186e92b461c250862f700f",
+                "prediction_actuator_sha256": "9d7026dd1560e8fba21e569d383219f1a2d2b849b74af52867c3f44836c69123"
+              },
+              "proposal": "REFUSE",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5675,
+              "certificate_origin_native": 3375,
+              "recovery_origin_before": 3400,
+              "recovery_origin_after": 3400,
+              "measured_settled": true,
+              "qualification_error": null
+            }
+          },
+          {
+            "entry": {
+              "native_tick": 3405,
+              "time": 34.050000000001795,
+              "origin": {
+                "state": [
+                  -3.2331168463082975,
+                  -1.7077127894011417,
+                  -0.0050143887830178206,
+                  0.014274036947137882,
+                  -0.00037714066448862426,
+                  0.03946426952143221,
+                  -0.08217750381101308,
+                  -0.47029007222147856
+                ],
+                "last_ctrl": [
+                  -0.1295770626011381,
+                  -0.13570097056707123,
+                  0.4375,
+                  0.4375
+                ],
+                "integral": 0.0036359542446222845,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "f9d7030f259705d447cacae0ede012027e0272243cf96908b2c17745bcfb6356",
+                "tracked_at_s": 34.050000000001795,
+                "track_age_s": 0.0
+              },
+              "attempts": [
+                {
+                  "native": 100,
+                  "admitted": false,
+                  "minimum_raw_m": 0.16024904412668026,
+                  "static_minimum_raw_m": 0.5269990101686239,
+                  "dynamic_minimum_raw_m": 0.16024904412668026,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "2b2c38d3ad2a23ea6ca4d45d77b394789e9a1a54b15dbeb6e7ab2c19c26c5751",
+                  "prediction_actuator_sha256": "f53b1be74b8390ef0af7b623afa4eb683928c7a058bc057bf6fba9722d005a6e"
+                },
+                {
+                  "native": 50,
+                  "admitted": false,
+                  "minimum_raw_m": 0.20406096721814096,
+                  "static_minimum_raw_m": 0.5269990101686239,
+                  "dynamic_minimum_raw_m": 0.20406096721814096,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "e533fcbc052eec428e814293bfc921a9fb97f13f9894e5d803fe16538ff970c8",
+                  "prediction_actuator_sha256": "fd90f5e6641fa80d7e2288a589b369967600490e30405fd87e914fb055ea73d5"
+                },
+                {
+                  "native": 25,
+                  "admitted": false,
+                  "minimum_raw_m": 0.22777581737279654,
+                  "static_minimum_raw_m": 0.5259791953521125,
+                  "dynamic_minimum_raw_m": 0.22777581737279654,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "112ba574eb80bea7d8ccb4a911935a42e06995ce8cc62e92f7192743af611bca",
+                  "prediction_actuator_sha256": "7a7e0a91692c827d3c5ebb7496ec6e0a48df061a5e11b2ce6212b432760f6279"
+                },
+                {
+                  "native": 5,
+                  "admitted": false,
+                  "minimum_raw_m": 0.23821192223867013,
+                  "static_minimum_raw_m": 0.533235157294462,
+                  "dynamic_minimum_raw_m": 0.23821192223867013,
+                  "required_raw_m": 0.24353421020226934,
+                  "legal": true,
+                  "prediction_states_sha256": "be67a06c2177eca97d9dbe7757df6c7fbfce958225df363d00a862688eb336ca",
+                  "prediction_actuator_sha256": "9d1b4ac67e09dceb8a0705720f58f186d0aa3a3c2d5f597f73ee049e1e3313fa"
+                }
+              ],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.24276312637140515,
+                "static_minimum_raw_m": 0.5354115169175371,
+                "dynamic_minimum_raw_m": 0.24276312637140515,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "0384f258652d2e24a87aa9e45f20caa48215e9aa3203614e049fabec26b37046",
+                "prediction_actuator_sha256": "5ced476ff83730772fc66adbb4461b180dce8d7a3ae16d67cc80ea7b80511f63"
+              },
+              "proposal": "TERMINAL_STOP",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5700,
+              "certificate_origin_native": 3400,
+              "recovery_origin_before": null,
+              "recovery_origin_after": 3405,
+              "measured_settled": false,
+              "qualification_error": null
+            },
+            "last_observation": {
+              "native_tick": 5580,
+              "time": 55.79999999999747,
+              "origin": {
+                "state": [
+                  -3.232703314076503,
+                  -1.7077548506285394,
+                  -0.0002241333863155879,
+                  1.428177545546471e-06,
+                  -9.878079577356606e-08,
+                  -2.2213656258461658e-07,
+                  -0.13274493993155595,
+                  3.3370791202880077e-12
+                ],
+                "last_ctrl": [
+                  -0.1295770626011381,
+                  -0.13570097056707123,
+                  0.0,
+                  0.0
+                ],
+                "integral": 0.0,
+                "virtual_rate": 0.6
+              },
+              "forecast": {
+                "outer_cells_sha256": "a6befdd4a8b12f6bf70a5785e7fe67e82eb49c3a8477b0a861c03cf48ae70171",
+                "tracked_at_s": 55.79999999999747,
+                "track_age_s": 0.44999999999991047
+              },
+              "attempts": [],
+              "hold": {
+                "native": 0,
+                "admitted": false,
+                "minimum_raw_m": 0.23701668981055377,
+                "static_minimum_raw_m": 0.5353275360241163,
+                "dynamic_minimum_raw_m": 0.23701668981055377,
+                "required_raw_m": 0.24353421020226934,
+                "legal": true,
+                "prediction_states_sha256": "fa54f435da638f0ca08bf690542f971ed9fe6ce1d98e5343a5bcf4a6beb64980",
+                "prediction_actuator_sha256": "de4965f0f9e2fc76a4fc9a1d4017c927556557ef14efc8b7d7482d6bbc0550f2"
+              },
+              "proposal": "REFUSE",
+              "proposed_native": 0,
+              "selected": "RESERVED_BRAKE",
+              "applied_native": 25,
+              "certified_until_native": 5700,
+              "certificate_origin_native": 3400,
+              "recovery_origin_before": 3405,
+              "recovery_origin_after": 3405,
+              "measured_settled": true,
+              "qualification_error": null
+            }
+          }
+        ],
+        "forward_ticks": [
+          1025,
+          1030
+        ],
+        "terminal_distance_memory_minus_ablation_m": -0.004825810894967919,
+        "resumptions_memory_minus_ablation": -3,
+        "arrivals": [
+          false,
+          false
+        ]
+      }
+    }
+  }
+}

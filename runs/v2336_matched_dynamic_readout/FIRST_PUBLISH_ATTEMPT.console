@@ -1,0 +1,15 @@
+Started phase-v2336-matched-readout.service - /usr/bin/env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2336_matched_dynamic_readout/publish.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2336_matched_dynamic_readout/compare.py", line 8, in <module>
+    import numpy as np
+ModuleNotFoundError: No module named 'numpy'
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2336_matched_dynamic_readout/publish.py", line 107, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2336_matched_dynamic_readout/publish.py", line 84, in main
+    subprocess.run(["taskset", "-c", "4", "/usr/bin/python3", "-B", str(HERE / "compare.py"), str(result)],
+  File "/usr/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['taskset', '-c', '4', '/usr/bin/python3', '-B', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2336_matched_dynamic_readout/compare.py', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2336_matched_dynamic_readout/drive/RESULT.json']' returned non-zero exit status 1.
+phase-v2336-matched-readout.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2336-matched-readout.service: Failed with result 'exit-code'.
