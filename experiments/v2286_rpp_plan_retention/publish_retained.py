@@ -44,8 +44,16 @@ def close():
                 if (terminal / name).exists()]
     assert terminal.joinpath("RESULT.json").is_file() or terminal.joinpath("FAILURE.json").is_file()
     paired = ROOT / "runs/v2282_paired_long_horizon/FINAL_PAIRED_READOUT.json"
-    sync(evidence + [paired], "Close RPP retained-plan diagnostic and verify the V2282 paired counts")
-    extra = RETAIN + [paired] + [path for path in evidence if path.name == "BRAKE_AUDIT.json"]
+    check = ROOT / "runs/v2287_common_route_input_check/RESULT.json"
+    refusal = ROOT / "runs/v2288_rpp_terminal_refusal/RESULT.json"
+    supplements = [
+        paired, check, refusal, ROOT / "docs/V2286_RPP_CLOSED_LOOP_20261205.md",
+        ROOT / "experiments/v2287_common_route_input_check/check.py",
+        ROOT / "experiments/v2288_rpp_terminal_refusal/check.py",
+    ]
+    sync(evidence + supplements + [Path(__file__)],
+         "Close the retained-plan diagnostic and verify common controller inputs")
+    extra = RETAIN + supplements + [path for path in evidence if path.name == "BRAKE_AUDIT.json"]
     archive(OUT, "phase-v2286-rpp-retained-plan-20261205", extra=extra)
 
 
