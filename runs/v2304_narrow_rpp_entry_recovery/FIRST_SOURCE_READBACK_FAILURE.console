@@ -1,0 +1,17 @@
+Started phase-v2304-rpp-north-supervisor.service - /usr/bin/bash /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2304_narrow_rpp_entry_recovery/queue.sh.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2304_narrow_rpp_entry_recovery/publish.py", line 84, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2304_narrow_rpp_entry_recovery/publish.py", line 80, in main
+    (source if args.stage == "source" else close)()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2304_narrow_rpp_entry_recovery/publish.py", line 55, in source
+    proof = pub.record.readback(SELECTED + [launch, parent_receipt, original, east / "RESULT.json"])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2283_rpp_parameter_binding/publish.py", line 40, in readback
+    blob = transport.run(["git", "rev-parse", f"{commit}:{relative}"]).stdout.decode().strip()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_four_lane/publish.py", line 38, in run
+    raise RuntimeError(dict(command=args[:3], returncode=p.returncode, stderr=p.stderr.decode(errors='replace')[:2000]))
+RuntimeError: {'command': ['git', 'rev-parse', '9b0f3f9d843067384929938225e5fb288c2c4027:runs/v2303_narrow_four_methods/LAUNCHER_READBACK.json'], 'returncode': 128, 'stderr': "fatal: 路径 'runs/v2303_narrow_four_methods/LAUNCHER_READBACK.json' 在磁盘上，但是不在 '9b0f3f9d843067384929938225e5fb288c2c4027' 中\n"}
+phase-v2304-rpp-north-supervisor.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2304-rpp-north-supervisor.service: Failed with result 'exit-code'.

@@ -16,7 +16,8 @@ spec = importlib.util.spec_from_file_location(
 pub = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pub)
 SELECTED = [HERE / name for name in ("PROTOCOL.md", "run.py", "publish.py", "queue.sh")]
-SELECTED += [OUT / name for name in ("TASKS.json", "PAIRED_INPUTS.json", "ENTRY_FAILURE_BINDING.json")]
+SELECTED += [OUT / name for name in ("TASKS.json", "PAIRED_INPUTS.json", "ENTRY_FAILURE_BINDING.json",
+                                     "FIRST_SOURCE_READBACK_FAILURE.console")]
 
 
 def closure(task):
@@ -48,10 +49,15 @@ def source():
         "preserved_inputs": {str(path.relative_to(ROOT)): pub.record.transport.sha(path.read_bytes()) for path in files},
         "parent_source_files": parent_files,
     }
-    for name in ("TASKS.json", "PAIRED_INPUTS.json"):
-        pub.record.save(OUT / name, (PARENT / name).read_bytes())
-    pub.record.save(OUT / "ENTRY_FAILURE_BINDING.json", pub.record.transport.encoded(gate))
-    pub.record.sync(SELECTED, "Freeze the separate Phase RPP north entry recovery")
+    inputs = {name: (PARENT / name).read_bytes() for name in ("TASKS.json", "PAIRED_INPUTS.json")}
+    inputs["ENTRY_FAILURE_BINDING.json"] = pub.record.transport.encoded(gate)
+    for name, data in inputs.items():
+        path = OUT / name
+        if path.exists():
+            assert path.read_bytes() == data, path
+        else:
+            pub.record.save(path, data)
+    pub.record.sync(SELECTED + [launch], "Bind the existing ROS launch receipt for the RPP recovery")
     proof = pub.record.readback(SELECTED + [launch, parent_receipt, original, east / "RESULT.json"])
     pub.record.save(OUT / "SOURCE_READBACK.json", pub.record.transport.encoded(proof))
 
