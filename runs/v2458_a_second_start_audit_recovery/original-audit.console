@@ -1,0 +1,15 @@
+Started phase-v2458-a-second-start-audit-recovery-original-audit.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2458_a_second_start_audit_recovery/run.py original audit.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2458_a_second_start_audit_recovery/run.py", line 109, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2458_a_second_start_audit_recovery/run.py", line 101, in main
+    outcomes = {arm: audit_arm(policy, fixture, exact, arm, reference) for arm in ARMS}
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2458_a_second_start_audit_recovery/run.py", line 101, in <dictcomp>
+    outcomes = {arm: audit_arm(policy, fixture, exact, arm, reference) for arm in ARMS}
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2458_a_second_start_audit_recovery/run.py", line 62, in audit_arm
+    normal, end = policy.execute(vehicle, policy.dense.Gate(setup), output, task, audit=audit_span)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2443_second_a_paired_navigation/run.py", line 84, in execute
+    assert kept is not None and kept[1]["admitted"] and kept[1] == known_initial
+AssertionError
+phase-v2458-a-second-start-audit-recovery-original-audit.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2458-a-second-start-audit-recovery-original-audit.service: Failed with result 'exit-code'.
