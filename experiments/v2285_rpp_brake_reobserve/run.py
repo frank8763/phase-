@@ -24,6 +24,8 @@ COLLISION = {
 CADENCE = 5
 RECOVERY_LIMIT = 200
 MOTION_LIMIT = 0.005
+METHOD = "RPP"
+SOLVER = None
 
 
 def gate():
@@ -51,7 +53,8 @@ def run(entry_only):
     vehicle = pilot.create_vehicle(path, task)
     pilot.BRIDGE = BRIDGE
     goal = task["goal_xy"]
-    solver = pilot.Solver(route["path"])
+    build_solver = pilot.Solver if SOLVER is None else SOLVER
+    solver = build_solver(route["path"])
     previous = None
     brake_steps = replies = refusals = resume_count = 0
     terminal = "NORMAL_HORIZON"
@@ -76,7 +79,7 @@ def run(entry_only):
                     decision["kind"] = "WAIT_FOR_BRAKE"
                 else:
                     if solver is None:
-                        solver = pilot.Solver(route["path"])
+                        solver = build_solver(route["path"])
                     try:
                         v, w, receipt = solver.solve(vehicle, goal)
                     except RuntimeError as exc:
@@ -114,16 +117,16 @@ def run(entry_only):
         pilot.write(path / "REPLAY.json", replay_capability(vehicle))
         pilot.write(path / "SOURCE_MANIFEST.json", {"identity": identity, "remote_source_barrier": True})
         pilot.write(path / "CAPABILITY_SUMMARY.json", {
-            "method": "RPP", "actual_native": vehicle.count, "recorded_native": len(vehicle.rows),
+            "method": METHOD, "actual_native": vehicle.count, "recorded_native": len(vehicle.rows),
             "normal_native": normal, "stop_native": pilot.STOP, "bad_contacts": summary["bad_contacts"],
             "minimum_clearance_m": summary["minimum_actual_clearance_m"],
             "live_sensor_packets": len(vehicle.sensor_rows), "solver_calls": replies + refusals,
         })
-        subprocess.run([sys.executable, "-B", str(pilot.OLD / "independent_audit.py"), str(path), "RPP"],
+        subprocess.run([sys.executable, "-B", str(pilot.OLD / "independent_audit.py"), str(path), METHOD],
                        cwd=ROOT, check=True)
         subprocess.run([sys.executable, "-B", str(Path(__file__)), "audit"], cwd=ROOT, check=True)
         pilot.write(path / "RESULT.json", {
-            "formal_task": False, "normal_native": normal, "brake_native": brake_steps,
+            "method": METHOD, "formal_task": False, "normal_native": normal, "brake_native": brake_steps,
             "stop_native": pilot.STOP, "refusals": refusals, "resumed": resume_count, "terminal": terminal,
             "position_and_stop_endpoint": summary["goal_distance_m"] <= 0.45
             and summary["final_translation_speed_m_s"] <= 0.03,
