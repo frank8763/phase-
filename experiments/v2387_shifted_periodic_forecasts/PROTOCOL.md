@@ -1,0 +1,5 @@
+# V2387 · Test declared periodic forecasts on the fixed spatial grid
+
+Keep every V2386 actual measured root, action length, steering, full braking tail and predictive floor. The broad causal forecast denied all 56 actions, although offline true-actor geometry and endpoint both permit eight sampled actions per location. Apply the two existing periodic estimators to those exact action trajectories. Use only interval observations from past measured scans, at the existing 250-step history cadence, and the public frequency interval [0.055, 0.075] rad/s with the same speed and acceleration limits. Keep the original broad certificate as an exact witness. Report each separate periodic result, including unavailable or uncovered forecasts. Actor truth checks coverage offline and is excluded from the coqualification selection. Any candidate action is conditional on the disclosed motion class and needs a separate prospective physical test and audit before use.
+
+One isolated CPU2 readout with both locks and a 240-second execution limit. CPU5 uses the already verified V2386 records and closes Git and independent Release actual readback. Zero added physical and formal steps.
