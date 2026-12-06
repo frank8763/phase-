@@ -1,0 +1,5 @@
+# West transfer brakes at saved measured roots
+
+Use the actual V2576 long-arm tape only after full physical, replay and independent audit closure and Git and Release readback. From the identical starting root native 6,915 and the already frozen actor forecast, compare production C++ full 2,200-step brakes at fixed relative native indices 2,700, 2,800, 2,900, 3,000, 3,100, 3,200, 3,300 and 3,400. At each index reconstruct the actual state and actuator memory from the complete measured prefix. Compare to the corresponding modeled state and controller memory, preserving both sets of predicted minima, hashes, legal controls and stopped-tail checks. Reproduce the observed refusal at 3,400. Evaluate truth coverage independently after the causal results. Preserve the 0.24353421020226934 m prediction floor and 0.15 m physical floor. No new model integration or formal tasks. Passing saved brakes qualify an entry for a later fresh-command study only.
+
+One isolated double-locked CPU2 screen at most 420 s, CPU5 source and Release readback up to 1,700 s, including up to 540 s waiting for V2576 closure. Retain all original material.
