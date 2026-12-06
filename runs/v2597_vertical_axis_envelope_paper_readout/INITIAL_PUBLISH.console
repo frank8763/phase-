@@ -1,0 +1,21 @@
+Started phase-v2597-vertical-axis-envelope-paper-readout.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2597_vertical_axis_envelope_paper_readout/publish.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2597_vertical_axis_envelope_paper_readout/publish.py", line 94, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2597_vertical_axis_envelope_paper_readout/publish.py", line 79, in main
+    bind("phase-v2594-vertical-reserved-commitment-paper-readout", filmed / "drive/RESULT.json",
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2597_vertical_axis_envelope_paper_readout/publish.py", line 49, in bind
+    proof = base.read(receipt)
+            ^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 28, in read
+    return json.loads(path.read_text())
+                      ^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/phase-v2594-vertical-reserved-commitment-paper-readout-20261206-transport/REMOTE_CLOSURE.json'
+phase-v2597-vertical-axis-envelope-paper-readout.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2597-vertical-axis-envelope-paper-readout.service: Failed with result 'exit-code'.
