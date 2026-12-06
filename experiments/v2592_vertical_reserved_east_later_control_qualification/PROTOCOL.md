@@ -1,0 +1,5 @@
+# Control and full-brake qualification at measured east window times
+
+Require closed V2591 exact physical observation through native 13,115 and the archived V2590 east geometry window. Test the predeclared first, middle and last clock offsets of that window, native 11,715, 12,415 and 13,115. Use the same reserved route, two prediction control modes, original C++ equivalence check, causal range history and full 2,200-step brake as V2589. Use the same fixed commitment caps and local transfer-reserve rule as the west V2581 study. Report the nominal and reserve-aware partitions and all refusals. Use actor truth only in independent coverage verification. An eligible modeled plan still requires a new same-root physical scope and fresh full-block and brake certificates. No model integration of the vehicle or formal outcome in this wave.
+
+One isolated double-locked Phase CPU2 screen up to 1,020 s. CPU5 source binding, Git and Release actual readback and exact transport cleanup within 2,450 s including up to 540 s waiting for V2591. Retain the old six early-clock refusals and all source tapes.
