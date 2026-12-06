@@ -1,0 +1,140 @@
+"""Admit the two fixed north actor phases at the actual zero state."""
+from datetime import datetime, timezone
+import importlib.util
+import os
+from pathlib import Path
+import subprocess
+import time
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+RUNS = ROOT / "runs"
+EXP = ROOT / "experiments"
+OUT = RUNS / HERE.name
+WAVE = "phase-v2706-north-dynamic-native-zero"
+PRIOR = RUNS/"v2703_north_independent_actor_geometry"
+PRIOR_WAVE = "phase-v2703-north-independent-actor-geometry"
+MAP = RUNS / "v2674_prospective_braked_reference_screen/north_shifted_west_opening"
+REG = EXP / "v2703_north_independent_actor_geometry/REGISTRATION.json"
+
+
+def load(path,name=None):
+    spec = importlib.util.spec_from_file_location(name or path.parent.name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    assert os.sched_getaffinity(0) == {5}
+    os.chdir(ROOT)
+    marker = PRIOR/"QUEUE_EXIT"
+    until = time.monotonic() + 1320
+    while not marker.is_file():
+        assert time.monotonic() < until
+        assert subprocess.run(["systemctl","--user","is-active","--quiet",
+                               "phase-v2703-north-independent-actor-geometry"]).returncode == 0
+        time.sleep(8)
+    assert marker.read_text().strip() == "0"
+    load(EXP / "v2417_a_uncertainty_attribution/dispatch.py").verify_closed(PRIOR)
+    helper = load(EXP / "v2371_b_shifted_phase_pairs/dispatch.py")
+    base = helper.load(EXP / "v2323_global_static_pair/dispatch.py")
+    binder = helper.load(EXP / "v2397_vertical_source_continuation/dispatch.py")
+    transfer = helper.load(EXP / "v2450_a_bounded_causal_timing_transfer/dispatch.py")
+    record = base.record
+    record.transport.api = base.transport_api
+    helper.OUT, helper.HERE, helper.WAVE = OUT, HERE, WAVE
+
+    once = OUT / "QUEUE.once"
+    with once.open("x") as stream:
+        stream.write(datetime.now(timezone.utc).isoformat()+"\n")
+    source = [once, *(HERE / n for n in ("PROTOCOL.md", "dispatch.py", "run.py", "scene.py"))]
+
+    def bind(path, tag):
+        receipt = helper.receipt(tag)
+        binder.bound_git(base, path, receipt)
+        source.extend((path, receipt))
+        return base.read(path)
+
+    geometry = bind(PRIOR / "drive/RESULT.json", PRIOR_WAVE + "-readout")
+    config = bind(REG, PRIOR_WAVE + "-readout")
+    prior_source = bind(PRIOR / "SOURCE_READBACK.json", PRIOR_WAVE + "-readout")
+    assert geometry["geometry_pass"] and geometry["earliest_common_delay"] is None
+    mtag = "phase-v2674-prospective-braked-reference-screen-north-shifted-west-opening-native-zero"
+    public_map = bind(MAP / "PUBLIC_MAP.json", mtag)
+    static_task = bind(MAP / "TASK.json", mtag)
+    inherited = prior_source["files"]
+    build = RUNS / "v2326_global_static_bound_allocator/BUILD.json"
+    binary = ROOT / base.read(build)["binary_path"]
+    assert binder.digest(record, binary) == base.read(build)["binary_sha256"]
+    source.extend((build, binary))
+    source += [EXP / name for name in ("v2513_heldout_map_native_admission/scene.py",
+                "v2522_heldout_dynamic_zero_admission/run.py", "v2547_vertical_dynamic_native_zero/horizontal_axis.py",
+                "v2299_visible_crossing_reference/scene.py", "v858_nav2_verified/vehicle.py",
+                "v2531_heldout_dynamic_steering_gate/steering_certificate.py")]
+    for name, sha in inherited.items():
+        assert binder.digest(record, ROOT / name) == sha, name
+    states={}
+    for condition in config["phases"]:
+        key=condition["key"]
+        entry=geometry["earliest_individual_delays"][key]
+        states[key]={"qualification":"unexecuted","new_physical_steps":0}
+        if entry is None:
+            continue
+        task={**static_task,"task_id":key,"dynamic":True,"seed":condition["seed"],"phase":condition["phase_rad"],
+              "actor":config["actor"],"oracle_wait_s":entry["delay_s"],"nominal_clearance_lower_m":min(entry["details"][key].values()),
+              "actor_static_clearance_lower_m":geometry["actor_sweep_static_lower_m"]}
+        folder=OUT/key
+        folder.mkdir()
+        for name,value in (("TASK.json",task),("PUBLIC_MAP.json",public_map)):
+            path=folder/name
+            record.save(path,record.transport.encoded(value))
+            source.append(path)
+
+    frozen = OUT / "SOURCE_READBACK.json"
+    transfer.git_scope(base,record,source,"Freeze the north dynamic phases and identical public-strip qualification",frozen,inherited)
+    review, saved = ROOT / "REVIEW_PENDING", OUT / "PRIOR_REVIEW_GATE"
+    with base.locks():
+        assert review.read_text().startswith("V2332 alternate dynamic phase closed")
+        review.rename(saved)
+    publications = []
+    try:
+        for key, state in states.items():
+            folder = OUT / key
+            if not folder.is_dir():
+                continue
+            label = key.replace("_","-")
+            console = helper.invoke(base,label,"measure",180)
+            scope = folder / "REFERENCE"
+            receipt = helper.publish(base,label+"-native-zero",scope,[*source,frozen,console])
+            publications.append(receipt)
+            result = scope / "drive/RESULT.json"
+            state["release_id"] = base.read(receipt)["release_id"]
+            if not result.is_file():
+                state["qualification"] = "technical_censor"
+                continue
+            binder.bound_git(base,result,receipt)
+            state["qualification"] = "admitted" if base.read(result)["passed"] else "safety_refusal"
+    finally:
+        with base.locks():
+            assert not review.exists()
+            saved.rename(review)
+
+    summary = OUT / "SUMMARY"
+    (summary / "drive").mkdir(parents=True)
+    record.save(summary/"drive/RESULT.json", record.transport.encoded({
+        "conditions": states, "shared_delay_eligible": False, "new_formal_outcomes": 0, "new_physical_steps": 0,
+    }))
+    owner = OUT / "OWNED_CHILD"
+    result_receipt = helper.publish(base,"summary",summary,[*source,frozen,*publications,*([owner] if owner.is_file() else [])])
+    binder.bound_git(base, summary / "drive/RESULT.json", result_receipt)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException:
+        (OUT/"QUEUE_EXIT").write_text("1\n")
+        raise
+    else:
+        (OUT/"QUEUE_EXIT").write_text("0\n")
