@@ -18,3 +18,16 @@ Progress is the decrease in goal distance from the departure state to the end of
 The west RPP trace completed the full brake and exact replay, with zero bad contacts. The time-aligned reserve audit returned −0.197728 m despite complete measured actor coverage. The technical censor remains part of the physical ledger.
 
 [Native duration screen](https://github.com/frank8763/phase-/releases/tag/phase-v2598-vertical-equal-native-proposal-readout-20261206) · [Physical registry and archive receipts](https://github.com/frank8763/phase-/releases/tag/phase-v2599-vertical-native-matched-commitment-summary-20261206)
+
+## Shorter west commitment
+
+After the 3,400-step RPP censor, the follow-up used the common 2,600-step duration already admitted for RPP and DWA in the earlier screen. It restored the same measured west departure, repeated each method's native query, and executed the same 2,200-step brake with the original physical and prediction gates. Each arm recorded 11,715 native steps, including the common approach, and passed exact replay and independent physical and causal audits.
+
+| Method | Measured progress (m) | Terminal distance (m) | Minimum audited reserve (m) | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| RPP | 2.342139 | 3.929260 | 0.052532 | Bounded nonarrival |
+| DWA | 0.238043 | 6.033356 | 0.112226 | Bounded nonarrival |
+
+Shortening the commitment made the west RPP motion and brake certifiable on the tested measured history. The follow-up leaves the earlier RPP technical censor and the formal registries intact. Both new trials ended at the registered first-block boundary.
+
+For each method, the short and long runs matched in full native state, control, range and contact through native step 9,515. The two commands diverged at the next step, when the shorter arms began braking. [Physical pair and verified records](https://github.com/frank8763/phase-/releases/tag/phase-v2602-vertical-native-2600-pair-summary-20261206) · [Long RPP reserve diagnosis](https://github.com/frank8763/phase-/releases/tag/phase-v2601-vertical-native-reserve-diagnosis-readout-20261206)

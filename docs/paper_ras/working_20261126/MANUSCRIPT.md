@@ -227,6 +227,12 @@ In the two physical axis-cell arms, the same first request was refused at the ma
 
 In a subsequent native-proposal comparison, RP-CCR and DWA completed a common 3,400-step commitment and complete brake in each phase. Goal distance decreased by 2.636 m in each RP-CCR arm and 0.310 m in each DWA arm. All four are bounded nonarrivals. The west RPP arm completed the physical record and exact replay, but the independent audit found a negative time-aligned clearance reserve of −0.197728 m. The arm remains a technical censor. The other three registered slots did not qualify for the physical wave under the shared eligibility rule. This comparison fixes the time allowed for the first commitment and preserves each method's speed and curvature output. [Native first-block outcomes](../../PHASE_VERTICAL_NATIVE_MATCHED_COMMITMENT_20261206.md)
 
+A west-phase follow-up used the shared 2,600-step duration from the original screen and repeated the same native commands with the complete brake. RPP and DWA reduced goal distance by 2.342 m and 0.238 m, with minimum audited reserves of 0.053 m and 0.112 m. Both arms passed exact replay and the independent safety and causal audits. The earlier 3,400-step RPP result remains a technical censor. This follow-up isolates an effect of the braking switch on verified execution within one measured phase.
+
+![West-phase goal distance at two matched commitment lengths](../../../runs/v2603_vertical_duration_paper_readout/drive/WEST_COMMITMENT_DURATION.svg)
+
+**Figure 3.** For each method, both measured runs matched exactly through native step 9,515 in state, control, range and contact. The gray dotted line marks the shorter arm's brake switch. The red dotted line marks the first failure of the time-aligned reserve on the longer RPP trajectory.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
