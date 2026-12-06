@@ -301,6 +301,14 @@ The registered intermediate wave used a 2,100-step maximum. Its ten slots yielde
 
 **Figure 10.** At the matched east state, periodic history admits the shared 400-step proposal followed by the full brake. The terminal-distance panel shows both phase-specific pairs. A strict arrival additionally requires the heading, stopped-speed and audit checks.
 
+### 6.9 Transfer to an independent east layout
+
+The east layout uses a vertical actor in a different opening geometry. Both phases met the preregistered geometry and stationary gates. Three other prospective layouts lacked one phase witness each. The ten east slots yielded 0 strict arrivals, 7 safety refusals, 3 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. All assigned slots remain in the denominator. The full and axis-only comparisons share the same native proposer and ceilings. Each phase contributes a within-layout comparison. In the positive phase, full RP-CCR stopped short of the strict goal. The three baselines produced 0 strict arrivals. In that phase, the full-versus-axis distance reduction was +0.000 m and the strict-arrival difference was +0. In the negative phase, full RP-CCR stopped short of the strict goal. The three baselines produced 0 strict arrivals. In that phase, the full-versus-axis distance reduction was +0.010 m and the strict-arrival difference was +0. [Two-layout results and archive ledger](../../PHASE_DYNAMIC_LAYOUT_TRANSFER_20261207.md)
+
+![Stopped goal distances in the independent dynamic layouts](../../../runs/v2735_dynamic_layout_transfer_readout/drive/DYNAMIC_LAYOUT_TRANSFER.svg)
+
+**Figure 11.** Circles indicate strict stopped arrivals, squares indicate safety refusals and diamonds indicate bounded nonarrivals. The dashed line is the positional component of the strict arrival gate.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
