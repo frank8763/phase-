@@ -1,0 +1,5 @@
+# Forward route from the measured end of the RPP retreat
+
+After V2613 has a complete passing physical and causal record and Git and independent Release readback, apply the exact V2394 bounded forward lattice to the actual final stopped state. This uses the public static map, the original whole-footprint 0.26 m geometry gate, the same 16,000 expansions and 60-second search bound. The input task is the original west-phase route and goal. No retreat or adjustment of the final measured coordinates is allowed. The earlier hypothetical join and its mismatch are retained for comparison.
+
+No new physics, vehicle integration, replay, dynamic forecast or controller query. A geometric route would only become input for a distinct later causal departure and braking qualification. The old outcomes and formal denominators are preserved. Use CPU4 for geometry for at most 180 seconds and CPU5 for prerequisites and actual readback. One geometry attempt only, with the parent check and all handling bounded to 3,600 seconds.
