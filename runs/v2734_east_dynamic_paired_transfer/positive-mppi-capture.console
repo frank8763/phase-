@@ -1,0 +1,1391 @@
+Started phase-v2734-east-dynamic-paired-transfer-positive-mppi-capture.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2734_east_dynamic_paired_transfer/run.py positive-mppi capture.
+V2_6_STEERING_GRID=9
+V2_9_ESCAPE_DEPTH_CAP=8
+V2_9_ESCAPE_DEPTH_USES_PARENT_CHAIN=TRUE
+V41_START_EDGE_XY_RESOLUTION_FACTOR=0.5
+V2_6_BOUNDED_ESCAPE_PATCH_ACTIVE guard_m=0.05 maximum_initial_deficit_m=0.025 dense_resolution_m=0.01 global_guard_lowered=False source_files_modified=False
+LONG_GOAL_RESET_PATCH_INSTALLED=TRUE
+V2_FULL_RESET_START seed= 95000011 output= /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2734_east_dynamic_paired_transfer/positive-mppi/drive/vehicle/paired
+[Phase9-H2 friction touched] ['left_front_wheel', 'left_front_wheel', 'right_front_wheel', 'right_front_wheel', 'left_rear_wheel', 'left_rear_wheel', 'right_rear_wheel', 'right_rear_wheel']
+[Phase9-H2.1 steer-first-yaw-lag-brake] enabled: base=Phase9-A, no G4/G5, rear_sync, steer_first_brake
+[Phase9-H2.2 yaw-rate closed-loop] enabled: based on H2.1 confirmed, yaw-lag adaptive speed limit
+[Phase9-H3.1-plus yaw+velocity sync] enabled: yaw compensation + planar velocity alignment
+[Phase9-I1.5 steer-lag guard] enabled
+LONG_GOAL_RESET_SELECTED {"seed": 95000011, "attempt": 40, "start_xy": [-1.6134095191955566, 4.017680644989014], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.984389781951904, "base_astar_path_length_m": 7.497056303327895, "base_astar_path_points": 36}
+[Phase8 exact scene edit] removed: ['real_circle_obs_9', 'real_circle_obs_10']
+[Phase8 exact scene edit] set box xy: [('real_rect_obs_6', -4.15, 1.1, -5.083, 1.612), ('real_rect_obs_7', 4.05, -3.1, 5.638, -4.315), ('real_rect_obs_8', -2.2, -3.8, -2.202, -4.531), ('real_rect_obs_9', 2.2, -1.85, 3.2, -2.85)]
+LONG_GOAL_NATIVE_GATE_METRICS {"seed": 95000011, "start_xy": [-1.600000023841858, 4.0], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.9660968319116074, "global_path_length_m": 7.476964965858983, "path_points": 588, "path_start_error_m": 0.0, "path_goal_error_m": 0.08809621157399179}
+LONG_GOAL_START_CLEARANCE = {"global_path_length_m": 7.476964965858983, "goal_xy": [-1.2777841091156006, -2.9586408138275146], "initial_map_collision": false, "initial_min_lidar_m": 0.9583333134651184, "initial_obstacle_contact_count": 0, "initial_obstacle_contacts": [], "known_map_extra_margin_m": 0.6810836791992188, "known_map_free_with_extra_020m": true, "robot_radius_m": 0.28, "start_xy": [-1.600000023841858, 4.0], "straight_distance_m": 6.9660968319116074}
+LONG_GOAL_START_CLEARANCE_GATE = PASS
+LONG_GOAL_NATIVE_GATE = PASS
+LONG_GOAL_PAIRED_ROLLOUT_START = TRUE
+[INFO] [1796578475.000995415] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578475.001237648] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578475.001668680] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578475.016233520] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578475.019047696] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578475.019070256] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578475.019286366] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578475.019301802] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578475.019321989] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578475.019337425] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578475.019425294] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578475.019435980] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578475.019541660] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578475.019553535] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578475.019712648] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578475.019723335] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578475.019830202] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578475.019997628] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578475.020010690] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578475.020097371] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578475.020108058] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578475.021588765] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578475.023373451] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578475.023390075] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578475.024602426] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578475.024633299] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578475.051459394] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578475.053529060] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578475.066285466] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578475.067456258] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578475.067468132] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578475.070688404] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.161683801] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.161926030] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.162355868] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.167156517] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.170170132] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.170190318] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.170393363] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.170408799] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.170425423] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.170439671] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.170522789] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.170532288] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.170634405] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.170646279] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.170804202] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.170813702] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.170922942] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.171064243] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.171076117] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.171162797] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.171172296] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.171327845] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.172655355] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.172667229] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.173365419] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.173397479] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.198158283] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.200097303] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.213348661] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.214378135] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.214387634] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.217337130] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.233548670] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.233756465] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.234207676] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.238680603] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.241631286] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.241651472] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.241856892] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.241872328] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.241900826] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.241913887] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.242001754] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.242012441] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.242110995] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.242121682] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.242276043] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.242287917] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.242391221] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.242539646] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.242551519] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.242637012] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.242647699] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.242794936] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.243873093] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.243894466] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.243956211] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.243987083] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.268973493] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.270901826] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.284173370] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.285182658] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.285193345] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.288101282] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.304010036] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.304213081] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.304650043] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.309405571] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.312358629] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.312377627] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.312580672] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.312596108] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.312618669] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.312631730] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.312714848] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.312726722] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.312825276] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.312835963] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.313004573] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.313016447] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.313116188] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.313263426] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.313275300] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.313361980] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.313371479] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.313515154] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.314839102] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.314850976] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.315542042] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.315575289] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.339940689] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.341867836] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.355233184] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.356236535] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.356247221] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.359167032] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.375815535] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.376031642] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.376469791] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.379877623] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.382963669] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.382983855] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.383185712] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.383201149] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.383222522] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.383235583] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.383318701] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.383328200] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.383431504] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.383443378] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.383598927] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.383610801] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.383711730] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.383858967] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.383870841] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.383967020] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.383977707] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.384103571] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.385425145] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.385439393] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.386134021] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.386163706] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.410791521] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.412738853] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.426067392] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.427089741] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.427100428] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.430114043] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.445823315] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.446037046] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.446474008] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.451209350] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.454195656] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.454214654] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.454415324] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.454430760] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.454450946] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.454465195] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.454553062] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.454563749] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.454664678] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.454676552] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.454835663] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.454849912] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.454961527] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.455111139] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.455123013] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.455206131] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.455215630] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.455340307] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.456659506] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.456671380] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.457369570] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.457398067] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.481567547] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.483557625] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.496835106] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.497910888] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.497921575] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.500874633] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.516854631] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.517153855] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.517594380] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.522281038] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.525281592] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.525301778] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.525503635] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.525517884] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.525538070] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.525551131] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.525641374] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.525652060] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.525755364] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.525767238] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.525929911] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.525940598] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.526041527] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.526188764] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.526200638] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.526287318] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.526296817] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.526444054] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.527747817] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.527760878] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.528465005] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.528495878] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.553008515] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.554892915] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.568144273] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.569177309] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.569186808] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.572206361] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.588176859] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.588395341] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.588829928] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.593267233] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.596202480] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.596221479] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.596429273] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.596444709] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.596466083] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.596480331] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.596564637] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.596574136] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.596672690] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.596684564] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.596841300] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.596850799] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.596963602] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.597112027] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.597123901] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.597209393] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.597218893] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.597379191] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.598696015] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.598709077] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.599431015] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.599463074] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.623925841] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.625820928] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.639408319] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.640416420] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.640427107] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.643364728] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.658800898] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.659024129] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.659461091] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.664159624] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.667449903] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.667468901] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.667676696] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.667690945] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.667711130] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.667725379] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.667809684] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.667817996] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.667926049] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.667939111] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.668099409] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.668111283] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.668214587] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.668364199] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.668374886] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.668458003] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.668467503] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.668605241] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.669922065] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.669933939] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.670622629] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.670652314] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.695202949] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.697121783] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.710481195] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.711515418] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.711526104] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.714551594] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.730955493] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.731265403] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.731709490] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.736261973] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.739217406] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.739236404] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.739441824] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.739456073] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.739476258] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.739489320] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.739574812] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.739584311] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.739684053] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.739694739] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.739849101] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.739859788] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.739982090] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.740129327] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.740140014] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.740225506] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.740235005] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.740367994] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.741650383] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.741665820] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.742358072] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.742388945] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.766817277] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.768797856] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.782182203] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.783133309] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.783143995] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.785934380] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.802009369] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.802218351] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.802670750] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.807469024] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.810438705] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.810457704] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.810663124] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.810678560] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.810699933] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.810712994] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.810800862] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.810811548] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.810917227] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.810929101] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.811087025] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.811098899] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.811201015] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.811349439] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.811361313] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.811447993] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.811457493] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.811588106] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.812903743] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.812916804] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.813598371] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.813628056] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.837750039] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.839651063] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.852903608] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.853830966] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.853840465] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.856766213] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578488.872710589] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578488.872930258] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578488.873368407] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578488.877768903] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578488.880758770] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578488.880778956] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578488.880990313] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578488.881004562] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578488.881024748] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578488.881037809] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578488.881122114] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.881131613] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578488.881230167] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578488.881242041] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578488.881397590] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578488.881409464] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578488.881513955] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578488.881661193] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578488.881671879] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578488.881757372] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578488.881768058] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578488.882554116] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.883252306] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578488.883264180] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578488.883342548] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578488.883373420] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578488.909067518] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578488.911455375] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578488.924982209] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578488.926041368] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578488.926052055] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578488.929282964] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578502.303039406] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578502.303267383] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578502.303699590] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578502.307277166] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578502.310268177] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578502.310288363] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578502.310489030] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578502.310504466] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578502.310524651] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578502.310536525] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578502.310622016] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.310633890] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578502.310737192] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578502.310747879] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578502.310911737] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578502.310921236] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578502.311025726] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578502.311174148] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578502.311184835] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578502.311272701] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.311282200] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578502.311437747] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.312766425] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578502.312778299] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578502.313477666] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.313507350] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578502.337938886] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578502.339804260] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578502.340299398] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578502.341319357] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578502.341328856] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578502.344272372] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578502.359723751] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578502.359941041] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578502.360370873] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578502.365173826] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578502.368171961] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578502.368192146] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578502.368395188] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578502.368410624] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578502.368430810] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578502.368445058] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578502.368529362] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.368537674] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578502.368638601] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578502.368649288] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578502.368803647] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578502.368814334] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578502.368928322] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578502.369073183] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578502.369083869] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578502.369169360] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.369180047] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578502.369320158] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.370626276] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578502.370639337] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578502.371338704] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.371369576] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578502.396024339] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578502.397985891] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578502.398479841] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578502.399505738] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578502.399517611] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578502.402469439] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578502.418057366] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578502.418260408] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578502.418700926] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578502.423425512] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578502.426376152] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578502.426396337] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578502.426598192] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578502.426613628] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578502.426636188] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578502.426649249] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578502.426735928] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.426746615] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578502.426845167] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578502.426857041] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578502.427020899] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578502.427030399] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578502.427130138] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578502.427274999] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578502.427285685] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578502.427369989] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.427379488] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578502.427500601] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.428820968] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578502.428832842] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578502.429510836] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.429541708] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578502.454067046] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578502.455965667] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578502.456444181] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578502.457449892] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578502.457459391] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578502.460360161] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578502.476462224] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578502.476651018] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578502.477093911] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578502.481269927] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578502.484215817] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578502.484234815] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578502.484437857] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578502.484453293] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578502.484473479] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578502.484487727] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578502.484572031] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.484582718] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578502.484683645] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578502.484696706] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578502.484853441] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578502.484864127] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578502.484976928] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578502.485125351] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578502.485136037] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578502.485220341] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.485231027] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578502.485371138] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.486690318] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578502.486702192] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578502.487392059] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.487421744] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578502.512034949] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578502.513966816] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578502.514444143] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578502.515452229] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578502.515462915] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578502.518377934] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578502.533798441] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578502.534001483] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578502.534427752] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578502.538751004] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578502.541777636] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578502.541796634] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578502.542009175] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578502.542024611] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578502.542043609] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578502.542056670] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578502.542139787] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.542150473] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578502.542247838] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578502.542259712] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578502.542418821] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578502.542429507] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578502.542530435] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578502.542676483] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578502.542687169] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578502.542775035] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.542784534] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578502.543555144] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.544254511] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578502.544266385] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578502.544953878] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.544983562] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578502.569385413] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578502.571272160] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578502.571753049] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578502.572758760] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578502.572768260] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578502.575679716] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578502.590485160] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578502.590669204] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578502.591116846] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578502.595362918] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578502.598727953] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578502.598748139] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578502.598965429] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578502.598980865] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578502.599002238] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578502.599015299] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578502.599099603] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.599107915] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578502.599211217] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578502.599221903] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578502.599379825] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578502.599391699] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578502.599493814] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578502.599643423] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578502.599656485] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578502.599745538] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578502.599755037] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578502.600549395] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.601235700] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578502.601248761] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578502.601322379] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578502.601352064] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578502.627194207] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578502.629565405] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578502.630091414] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578502.631342913] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578502.631355974] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578502.634386169] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578516.220191257] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578516.220421606] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578516.220853806] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578516.225809866] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578516.228977755] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578516.228999128] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578516.229204542] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578516.229221165] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578516.229238975] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578516.229254411] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578516.229341089] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578516.229351775] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578516.229457450] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578516.229472886] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578516.229646241] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578516.229655740] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578516.229760228] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578516.229921710] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578516.229935958] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578516.230022636] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578516.230032135] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578516.230155621] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578516.231503279] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578516.231515153] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578516.231915295] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578516.231947354] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578516.257510126] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578516.259764931] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578516.260248189] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578516.261237263] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578516.261247950] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578516.264241296] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578529.977567685] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578529.977799218] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578529.978240913] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578529.983125677] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578529.986189044] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578529.986209229] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578529.986414641] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578529.986428889] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578529.986446699] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578529.986460947] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578529.986565434] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578529.986574933] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578529.986677045] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578529.986688919] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578529.986845649] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578529.986855148] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578529.986967947] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578529.987119928] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578529.987132988] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578529.987218478] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578529.987227977] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578529.987364522] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578529.988702667] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578529.988715728] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578529.989422202] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578529.989451886] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.014139288] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.016086543] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.016569795] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.017580230] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.017588542] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.020552169] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578530.037645268] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578530.037867302] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578530.038316121] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578530.043193757] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578530.046233374] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578530.046252372] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578530.046454221] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578530.046470844] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578530.046492217] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578530.046505278] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578530.046590767] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.046600266] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578530.046702378] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578530.046716626] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578530.046872169] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578530.046894729] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578530.046998028] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578530.047145259] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578530.047157133] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578530.047242622] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.047252121] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578530.047383917] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.048470343] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578530.048481029] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578530.048553457] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.048581954] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.073739538] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.075721226] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.076227037] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.077244597] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.077252908] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.080174978] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578530.096890499] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578530.097138655] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578530.097581537] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578530.102541100] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578530.105573594] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578530.105593779] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578530.105794441] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578530.105809877] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578530.105831249] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578530.105844310] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578530.105938110] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.105947609] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578530.106049721] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578530.106060408] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578530.106217138] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578530.106226637] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578530.106342997] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578530.106489041] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578530.106499727] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578530.106584029] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.106594715] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578530.106731261] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.107804626] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578530.107816499] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578530.107922173] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.107955419] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.133622376] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.135618313] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.136145496] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.137292477] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.137301976] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.140659803] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578530.157801584] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578530.158016494] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578530.158458188] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578530.163366696] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578530.167016611] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578530.167036796] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578530.167242208] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578530.167256456] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578530.167277828] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578530.167290889] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578530.167375191] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.167385877] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578530.167491552] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578530.167502238] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578530.167657781] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578530.167667279] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578530.167771766] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578530.167927309] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578530.167940370] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578530.168024672] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.168034171] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578530.168200400] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.169489863] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578530.169502923] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578530.170218896] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.170249767] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.195143759] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.197112386] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.197668066] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.198931407] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.198942094] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.202102821] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578530.218832590] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578530.219092620] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578530.219540251] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578530.224261157] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578530.227576240] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578530.227601174] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578530.227808961] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578530.227825584] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578530.227850518] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578530.227864766] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578530.227960942] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.227971628] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578530.228079677] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578530.228091550] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578530.228251842] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578530.228263716] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578530.228363453] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578530.228518996] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578530.228532057] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578530.228616359] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.228627045] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578530.228870452] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.230286961] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578530.230303584] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578530.231061114] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.231093172] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.256956043] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.258997098] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.259525469] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.260550153] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.260560839] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.264037401] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578530.281798979] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578530.282024575] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578530.282453209] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578530.286996012] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578530.290045128] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578530.290064126] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578530.290267163] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578530.290282598] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578530.290307533] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578530.290320594] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578530.290406083] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.290415582] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578530.290515319] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578530.290527193] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578530.290679174] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578530.290688672] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578530.290789597] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578530.290952264] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578530.290965325] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578530.291052002] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.291060313] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578530.291202795] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.292508881] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578530.292521942] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578530.293241476] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.293273535] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.318395498] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.320428242] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.320970861] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.322083409] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.322094095] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.325510103] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578530.342892915] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578530.343144633] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578530.343588702] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578530.348700247] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578530.351944088] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578530.351964273] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578530.352168498] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578530.352182746] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578530.352206493] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578530.352219554] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578530.352305043] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.352314542] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578530.352416654] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578530.352428527] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578530.352611379] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578530.352623253] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578530.352728927] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578530.352897531] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578530.352910592] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578530.353000830] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578530.353011517] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578530.353213366] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.354572883] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578530.354587131] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578530.354711803] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578530.354741486] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578530.381270460] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578530.383649911] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578530.384179469] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578530.385264708] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578530.385276581] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578530.388474116] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.339773262] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.340010730] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.340445295] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.343833958] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.346919849] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.346938847] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.347144256] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.347159692] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.347178689] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.347191750] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.347276051] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.347285550] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.347384099] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.347394785] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.347552701] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.347563387] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.347665498] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.347810353] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.347821039] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.347910089] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.347919588] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.348026448] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.349350330] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.349363391] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.350046110] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.350076981] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.374538519] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.376435885] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.376925069] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.377910559] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.377921245] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.380798165] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.396127886] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.396326172] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.396761925] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.401423414] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.404364450] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.404383448] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.404588857] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.404603105] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.404624477] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.404638725] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.404723026] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.404736087] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.404834636] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.404845322] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.405093476] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.405106536] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.405211022] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.405365376] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.405379624] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.405467487] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.405478173] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.405586221] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.406946910] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.406959971] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.407626068] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.407654564] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.432220587] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.434153574] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.434623760] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.435623498] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.435634184] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.438469547] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.454740828] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.454940300] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.455376053] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.459665906] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.462650874] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.462671058] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.462871718] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.462897840] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.462919212] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.462933460] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.463018948] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.463029634] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.463131745] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.463144806] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.463301535] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.463318158] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.463421456] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.463566311] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.463578185] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.463664860] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.463674359] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.463787156] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.465125286] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.465138347] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.465822253] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.465850749] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.490391839] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.492293955] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.492766515] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.493765066] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.493774565] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.496599242] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.512304162] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.512488200] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.512932264] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.517762355] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.520695080] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.520714077] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.520923049] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.520939672] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.520959856] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.520974104] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.521061967] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.521072653] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.521171202] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.521184263] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.521338617] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.521351678] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.521456164] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.521604581] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.521616454] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.521699568] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.521709067] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.521818302] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.523073318] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.523086379] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.523760787] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.523791658] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.548616521] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.550543570] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.551041065] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.551975500] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.551984999] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.554800177] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.569859185] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.570090716] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.570531219] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.574902997] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.577841659] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.577861844] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.578076752] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.578091000] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.578112372] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.578125433] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.578210921] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.578220420] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.578321343] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.578333217] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.578491133] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.578503006] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.578602742] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.578749972] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.578761846] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.578846147] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.578854458] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.578976754] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.580313697] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.580325570] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.581013039] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.581043909] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.605486450] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.607412312] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.607880123] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.608864427] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.608873925] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.611730661] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.627126873] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.627341781] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.627781096] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.632203930] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.635156840] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.635175837] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.635380059] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.635396682] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.635416867] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.635429927] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.635515416] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.635524914] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.635628213] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.635640086] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.635798002] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.635808688] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.635917923] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.636067528] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.636078214] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.636162515] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.636173201] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.636290748] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.637611067] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.637622941] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.638306847] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.638337718] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.662839626] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.664767863] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.665249922] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.666230663] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.666241349] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.669009034] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.683999176] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.684204586] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.684651025] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.689039426] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.691957903] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.691979275] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.692185872] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.692201308] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.692221492] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.692234553] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.692317667] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.692327165] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.692428089] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.692439962] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.692596691] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.692608564] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.692710676] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.692854343] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.692866217] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.692967141] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.692976639] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.693079938] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.694390759] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.694402632] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.695084164] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.695115035] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.719584884] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.721464440] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.721947687] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.722923679] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.722933177] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.725673554] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.740525965] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.740724250] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.741177813] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.745648141] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.748563056] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.748583241] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.748786275] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.748800524] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.748819521] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.748832582] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.748927569] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.748938255] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.749036804] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.749048677] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.749205406] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.749217279] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.749317016] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.749461871] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.749472557] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.749555671] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.749565169] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.749679154] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.751014909] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.751026782] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.751691692] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.751721375] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.776451251] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.778396111] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.778862735] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.779844663] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.779854162] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.782588602] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.797382833] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.797577557] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.798033495] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.802810155] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.805678764] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.805697761] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.805910295] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.805925730] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.805945915] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.805958976] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.806049213] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.806058712] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.806156074] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.806167947] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.806322301] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.806334175] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.806435098] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.806582328] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.806594202] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.806677315] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.806686814] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.806788925] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.808116369] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.808129430] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.808801463] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.808831146] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.833354426] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.835302848] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.835780157] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.836776334] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.836787020] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.839574890] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.855284559] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.855466222] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.855911474] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.860708319] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.863617297] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.863638669] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.863842892] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.863858327] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.863878512] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.863901071] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.863990122] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.863999620] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.864098169] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.864110043] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.864271521] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.864282207] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.864381943] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.864529173] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.864541046] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.864625347] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.864634846] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.864754767] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.865989599] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.866001472] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.866671131] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.866699627] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.891213408] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.893100088] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.893571461] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.894499959] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.894509458] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.897374505] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.912619925] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.912819398] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.913267024] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.917960571] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.920875486] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.920902795] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.921111766] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.921127202] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.921148574] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.921162822] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.921247123] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.921257809] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.921355171] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.921367044] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.921522585] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.921534459] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.921634195] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.921782612] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.921794486] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.921878787] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.921898971] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.922010581] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.923328526] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.923341587] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.924024306] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.924055177] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578544.948625950] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578544.950675296] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578544.951159730] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578544.952139283] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578544.952149969] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578544.954902219] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796578544.969777190] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796578544.969983786] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796578544.970434975] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796578544.974799629] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796578544.977701484] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796578544.977720481] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796578544.977935389] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796578544.977950825] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796578544.977971009] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796578544.977985257] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796578544.978071933] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.978082619] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796578544.978183543] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796578544.978194229] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796578544.978347396] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796578544.978362831] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796578544.978461380] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796578544.978608610] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796578544.978620483] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796578544.978702410] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796578544.978711908] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796578544.978824705] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.980145025] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796578544.980158086] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796578544.980831307] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796578544.980860990] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796578545.005651417] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796578545.007605774] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796578545.008087833] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796578545.009069761] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796578545.009079260] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796578545.011860003] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+{"actual_native": 14900, "bad_contacts": 0, "formal_task": false, "independent_process": true, "live_sensor_packets": 2981, "method": "EAST-PAIRED-EAST_OPENING_NEGATIVE_OFFSET_POSITIVE_AXIS_LIMIT-MPPI", "minimum_clearance_m": 0.5265061762655936, "passed": true, "remote_source_barrier": true, "replay_native": 14900, "solver_calls": 38, "source_manifest_sha256": "7dcb787e84c76858bc9edcd5cfb59c45e4ef6550a9d36014f2eaaa73bc99913c"}
+Exception ignored in: <function Renderer.__del__ at 0x7db07244c4c0>
+Traceback (most recent call last):
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 343, in __del__
+    self.close()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 329, in close
+    self._gl_context.free()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 133, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/platform/baseplatform.py", line 487, in __call__
+    return self(*args, **named)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x7daf2a7420c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x7daf2a7416c0>,
+	),
+	result = 0
+)
+Exception ignored in: <function GLContext.__del__ at 0x7db0737c7c70>
+Traceback (most recent call last):
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 138, in __del__
+    self.free()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 133, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x7daf2a7420c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x7daf2a7416c0>,
+	),
+	result = 0
+)
+phase-v2734-east-dynamic-paired-transfer-positive-mppi-capture.service: Consumed 2min 37.282s CPU time, 1.4M memory peak, 0B memory swap peak.
