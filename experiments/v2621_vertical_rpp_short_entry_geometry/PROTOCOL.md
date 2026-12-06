@@ -1,0 +1,5 @@
+# Short forward primitives at the measured RPP re-entry stop
+
+V2620 could expand only the start state at each registered route guidance floor. Use the identical audited measured root, public map and goal. Test a fixed bank of forward entry lengths 0.08, 0.12, 0.16 and 0.20 m at the original seven curvatures, followed by the unchanged 0.26 m forward lattice from each admitted seed. Verify each entry primitive and all concatenations with the same continuous whole-footprint clearance calculation and the 0.26 m floor. The short entry bank changes discretization and keeps the original route floor. Select the first full pose route ordered by length and then increasing signed curvature. Keep the failed entries and remaining unexecuted rows separate.
+
+Geometry only. One isolated CPU4 worker up to 600 seconds and CPU5 source/readback work within 2,400 seconds. No new vehicle integration, formal outcomes or authority to drive. Any candidate still requires actual causal control qualification and complete braking evidence.
