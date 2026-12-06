@@ -1,0 +1,55 @@
+Started phase-v2681-east-signed-reference-physical-east-offset-approach-bar-capture.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2681_east_signed_reference_physical/run.py east-offset-approach-bar capture.
+V2_6_STEERING_GRID=9
+V2_9_ESCAPE_DEPTH_CAP=8
+V2_9_ESCAPE_DEPTH_USES_PARENT_CHAIN=TRUE
+V41_START_EDGE_XY_RESOLUTION_FACTOR=0.5
+V2_6_BOUNDED_ESCAPE_PATCH_ACTIVE guard_m=0.05 maximum_initial_deficit_m=0.025 dense_resolution_m=0.01 global_guard_lowered=False source_files_modified=False
+LONG_GOAL_RESET_PATCH_INSTALLED=TRUE
+V2_FULL_RESET_START seed= 95000011 output= /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2681_east_signed_reference_physical/east_offset_approach_bar/drive/vehicle/paired
+[Phase9-H2 friction touched] ['left_front_wheel', 'left_front_wheel', 'right_front_wheel', 'right_front_wheel', 'left_rear_wheel', 'left_rear_wheel', 'right_rear_wheel', 'right_rear_wheel']
+[Phase9-H2.1 steer-first-yaw-lag-brake] enabled: base=Phase9-A, no G4/G5, rear_sync, steer_first_brake
+[Phase9-H2.2 yaw-rate closed-loop] enabled: based on H2.1 confirmed, yaw-lag adaptive speed limit
+[Phase9-H3.1-plus yaw+velocity sync] enabled: yaw compensation + planar velocity alignment
+[Phase9-I1.5 steer-lag guard] enabled
+LONG_GOAL_RESET_SELECTED {"seed": 95000011, "attempt": 40, "start_xy": [-1.6134095191955566, 4.017680644989014], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.984389781951904, "base_astar_path_length_m": 7.497056303327895, "base_astar_path_points": 36}
+[Phase8 exact scene edit] removed: ['real_circle_obs_9', 'real_circle_obs_10']
+[Phase8 exact scene edit] set box xy: [('real_rect_obs_6', -4.15, 1.1, -5.083, 1.612), ('real_rect_obs_7', 4.05, -3.1, 5.638, -4.315), ('real_rect_obs_8', -2.2, -3.8, -2.202, -4.531), ('real_rect_obs_9', 2.2, -1.85, 3.2, -2.85)]
+LONG_GOAL_NATIVE_GATE_METRICS {"seed": 95000011, "start_xy": [-1.600000023841858, 4.0], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.9660968319116074, "global_path_length_m": 7.476964965858983, "path_points": 588, "path_start_error_m": 0.0, "path_goal_error_m": 0.08809621157399179}
+LONG_GOAL_START_CLEARANCE = {"global_path_length_m": 7.476964965858983, "goal_xy": [-1.2777841091156006, -2.9586408138275146], "initial_map_collision": false, "initial_min_lidar_m": 0.9583333134651184, "initial_obstacle_contact_count": 0, "initial_obstacle_contacts": [], "known_map_extra_margin_m": 0.6810836791992188, "known_map_free_with_extra_020m": true, "robot_radius_m": 0.28, "start_xy": [-1.600000023841858, 4.0], "straight_distance_m": 6.9660968319116074}
+LONG_GOAL_START_CLEARANCE_GATE = PASS
+LONG_GOAL_NATIVE_GATE = PASS
+LONG_GOAL_PAIRED_ROLLOUT_START = TRUE
+{"actual_native": 27170, "bad_contacts": 0, "formal_task": false, "independent_process": true, "live_sensor_packets": 5435, "method": "PROSPECTIVE-STATIC-REFERENCE-EAST_OFFSET_APPROACH_BAR", "minimum_clearance_m": 0.2998679439251765, "passed": true, "remote_source_barrier": true, "replay_native": 27170, "solver_calls": 0, "source_manifest_sha256": "7902ab43f33933ba56dc745ab98b300e0a36f4ccd5ab68827c825ff5d9dbe819"}
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2681_east_signed_reference_physical/audit.py", line 12, in <module>
+    audit.main(Path(drive))
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2637_staggered_signed_reference_physical/audit.py", line 17, in main
+    modules = runner.committed.reference.modules()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2551_vertical_common_full_stop_departure/run.py", line 24, in modules
+    fixed=load(EXP/"v2326_global_static_bound_allocator/run_fixed.py")
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2599_vertical_native_matched_commitment/dispatch.py", line 19, in load
+    spec.loader.exec_module(module)
+  File "<frozen importlib._bootstrap_external>", line 883, in exec_module
+  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2326_global_static_bound_allocator/run_fixed.py", line 29, in <module>
+    import run_guarded as entry
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2325_global_static_common_guard/run_guarded.py", line 21, in <module>
+    spec.loader.exec_module(global_run)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/run.py", line 22, in <module>
+    spec.loader.exec_module(static)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2322_static_paired_validation/run.py", line 15, in <module>
+    drive = paired.drive
+AttributeError: module 'run' has no attribute 'drive'
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2681_east_signed_reference_physical/run.py", line 27, in <module>
+    runner.main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2675_prospective_braked_reference_physical/run.py", line 99, in main
+    capture(base, drive, runner, modules, key)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2675_prospective_braked_reference_physical/run.py", line 67, in capture
+    subprocess.run([sys.executable, "-B", str(HERE / "audit.py"), str(drive), key], check=True)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/home/linghu/miniconda3/envs/mk_mujoco/bin/python', '-B', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2681_east_signed_reference_physical/audit.py', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2681_east_signed_reference_physical/east_offset_approach_bar/drive', 'east_offset_approach_bar']' returned non-zero exit status 1.
+phase-v2681-east-signed-reference-physical-east-offset-approach-bar-capture.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2681-east-signed-reference-physical-east-offset-approach-bar-capture.service: Failed with result 'exit-code'.
+phase-v2681-east-signed-reference-physical-east-offset-approach-bar-capture.service: Consumed 1min 23.972s CPU time, 1.4M memory peak, 0B memory swap peak.
