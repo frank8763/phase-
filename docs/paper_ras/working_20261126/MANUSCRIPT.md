@@ -431,7 +431,7 @@ The five south assignments yielded 2 strict arrivals, 0 safety refusals, 3 bound
 | DWA | Bounded nonarrival | 5,890 | 0 | 2.179 | 1 / 11 |
 | MPPI | Bounded nonarrival | 800 | 0 | 5.957 | 1 / 14 |
 
-The equal-budget RP-CCR arms share 8,469 exact recorded samples and 4 identical-input candidate requests. Their first realized control difference is at step 8,470. At step 8,300, the same 400-step request produced actor clearance bounds of 0.296679 m for full RP-CCR and 0.006566 m for axis-only. The audit found 1 admission changes over the matched candidate set.
+The equal-budget RP-CCR arms share 8,469 exact recorded samples and four identical-input candidate requests. Their first realized control difference is at step 8,470. At step 8,300, the same 400-step request produced actor clearance bounds of 0.296679 m for full RP-CCR and 0.006566 m for axis-only. This request was the sole admission change in the matched candidate set. Both arms arrived with the same motion count.
 
 ![Measured distance and clearance after the common south refreshed root](figures/south_positive_refresh_continuation.svg)
 
@@ -446,7 +446,9 @@ The west speed rule added at most one complete 0.10 m/s certificate at each orig
 
 The original west RPP arm used 6,600 motion steps and stopped at 0.340 m. The speed arms are a separate development comparison on this measured stop.
 
-The separate MPPI continuation at the shared west departure has a technical or unavailable disposition.
+The MPPI follow-up used the exact west step-7,525 departure state shared by the four original waiting arms. Its first attempt ended at zero physical steps because of a path binding error. The repaired entry recorded 1,520 motion steps and a complete 2,200-step brake, with an observed safety refusal 5.922 m from the goal. All 11,245 steps replayed exactly. The causal audit of that tape subsequently reconstructed every decision byte and verified 2,250 lidar packets and five authority spans. Both technical censors remain in the record. The original five-arm results and this conditional continuation have separate denominators. [West MPPI audit](WEST_MPPI_SEALED_CAUSAL_AUDIT_20261207.md)
+
+At the three recorded south RPP forward decisions, 18 of 21 duration alternatives passed the full brake and progress tests. None reached the predicted strict terminal pose. The closest eligible predicted stop was 0.455 m from the goal. The analogous north screen also found zero strict predicted pose goals. These saved-state predictions cover the archived replies and supply no additional whole-course trials. [North and south RPP duration screen](SOUTH_RPP_TERMINAL_EVIDENCE_20261207.md)
 
 These continuations apply to the measured roots and registered interfaces. The recorded changes in waiting and motion modify the actor phase seen by subsequent decisions. The original west, south and north allocations remain available as distinct development ledgers. [Reproduction inventory for the follow-up comparisons](REFRESHED_COMPARISON_REPRODUCIBILITY_20261207.md)
 
