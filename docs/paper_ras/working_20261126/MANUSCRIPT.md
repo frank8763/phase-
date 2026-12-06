@@ -1,6 +1,6 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.13. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.14. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
@@ -407,7 +407,7 @@ The west ledger contains 2 strict arrivals, 3 safety refusals, 0 bounded nonarri
 | DWA | Safety refusal | 7,880 | 1,500 | 1.970 | 1 / 14 |
 | MPPI | Safety refusal | 80 | 0 | 6.070 | 4 / 0 |
 
-The equal-budget RP-CCR arms share 7,605 exact recorded samples and 25 identical-input candidate requests. Their first realized control difference is at step 7,606. At step 7,525, the same 400-step request produced actor clearance bounds of 0.289267 m for full RP-CCR and -0.030747 m for axis-only. The audit found 1 admission changes over the matched candidate set.
+The equal-budget RP-CCR arms share 7,605 exact recorded samples and 25 identical-input candidate requests. Their first realized control difference is at step 7,606. At step 7,525, the same 400-step request produced actor clearance bounds of 0.289267 m for full RP-CCR and -0.030747 m for axis-only. The audit found one admission change over the matched candidate set.
 
 ![Measured distance and clearance after the west common stop](figures/west_negative_stop_continuation.svg)
 
@@ -416,6 +416,39 @@ The equal-budget RP-CCR arms share 7,605 exact recorded samples and 25 identical
 At the independently archived south positive stop, the original two forecasts admitted the same 2,200-step standalone brake and the four native interfaces yielded no eligible forward request. The single zero-speed refresh added 2,200 steps. All 8,300 recorded steps replayed exactly and the minimum physical clearance was 0.303 m. The recovered independent causal audit reproduced 440 added lidar packets. At the refreshed endpoint the original interface screen made 4 native calls. Eligible requests were observed for RP-CCR, RP-CCR-AXIS, RPP, DWA, MPPI.
 
 The west and south results apply to their registered development stops. The shared stationary intervention at south advances actor time and changes causal observation history together. [West and south reproduction inventory](WEST_SOUTH_STOP_REPRODUCIBILITY_20261207.md)
+
+### 6.14 South full continuations and west timing and speed follow-ups
+
+The south continuations shared the same step-8,300 measured refreshed root described in §6.13. The original screen admitted forward requests in all five arms. Every arm checked its archived first reply against the measured observation and initial brake proof. Subsequent decisions used the arm's own causal measurements and registered native interface.
+
+The five south assignments yielded 2 strict arrivals, 0 safety refusals, 3 bounded nonarrivals, 0 technical censors and 0 unexecuted slots.
+
+| Method | Outcome | Motion steps | Wait steps | Stopped distance (m) | Reused / live replies |
+|---|---|---:|---:|---:|---:|
+| RP-CCR | Strict arrival | 7,260 | 0 | 0.396 | 1 / 5 |
+| RP-CCR-AXIS | Strict arrival | 7,260 | 0 | 0.390 | 1 / 4 |
+| RPP | Bounded nonarrival | 6,300 | 0 | 0.602 | 1 / 3 |
+| DWA | Bounded nonarrival | 5,890 | 0 | 2.179 | 1 / 11 |
+| MPPI | Bounded nonarrival | 800 | 0 | 5.957 | 1 / 14 |
+
+The equal-budget RP-CCR arms share 8,469 exact recorded samples and 4 identical-input candidate requests. Their first realized control difference is at step 8,470. At step 8,300, the same 400-step request produced actor clearance bounds of 0.296679 m for full RP-CCR and 0.006566 m for axis-only. The audit found 1 admission changes over the matched candidate set.
+
+![Measured distance and clearance after the common south refreshed root](figures/south_positive_refresh_continuation.svg)
+
+**Figure 15.** Simulated time starts at the common south refreshed root. Dashed traces show the complete final 2,200-step brake. The terminal symbols and clearance references use the conventions of Figure 14.
+
+The west speed rule added at most one complete 0.10 m/s certificate at each originally admitted 0.08 m/s request. Each method retained the original safety tests and the same per-request allowance.
+
+| Certified-speed arm | Outcome | Motion steps | Wait steps | Stopped distance (m) | Extra proofs / used |
+|---|---|---:|---:|---:|---:|
+| RP-CCR | strict arrival | 5,800 | 1,500 | 0.352 | 5 / 5 |
+| RP-CCR-AXIS | safety refusal | 80 | 1,500 | 6.022 | 1 / 0 |
+
+The original west RPP arm used 6,600 motion steps and stopped at 0.340 m. The speed arms are a separate development comparison on this measured stop.
+
+The separate MPPI continuation at the shared west departure has a technical or unavailable disposition.
+
+These continuations apply to the measured roots and registered interfaces. The recorded changes in waiting and motion modify the actor phase seen by subsequent decisions. The original west, south and north allocations remain available as distinct development ledgers. [Reproduction inventory for the follow-up comparisons](REFRESHED_COMPARISON_REPRODUCIBILITY_20261207.md)
 
 ## 7. Discussion
 
