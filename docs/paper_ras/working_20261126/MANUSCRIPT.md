@@ -1,6 +1,6 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.10. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.12. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
@@ -367,7 +367,29 @@ Strict stopped arrival across the six paired phases is compared below.
 | South, negative | 7,560 | 8,860 | 7,500 | 0.360 / 0.422 / 0.326 |
 | West, positive | 7,160 | 8,780 | 7,500 | 0.256 / 0.357 / 0.165 |
 
-The step differences describe simulated motion time. The additional proof counts disclose the extra decision work. The evidence supports a descriptive comparison on these layouts. [Speed-selection outcomes and reproduction inventory](CERTIFIED_SPEED_DEVELOPMENT_20261207.md)
+The step differences describe simulated motion time. The additional proof counts disclose the extra decision work. The evidence supports a descriptive comparison on these layouts. [Speed-selection outcomes and reproduction inventory](CERTIFIED_SPEED_DEVELOPMENT_20261207.md) · [Matched admission evidence](SPEED_ADMISSION_EVIDENCE_20261207.md)
+
+### 6.12 Continuation after stationary observation refresh
+
+In the north offset positive phase, the original stopped-root screen at native step 6,100 yielded no eligible forward request. Its certified stationary brake allowed 2,200 additional steps with zero forward and yaw requests. Independent audit reconstructed all 440 added lidar packets and verified the original safety reserve. At step 8,300, full RP-CCR, RPP, DWA and MPPI each had an eligible forward request. Axis-only RP-CCR rejected the same native reply considered by the full arm. The shared 80-step request had actor clearance bounds of 0.294877 m and 0.211561 m, respectively, on opposite sides of the original 0.24353421020226934 m prediction floor.
+
+The protocol required each arm to reproduce the same measured prefix through step 8,300 and check its archived first reply against the frozen root and initial brake proof. At later roots each arm used live native replies and its own causal measurements. The original physical, actuator, contact, self and full-brake gates applied throughout. Each recorded continuation was subject to exact full-state replay and independent causal and reserve audit.
+
+The five development slots yielded 1 strict arrivals, 2 safety refusals, 2 bounded nonarrivals, 0 technical censors and 0 unexecuted slots.
+
+| Method | Outcome | New motion steps | New wait steps | Stopped distance (m) | Reused / live replies |
+|---|---|---:|---:|---:|---:|
+| RP-CCR | Strict arrival | 7,180 | 0 | 0.376 | 1 / 4 |
+| RP-CCR-AXIS | Safety refusal | 0 | 2,000 | 6.014 | 1 / 4 |
+| RPP | Bounded nonarrival | 6,300 | 0 | 0.648 | 1 / 3 |
+| DWA | Safety refusal | 335 | 0 | 5.927 | 1 / 6 |
+| MPPI | Bounded nonarrival | 160 | 0 | 6.005 | 4 / 12 |
+
+![Measured distance and clearance after the refreshed common root](figures/north_offset_refreshed_root.svg)
+
+**Figure 13.** The time origin is the shared refreshed state. Dashed traces are the final 2,200-step brake. Circles indicate strict arrival, squares safety refusal and diamonds bounded nonarrival. Only independently verified terminal tapes are drawn. Strict arrival also requires the original heading and stopped-speed conditions.
+
+The continuation was registered after observing the initial screen on this known layout and phase. These results describe performance conditional on the tested intervention and shared history. Nominal movement-step differences are measured in simulation. [Refreshed-root evidence and reproduction inventory](REFRESHED_ROOT_REPRODUCIBILITY_20261207.md)
 
 ## 7. Discussion
 
