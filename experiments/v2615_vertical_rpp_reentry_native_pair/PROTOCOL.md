@@ -1,0 +1,7 @@
+# RPP departure at the measured post-retreat stop
+
+Use V2613's audited native step 18,915 and the route frozen by V2614. Reconstruct the complete native state, allocator memory and recorded scans. Query the unchanged RPP solver once on the existing public route and once on the rebuilt route. On the existing route use the suffix beginning at the nearest rear-axle waypoint, with at least two waypoints. On the rebuilt route use the full route starting at the measured rear-axle pose. Hold the root state, public map, causal scan history, control interface and goal fixed.
+
+Use the unchanged prediction and actuator bounds. First qualify the standalone 2,200-step brake and then check each in-domain command for the same 5, 400, 800, 1,200, 1,600, 2,200 and 3,400 steps, each with the complete brake. Record forecast margins, signed goal progress, terminal pose and independent actor coverage. A candidate needs the original certificate, coverage and at least 0.10 m of predicted progress for further motion consideration. No offline actor truth enters either solver or the selection of its candidate command. No new vehicle integration, replay, formal assignment or physical authority. The original long RPP technical censor remains recorded.
+
+One isolated CPU2 model and solver worker with the original double lock and a 900-second limit. CPU5 source freeze, dispatch, total bound 2,100 seconds and actual Git and independent Release readback. Archive both native queries, all certificates and receipt hashes.
