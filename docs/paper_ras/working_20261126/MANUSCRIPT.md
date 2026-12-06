@@ -263,6 +263,12 @@ On the prospectively registered north shifted-west opening, RP-CCR reached the s
 
 On the prospectively registered east offset approach bar, the independently audited five-leg reference reached the goal at 0.298 m. In the separately registered matched comparison from reset, all four configured methods completed braking and ended as bounded nonarrivals. RP-CCR and MPPI executed portions of the initial reverse leg. RPP and DWA stopped in the first forward leg. All recorded steps passed exact replay and the independent safety and causal audits. The favorable north-map result is therefore limited to that map in these two validation comparisons. [Both endpoint tables and complete evidence](../../PHASE_TWO_PROSPECTIVE_STATIC_LAYOUTS_20261206.md)
 
+A separate conditional continuation on the east signed route reproduced the four earlier stopped gear entries, then executed 7,600 forward native steps and a complete brake under the original supervisor. The final measured distance was 0.310 m and the continuation met the strict stopped goal. All recorded steps passed exact replay and independent physical and causal audits. The route-specific continuation used previously selected same-gear corrections and is outside the two-map four-method denominator. [Conditional endpoint evidence](../../PHASE_EAST_CONDITIONAL_COMPLETION_20261206.md)
+
+![Conditional east route](../../../runs/v2704_east_signed_completion_readout/drive/EAST_CONDITIONAL_COMPLETION.svg)
+
+**Figure 8.** Measured forward and reverse segments are colored by gear. Dashed tails are complete stops. The dotted line marks the positional arrival limit.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
