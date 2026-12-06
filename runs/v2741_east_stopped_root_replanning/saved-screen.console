@@ -1,0 +1,16 @@
+Started phase-v2741-east-stopped-root-replanning-saved-screen.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2741_east_stopped_root_replanning/run.py saved screen.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2741_east_stopped_root_replanning/run.py", line 126, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2741_east_stopped_root_replanning/run.py", line 117, in main
+    results = {label: screen(base, pair, static, capture, worker, environment, policy, manifest, label) for label in FULL}
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2741_east_stopped_root_replanning/run.py", line 117, in <dictcomp>
+    results = {label: screen(base, pair, static, capture, worker, environment, policy, manifest, label) for label in FULL}
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2741_east_stopped_root_replanning/run.py", line 64, in screen
+    else static.live_query(driver, fixed, method, public, manifest, directory / "solver"))
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2678_prospective_static_four_methods/static_policy.py", line 51, in live_query
+    import rpccr_planner
+ModuleNotFoundError: No module named 'rpccr_planner'
+phase-v2741-east-stopped-root-replanning-saved-screen.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2741-east-stopped-root-replanning-saved-screen.service: Failed with result 'exit-code'.
+phase-v2741-east-stopped-root-replanning-saved-screen.service: Consumed 9.879s CPU time, 1.4M memory peak, 0B memory swap peak.
