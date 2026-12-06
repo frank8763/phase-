@@ -1,6 +1,6 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.12. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.13. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
@@ -392,6 +392,30 @@ RPP's final native reply requested reverse motion at 0.05 m/s, outside the discl
 **Figure 13.** The time origin is the shared refreshed state. Dashed traces are the final 2,200-step brake. Circles indicate strict arrival, squares safety refusal and diamonds bounded nonarrival. Only independently verified terminal tapes are drawn. Strict arrival also requires the original heading and stopped-speed conditions.
 
 The continuation was registered after observing the initial screen on this known layout and phase. These results describe performance conditional on the tested intervention and shared history. The refresh jointly advances actor time and updates the observation history. Motion-step counts measure simulated plant time. [Refreshed-root evidence and reproduction inventory](REFRESHED_ROOT_REPRODUCIBILITY_20261207.md)
+
+### 6.13 West stop continuation and south refresh transfer
+
+At the west negative stop, the original forecasts admitted the standalone brake. The initial screen found one 80-step eligible MPPI request. The five arms were assigned the original measured 6,025-step prefix and first native replies. The registered policy allowed up to four 500-step stationary waits before first motion, provided a full brake certificate was available. The west continuation used no added shared refresh.
+
+The west ledger contains 2 strict arrivals, 3 safety refusals, 0 bounded nonarrivals, 0 technical censors and 0 unexecuted slots.
+
+| Method | Outcome | Motion steps | Wait steps | Stopped distance (m) | Reused / live replies |
+|---|---|---:|---:|---:|---:|
+| RP-CCR | Strict arrival | 7,100 | 1,500 | 0.440 | 1 / 7 |
+| RP-CCR-AXIS | Safety refusal | 80 | 1,500 | 6.022 | 1 / 3 |
+| RPP | Strict arrival | 6,600 | 1,500 | 0.340 | 1 / 6 |
+| DWA | Safety refusal | 7,880 | 1,500 | 1.970 | 1 / 14 |
+| MPPI | Safety refusal | 80 | 0 | 6.070 | 4 / 0 |
+
+The equal-budget RP-CCR arms share 7,605 exact recorded samples and 25 identical-input candidate requests. Their first realized control difference is at step 7,606. At step 7,525, the same 400-step request produced actor clearance bounds of 0.289267 m for full RP-CCR and -0.030747 m for axis-only. The audit found 1 admission changes over the matched candidate set.
+
+![Measured distance and clearance after the west common stop](figures/west_negative_stop_continuation.svg)
+
+**Figure 14.** Solid traces show measured continuation and any initial waits. Dashed traces show the final 2,200-step brake. Circles denote strict arrival, squares safety refusal and diamonds bounded nonarrival. A position pass requires the remaining original heading and stopped-speed checks for strict arrival.
+
+At the independently archived south positive stop, the original two forecasts admitted the same 2,200-step standalone brake and the four native interfaces yielded no eligible forward request. The single zero-speed refresh added 2,200 steps. All 8,300 recorded steps replayed exactly and the minimum physical clearance was 0.303 m. The recovered independent causal audit reproduced 440 added lidar packets. At the refreshed endpoint the original interface screen made 4 native calls. Eligible requests were observed for RP-CCR, RP-CCR-AXIS, RPP, DWA, MPPI.
+
+The west and south results apply to their registered development stops. The shared stationary intervention at south advances actor time and changes causal observation history together. [West and south reproduction inventory](WEST_SOUTH_STOP_REPRODUCIBILITY_20261207.md)
 
 ## 7. Discussion
 
