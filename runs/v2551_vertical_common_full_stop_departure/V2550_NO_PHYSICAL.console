@@ -1,0 +1,16 @@
+Started phase-v2550-vertical-moving-reference-after-full-stop.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2550_vertical_moving_reference_after_full_stop/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2550_vertical_moving_reference_after_full_stop/dispatch.py", line 123, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2550_vertical_moving_reference_after_full_stop/dispatch.py", line 81, in main
+    freeze(base,record,source,"Freeze vertical causal references from the verified matched physical stopped histories",readback,raw)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2450_a_bounded_causal_timing_transfer/dispatch.py", line 29, in git_scope
+    with base.locks():
+  File "/usr/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 50, in locks
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+phase-v2550-vertical-moving-reference-after-full-stop.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2550-vertical-moving-reference-after-full-stop.service: Failed with result 'exit-code'.
