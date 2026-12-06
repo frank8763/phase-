@@ -1,0 +1,1035 @@
+Started phase-v2514-heldout-static-four-methods-south-offset-gate-rpp-drive.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2514_heldout_static_four_methods/run.py south-offset-gate RPP-drive.
+V2_6_STEERING_GRID=9
+V2_9_ESCAPE_DEPTH_CAP=8
+V2_9_ESCAPE_DEPTH_USES_PARENT_CHAIN=TRUE
+V41_START_EDGE_XY_RESOLUTION_FACTOR=0.5
+V2_6_BOUNDED_ESCAPE_PATCH_ACTIVE guard_m=0.05 maximum_initial_deficit_m=0.025 dense_resolution_m=0.01 global_guard_lowered=False source_files_modified=False
+LONG_GOAL_RESET_PATCH_INSTALLED=TRUE
+V2_FULL_RESET_START seed= 95000011 output= /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2514_heldout_static_four_methods/south_offset_gate/RPP/drive/vehicle/paired
+[Phase9-H2 friction touched] ['left_front_wheel', 'left_front_wheel', 'right_front_wheel', 'right_front_wheel', 'left_rear_wheel', 'left_rear_wheel', 'right_rear_wheel', 'right_rear_wheel']
+[Phase9-H2.1 steer-first-yaw-lag-brake] enabled: base=Phase9-A, no G4/G5, rear_sync, steer_first_brake
+[Phase9-H2.2 yaw-rate closed-loop] enabled: based on H2.1 confirmed, yaw-lag adaptive speed limit
+[Phase9-H3.1-plus yaw+velocity sync] enabled: yaw compensation + planar velocity alignment
+[Phase9-I1.5 steer-lag guard] enabled
+LONG_GOAL_RESET_SELECTED {"seed": 95000011, "attempt": 40, "start_xy": [-1.6134095191955566, 4.017680644989014], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.984389781951904, "base_astar_path_length_m": 7.497056303327895, "base_astar_path_points": 36}
+[Phase8 exact scene edit] removed: ['real_circle_obs_9', 'real_circle_obs_10']
+[Phase8 exact scene edit] set box xy: [('real_rect_obs_6', -4.15, 1.1, -5.083, 1.612), ('real_rect_obs_7', 4.05, -3.1, 5.638, -4.315), ('real_rect_obs_8', -2.2, -3.8, -2.202, -4.531), ('real_rect_obs_9', 2.2, -1.85, 3.2, -2.85)]
+LONG_GOAL_NATIVE_GATE_METRICS {"seed": 95000011, "start_xy": [-1.600000023841858, 4.0], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.9660968319116074, "global_path_length_m": 7.476964965858983, "path_points": 588, "path_start_error_m": 0.0, "path_goal_error_m": 0.08809621157399179}
+LONG_GOAL_START_CLEARANCE = {"global_path_length_m": 7.476964965858983, "goal_xy": [-1.2777841091156006, -2.9586408138275146], "initial_map_collision": false, "initial_min_lidar_m": 0.9583333134651184, "initial_obstacle_contact_count": 0, "initial_obstacle_contacts": [], "known_map_extra_margin_m": 0.6810836791992188, "known_map_free_with_extra_020m": true, "robot_radius_m": 0.28, "start_xy": [-1.600000023841858, 4.0], "straight_distance_m": 6.9660968319116074}
+LONG_GOAL_START_CLEARANCE_GATE = PASS
+LONG_GOAL_NATIVE_GATE = PASS
+LONG_GOAL_PAIRED_ROLLOUT_START = TRUE
+[INFO] [1796522854.620828392] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522854.621069415] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522854.621482598] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522854.633775963] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0,"v":0.10000000000000001,"w":0,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00010950974902485432,"v":0.10000000000000001,"w":-0.00010950974902485432,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00050600166255378089,"v":0.10000000000000001,"w":-0.00050600166255378089,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0010343228087294489,"v":0.10000000000000001,"w":-0.0010343228087294489,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0015790910116422017,"v":0.10000000000000001,"w":-0.0015790910116422017,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0021334033945227811,"v":0.10000000000000001,"w":-0.0021334033945227811,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0026520800433467271,"v":0.10000000000000001,"w":-0.0026520800433467271,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030303269031893344,"v":0.10000000000000001,"w":-0.0030303269031893344,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0032201953220525117,"v":0.10000000000000001,"w":-0.0032201953220525117,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0028460780205046845,"v":0.10000000000000001,"w":-0.0028460780205046845,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0019533374044422131,"v":0.10000000000000001,"w":-0.0019533374044422131,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00074581249991946368,"v":0.10000000000000001,"w":-0.00074581249991946368,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00058469654933813097,"v":0.10000000000000001,"w":0.00058469654933813097,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0019089293789285875,"v":0.10000000000000001,"w":0.0019089293789285875,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0031368017602372194,"v":0.10000000000000001,"w":0.0031368017602372194,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0041998228029705249,"v":0.10000000000000001,"w":0.0041998228029705249,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0050792953936618576,"v":0.10000000000000001,"w":0.0050792953936618576,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0057901989159500145,"v":0.10000000000000001,"w":0.0057901989159500145,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0063645755428842314,"v":0.10000000000000001,"w":0.0063645755428842314,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0068366193145607199,"v":0.10000000000000001,"w":0.0068366193145607199,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0072325971394657813,"v":0.10000000000000001,"w":0.0072325971394657813,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0075674446183418972,"v":0.10000000000000001,"w":0.0075674446183418972,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077919313092300177,"v":0.10000000000000001,"w":0.0077919313092300177,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0076182262611430079,"v":0.10000000000000001,"w":0.0076182262611430079,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0069199265308016239,"v":0.10000000000000001,"w":0.0069199265308016239,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0058650107552075973,"v":0.10000000000000001,"w":0.0058650107552075973,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0046010310005607478,"v":0.10000000000000001,"w":0.0046010310005607478,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0032634227397619142,"v":0.10000000000000001,"w":0.0032634227397619142,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0019650835413310419,"v":0.10000000000000001,"w":0.0019650835413310419,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00078935275670813723,"v":0.10000000000000001,"w":0.00078935275670813723,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00022418792628225268,"v":0.10000000000000001,"w":-0.00022418792628225268,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0010687009134285215,"v":0.10000000000000001,"w":-0.0010687009134285215,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0017584798004086845,"v":0.10000000000000001,"w":-0.0017584798004086845,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0023175670488506492,"v":0.10000000000000001,"w":-0.0023175670488506492,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0027706225330877791,"v":0.10000000000000001,"w":-0.0027706225330877791,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0031375027388054707,"v":0.10000000000000001,"w":-0.0031375027388054707,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034317354014816656,"v":0.10000000000000001,"w":-0.0034317354014816656,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035612855618333767,"v":0.10000000000000001,"w":-0.0035612855618333767,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0031812014220459575,"v":0.10000000000000001,"w":-0.0031812014220459575,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0023594751538243493,"v":0.10000000000000001,"w":-0.0023594751538243493,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0012406808668701732,"v":0.10000000000000001,"w":-0.0012406808668701732,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":3.6568896313612503e-05,"v":0.10000000000000001,"w":3.6568896313612503e-05,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0013539852049191962,"v":0.10000000000000001,"w":0.0013539852049191962,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0026110313600050624,"v":0.10000000000000001,"w":0.0026110313600050624,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0037442644267827959,"v":0.10000000000000001,"w":0.0037442644267827959,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0047223740123189676,"v":0.10000000000000001,"w":0.0047223740123189676,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0055394881059591984,"v":0.10000000000000001,"w":0.0055394881059591984,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0062071476212428589,"v":0.10000000000000001,"w":0.0062071476212428589,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006745833112487604,"v":0.10000000000000001,"w":0.006745833112487604,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0071776507805393066,"v":0.10000000000000001,"w":0.0071776507805393066,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0075215300242855877,"v":0.10000000000000001,"w":0.0075215300242855877,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077850981860362427,"v":0.10000000000000001,"w":0.0077850981860362427,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077735387403920766,"v":0.10000000000000001,"w":0.0077735387403920766,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0072456751562679639,"v":0.10000000000000001,"w":0.0072456751562679639,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0063237610898761705,"v":0.10000000000000001,"w":0.0063237610898761705,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0051452305877086662,"v":0.10000000000000001,"w":0.0051452305877086662,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.003843280656242916,"v":0.10000000000000001,"w":0.003843280656242916,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0025318133974958088,"v":0.10000000000000001,"w":0.0025318133974958088,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0013025105437781382,"v":0.10000000000000001,"w":0.0013025105437781382,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00020972842784763884,"v":0.10000000000000001,"w":0.00020972842784763884,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00072234594876651945,"v":0.10000000000000001,"w":-0.00072234594876651945,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0014930999979643142,"v":0.10000000000000001,"w":-0.0014930999979643142,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0021172255283788484,"v":0.10000000000000001,"w":-0.0021172255283788484,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0026163420756162522,"v":0.10000000000000001,"w":-0.0026163420756162522,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030121730689543647,"v":0.10000000000000001,"w":-0.0030121730689543647,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0033225061152034872,"v":0.10000000000000001,"w":-0.0033225061152034872,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035377323510867747,"v":0.10000000000000001,"w":-0.0035377323510867747,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.003365176182338054,"v":0.10000000000000001,"w":-0.003365176182338054,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0026832332958094066,"v":0.10000000000000001,"w":-0.0026832332958094066,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.001650879721853868,"v":0.10000000000000001,"w":-0.001650879721853868,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00040737391457333828,"v":0.10000000000000001,"w":-0.00040737391457333828,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0009189762524203348,"v":0.10000000000000001,"w":0.0009189762524203348,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0022193040090069628,"v":0.10000000000000001,"w":0.0022193040090069628,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0034145054541129777,"v":0.10000000000000001,"w":0.0034145054541129777,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0044611269822721197,"v":0.10000000000000001,"w":0.0044611269822721197,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0053439356957534576,"v":0.10000000000000001,"w":0.0053439356957534576,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0060684629033645396,"v":0.10000000000000001,"w":0.0060684629033645396,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0066525253525936568,"v":0.10000000000000001,"w":0.0066525253525936568,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.007118273995367937,"v":0.10000000000000001,"w":0.007118273995367937,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0074862730496340554,"v":0.10000000000000001,"w":0.0074862730496340554,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00777255399686963,"v":0.10000000000000001,"w":0.00777255399686963,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0079020498079179179,"v":0.10000000000000001,"w":0.0079020498079179179,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0075612092427695,"v":0.10000000000000001,"w":0.0075612092427695,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0067600567340649308,"v":0.10000000000000001,"w":0.0067600567340649308,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0056502303122498735,"v":0.10000000000000001,"w":0.0056502303122498735,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0043679874057071704,"v":0.10000000000000001,"w":0.0043679874057071704,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0030345234449214754,"v":0.10000000000000001,"w":0.0030345234449214754,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0017537999736597751,"v":0.10000000000000001,"w":0.0017537999736597751,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00059472052974134538,"v":0.10000000000000001,"w":0.00059472052974134538,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00040714826467694711,"v":0.10000000000000001,"w":-0.00040714826467694711,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0012429227177465591,"v":0.10000000000000001,"w":-0.0012429227177465591,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0019224896452169609,"v":0.10000000000000001,"w":-0.0019224896452169609,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0024658545330710196,"v":0.10000000000000001,"w":-0.0024658545330710196,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0028954618047229608,"v":0.10000000000000001,"w":-0.0028954618047229608,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0032309533024913032,"v":0.10000000000000001,"w":-0.0032309533024913032,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034870675436497545,"v":0.10000000000000001,"w":-0.0034870675436497545,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035038087029168642,"v":0.10000000000000001,"w":-0.0035038087029168642,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0029909217117991701,"v":0.10000000000000001,"w":-0.0029909217117991701,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0020700061457044178,"v":0.10000000000000001,"w":-0.0020700061457044178,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00088220348831312715,"v":0.10000000000000001,"w":-0.00088220348831312715,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00043419146256484169,"v":0.10000000000000001,"w":0.00043419146256484169,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0017646572075852404,"v":0.10000000000000001,"w":0.0017646572075852404,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0030147680344335143,"v":0.10000000000000001,"w":0.0030147680344335143,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0041281720535107751,"v":0.10000000000000001,"w":0.0041281720535107751,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0050790684420789992,"v":0.10000000000000001,"w":0.0050790684420789992,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0058655452076171819,"v":0.10000000000000001,"w":0.0058655452076171819,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006501401589445276,"v":0.10000000000000001,"w":0.006501401589445276,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070078374415818772,"v":0.10000000000000001,"w":0.0070078374415818772,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0074065772621963073,"v":0.10000000000000001,"w":0.0074065772621963073,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077156662916888861,"v":0.10000000000000001,"w":0.0077156662916888861,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0079243944816910199,"v":0.10000000000000001,"w":0.0079243944816910199,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077895395649981037,"v":0.10000000000000001,"w":0.0077895395649981037,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.007138785849745386,"v":0.10000000000000001,"w":0.007138785849745386,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0061246162478879023,"v":0.10000000000000001,"w":0.0061246162478879023,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0048832110494027008,"v":0.10000000000000001,"w":0.0048832110494027008,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0035459586083670686,"v":0.10000000000000001,"w":0.0035459586083670686,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0022243055724781818,"v":0.10000000000000001,"w":0.0022243055724781818,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0010029151238144598,"v":0.10000000000000001,"w":0.0010029151238144598,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-7.0074735620410892e-05,"v":0.10000000000000001,"w":-7.0074735620410892e-05,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00097592402142203892,"v":0.10000000000000001,"w":-0.00097592402142203892,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0017180551934569115,"v":0.10000000000000001,"w":-0.0017180551934569115,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.002313464958557694,"v":0.10000000000000001,"w":-0.002313464958557694,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0027844378333250434,"v":0.10000000000000001,"w":-0.0027844378333250434,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0031521848247717055,"v":0.10000000000000001,"w":-0.0031521848247717055,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034334701333501995,"v":0.10000000000000001,"w":-0.0034334701333501995,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.003589356301896328,"v":0.10000000000000001,"w":-0.003589356301896328,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0032801454188648872,"v":0.10000000000000001,"w":-0.0032801454188648872,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0024962096512225144,"v":0.10000000000000001,"w":-0.0024962096512225144,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0013896672471237622,"v":0.10000000000000001,"w":-0.0013896672471237622,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00010276919463462246,"v":0.10000000000000001,"w":-0.00010276919463462246,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0012411926610454219,"v":0.10000000000000001,"w":0.0012411926610454219,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0025367511197027094,"v":0.10000000000000001,"w":0.0025367511197027094,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0037126824732482524,"v":0.10000000000000001,"w":0.0037126824732482524,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0047315986478108554,"v":0.10000000000000001,"w":0.0047315986478108554,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0055829504167034336,"v":0.10000000000000001,"w":0.0055829504167034336,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0062752996563943605,"v":0.10000000000000001,"w":0.0062752996563943605,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0068278519157873368,"v":0.10000000000000001,"w":0.0068278519157873368,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0072628176824639408,"v":0.10000000000000001,"w":0.0072628176824639408,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0076000333103728099,"v":0.10000000000000001,"w":0.0076000333103728099,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0078546223000021745,"v":0.10000000000000001,"w":0.0078546223000021745,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0078924417773778358,"v":0.10000000000000001,"w":0.0078924417773778358,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0074245645461571549,"v":0.10000000000000001,"w":0.0074245645461571549,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006529241596115236,"v":0.10000000000000001,"w":0.006529241596115236,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0053519225882324092,"v":0.10000000000000001,"w":0.0053519225882324092,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0040302423050131301,"v":0.10000000000000001,"w":0.0040302423050131301,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0026818567369090301,"v":0.10000000000000001,"w":0.0026818567369090301,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0014060232968542104,"v":0.10000000000000001,"w":0.0014060232968542104,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00026454964265345339,"v":0.10000000000000001,"w":0.00026454964265345339,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00071276136528429079,"v":0.10000000000000001,"w":-0.00071276136528429079,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0015214559433994487,"v":0.10000000000000001,"w":-0.0015214559433994487,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0021741723290805595,"v":0.10000000000000001,"w":-0.0021741723290805595,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.002692005901923969,"v":0.10000000000000001,"w":-0.002692005901923969,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030971979044984777,"v":0.10000000000000001,"w":-0.0030971979044984777,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034084965369720055,"v":0.10000000000000001,"w":-0.0034084965369720055,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0036332480700039028,"v":0.10000000000000001,"w":-0.0036332480700039028,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035395330761088667,"v":0.10000000000000001,"w":-0.0035395330761088667,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0029185824551008956,"v":0.10000000000000001,"w":-0.0029185824551008956,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0019195311369488409,"v":0.10000000000000001,"w":-0.0019195311369488409,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00068307171285569152,"v":0.10000000000000001,"w":-0.00068307171285569152,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00065592314425946211,"v":0.10000000000000001,"w":0.00065592314425946211,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0019851164677054073,"v":0.10000000000000001,"w":0.0019851164677054073,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.003217477853417066,"v":0.10000000000000001,"w":0.003217477853417066,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0043030516904805048,"v":0.10000000000000001,"w":0.0043030516904805048,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0052213773767849627,"v":0.10000000000000001,"w":0.0052213773767849627,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0059743911847063499,"v":0.10000000000000001,"w":0.0059743911847063499,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0065780584521428001,"v":0.10000000000000001,"w":0.0065780584521428001,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070542040267092864,"v":0.10000000000000001,"w":0.0070542040267092864,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0074240839889011499,"v":0.10000000000000001,"w":0.0074240839889011499,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077048002765820016,"v":0.10000000000000001,"w":0.0077048002765820016,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0078579732296764244,"v":0.10000000000000001,"w":0.0078579732296764244,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0076025105749309681,"v":0.10000000000000001,"w":0.0076025105749309681,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0068501502021629593,"v":0.10000000000000001,"w":0.0068501502021629593,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0057617764473918724,"v":0.10000000000000001,"w":0.0057617764473918724,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0044750135228442357,"v":0.10000000000000001,"w":0.0044750135228442357,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0031172619611391848,"v":0.10000000000000001,"w":0.0031172619611391848,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0017971199971071725,"v":0.10000000000000001,"w":0.0017971199971071725,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00059180357457277685,"v":0.10000000000000001,"w":0.00059180357457277685,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00045676331575289091,"v":0.10000000000000001,"w":-0.00045676331575289091,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0013348913129805334,"v":0.10000000000000001,"w":-0.0013348913129805334,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0020494510242572133,"v":0.10000000000000001,"w":-0.0020494510242572133,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0026191623859876095,"v":0.10000000000000001,"w":-0.0026191623859876095,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030665511297457149,"v":0.10000000000000001,"w":-0.0030665511297457149,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034121219512439197,"v":0.10000000000000001,"w":-0.0034121219512439197,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0036716318923314521,"v":0.10000000000000001,"w":-0.0036716318923314521,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0037565311564684701,"v":0.10000000000000001,"w":-0.0037565311564684701,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0033294013018630602,"v":0.10000000000000001,"w":-0.0033294013018630602,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0024608404396910389,"v":0.10000000000000001,"w":-0.0024608404396910389,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.001297854264841051,"v":0.10000000000000001,"w":-0.001297854264841051,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":1.7201754384018242e-05,"v":0.10000000000000001,"w":1.7201754384018242e-05,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0013654461021695178,"v":0.10000000000000001,"w":0.0013654461021695178,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0026459818779205869,"v":0.10000000000000001,"w":0.0026459818779205869,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0037950222589796822,"v":0.10000000000000001,"w":0.0037950222589796822,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0047810427602291115,"v":0.10000000000000001,"w":0.0047810427602291115,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0055979875039979662,"v":0.10000000000000001,"w":0.0055979875039979662,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0062572506818744621,"v":0.10000000000000001,"w":0.0062572506818744621,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0067792273559000903,"v":0.10000000000000001,"w":0.0067792273559000903,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0071860167315561359,"v":0.10000000000000001,"w":0.0071860167315561359,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.007496618911185398,"v":0.10000000000000001,"w":0.007496618911185398,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0077187934425037219,"v":0.10000000000000001,"w":0.0077187934425037219,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0076582046745404574,"v":0.10000000000000001,"w":0.0076582046745404574,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070775967182419887,"v":0.10000000000000001,"w":0.0070775967182419887,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0061018610511316199,"v":0.10000000000000001,"w":0.0061018610511316199,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00487144073781688,"v":0.10000000000000001,"w":0.00487144073781688,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0035229443534479758,"v":0.10000000000000001,"w":0.0035229443534479758,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0021710751626540883,"v":0.10000000000000001,"w":0.0021710751626540883,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00090872164599109474,"v":0.10000000000000001,"w":0.00090872164599109474,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00020913967852275565,"v":0.10000000000000001,"w":-0.00020913967852275565,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0011583185664319113,"v":0.10000000000000001,"w":-0.0011583185664319113,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0019384933246597577,"v":0.10000000000000001,"w":-0.0019384933246597577,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0025647000084967901,"v":0.10000000000000001,"w":-0.0025647000084967901,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030588071180644508,"v":0.10000000000000001,"w":-0.0030588071180644508,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034426437438905434,"v":0.10000000000000001,"w":-0.0034426437438905434,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0037339909392612568,"v":0.10000000000000001,"w":-0.0037339909392612568,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0039217182219628581,"v":0.10000000000000001,"w":-0.0039217182219628581,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0037159595115282742,"v":0.10000000000000001,"w":-0.0037159595115282742,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030012434805259097,"v":0.10000000000000001,"w":-0.0030012434805259097,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0019367264603241609,"v":0.10000000000000001,"w":-0.0019367264603241609,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0006648731554789386,"v":0.10000000000000001,"w":-0.0006648731554789386,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00068489150732974318,"v":0.10000000000000001,"w":0.00068489150732974318,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0020031457443546413,"v":0.10000000000000001,"w":0.0020031457443546413,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.003210554789593846,"v":0.10000000000000001,"w":0.003210554789593846,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0042635148904375383,"v":0.10000000000000001,"w":0.0042635148904375383,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0051466683688650748,"v":0.10000000000000001,"w":0.0051466683688650748,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0058654623185056334,"v":0.10000000000000001,"w":0.0058654623185056334,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0064376771654464067,"v":0.10000000000000001,"w":0.0064376771654464067,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006885480295228244,"v":0.10000000000000001,"w":0.006885480295228244,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0072295003793071133,"v":0.10000000000000001,"w":0.0072295003793071133,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0074858692640377648,"v":0.10000000000000001,"w":0.0074858692640377648,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0075797131919857087,"v":0.10000000000000001,"w":0.0075797131919857087,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0072014076002761447,"v":0.10000000000000001,"w":0.0072014076002761447,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0063608167413194,"v":0.10000000000000001,"w":0.0063608167413194,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0052102624124112686,"v":0.10000000000000001,"w":0.0052102624124112686,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0038897610808749233,"v":0.10000000000000001,"w":0.0038897610808749233,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0025218844063957004,"v":0.10000000000000001,"w":0.0025218844063957004,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0012114543264990065,"v":0.10000000000000001,"w":0.0012114543264990065,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":2.8074751466884713e-05,"v":0.10000000000000001,"w":2.8074751466884713e-05,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00099242604878957657,"v":0.10000000000000001,"w":-0.00099242604878957657,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0018411401116826575,"v":0.10000000000000001,"w":-0.0018411401116826575,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0025280319841711821,"v":0.10000000000000001,"w":-0.0025280319841711821,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0030732000924940267,"v":0.10000000000000001,"w":-0.0030732000924940267,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0034991557846590195,"v":0.10000000000000001,"w":-0.0034991557846590195,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0038255752432581457,"v":0.10000000000000001,"w":-0.0038255752432581457,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0040672142122087562,"v":0.10000000000000001,"w":-0.0040672142122087562,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0040648954453807278,"v":0.10000000000000001,"w":-0.0040648954453807278,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035312736958472246,"v":0.10000000000000001,"w":-0.0035312736958472246,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0025893513829274525,"v":0.10000000000000001,"w":-0.0025893513829274525,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.001382032746991204,"v":0.10000000000000001,"w":-0.001382032746991204,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-4.9191092332554766e-05,"v":0.10000000000000001,"w":-4.9191092332554766e-05,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.001294063194287748,"v":0.10000000000000001,"w":0.001294063194287748,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0025527757186699189,"v":0.10000000000000001,"w":0.0025527757186699189,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0036703371552623751,"v":0.10000000000000001,"w":0.0036703371552623751,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0046208716765053053,"v":0.10000000000000001,"w":0.0046208716765053053,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0054024955381456897,"v":0.10000000000000001,"w":0.0054024955381456897,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0060290791848856872,"v":0.10000000000000001,"w":0.0060290791848856872,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0065218956009723914,"v":0.10000000000000001,"w":0.0065218956009723914,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0069027276580291373,"v":0.10000000000000001,"w":0.0069027276580291373,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0071896657538570736,"v":0.10000000000000001,"w":0.0071896657538570736,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0073720399444556555,"v":0.10000000000000001,"w":0.0073720399444556555,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0072084054313709053,"v":0.10000000000000001,"w":0.0072084054313709053,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0065277708519801414,"v":0.10000000000000001,"w":0.0065277708519801414,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0054816366519905586,"v":0.10000000000000001,"w":0.0054816366519905586,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0042088712920948278,"v":0.10000000000000001,"w":0.0042088712920948278,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0028427156071591329,"v":0.10000000000000001,"w":0.0028427156071591329,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0014953425065132335,"v":0.10000000000000001,"w":0.0014953425065132335,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00025210413166127532,"v":0.10000000000000001,"w":0.00025210413166127532,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00083853930817053609,"v":0.10000000000000001,"w":-0.00083853930817053609,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0017577720284470176,"v":0.10000000000000001,"w":-0.0017577720284470176,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0025090601666331097,"v":0.10000000000000001,"w":-0.0025090601666331097,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0031094763102665094,"v":0.10000000000000001,"w":-0.0031094763102665094,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035813658583960734,"v":0.10000000000000001,"w":-0.0035813658583960734,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0039459712819114121,"v":0.10000000000000001,"w":-0.0039459712819114121,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0042200662693848527,"v":0.10000000000000001,"w":-0.0042200662693848527,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0043648148090295897,"v":0.10000000000000001,"w":-0.0043648148090295897,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0040419931785337579,"v":0.10000000000000001,"w":-0.0040419931785337579,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.003244099222516666,"v":0.10000000000000001,"w":-0.003244099222516666,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0021246286963709873,"v":0.10000000000000001,"w":-0.0021246286963709873,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00082682157250665617,"v":0.10000000000000001,"w":-0.00082682157250665617,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00052544770577952061,"v":0.10000000000000001,"w":0.00052544770577952061,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.001826389123220728,"v":0.10000000000000001,"w":0.001826389123220728,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0030045240107013536,"v":0.10000000000000001,"w":0.0030045240107013536,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0040223749450760881,"v":0.10000000000000001,"w":0.0040223749450760881,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0048693873069149138,"v":0.10000000000000001,"w":0.0048693873069149138,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0055541626393991635,"v":0.10000000000000001,"w":0.0055541626393991635,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0060959590393391133,"v":0.10000000000000001,"w":0.0060959590393391133,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0065170348257746133,"v":0.10000000000000001,"w":0.0065170348257746133,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0068372657239569494,"v":0.10000000000000001,"w":0.0068372657239569494,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070718110746465198,"v":0.10000000000000001,"w":0.0070718110746465198,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070870562438259165,"v":0.10000000000000001,"w":0.0070870562438259165,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0065961909078359393,"v":0.10000000000000001,"w":0.0065961909078359393,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0056762490533858977,"v":0.10000000000000001,"w":0.0056762490533858977,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.004473108737208905,"v":0.10000000000000001,"w":0.004473108737208905,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0031270270076016004,"v":0.10000000000000001,"w":0.0031270270076016004,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0017563754949840252,"v":0.10000000000000001,"w":0.0017563754949840252,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00046098214305552091,"v":0.10000000000000001,"w":0.00046098214305552091,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0006969675202938288,"v":0.10000000000000001,"w":-0.0006969675202938288,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0016875494634662831,"v":0.10000000000000001,"w":-0.0016875494634662831,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0025063199801636897,"v":0.10000000000000001,"w":-0.0025063199801636897,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0031659743232631734,"v":0.10000000000000001,"w":-0.0031659743232631734,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0036876615948859813,"v":0.10000000000000001,"w":-0.0036876615948859813,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0040936534753287721,"v":0.10000000000000001,"w":-0.0040936534753287721,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0044027063243137201,"v":0.10000000000000001,"w":-0.0044027063243137201,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0046221687371939598,"v":0.10000000000000001,"w":-0.0046221687371939598,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0045203163211820592,"v":0.10000000000000001,"w":-0.0045203163211820592,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0038902644952182792,"v":0.10000000000000001,"w":-0.0038902644952182792,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0028831347475379359,"v":0.10000000000000001,"w":-0.0028831347475379359,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0016401058478057269,"v":0.10000000000000001,"w":-0.0016401058478057269,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00029640458392543221,"v":0.10000000000000001,"w":-0.00029640458392543221,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0010354368778020568,"v":0.10000000000000001,"w":0.0010354368778020568,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0022681832617162784,"v":0.10000000000000001,"w":0.0022681832617162784,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0033518022465144608,"v":0.10000000000000001,"w":0.0033518022465144608,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0042658142450367779,"v":0.10000000000000001,"w":0.0042658142450367779,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0050121732850009863,"v":0.10000000000000001,"w":0.0050121732850009863,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0056068789589121971,"v":0.10000000000000001,"w":0.0056068789589121971,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0060717925887109944,"v":0.10000000000000001,"w":0.0060717925887109944,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0064282033748728207,"v":0.10000000000000001,"w":0.0064282033748728207,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0066932440644764174,"v":0.10000000000000001,"w":0.0066932440644764174,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0068285429260356301,"v":0.10000000000000001,"w":0.0068285429260356301,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0065444551645809498,"v":0.10000000000000001,"w":0.0065444551645809498,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0057668709259480165,"v":0.10000000000000001,"w":0.0057668709259480165,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0046540104208027218,"v":0.10000000000000001,"w":0.0046540104208027218,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0033464803591137606,"v":0.10000000000000001,"w":0.0033464803591137606,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0019718470773525927,"v":0.10000000000000001,"w":0.0019718470773525927,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00063881336125961251,"v":0.10000000000000001,"w":0.00063881336125961251,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00057630318131204016,"v":0.10000000000000001,"w":-0.00057630318131204016,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0016322365472520844,"v":0.10000000000000001,"w":-0.0016322365472520844,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0025148657676806923,"v":0.10000000000000001,"w":-0.0025148657676806923,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0032237653604367277,"v":0.10000000000000001,"w":-0.0032237653604367277,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0037862823733730532,"v":0.10000000000000001,"w":-0.0037862823733730532,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0042248813559155,"v":0.10000000000000001,"w":-0.0042248813559155,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0045599886256220698,"v":0.10000000000000001,"w":-0.0045599886256220698,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0048073154107541064,"v":0.10000000000000001,"w":-0.0048073154107541064,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0048720418853662496,"v":0.10000000000000001,"w":-0.0048720418853662496,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0044224851590806491,"v":0.10000000000000001,"w":-0.0044224851590806491,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035325303183623051,"v":0.10000000000000001,"w":-0.0035325303183623051,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0023382900526514364,"v":0.10000000000000001,"w":-0.0023382900526514364,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00098628671797890664,"v":0.10000000000000001,"w":-0.00098628671797890664,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0003964099653185507,"v":0.10000000000000001,"w":0.0003964099653185507,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0017081726999953692,"v":0.10000000000000001,"w":0.0017081726999953692,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0028848996838624743,"v":0.10000000000000001,"w":0.0028848996838624743,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0038953287601611397,"v":0.10000000000000001,"w":0.0038953287601611397,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.004733904068701395,"v":0.10000000000000001,"w":0.004733904068701395,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0054135132267420054,"v":0.10000000000000001,"w":0.0054135132267420054,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0059706260344288753,"v":0.10000000000000001,"w":0.0059706260344288753,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0064100866265153142,"v":0.10000000000000001,"w":0.0064100866265153142,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0067507341756761572,"v":0.10000000000000001,"w":0.0067507341756761572,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070001027713060635,"v":0.10000000000000001,"w":0.0070001027713060635,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006964961750393921,"v":0.10000000000000001,"w":0.006964961750393921,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006412210127132556,"v":0.10000000000000001,"w":0.006412210127132556,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0054662163782271747,"v":0.10000000000000001,"w":0.0054662163782271747,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0042676398572138764,"v":0.10000000000000001,"w":0.0042676398572138764,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0029673297820344848,"v":0.10000000000000001,"w":0.0029673297820344848,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0016723264704676943,"v":0.10000000000000001,"w":0.0016723264704676943,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00046766204931234098,"v":0.10000000000000001,"w":0.00046766204931234098,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00059240241951465968,"v":0.10000000000000001,"w":-0.00059240241951465968,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0014838549159138311,"v":0.10000000000000001,"w":-0.0014838549159138311,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.002206337531442496,"v":0.10000000000000001,"w":-0.002206337531442496,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0027748225351470869,"v":0.10000000000000001,"w":-0.0027748225351470869,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0032111717090611137,"v":0.10000000000000001,"w":-0.0032111717090611137,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035204332401290043,"v":0.10000000000000001,"w":-0.0035204332401290043,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0037375408862615508,"v":0.10000000000000001,"w":-0.0037375408862615508,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0038513790304280215,"v":0.10000000000000001,"w":-0.0038513790304280215,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0035690043141301969,"v":0.10000000000000001,"w":-0.0035690043141301969,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0027721157850670872,"v":0.10000000000000001,"w":-0.0027721157850670872,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0016201200575922789,"v":0.10000000000000001,"w":-0.0016201200575922789,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00025798355429658908,"v":0.10000000000000001,"w":-0.00025798355429658908,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0011829866479614096,"v":0.10000000000000001,"w":0.0011829866479614096,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0026071776782173824,"v":0.10000000000000001,"w":0.0026071776782173824,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0039217387498722417,"v":0.10000000000000001,"w":0.0039217387498722417,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0050776792294489753,"v":0.10000000000000001,"w":0.0050776792294489753,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0060596580832284743,"v":0.10000000000000001,"w":0.0060596580832284743,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.006873402058488489,"v":0.10000000000000001,"w":0.006873402058488489,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0075369161205552405,"v":0.10000000000000001,"w":0.0075369161205552405,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0080724055125231189,"v":0.10000000000000001,"w":0.0080724055125231189,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0085003436097229358,"v":0.10000000000000001,"w":0.0085003436097229358,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0088655789299178726,"v":0.10000000000000001,"w":0.0088655789299178726,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0090686038083015175,"v":0.10000000000000001,"w":0.0090686038083015175,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0088022482872562955,"v":0.10000000000000001,"w":0.0088022482872562955,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0080824383832225014,"v":0.10000000000000001,"w":0.0080824383832225014,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0070619969692030165,"v":0.10000000000000001,"w":0.0070619969692030165,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0058775330102427215,"v":0.10000000000000001,"w":0.0058775330102427215,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0046492049044279038,"v":0.10000000000000001,"w":0.0046492049044279038,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0034786083817169508,"v":0.10000000000000001,"w":0.0034786083817169508,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0024868371924856741,"v":0.10000000000000001,"w":0.0024868371924856741,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0016597777246887603,"v":0.10000000000000001,"w":0.0016597777246887603,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00100036692047849,"v":0.10000000000000001,"w":0.00100036692047849,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00049899765713897566,"v":0.10000000000000001,"w":0.00049899765713897566,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00013577385663666257,"v":0.10000000000000001,"w":0.00013577385663666257,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00011191169487853809,"v":0.10000000000000001,"w":-0.00011191169487853809,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00026410716621510908,"v":0.10000000000000001,"w":-0.00026410716621510908,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00033609404639023394,"v":0.10000000000000001,"w":-0.00033609404639023394,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-9.4644852969746332e-05,"v":0.10000000000000001,"w":-9.4644852969746332e-05,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00071589424676409268,"v":0.10000000000000001,"w":0.00071589424676409268,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0019345481436208905,"v":0.10000000000000001,"w":0.0019345481436208905,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0034131527963979381,"v":0.10000000000000001,"w":0.0034131527963979381,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0050085288182748402,"v":0.10000000000000001,"w":0.0050085288182748402,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0066024373659820295,"v":0.10000000000000001,"w":0.0066024373659820295,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0080990686280129325,"v":0.10000000000000001,"w":0.0080990686280129325,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0094438062403729532,"v":0.10000000000000001,"w":0.0094438062403729532,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.010670696015398419,"v":0.10000000000000001,"w":0.010670696015398419,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.011721777852984321,"v":0.10000000000000001,"w":0.011721777852984321,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.012612841345801207,"v":0.10000000000000001,"w":0.012612841345801207,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.013365680334799493,"v":0.10000000000000001,"w":0.013365680334799493,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.014001377994755482,"v":0.10000000000000001,"w":0.014001377994755482,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.01453662873437795,"v":0.10000000000000001,"w":0.01453662873437795,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.014934115661701206,"v":0.10000000000000001,"w":0.014934115661701206,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.015010494915501408,"v":0.10000000000000001,"w":0.015010494915501408,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.01463775626528771,"v":0.10000000000000001,"w":0.01463775626528771,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.013932352953197209,"v":0.10000000000000001,"w":0.013932352953197209,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.013010636520547647,"v":0.10000000000000001,"w":0.013010636520547647,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.011998555628594797,"v":0.10000000000000001,"w":0.011998555628594797,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.011003203093005958,"v":0.10000000000000001,"w":0.011003203093005958,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.010104875272844753,"v":0.10000000000000001,"w":0.010104875272844753,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0093505418464370337,"v":0.10000000000000001,"w":0.0093505418464370337,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0087652880925280698,"v":0.10000000000000001,"w":0.0087652880925280698,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0083920849702836999,"v":0.10000000000000001,"w":0.0083920849702836999,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0081626131781003704,"v":0.10000000000000001,"w":0.0081626131781003704,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0080547499859247879,"v":0.10000000000000001,"w":0.0080547499859247879,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0080466749715096333,"v":0.10000000000000001,"w":0.0080466749715096333,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0081201620051003908,"v":0.10000000000000001,"w":0.0081201620051003908,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0084418671562964103,"v":0.10000000000000001,"w":0.0084418671562964103,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0093169739494740802,"v":0.10000000000000001,"w":0.0093169739494740802,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.010608167455863042,"v":0.10000000000000001,"w":0.010608167455863042,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.012197510135108428,"v":0.10000000000000001,"w":0.012197510135108428,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.013920461994578224,"v":0.10000000000000001,"w":0.013920461994578224,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.015643836260139092,"v":0.10000000000000001,"w":0.015643836260139092,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.017273310332547875,"v":0.10000000000000001,"w":0.017273310332547875,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.018755845007383587,"v":0.10000000000000001,"w":0.018755845007383587,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.020068576087763541,"v":0.10000000000000001,"w":0.020068576087763541,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.021210787229823204,"v":0.10000000000000001,"w":0.021210787229823204,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.022203298813044378,"v":0.10000000000000001,"w":0.022203298813044378,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.023086088557277895,"v":0.10000000000000001,"w":0.023086088557277895,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.023849613271132497,"v":0.10000000000000001,"w":0.023849613271132497,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.024508000038439393,"v":0.10000000000000001,"w":0.024508000038439393,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.024964005775237486,"v":0.10000000000000001,"w":0.024964005775237486,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.025095729139900848,"v":0.10000000000000001,"w":0.025095729139900848,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.024761553760042184,"v":0.10000000000000001,"w":0.024761553760042184,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.024096828197197981,"v":0.10000000000000001,"w":0.024096828197197981,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.023245945463936962,"v":0.10000000000000001,"w":0.023245945463936962,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.022364930487413059,"v":0.10000000000000001,"w":0.022364930487413059,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.021521825168798314,"v":0.10000000000000001,"w":0.021521825168798314,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.020787952470496234,"v":0.10000000000000001,"w":0.020787952470496234,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.020204097417829216,"v":0.10000000000000001,"w":0.020204097417829216,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.019783669933702931,"v":0.10000000000000001,"w":0.019783669933702931,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.019519656051465911,"v":0.10000000000000001,"w":0.019519656051465911,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.019392961317895641,"v":0.10000000000000001,"w":0.019392961317895641,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.019383959634228305,"v":0.10000000000000001,"w":0.019383959634228305,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.019517062955700177,"v":0.10000000000000001,"w":0.019517062955700177,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.020112918910304978,"v":0.10000000000000001,"w":0.020112918910304978,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.021175175825384668,"v":0.10000000000000001,"w":0.021175175825384668,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.022546912162449643,"v":0.10000000000000001,"w":0.022546912162449643,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.024075129804793163,"v":0.10000000000000001,"w":0.024075129804793163,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.025641588467307526,"v":0.10000000000000001,"w":0.025641588467307526,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.027145432362165291,"v":0.10000000000000001,"w":0.027145432362165291,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.028545309096669431,"v":0.10000000000000001,"w":0.028545309096669431,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.02982272360675535,"v":0.10000000000000001,"w":0.02982272360675535,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.030948468624868726,"v":0.10000000000000001,"w":0.030948468624868726,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.031930296963813658,"v":0.10000000000000001,"w":0.031930296963813658,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032782831987112404,"v":0.10000000000000001,"w":0.032782831987112404,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.033519051180026911,"v":0.10000000000000001,"w":0.033519051180026911,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.034075231858920807,"v":0.10000000000000001,"w":0.034075231858920807,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.034339680458327214,"v":0.10000000000000001,"w":0.034339680458327214,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.034289751671816353,"v":0.10000000000000001,"w":0.034289751671816353,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.033850934219783094,"v":0.10000000000000001,"w":0.033850934219783094,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.033150647357563519,"v":0.10000000000000001,"w":0.033150647357563519,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032330791965489644,"v":0.10000000000000001,"w":0.032330791965489644,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.031494049278801665,"v":0.10000000000000001,"w":0.031494049278801665,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.030731434195829684,"v":0.10000000000000001,"w":0.030731434195829684,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.030101019103558953,"v":0.10000000000000001,"w":0.030101019103558953,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.029629440783033863,"v":0.10000000000000001,"w":0.029629440783033863,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.029326162060948999,"v":0.10000000000000001,"w":0.029326162060948999,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.029174488550427886,"v":0.10000000000000001,"w":0.029174488550427886,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.029142094225014792,"v":0.10000000000000001,"w":0.029142094225014792,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.029352870703317088,"v":0.10000000000000001,"w":0.029352870703317088,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.030087108356836596,"v":0.10000000000000001,"w":0.030087108356836596,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.031202887249441154,"v":0.10000000000000001,"w":0.031202887249441154,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032531929220684402,"v":0.10000000000000001,"w":0.032531929220684402,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03394281477444084,"v":0.10000000000000001,"w":0.03394281477444084,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035329946556275964,"v":0.10000000000000001,"w":0.035329946556275964,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036621347836609218,"v":0.10000000000000001,"w":0.036621347836609218,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037785909101448203,"v":0.10000000000000001,"w":0.037785909101448203,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038815174510397649,"v":0.10000000000000001,"w":0.038815174510397649,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03971432916535985,"v":0.10000000000000001,"w":0.03971432916535985,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040495592416213665,"v":0.10000000000000001,"w":0.040495592416213665,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041138632658924611,"v":0.10000000000000001,"w":0.041138632658924611,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041513975513854558,"v":0.10000000000000001,"w":0.041513975513854558,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041621041269772008,"v":0.10000000000000001,"w":0.041621041269772008,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041451685830503328,"v":0.10000000000000001,"w":0.041451685830503328,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040886315539888744,"v":0.10000000000000001,"w":0.040886315539888744,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04008344560560495,"v":0.10000000000000001,"w":0.04008344560560495,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039185900703339188,"v":0.10000000000000001,"w":0.039185900703339188,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038290217235829184,"v":0.10000000000000001,"w":0.038290217235829184,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037480820987753308,"v":0.10000000000000001,"w":0.037480820987753308,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036809958085276422,"v":0.10000000000000001,"w":0.036809958085276422,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036296649085060868,"v":0.10000000000000001,"w":0.036296649085060868,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035937555925630513,"v":0.10000000000000001,"w":0.035937555925630513,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035718059708361387,"v":0.10000000000000001,"w":0.035718059708361387,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035694467728491545,"v":0.10000000000000001,"w":0.035694467728491545,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036183623812540776,"v":0.10000000000000001,"w":0.036183623812540776,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037081320464539873,"v":0.10000000000000001,"w":0.037081320464539873,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038210098569148726,"v":0.10000000000000001,"w":0.038210098569148726,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039430701117446454,"v":0.10000000000000001,"w":0.039430701117446454,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040639498827270817,"v":0.10000000000000001,"w":0.040639498827270817,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041760854203715142,"v":0.10000000000000001,"w":0.041760854203715142,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042763965819699733,"v":0.10000000000000001,"w":0.042763965819699733,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043641884044584058,"v":0.10000000000000001,"w":0.043641884044584058,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044401144829955358,"v":0.10000000000000001,"w":0.044401144829955358,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045043625537559445,"v":0.10000000000000001,"w":0.045043625537559445,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045480881448425756,"v":0.10000000000000001,"w":0.045480881448425756,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045628785957611967,"v":0.10000000000000001,"w":0.045628785957611967,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045551302979181085,"v":0.10000000000000001,"w":0.045551302979181085,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045186165631245667,"v":0.10000000000000001,"w":0.045186165631245667,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044458316207870795,"v":0.10000000000000001,"w":0.044458316207870795,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043533122176521437,"v":0.10000000000000001,"w":0.043533122176521437,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042542070104171437,"v":0.10000000000000001,"w":0.042542070104171437,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041579408091842338,"v":0.10000000000000001,"w":0.041579408091842338,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040719794423735328,"v":0.10000000000000001,"w":0.040719794423735328,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040004169145716896,"v":0.10000000000000001,"w":0.040004169145716896,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039446188313839288,"v":0.10000000000000001,"w":0.039446188313839288,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039041500832375307,"v":0.10000000000000001,"w":0.039041500832375307,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038779865456623624,"v":0.10000000000000001,"w":0.038779865456623624,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038910108892761551,"v":0.10000000000000001,"w":0.038910108892761551,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039525315093809167,"v":0.10000000000000001,"w":0.039525315093809167,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040450492143691293,"v":0.10000000000000001,"w":0.040450492143691293,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041522699411838886,"v":0.10000000000000001,"w":0.041522699411838886,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042628505549018932,"v":0.10000000000000001,"w":0.042628505549018932,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043675454361742166,"v":0.10000000000000001,"w":0.043675454361742166,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044620049627313765,"v":0.10000000000000001,"w":0.044620049627313765,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045448494293304928,"v":0.10000000000000001,"w":0.045448494293304928,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046162474558098167,"v":0.10000000000000001,"w":0.046162474558098167,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046762197472509343,"v":0.10000000000000001,"w":0.046762197472509343,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.047191444631137537,"v":0.10000000000000001,"w":0.047191444631137537,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.047326742147741206,"v":0.10000000000000001,"w":0.047326742147741206,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.047214291806430914,"v":0.10000000000000001,"w":0.047214291806430914,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046884168408932052,"v":0.10000000000000001,"w":0.046884168408932052,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046178348065190195,"v":0.10000000000000001,"w":0.046178348065190195,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045219521991506313,"v":0.10000000000000001,"w":0.045219521991506313,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044155430400758672,"v":0.10000000000000001,"w":0.044155430400758672,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04309088313144175,"v":0.10000000000000001,"w":0.04309088313144175,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042107626936079993,"v":0.10000000000000001,"w":0.042107626936079993,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041258430240059929,"v":0.10000000000000001,"w":0.041258430240059929,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040565781881631957,"v":0.10000000000000001,"w":0.040565781881631957,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04003119906587177,"v":0.10000000000000001,"w":0.04003119906587177,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03964204741833588,"v":0.10000000000000001,"w":0.03964204741833588,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039530959873006179,"v":0.10000000000000001,"w":0.039530959873006179,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039938999608198689,"v":0.10000000000000001,"w":0.039938999608198689,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040706389796619384,"v":0.10000000000000001,"w":0.040706389796619384,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041660460939344897,"v":0.10000000000000001,"w":0.041660460939344897,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042677453669020787,"v":0.10000000000000001,"w":0.042677453669020787,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043660198783838776,"v":0.10000000000000001,"w":0.043660198783838776,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044550934019034996,"v":0.10000000000000001,"w":0.044550934019034996,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045329473273663462,"v":0.10000000000000001,"w":0.045329473273663462,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045994034925038937,"v":0.10000000000000001,"w":0.045994034925038937,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046550316186153712,"v":0.10000000000000001,"w":0.046550316186153712,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046954421588377697,"v":0.10000000000000001,"w":0.046954421588377697,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.047073206443865444,"v":0.10000000000000001,"w":0.047073206443865444,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046933416765718924,"v":0.10000000000000001,"w":0.046933416765718924,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.046587017023517335,"v":0.10000000000000001,"w":0.046587017023517335,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045875065953545249,"v":0.10000000000000001,"w":0.045875065953545249,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04487783517253896,"v":0.10000000000000001,"w":0.04487783517253896,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043749513733523947,"v":0.10000000000000001,"w":0.043749513733523947,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042602374861669456,"v":0.10000000000000001,"w":0.042602374861669456,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041523231544935556,"v":0.10000000000000001,"w":0.041523231544935556,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040573332149424976,"v":0.10000000000000001,"w":0.040573332149424976,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039779953749687104,"v":0.10000000000000001,"w":0.039779953749687104,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039147897145476312,"v":0.10000000000000001,"w":0.039147897145476312,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038666555353243898,"v":0.10000000000000001,"w":0.038666555353243898,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038380122608827116,"v":0.10000000000000001,"w":0.038380122608827116,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038592385981644856,"v":0.10000000000000001,"w":0.038592385981644856,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039214785075071014,"v":0.10000000000000001,"w":0.039214785075071014,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040071627999567885,"v":0.10000000000000001,"w":0.040071627999567885,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04102444771471199,"v":0.10000000000000001,"w":0.04102444771471199,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041971366189647689,"v":0.10000000000000001,"w":0.041971366189647689,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042839835110653472,"v":0.10000000000000001,"w":0.042839835110653472,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043601869396848569,"v":0.10000000000000001,"w":0.043601869396848569,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044250385358306894,"v":0.10000000000000001,"w":0.044250385358306894,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044790506066424422,"v":0.10000000000000001,"w":0.044790506066424422,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.045211297174285715,"v":0.10000000000000001,"w":0.045211297174285715,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04539761517091731,"v":0.10000000000000001,"w":0.04539761517091731,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.04529303624353298,"v":0.10000000000000001,"w":0.04529303624353298,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044967905092430788,"v":0.10000000000000001,"w":0.044967905092430788,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.044298650729276995,"v":0.10000000000000001,"w":0.044298650729276995,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.043294905494984243,"v":0.10000000000000001,"w":0.043294905494984243,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042120600006756943,"v":0.10000000000000001,"w":0.042120600006756943,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040899296327459811,"v":0.10000000000000001,"w":0.040899296327459811,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03972237184048838,"v":0.10000000000000001,"w":0.03972237184048838,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038664861507068632,"v":0.10000000000000001,"w":0.038664861507068632,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037764204927297956,"v":0.10000000000000001,"w":0.037764204927297956,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037028306230989801,"v":0.10000000000000001,"w":0.037028306230989801,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03644909930192914,"v":0.10000000000000001,"w":0.03644909930192914,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036008790779255527,"v":0.10000000000000001,"w":0.036008790779255527,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035914380683167511,"v":0.10000000000000001,"w":0.035914380683167511,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036311954563178886,"v":0.10000000000000001,"w":0.036311954563178886,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037032407000948779,"v":0.10000000000000001,"w":0.037032407000948779,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037914472908870497,"v":0.10000000000000001,"w":0.037914472908870497,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038844594944522123,"v":0.10000000000000001,"w":0.038844594944522123,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.039730783156839596,"v":0.10000000000000001,"w":0.039730783156839596,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040523599755777601,"v":0.10000000000000001,"w":0.040523599755777601,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041204305130104174,"v":0.10000000000000001,"w":0.041204305130104174,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041770616528047096,"v":0.10000000000000001,"w":0.041770616528047096,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042230278233435066,"v":0.10000000000000001,"w":0.042230278233435066,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042557961650249984,"v":0.10000000000000001,"w":0.042557961650249984,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042615373075958002,"v":0.10000000000000001,"w":0.042615373075958002,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.042395440380966001,"v":0.10000000000000001,"w":0.042395440380966001,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.041896467777778584,"v":0.10000000000000001,"w":0.041896467777778584,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.040990061193037899,"v":0.10000000000000001,"w":0.040990061193037899,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03982992670427727,"v":0.10000000000000001,"w":0.03982992670427727,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.038562330407759138,"v":0.10000000000000001,"w":0.038562330407759138,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037289243341985745,"v":0.10000000000000001,"w":0.037289243341985745,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.03610348279746791,"v":0.10000000000000001,"w":0.03610348279746791,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035062542741326669,"v":0.10000000000000001,"w":0.035062542741326669,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.034189792790481281,"v":0.10000000000000001,"w":0.034189792790481281,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.033481856012434814,"v":0.10000000000000001,"w":0.033481856012434814,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032924061855296297,"v":0.10000000000000001,"w":0.032924061855296297,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032507271526998477,"v":0.10000000000000001,"w":0.032507271526998477,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032502623850650704,"v":0.10000000000000001,"w":0.032502623850650704,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.032957406739285947,"v":0.10000000000000001,"w":0.032957406739285947,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.033702511253265476,"v":0.10000000000000001,"w":0.033702511253265476,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.034587390330740903,"v":0.10000000000000001,"w":0.034587390330740903,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.035504992738467848,"v":0.10000000000000001,"w":0.035504992738467848,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.036368168150379236,"v":0.10000000000000001,"w":0.036368168150379236,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037134057329210948,"v":0.10000000000000001,"w":0.037134057329210948,"projected_pair_collision_rechecked":true}
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.037785276087670884,"v":0.10000000000000001,"w":0.037785276087670884,"projected_pair_collision_rechecked":true}
+[INFO] [1796522876.766786497] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.766841113] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.767525001] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522876.769896051] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522876.795988287] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522876.796191316] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522876.796608060] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522876.801391716] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.835181256] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.835200253] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.835593251] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522876.837705468] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522876.863582801] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522876.863764459] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522876.864189514] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522876.868419886] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.902062199] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.902080009] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.902475382] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522876.904562666] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522876.921214631] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522876.921396289] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522876.921805910] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522876.926048154] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.959802075] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.959819884] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522876.960220006] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522876.962309665] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522876.979283390] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522876.979463861] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522876.979891291] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522876.982911797] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.016830754] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.016847376] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.017245123] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.019318159] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.036313257] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.036491353] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.036912846] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.040949686] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.074989748] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.075007557] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.075391057] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.077464093] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.093829918] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.094016325] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.094435444] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.098671752] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.132819858] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.132838855] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.133278158] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.135393937] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.152138513] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.152349854] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.152766598] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.157507511] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.191868145] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.191913262] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.192467734] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.194790104] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.212369356] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.212586633] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.212991505] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.217612499] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.251880523] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.251924454] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.252433808] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.254714623] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.271719218] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.271936495] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.272355614] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.277166578] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.311509402] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.311542647] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.312074560] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.314330441] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.332556775] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.332768115] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.333195545] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.338191729] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.372491810] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.372521493] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.373064091] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.375397148] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.393421639] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.393624668] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.394050911] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.398384578] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.432275039] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.432292848] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.432701282] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.434796877] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.450218793] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.450400451] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.450819570] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.455637658] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.489756081] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.489775078] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.490198946] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.492309976] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.508806405] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.508991625] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.509409556] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.514182526] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.547943571] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.547960193] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.548356753] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.550452348] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.566021491] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.566194838] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.566613957] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.571397612] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.605162219] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.605180028] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.605587274] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.607675745] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.623601080] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.623780363] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.624216104] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.628952268] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.662919903] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.662937713] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.663342584] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.665445303] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.681876430] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.682064024] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.682483143] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.686847680] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.720656217] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.720674026] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.721082460] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.723150747] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.739382406] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.739559315] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.739981996] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.744030709] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.777713391] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.777731201] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.778140821] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.780234042] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.797030859] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.797210142] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.797616201] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.801698158] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.835816582] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.835835579] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.836254698] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.838341982] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.853798330] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.853991861] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.854409793] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.859090153] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.892813204] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.892831013] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.893233510] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.895300610] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.910246417] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.910423325] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.910842444] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.915493122] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.949276725] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.949294535] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522877.949699406] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522877.951760569] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522877.966810859] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522877.966993704] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522877.967415198] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522877.972032631] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.005797237] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.005815047] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.006232978] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.008275144] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.025022095] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.025201378] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.025615748] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.029663274] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.063475372] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.063493182] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.063881431] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.066000772] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.082174253] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.082372534] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.082790465] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.087524254] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.121490702] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.121508512] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.121914571] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.123944864] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.139944999] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.140132593] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.140545775] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.145157272] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.179109472] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.179127282] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.179520280] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.181536326] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.198131301] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.198312959] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.198728516] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.202992131] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.239730939] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.239771308] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.240342402] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.242730074] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.263089996] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.263350016] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.263862932] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.269138133] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.303992686] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.304019994] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.304507977] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.306780480] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.324381103] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.324586507] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.325023436] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.329712107] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.364331574] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.364367193] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.364922852] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.367208416] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.385301771] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.385533296] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.385963101] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.391021024] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.425323480] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.425361474] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.425921882] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.428237129] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.446049092] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.446282992] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.446703298] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.451511887] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.486007874] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.486045868] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.486609838] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.489053314] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.506965011] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.507194161] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.507610906] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.512556035] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.547149381] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.547168378] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.547589871] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.549775701] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796522878.565717658] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796522878.565919500] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796522878.566337432] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796522878.571081906] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.604980678] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.604998488] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796522878.605392674] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796522878.607488269] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+{"actual_native": 5510, "bad_contacts": 0, "formal_task": false, "independent_process": true, "live_sensor_packets": 654, "method": "RPP", "minimum_clearance_m": 0.30589741883964955, "passed": true, "remote_source_barrier": true, "replay_native": 5510, "solver_calls": 654, "source_manifest_sha256": "5ccd11bfbc0a153fdfcca162ca352244c8291923d6ed436c1a6d762a7ca8e54f"}
+Exception ignored in: <function Renderer.__del__ at 0x7d6481704310>
+Traceback (most recent call last):
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 343, in __del__
+    self.close()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 329, in close
+    self._gl_context.free()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 133, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/platform/baseplatform.py", line 487, in __call__
+    return self(*args, **named)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x7d63390a33c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x7d6338ee6040>,
+	),
+	result = 0
+)
+Exception ignored in: <function GLContext.__del__ at 0x7d6481f57ac0>
+Traceback (most recent call last):
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 138, in __del__
+    self.free()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 133, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x7d63390a33c0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x7d6338ee6040>,
+	),
+	result = 0
+)
+phase-v2514-heldout-static-four-methods-south-offset-gate-rpp-drive.service: Consumed 31.022s CPU time, 1.1M memory peak, 0B memory swap peak.
