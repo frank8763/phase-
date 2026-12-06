@@ -1,0 +1,5 @@
+# Shared reserved route static reference
+
+Physically qualify the once-selected V2578 public route before using it in either dynamic phase. Keep the V2518 original native-zero state, first noisy sensor packet, map, seed, model, endpoints, 24,000-step normal cap, original 2,200-step final brake and all physical safety thresholds. Reuse the held-out reference runner and independent full physical, replay and trace audits. If the reference reaches the original strict goal, additionally replay the complete static prediction-and-brake certificate screen with the existing C++ allocator. Retain failures and separate reference qualification from the original formal static candidate ledger. Only one static reference run. Both dynamic phases remain unexecuted in this scope.
+
+One isolated double-locked CPU2 run up to 660 s, then at most 360 s for complete saved-reference certificate verification. CPU5 source freeze, Git and two independent Release readbacks and exact transport cleanup within 2,350 s. No new formal task.
