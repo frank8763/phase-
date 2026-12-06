@@ -1,0 +1,5 @@
+# Local tracking reserve in the vertical corridor
+
+Use the same V2517 vertical-offset map, endpoints, seed, forward lattice and 0.30 m static route design floor. V2577 actual control roots show up to 0.075174 m lateral discrepancy next to the western wall. Add 0.08 m of static planning reserve for body-center |y| at most 0.65 m, taper linearly to zero at 1.35 m, and leave the original 0.30 m design floor elsewhere. Keep this single reserve rule and all results, including no feasible route. Independently bound the original and reserve-adjusted continuous footprint clearance, with an explicit interpolation allowance for the tapered floor. Preserve original physical and prediction gates, all old trajectories and denominators. No actor forecast, model integration or formal task is part of this geometry wave. A passing route is a shared candidate for both phases, requiring separate measured starting-state and whole-route qualification before physical use.
+
+One CPU4 geometry screen up to 180 s. CPU5 binds both prerequisites and archives the actual independent readback within 950 s.
