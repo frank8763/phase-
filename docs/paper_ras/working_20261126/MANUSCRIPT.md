@@ -1,6 +1,6 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.14. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.15. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
@@ -451,6 +451,27 @@ The MPPI follow-up used the exact west step-7,525 departure state shared by the 
 At the three recorded south RPP forward decisions, 18 of 21 duration alternatives passed the full brake and progress tests. None reached the predicted strict terminal pose. The closest eligible predicted stop was 0.455 m from the goal. The analogous north screen also found zero strict predicted pose goals. These saved-state predictions cover the archived replies and supply no additional whole-course trials. [North and south RPP duration screen](SOUTH_RPP_TERMINAL_EVIDENCE_20261207.md)
 
 These continuations apply to the measured roots and registered interfaces. The recorded changes in waiting and motion modify the actor phase seen by subsequent decisions. The original west, south and north allocations remain available as distinct development ledgers. [Reproduction inventory for the follow-up comparisons](REFRESHED_COMPARISON_REPRODUCIBILITY_20261207.md)
+
+### 6.15 Static offset-opening pairs with a shorter commitment
+
+The four registered opening layouts used the same measured reset, noisy first lidar packet, public route and goal within each map. The original bank allowed up to 3,400 motion steps per commitment. The follow-up capped each method at 1,600 steps and kept the original full 2,200-step brake, physical and prediction thresholds, method-specific query limits and separate physical and causal audits. The V2789 setup failed before any child ran. V2790 executed its unused shorter-bank assignments under the original deadline.
+
+| Commitment bank | Strict arrivals | Safety refusals | Bounded nonarrivals | Technical censors | Unexecuted |
+|---|---:|---:|---:|---:|---:|
+| Original | 1 | 0 | 1 | 1 | 13 |
+| 1,600-step cap | 4 | 2 | 10 | 0 | 0 |
+
+The original south DWA run completed braking and replayed 14,585 steps exactly. Its causal audit recorded a minimum reserve of −0.000661 m during the 2,100-step segment starting at step 10,200 and the original arm remains a technical censor. A saved-input screen admitted the 1,600-step prediction with a complete brake and recorded positive reserve on the measured movement prefix. The shorter-bank trajectories use their own physical executions.
+
+| Baseline | RP-CCR only arrived | Baseline only arrived | Both arrived | Neither arrived | Pair unavailable |
+|---|---:|---:|---:|---:|---:|
+| RPP | 2 | 0 | 1 | 1 | 0 |
+| DWA | 3 | 0 | 0 | 1 | 0 |
+| MPPI | 3 | 0 | 0 | 1 | 0 |
+
+![Stopped distance for the four static opening comparisons](figures/static_offset_opening_pairs.svg)
+
+**Figure 16.** Measured stopped distances for audited shorter-bank arms. The dashed line marks the 0.45 m goal-distance component. Strict arrival also requires the registered heading, stopped-speed and audit gates. All four layouts were used in development. The method counts describe the declared systems on these fixed maps. [Static comparison reproduction inventory](STATIC_OPENING_PAIRS_REPRODUCIBILITY_20261207.md)
 
 ## 7. Discussion
 
