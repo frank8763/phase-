@@ -1,0 +1,102 @@
+{
+  "name": "Phase registered held-out layout extension",
+  "registration_date": "2026-12-06",
+  "baseline_field": "experiments/v855_renewal_worker/KNOWN_FIELD.json",
+  "candidate_methods": [
+    "RP-CCR",
+    "RPP",
+    "DWA",
+    "MPPI"
+  ],
+  "geometric_route_design_floor_m": 0.3,
+  "prediction_floor_m": 0.24353421020226934,
+  "physical_clearance_floor_m": 0.15,
+  "command_cadence_native": 5,
+  "normal_native_cap": 24000,
+  "stop_native": 2200,
+  "goal_distance_m": 0.45,
+  "goal_yaw_error_rad": 0.15,
+  "goal_translation_speed_m_s": 0.03,
+  "cases": [
+    {
+      "id": "staggered_partition",
+      "case_id": "WEST_EAST",
+      "seed": 10060205,
+      "start_xy": [
+        -4.0,
+        -1.05
+      ],
+      "goal_xy": [
+        3.8,
+        -1.1
+      ],
+      "start_yaw": 0.0,
+      "goal_yaw": 0.0,
+      "replace_rectangles": {
+        "0": [
+          0.0,
+          3.4,
+          0.07999999821186066,
+          1.6
+        ],
+        "1": [
+          0.0,
+          -3.775,
+          0.07999999821186066,
+          1.225
+        ],
+        "4": [
+          -1.9,
+          -0.78,
+          0.55,
+          0.35
+        ]
+      }
+    },
+    {
+      "id": "vertical_offset_corridor",
+      "case_id": "NORTH_SOUTH",
+      "seed": 10060206,
+      "start_xy": [
+        -1.35,
+        4.1
+      ],
+      "goal_xy": [
+        -0.95,
+        -3.8
+      ],
+      "start_yaw": -1.5707963267948966,
+      "goal_yaw": -1.5707963267948966,
+      "replace_rectangles": {
+        "2": [
+          -3.275,
+          0.0,
+          1.725,
+          0.07999999821186066
+        ],
+        "3": [
+          3.05,
+          0.04,
+          1.95,
+          0.07999999821186066
+        ],
+        "4": [
+          -2.4,
+          1.8,
+          0.55,
+          0.35
+        ]
+      }
+    }
+  ],
+  "candidate_outcome_set": [
+    "strict_arrival",
+    "safety_refusal",
+    "timeout_or_other_nonarrival",
+    "technical_censor",
+    "unexecuted"
+  ],
+  "static_assignments_registered": 8,
+  "dynamic_assignments_registered": 0,
+  "counting_unit": "map layout and predeclared task; paired methods share the unit"
+}
