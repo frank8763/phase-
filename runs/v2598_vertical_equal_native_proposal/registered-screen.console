@@ -1,0 +1,96 @@
+Started phase-v2598-vertical-equal-native-proposal-registered-screen.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2598_vertical_equal_native_proposal/run.py registered screen.
+[INFO] [1796541245.552601886] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796541245.552855959] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796541245.553282184] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796541245.564729728] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.022672382623876733,"v":0.10000000000000001,"w":0.022672382623876733,"projected_pair_collision_rechecked":true}
+[INFO] [1796541245.587475221] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796541245.587490655] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796541245.587972682] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796541245.590126369] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796541247.076409813] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796541247.076629456] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796541247.077073491] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796541247.083121384] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796541247.085291692] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796541247.085310688] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796541247.085517271] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796541247.085531518] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796541247.085551702] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796541247.085564761] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796541247.085647870] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796541247.085658555] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796541247.085752348] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796541247.085764221] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796541247.085932812] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796541247.085942310] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796541247.086045601] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796541247.086192821] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796541247.086205881] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796541247.086288989] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796541247.086298487] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796541247.086436209] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796541247.088433177] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796541247.088450986] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796541247.089166903] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796541247.089197772] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796541247.110592165] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796541247.112316064] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796541247.112823023] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796541247.113750272] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796541247.113760957] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796541247.115976381] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+[INFO] [1796541260.327823916] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796541260.328038809] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796541260.328453163] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796541260.332879261] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.022718574273384348,"v":0.10000000000000001,"w":0.022718574273384348,"projected_pair_collision_rechecked":true}
+[INFO] [1796541260.354899340] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796541260.354915961] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796541260.355336251] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796541260.357394957] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796541261.819916641] [phase_mppi_sync_map.phase_mppi_sync_map]:
+	phase_mppi_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796541261.820118474] [phase_mppi_sync_map.phase_mppi_sync_map]: Creating Costmap
+[INFO] [1796541261.820550636] [phase_mppi_sync_map.phase_mppi_sync_map]: Configuring
+[INFO] [1796541261.824944679] [phase_mppi_sync]: Controller period is equal to model dt. Control sequence shifting is ON
+[INFO] [1796541261.825207063] [phase_mppi_sync]: ConstraintCritic instantiated with 1 power and 4.000000 weight.
+[INFO] [1796541261.825224872] [phase_mppi_sync]: Critic loaded : mppi::critics::ConstraintCritic
+[WARN] [1796541261.825418395] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[ERROR] [1796541261.825432642] [phase_mppi_sync]: Inflation layer either not found or inflation is not set sufficiently for optimized non-circular collision checking capabilities. It is HIGHLY recommended to set the inflation radius to be at MINIMUM half of the robot's largest cross-section. See github.com/ros-planning/navigation2/tree/main/nav2_smac_planner#potential-fields for full instructions. This will substantially impact run-time performance.
+[INFO] [1796541261.825449264] [phase_mppi_sync]: InflationCostCritic instantiated with 1 power and 300.000000 / 0.015000 weights. Critic will collision check based on footprint cost.
+[INFO] [1796541261.825462324] [phase_mppi_sync]: Critic loaded : mppi::critics::CostCritic
+[INFO] [1796541261.825545432] [phase_mppi_sync]: GoalCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796541261.825554930] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalCritic
+[INFO] [1796541261.825654660] [phase_mppi_sync]: GoalAngleCritic instantiated with 1 power, 3.000000 weight, 0.500000 angular threshold and symmetric_yaw_tolerance disabled
+[INFO] [1796541261.825665345] [phase_mppi_sync]: Critic loaded : mppi::critics::GoalAngleCritic
+[INFO] [1796541261.825820876] [phase_mppi_sync]: ReferenceTrajectoryCritic instantiated with 1 power and 14.000000 weight
+[INFO] [1796541261.825830374] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAlignCritic
+[INFO] [1796541261.825937227] [phase_mppi_sync]: Critic loaded : mppi::critics::PathFollowCritic
+[INFO] [1796541261.826082073] [phase_mppi_sync]: PathAngleCritic instantiated with 1 power and 2.000000 weight. Mode set to: Consider Feasible Path Orientations
+[INFO] [1796541261.826092758] [phase_mppi_sync]: Critic loaded : mppi::critics::PathAngleCritic
+[INFO] [1796541261.826179428] [phase_mppi_sync]: PreferForwardCritic instantiated with 1 power and 5.000000 weight.
+[INFO] [1796541261.826188926] [phase_mppi_sync]: Critic loaded : mppi::critics::PreferForwardCritic
+[INFO] [1796541261.826310026] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796541261.827617197] [DeadbandMPPI]: Configured executable-sample MPPI Controller: Deadband
+[WARN] [1796541261.827629070] [phase_mppi_sync]: Parameter phase_mppi_sync.verbose not found
+[INFO] [1796541261.828297496] [phase_mppi_sync]: Optimizer reset
+[INFO] [1796541261.828328365] [DeadbandMPPI]: Activated MPPI Controller: Deadband
+[INFO] [1796541261.849942401] [phase_mppi_sync]: Optimizer reset
+[WARN] [1796541261.852024852] [phase_mppi_sync]: No inflation layer found in costmap configuration. If this is an SE2-collision checking plugin, it cannot use costmap potential field to speed up collision checking by only checking the full footprint when robot is within possibly-inscribed radius of an obstacle. This may significantly slow down planning times and not avoid anything but absolute collisions!
+[INFO] [1796541261.852499756] [DeadbandMPPI]: Deactivated MPPI Controller: Deadband
+[INFO] [1796541261.853470933] [DeadbandMPPI]: Cleaned up MPPI Controller: Deadband
+[INFO] [1796541261.853480431] [phase_mppi_sync_map.phase_mppi_sync_map]: Cleaning up
+[INFO] [1796541261.855672110] [phase_mppi_sync_map.phase_mppi_sync_map]: Destroying
+phase-v2598-vertical-equal-native-proposal-registered-screen.service: Consumed 43.742s CPU time, 972.0K memory peak, 0B memory swap peak.
