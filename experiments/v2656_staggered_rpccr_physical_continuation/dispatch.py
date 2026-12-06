@@ -1,0 +1,108 @@
+"""Freeze the exact stopped prefix and independently admitted RP-CCR suffix."""
+from datetime import datetime, timezone
+import importlib.util
+import os
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+EXP, RUNS = ROOT / "experiments", ROOT / "runs"
+OUT = RUNS / HERE.name
+PRIOR = RUNS / "v2655_staggered_rpccr_proposal_under_common_gate"
+APPROACH = RUNS / "v2645_staggered_matched_reverse_physical/approach"
+REFERENCE = RUNS / "v2637_staggered_signed_reference_physical/drive"
+WAVE = "phase-v2656-staggered-rpccr-physical-continuation"
+ARMS = ("rpccr",)
+
+
+def load(path, name=None):
+    spec = importlib.util.spec_from_file_location(name or path.parent.name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def main():
+    assert os.sched_getaffinity(0) == {5}
+    os.chdir(ROOT)
+    closed = load(EXP / "v2417_a_uncertainty_attribution/dispatch.py").verify_closed
+    for scope in (REFERENCE.parent, PRIOR, RUNS / "v2651_staggered_mppi_live_reverse"):
+        assert (scope / "QUEUE.once").is_file()
+        closed(scope)
+    base = load(EXP / "v2323_global_static_pair/dispatch.py")
+    helper = load(EXP / "v2371_b_shifted_phase_pairs/dispatch.py")
+    binder = load(EXP / "v2397_vertical_source_continuation/dispatch.py")
+    indexer = load(EXP / "v2434_b_factorial_certificate/dispatch.py")
+    freeze = load(EXP / "v2450_a_bounded_causal_timing_transfer/dispatch.py").git_scope
+    record = base.record
+    record.transport.api = base.transport_api
+    helper.HERE, helper.OUT, helper.WAVE = HERE, OUT, WAVE
+
+    qualified = helper.receipt("phase-v2655-staggered-rpccr-proposal-under-common-gate-readout")
+    reference = helper.receipt("phase-v2637-staggered-signed-reference-physical-readout")
+    screen = PRIOR / "drive/RESULT.json"
+    manifest = PRIOR / "SOURCE_READBACK.json"
+    frozen_blocks = REFERENCE / "SIGNED_BLOCKS.jsonl"
+    for path, receipt in ((screen, qualified), (manifest, qualified), (frozen_blocks, reference)):
+        binder.bound_git(base, path, receipt)
+    selection = base.read(screen)
+    assert selection["predicted_arrival_and_full_brakes"] and selection["approximate_proposal_only"]
+    suffix_commands = PRIOR / "drive/SIGNED_REQUESTS.json"
+    binder.bound_git(base, suffix_commands, qualified)
+
+    inherited = base.read(manifest)["files"]
+    token = record.transport.run([str(record.transport.GH), "auth", "token"]).stdout.decode().strip()
+    indexed = indexer.indexed_members(base, reference, token)
+    for name in ("NATIVE_TRACE.npz", "SENSORS.json.gz"):
+        path = str((REFERENCE / "vehicle" / name).relative_to(ROOT))
+        inherited[path] = indexed[path]
+    admitted_index = indexer.indexed_members(base, qualified, token)
+    assert admitted_index[str(suffix_commands.relative_to(ROOT))] == binder.digest(record, suffix_commands)
+    for path, sha in inherited.items():
+        assert binder.digest(record, ROOT / path) == sha, path
+
+    once, remote = OUT / "QUEUE.once", OUT / "SOURCE_READBACK.json"
+    with once.open("x") as stream:
+        stream.write(datetime.now(timezone.utc).isoformat() + "\n")
+    paired = EXP / "v2645_staggered_matched_reverse_physical"
+    paired_index = helper.receipt("phase-v2645-staggered-matched-reverse-physical-rpp-physical")
+    sources = [HERE / name for name in ("PROTOCOL.md", "dispatch.py", "run.py", "audit.py")]
+    sources.extend((once, qualified, reference, manifest, screen, suffix_commands, frozen_blocks, paired_index))
+    for path in (paired / "dispatch.py", paired / "run.py", APPROACH / "drive/RESULT.json",
+                 APPROACH / "drive/SIGNED_REQUESTS.json"):
+        binder.bound_git(base, path, paired_index)
+        sources.append(path)
+    freeze(base, record, sources, "Freeze audited RP-CCR suffix on the measured stopped root with exact braking", remote, inherited)
+
+    gate, held = ROOT / "REVIEW_PENDING", OUT / "PRIOR_REVIEW_GATE"
+    for label in ARMS:
+        with base.locks():
+            assert gate.read_text().startswith("V2332 alternate dynamic phase closed")
+            gate.rename(held)
+        try:
+            console = helper.invoke(base, label, "capture", 2400)
+        finally:
+            with base.locks():
+                assert not gate.exists()
+                held.rename(gate)
+        scope = OUT / label
+        reports = [scope / "drive" / name for name in ("SIGNED_BLOCKS.jsonl", "RECONSTRUCTED_SIGNED_BLOCKS.jsonl",
+                   "CAUSAL_AUDIT.json",
+                   "TRAJECTORY_AUDIT.json", "SOURCE_MANIFEST.json") if (scope / "drive" / name).is_file()]
+        receipt = helper.publish(base, f"{label}-physical", scope, [*sources, remote, console, OUT / "OWNED_CHILD", *reports])
+        result = scope / "drive/RESULT.json"
+        binder.bound_git(base, result, receipt)
+        assert base.read(result)["passed"]
+        for path in reports:
+            binder.bound_git(base, path, receipt)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException:
+        (OUT / "QUEUE_EXIT").write_text("1\n")
+        raise
+    else:
+        (OUT / "QUEUE_EXIT").write_text("0\n")
