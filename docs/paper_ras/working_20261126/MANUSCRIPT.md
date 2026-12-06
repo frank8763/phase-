@@ -481,7 +481,7 @@ The original east positive stop at step 6,055 admitted a standalone brake. The s
 
 The five registered continuations each reproduced the same measured prefix and bound the saved initial observation, route cursor, native reply and brake proof. Later decisions used live causal observations and replies within the registered budgets. The whole vehicle controls, contacts, self-clearance, actuator tracking, full-state replay and causal reserve were audited for each terminal outcome.
 
-The five conditional slots yielded 1 strict arrivals, 3 safety refusals, 1 bounded nonarrivals, 0 technical censors and 0 unexecuted assignments.
+The five conditional slots yielded one strict arrival, three safety refusals and one bounded nonarrival. There were zero technical censors and zero unexecuted assignments.
 
 | Method | Outcome | Motion steps | Wait steps | Stopped distance (m) | Heading error (rad) | Reused / live replies |
 |---|---|---:|---:|---:|---:|---:|
