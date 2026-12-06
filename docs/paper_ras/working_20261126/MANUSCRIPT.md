@@ -1,6 +1,6 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.15. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.16. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
@@ -475,11 +475,37 @@ The original south DWA run completed braking and replayed 14,585 steps exactly. 
 
 The separate east terminal follow-up screened the same twelve arcs at both audited near-goal nonarrivals. The screen selected a 160-step forward correction for RP-CCR, while none of the RPP predictions met the strict pose gate. Reproducing the 11,240-step RP-CCR prefix and executing the selected arc with a full brake produced an independently audited strict arrival at 0.253 m and 0.103 rad. The combined 13,600-step record replayed exactly. The initial causal audit failed at an import, and the saved-tape audit completed the causal check. The original four-map outcomes and the technical censor remain in their ledgers. [East terminal correction and audit](EAST_STATIC_FORWARD_CORRECTION_20261207.md)
 
+### 6.16 East dynamic continuation from a refreshed stop
+
+The original east positive stop at step 6,055 admitted a standalone brake. The stationary refresh added 2,200 zero-request steps and 440 causal lidar packets. All 8,255 steps replayed exactly with independent physical and causal audits. The first endpoint screen stopped before any native query because of an output-path error. V2797 completed that screen at the same sealed endpoint. All four native methods returned an eligible forward request. The axis-only RP-CCR arm refused the shared RP-CCR reply.
+
+The five registered continuations each reproduced the same measured prefix and bound the saved initial observation, route cursor, native reply and brake proof. Later decisions used live causal observations and replies within the registered budgets. The whole vehicle controls, contacts, self-clearance, actuator tracking, full-state replay and causal reserve were audited for each terminal outcome.
+
+The five conditional slots yielded 1 strict arrivals, 3 safety refusals, 1 bounded nonarrivals, 0 technical censors and 0 unexecuted assignments.
+
+| Method | Outcome | Motion steps | Wait steps | Stopped distance (m) | Heading error (rad) | Reused / live replies |
+|---|---|---:|---:|---:|---:|---:|
+| RP-CCR | Bounded nonarrival | 7,340 | 0 | 0.309 | 0.1552 | 1 / 5 |
+| RP-CCR-AXIS | Safety refusal | 0 | 2,000 | 6.006 | 0.0334 | 1 / 4 |
+| RPP | Strict arrival | 7,100 | 0 | 0.397 | 0.0278 | 1 / 3 |
+| DWA | Safety refusal | 160 | 0 | 5.980 | 0.0290 | 1 / 1 |
+| MPPI | Safety refusal | 400 | 0 | 5.979 | 0.0392 | 7 / 12 |
+
+The first identical 80-step request had actor clearance bounds of 0.271808 m with periodic history and 0.198523 m with axis cells. The request, predicted controls, pose and static bound matched. Only the periodic-history forecast admitted it at the 0.243534 m prediction floor.
+
+RPP reached the strict goal in 7,100 simulated motion steps. Full RP-CCR stopped at 0.309 m with 0.1552 rad heading error, beyond the 0.15 rad limit. RPP used 240 fewer motion steps. In the north offset refreshed comparison in §6.12, full RP-CCR alone reached the strict goal.
+
+![Measured distance and clearance after the east refreshed stop](figures/east_positive_refreshed_root.svg)
+
+**Figure 17.** Measured goal distance and clearance after the shared root. Dashed segments show the complete 2,200-step brake. The distance threshold is one component of strict arrival. The terminal markers follow Figure 13.
+
+The east comparison was registered after the stopped-root screen on a known layout. Stationary refresh advances actor time and changes the available observations together. The result supports a local admission contrast under an equal RP-CCR budget. Overall method ranking remains unresolved. [East reproduction inventory](EAST_DYNAMIC_REFRESH_REPRODUCIBILITY_20261207.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
 
-The comparison has substantial limits. Native baseline behavior is mediated by declared vehicle adapters and a common family of execution requirements, with method-specific query and candidate-prefix schedules. Some methods stop before observing the moving actor, so their failures cannot establish inferior dynamic-obstacle handling. Candidate priors, speed settings and computational budgets differ. The reserved-route ablations identify an admission and completion benefit in the measured histories. The task population and phase selection leave broader transfer and algorithm ranking unresolved. Improving a baseline after observing its formal outcome would create a new development version; it cannot replace the old result.
+The comparison has substantial limits. Native baseline behavior is mediated by declared vehicle adapters and a common family of execution requirements, with method-specific query and candidate-prefix schedules. Some methods stop before observing the moving actor, so their failures cannot establish inferior dynamic-obstacle handling. Candidate priors, speed settings and computational budgets differ. The reserved-route ablations identify an admission and completion benefit in the measured histories. The refreshed-root pairs favored different methods on strict arrival. Full RP-CCR alone arrived in the north comparison, while RPP arrived on the east map and RP-CCR missed the heading limit. The task population and phase selection leave broader transfer and algorithm ranking unresolved. Improving a baseline after observing its formal outcome would create a new development version; it cannot replace the old result.
 
 RPP also reached the strict goal in both tested B perturbations when given the shared long-duration candidate bank. The observed mechanism benefit therefore extends to a different proposal generator in those conditions. An algorithm-level comparison needs the same forecast, braking gates, route information and admissible duration bank for each native proposal generator, with independent scenes and actor histories. [Matched RPP duration evidence](../../PHASE_B_COMMITMENT_TWO_PERTURBATIONS_20261206.md)
 
