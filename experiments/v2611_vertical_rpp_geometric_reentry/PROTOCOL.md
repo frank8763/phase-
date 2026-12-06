@@ -1,0 +1,7 @@
+# Geometric route re-entry from the measured west RPP stop
+
+Use the V2606 measured west RPP stop at native step 15,515 and its archived public static map. The V2609 forward-action screen remains closed. Apply the existing fixed forward lattice search from the exact measured rear-axle pose with its original 0.26 m static geometry gate, 16,000 expansions and 60-second bounds.
+
+If the direct forward search produces no admitted full route, screen a separate geometric re-entry intervention. Test deterministic reverse arcs of 0.48 m or 0.84 m with curvatures 0, −0.50 or +0.50 1/m. Admit a seed only after the full footprint of its reverse arc passes the same continuous-geometry gate. Run the same forward search from the end of each qualified seed. Stop at the first whole-goal geometry-qualified concatenation, ordered by retreat length then fixed curvature order. Preserve failed candidates, the original native result and the other arms. This is geometric planning evidence with a separately declared reverse prefix. Future signed motion would still require causal actor, original predictor, actuator interlock, complete braking and live-state qualifications.
+
+Geometry only, with no native controller calls, vehicle integration, replay or dynamic rollout. One CPU4 geometry worker up to 480 seconds and CPU5 source barrier and actual Git and independent Release readback within 2,100 seconds. Keep the original physical clearance, prediction thresholds and formal outcomes untouched.
