@@ -297,6 +297,10 @@ In the 2,100-step setting, the east-phase full and axis-only arms used the same 
 
 The registered intermediate wave used a 2,100-step maximum. Its ten slots yielded 1 strict arrivals, 7 safety refusals, 2 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. All outcomes remain in the denominator for this setting. The 800, 2,100 and 3,400-step caps are development settings on the same layout. [Commitment sensitivity and per-phase evidence](../../PHASE_NORTH_COMMITMENT_SENSITIVITY_20261207.md)
 
+![Intermediate-cap paired history ablation](../../../runs/v2724_north_mid_restored_figure/drive/NORTH_MID_ABLATION.svg)
+
+**Figure 10.** At the matched east state, periodic history admits the shared 400-step proposal followed by the full brake. The terminal-distance panel shows both phase-specific pairs. A strict arrival additionally requires the heading, stopped-speed and audit checks.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
