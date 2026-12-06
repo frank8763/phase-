@@ -1,0 +1,3 @@
+# Paper evidence for the matched native first-commitment study
+
+After V2599 terminates, derive the two-phase table from its assignment registry, complete physical audit outcomes and V2598 screening certificates. Verify both scopes and each executed arm against the existing Git and Release receipts. Report model and measured progress, terminal disposition, physical step count and archive coverage. Keep table rows for all three physical slots withheld by the screen. Preserve any technical censors if present. No additional vehicle integrations or formal outcomes. One CPU5 readout and archive within 1,800 seconds, with actual readback and exact copy cleanup.

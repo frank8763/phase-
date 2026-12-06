@@ -225,6 +225,8 @@ In the two physical axis-cell arms, the same first request was refused at the ma
 
 **Figure 2.** The left panel reports the signed actor clearance lower bound for the first motion block and full brake, with the 0.243534 m prediction cutoff dashed. The right panel reports measured terminal distance, with the 0.45 m positional cutoff dashed. Strict arrival also requires the registered heading and terminal-speed criteria. The public strip was evaluated on saved states.
 
+In a subsequent native-proposal comparison, RP-CCR and DWA completed a common 3,400-step commitment and complete brake in each phase. Goal distance decreased by 2.636 m in each RP-CCR arm and 0.310 m in each DWA arm. All four are bounded nonarrivals. The west RPP arm completed the physical record and exact replay, but the independent audit found a negative time-aligned clearance reserve of −0.197728 m. The arm remains a technical censor. The other three registered slots did not qualify for the physical wave under the shared eligibility rule. This comparison fixes the time allowed for the first commitment and preserves each method's speed and curvature output. [Native first-block outcomes](../../PHASE_VERTICAL_NATIVE_MATCHED_COMMITMENT_20261206.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
