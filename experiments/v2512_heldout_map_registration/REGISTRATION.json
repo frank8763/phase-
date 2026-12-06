@@ -1,0 +1,48 @@
+{
+  "name": "Phase held-out known-map static and dynamic confirmation",
+  "registration_date": "2026-12-06",
+  "baseline_field": "experiments/v855_renewal_worker/KNOWN_FIELD.json",
+  "candidate_methods": ["RP-CCR", "RPP", "DWA", "MPPI"],
+  "geometric_route_design_floor_m": 0.30,
+  "prediction_floor_m": 0.24353421020226934,
+  "physical_clearance_floor_m": 0.15,
+  "command_cadence_native": 5,
+  "normal_native_cap": 24000,
+  "stop_native": 2200,
+  "goal_distance_m": 0.45,
+  "goal_yaw_error_rad": 0.15,
+  "goal_translation_speed_m_s": 0.03,
+  "cases": [
+    {
+      "id": "north_offset_gate",
+      "seed": 10060201,
+      "start_xy": [-4.0, -1.35],
+      "goal_xy": [3.65, 1.15],
+      "start_yaw": 0.0,
+      "goal_yaw": 0.0,
+      "replace_rectangles": {
+        "0": [0.0, 3.4, 0.07999999821186066, 1.6],
+        "1": [0.0, -2.725, 0.07999999821186066, 2.275]
+      }
+    },
+    {
+      "id": "south_offset_gate",
+      "seed": 10060202,
+      "start_xy": [-3.9, -1.35],
+      "goal_xy": [3.8, -1.15],
+      "start_yaw": 0.0,
+      "goal_yaw": 0.0,
+      "replace_rectangles": {
+        "0": [0.35, 2.6, 0.07999999821186066, 2.4],
+        "1": [0.35, -3.725, 0.07999999821186066, 1.275],
+        "5": [0.35, -1.92, 0.55, 0.20]
+      }
+    }
+  ],
+  "candidate_outcome_set": [
+    "strict_arrival", "safety_refusal", "timeout_or_other_nonarrival", "technical_censor", "unexecuted"
+  ],
+  "static_assignments_registered": 8,
+  "dynamic_assignments_registered": 0,
+  "counting_unit": "map layout and predeclared task; paired methods share the unit"
+}
