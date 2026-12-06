@@ -1,0 +1,21 @@
+Started phase-v2605-vertical-continued-native-pair.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2605_vertical_continued_native_pair/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2605_vertical_continued_native_pair/dispatch.py", line 128, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2605_vertical_continued_native_pair/dispatch.py", line 85, in main
+    freeze(base, record, sources, "Freeze the next physical west commitments from the audited stops", remote, inherited)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2450_a_bounded_causal_timing_transfer/dispatch.py", line 31, in git_scope
+    proof = record.readback(sources)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2283_rpp_parameter_binding/publish.py", line 41, in readback
+    returned = transport.api(f"{API}/git/blobs/{blob}")
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_four_lane/publish.py", line 67, in api
+    return json.loads(run(args, data=data, timeout=40).stdout)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_four_lane/publish.py", line 38, in run
+    raise RuntimeError(dict(command=args[:3], returncode=p.returncode, stderr=p.stderr.decode(errors='replace')[:2000]))
+RuntimeError: {'command': ['/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/tools/phase_storage_20261107/vendor/gh', 'api', 'repos/frank8763/phase-/git/blobs/4234b49da3150f5c699139e59df35e275ed02a35'], 'returncode': 1, 'stderr': 'gh: Server Error (HTTP 502)\n'}
+phase-v2605-vertical-continued-native-pair.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2605-vertical-continued-native-pair.service: Failed with result 'exit-code'.
+phase-v2605-vertical-continued-native-pair.service: Consumed 1.255s CPU time.
