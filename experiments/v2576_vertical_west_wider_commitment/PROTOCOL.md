@@ -1,0 +1,7 @@
+# West development continuation across the first braking gap
+
+After the complete V2575 same-root pair closes and its original outcomes are read back, test the remaining already modeled 3,400-step cap at the same measured west root 6,915. The V2575 longer arm executed its first 1,240 steps and then failed fresh re-certification at native 8,155. At that transfer, the modeled dynamic brake floor was 0.243655890 m, just above the registered 0.243534210 m floor. The new floor from the measured state was 0.223659860 m. Retain that outcome and the V2575 five-step tape.
+
+The V2574 cap of 3,400 has the previously computed knots 0, 3,400, 6,800, 7,473, with a modeled static/dynamic braking floor at the first transfer of 0.278473813/0.697505644 m. The new scope reuses the same causal measurement history, same frozen requests, original full 2,200-step emergency brake and original actor prediction and physical margins. Require fresh measured-state certification of each complete block and brake, exact replay and independent native-time matched authority. On refusal execute the most recent certified full brake. One west development arm, no new formal outcomes. The measured-refusal-triggered choice is disclosed in any comparison.
+
+Run through the original isolated double-locked Phase CPU2, at most 1,260 s, with a separate CPU5 source freeze, readback and archival closure within 2,550 s including up to 540 s waiting for V2575. Keep the earlier arms and all original recordings.
