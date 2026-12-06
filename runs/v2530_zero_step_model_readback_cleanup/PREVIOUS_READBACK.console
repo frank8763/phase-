@@ -1,0 +1,15 @@
+Started phase-v2529-zero-step-model-duplicate-cleanup.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2529_zero_step_model_duplicate_cleanup/cleanup.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2529_zero_step_model_duplicate_cleanup/cleanup.py", line 115, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2529_zero_step_model_duplicate_cleanup/cleanup.py", line 88, in main
+    release_id, expected = verified_blob(base, receipt, token, str(path.relative_to(ROOT)))
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2529_zero_step_model_duplicate_cleanup/cleanup.py", line 35, in verified_blob
+    payload = record.get_bytes(assets["ROUND.tar.gz"], token)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_dec02_stop_archive/disk.py", line 66, in get_bytes
+    raise ValueError('Expected bytes required for large archive range check')
+ValueError: Expected bytes required for large archive range check
+phase-v2529-zero-step-model-duplicate-cleanup.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2529-zero-step-model-duplicate-cleanup.service: Failed with result 'exit-code'.
