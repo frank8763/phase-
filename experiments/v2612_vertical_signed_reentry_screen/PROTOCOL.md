@@ -1,0 +1,9 @@
+# Signed motion screen at the archived west RPP stop
+
+Use the exact V2606 west RPP stop at native step 15,515. Bind the prior RPP record, V2609 complete-brake certificate and V2611 geometric plan to the verified Git and independent Release receipts. Reconstruct the production allocator and measured scans from the recordings. Reproduce the prior complete-brake certificate before testing signed commands.
+
+Use the unchanged production vehicle allocator and analytical response predictor. Screen the fixed reverse speeds 0.04, 0.06 and 0.075 m/s, curvatures 0.40, 0.50 and 0.60 1/m, and lengths of 0.408, 0.480 and 0.552 m expressed as native durations rounded to the nearest step at each commanded speed. Each candidate ends with the original full 2,200 steps of braking. Keep the original forecast floor, geometry padding, actuator ranges, slew, speed and braking checks. Require measured rest and zero rear targets at entry, nonpositive rear targets throughout, and zero rear targets and modeled rest before any future gear change. Evaluate the unchanged periodic causal outer set from the archived scans. Check actor coverage independently after selecting candidates.
+
+A candidate qualifies as a join hypothesis only within 0.04 m and 0.04 rad of the planned forward join with the original prediction gate intact. Choose the least combined normalized endpoint error, with bank order breaking ties. Preserve the full candidate table.
+
+This signed analytical screen grants zero physical authority. Reverse response and actual forward re-entry remain independently qualified stages. Retain the previous forward-only experiment, thresholds, technical censor and formal denominators. No new vehicle steps, physical replay, gear change or formal assignment. One isolated Phase CPU2 worker with both locks within 900 seconds, with CPU5 dispatch and readback within 2,100 seconds. Git and independent Release readback, with only verified transport copies cleaned.
