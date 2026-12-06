@@ -1,0 +1,7 @@
+# Verify the earliest DWA waiting window in the physical model
+
+Use the exact V2606 west DWA stop at native step 15,515. Reproduce the recorded approach and both prior commitments and brakes from the original reset. Require exact agreement in the full state, physical commands, noisy ranges and contacts before acting again. Keep the identical V2608 native DWA command. The V2609 rule selected 1,600 stationary steps, then 800 native motion steps plus a complete 2,200-step stop. The RPP forward rescues were rejected by the previous screen and receive no physical arm here.
+
+Recompute from the actual root the original selected certificate and complete wait-and-stop contingency. Wait only under that certificate. At the actual end of the wait, use the newly measured ranges to certify the same frozen command and complete brake again. A refusal takes the retained wait-and-stop contingency. Retain zero forecast changes based on evaluator truth. Audit the individual executed spans, full-state replay and continuity against the previous archived prefix, and evaluate the original whole-goal endpoint.
+
+One new physical attempt. CPU2 with original locks and isolation for up to 1,500 seconds and CPU5 actual Git and independent Release readback within 3,000 seconds. No changes to the 0.15 m physical floor or any original prediction threshold. No new formal assignments or replacement of earlier physical outcomes.
