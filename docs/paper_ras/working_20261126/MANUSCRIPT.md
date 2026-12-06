@@ -243,6 +243,12 @@ The separate recovery wave produced 2 strict arrivals, 0 safety refusals, 0 boun
 
 **Figure 4.** The left panel compares the two static forecast lower bounds at each measured start. The right panel shows measured distances before and after the audited continuation. Strict arrival also uses the original heading and terminal speed criteria.
 
+In a separate static development comparison on the staggered layout, all four conditional branches reproduced the same 3,410-step measured prefix and met the same stopped-to-forward certification rule after their reverse legs. RP-CCR reached the strict goal at 0.158 m and 0.088 rad using its route-priority proposal and the shared terminal correction. RPP and MPPI completed certified braking after later motion proposals failed the common predictor. DWA returned a reverse command during the forward segment and stopped without reaching the goal. All four episodes passed full replay and independent physical and causal audit with no bad contacts. The comparison describes the tested policies on one layout and adds zero formal assignments. [Measured paths and outcome ledger](../../PHASE_STAGGERED_EQUAL_SHIFT_20261206.md)
+
+![Measured static paths and stopping distances](../../../runs/v2665_staggered_equal_shift_paper/drive/STAGGERED_CONDITIONAL_SHIFT.svg)
+
+**Figure 5.** The left panel shows the shared prefix and subsequent measured trajectories. The right panel shows goal distances at each measured reverse stop and at the final full stop. The vertical line is the positional arrival limit. Actual arrival also requires the original heading and stopped-speed conditions.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
