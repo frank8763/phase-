@@ -1,0 +1,3 @@
+# Readout of the physical RPP re-entry pair
+
+Bind the two V2616 arm results, exact replays, independent audits, summary, and V2615 qualification to their verified Git and independent Release records. Confirm the common measured prefix, common native motion duration, complete stop and nonarrival classifications. Record the within-pair first-block goal-distance contrast and the zero change to the formal registry. Archive the updated comparison table and manuscript paragraph with actual Git and independent Release readback. Use only Phase CPU5 for this bounded readout after the current Phase CPU2 screen has closed. No new model computation or physical experiment.

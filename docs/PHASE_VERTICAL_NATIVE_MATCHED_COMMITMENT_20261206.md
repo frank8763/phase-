@@ -31,3 +31,14 @@ After the 3,400-step RPP censor, the follow-up used the common 2,600-step durati
 Shortening the commitment made the west RPP motion and brake certifiable on the tested measured history. The follow-up leaves the earlier RPP technical censor and the formal registries intact. Both new trials ended at the registered first-block boundary.
 
 For each method, the short and long runs matched in full native state, control, range and contact through native step 9,515. The two commands diverged at the next step, when the shorter arms began braking. [Physical pair and verified records](https://github.com/frank8763/phase-/releases/tag/phase-v2602-vertical-native-2600-pair-summary-20261206) · [Long RPP reserve diagnosis](https://github.com/frank8763/phase-/releases/tag/phase-v2601-vertical-native-reserve-diagnosis-readout-20261206)
+
+## RPP re-entry route pair
+
+A separate west-phase retreat established the shared measured stop at native step 18,915. RPP then queried the original or rebuilt public route with the same starting state, scans, costmap, goal and native configuration. Both arms executed the common 400-step commitment and the original complete 2,200-step brake.
+
+| Public route | Goal-distance reduction (m) | Terminal distance (m) | New-segment audited reserve (m) | Outcome |
+| --- | ---: | ---: | ---: | --- |
+| Original | 0.179401 | 3.444568 | 0.422329 | Bounded nonarrival |
+| Rebuilt | 0.368361 | 3.255607 | 0.223102 | Bounded nonarrival |
+
+For this common 400-step interval the rebuilt route increased the measured goal-distance reduction by 0.188960 m. Native RPP requested 0.05 m/s with the original route and 0.10 m/s with the rebuilt route. The longer rebuilt-route commands tested in the saved-root screen failed the static prediction gate from 800 steps onward. Both physical arms matched the same 18,915-step prefix and completed 21,515 steps with exact replay, physical and causal independent audits, zero bad contacts and zero actor coverage error. This describes first-block behavior for two route inputs at one measured stop. The formal task registry gained zero assignments. [Physical registry and verified archives](https://github.com/frank8763/phase-/releases/tag/phase-v2616-vertical-rpp-reentry-physical-pair-summary-20261206)

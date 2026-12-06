@@ -233,6 +233,8 @@ A west-phase follow-up used the shared 2,600-step duration from the original scr
 
 **Figure 3.** For each method, both measured runs matched exactly through native step 9,515 in state, control, range and contact. The gray dotted line marks the shorter arm's brake switch. The red dotted line marks the first failure of the time-aligned reserve on the longer RPP trajectory.
 
+A west-phase RPP re-entry comparison started both arms at the same measured post-retreat stop. The original and rebuilt routes used the same native controller configuration, measured input, 400-step duration and complete 2,200-step brake. Goal distance decreased by 0.179 m with the original route and 0.368 m with the rebuilt route. The route change also changed the native speed request from 0.05 to 0.10 m/s. Both runs ended at the fixed block boundary without reaching the goal and passed exact replay and independent physical and causal audits. In the saved-state screen the rebuilt route failed the static prediction gate at 800 steps and above. [RPP re-entry route pair and verified archive](../../PHASE_VERTICAL_NATIVE_MATCHED_COMMITMENT_20261206.md#rpp-re-entry-route-pair)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
