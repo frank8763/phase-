@@ -473,6 +473,8 @@ The original south DWA run completed braking and replayed 14,585 steps exactly. 
 
 **Figure 16.** Measured stopped distances for audited shorter-bank arms. The dashed line marks the 0.45 m goal-distance component. Strict arrival also requires the registered heading, stopped-speed and audit gates. All four layouts were used in development. The method counts describe the declared systems on these fixed maps. [Static comparison reproduction inventory](STATIC_OPENING_PAIRS_REPRODUCIBILITY_20261207.md)
 
+The separate east terminal follow-up screened the same twelve arcs at both audited near-goal nonarrivals. The screen selected a 160-step forward correction for RP-CCR, while none of the RPP predictions met the strict pose gate. Reproducing the 11,240-step RP-CCR prefix and executing the selected arc with a full brake produced an independently audited strict arrival at 0.253 m and 0.103 rad. The combined 13,600-step record replayed exactly. The initial causal audit failed at an import, and the saved-tape audit completed the causal check. The original four-map outcomes and the technical censor remain in their ledgers. [East terminal correction and audit](EAST_STATIC_FORWARD_CORRECTION_20261207.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.

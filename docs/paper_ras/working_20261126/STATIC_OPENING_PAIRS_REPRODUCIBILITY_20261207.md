@@ -72,3 +72,13 @@ The V2787 and V2790 outcome ledgers retain their 16 slots. V2790 uses the physic
 | East opening | MPPI | Bounded nonarrival | 4,800 | 6.810338 | 0.088074 | 7,000 |
 
 Run each comparison with the archived source readback and its matching static public grid. The raw arm archive includes input measurements, decisions, native replies, full replay and independent audit records. Preserve the original failed DWA span and all unavailable outcomes.
+
+## Conditional east forward correction
+
+| Scope | Git | Independent Release |
+|---|---|---|
+| Shared terminal screen | `0345c96a9` | [Verified archive](https://github.com/frank8763/phase-/releases/tag/phase-v2792-static-shared-terminal-screen-readout-20261206) |
+| Measured tape and original audit import failure | `c156eebeb` | [Verified archive](https://github.com/frank8763/phase-/releases/tag/phase-v2793-east-static-forward-correction-readout-20261206) |
+| Completed independent causal audit | `a9ccf62eb` | [Verified archive](https://github.com/frank8763/phase-/releases/tag/phase-v2794-east-correction-causal-audit-audit-20261206) |
+
+Use the same east static reset and the exact 11,240-step prefix, the verified 160-step forward arc and the original 2,200-step terminal brake. Keep the separate development continuation and the original incomplete audit record.
