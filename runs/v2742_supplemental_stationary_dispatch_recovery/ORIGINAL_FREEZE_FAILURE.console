@@ -1,0 +1,15 @@
+Started phase-v2739-supplemental-stationary-references.service - /home/linghu/miniconda3/envs/mk_mujoco/bin/python -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2739_supplemental_stationary_references/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2739_supplemental_stationary_references/dispatch.py", line 135, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2739_supplemental_stationary_references/dispatch.py", line 90, in main
+    freeze(base, record, sources, "Freeze matched stationary anchors on the supplemental layouts", frozen, inherited)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2450_a_bounded_causal_timing_transfer/dispatch.py", line 29, in git_scope
+    with base.locks():
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/contextlib.py", line 135, in __enter__
+    return next(self.gen)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 50, in locks
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+BlockingIOError: [Errno 11] Resource temporarily unavailable
+phase-v2739-supplemental-stationary-references.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2739-supplemental-stationary-references.service: Failed with result 'exit-code'.
