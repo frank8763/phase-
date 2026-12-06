@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "layout_id": "south_offset_gate",
+  "actor": {
+    "anchor_xy": [-2.3, -1.58],
+    "axis_xy": [0.0, 1.0],
+    "amplitude_m": 1.1,
+    "radius_m": 0.1,
+    "maximum_speed_m_s": 0.0715,
+    "omega_rad_s": 0.065
+  },
+  "registered_conditions": [
+    {"id": "near_wall_at_start", "phase_rad": 1.5707963267948966, "seed": 10060203},
+    {"id": "away_from_wall_at_start", "phase_rad": 4.71238898038469, "seed": 10060204}
+  ],
+  "wait_grid_seconds": {"first": 0, "last": 40, "increment": 1},
+  "static_swept_actor_floor_m": 0.15,
+  "minimum_reference_lower_m": 0.18,
+  "forecast_floor_m": 0.24353421020226934,
+  "physical_floor_m": 0.15,
+  "stop_native": 2200,
+  "candidate_methods": ["RP-CCR", "RPP", "DWA", "MPPI"],
+  "planned_mechanism_pair": ["shared_short_recertification", "shared_certified_commitment"],
+  "status": "dynamic_geometry_registration"
+}
