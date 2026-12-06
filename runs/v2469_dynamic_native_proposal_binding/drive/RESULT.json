@@ -1,0 +1,402 @@
+{
+  "completed": true,
+  "new_physical_steps": 0,
+  "new_formal_tasks": 0,
+  "root_native_tick": 4000,
+  "root_results": {
+    "early": {
+      "observed_position": [
+        -3.5585008871068675,
+        -1.972062464108013,
+        -0.03250036439900103
+      ],
+      "frozen_macro_certificate": {
+        "pulse_native": 3400,
+        "stop_native": 2200,
+        "legal_and_settled": true,
+        "static_m": 0.25488909651729674,
+        "actor_m": 0.24962328110553766,
+        "admitted": true,
+        "floor_m": 0.24353421020226934,
+        "rollout_state_sha256": "61cbbe0b4699557d5857fb3830f138a45c925c89f792310ee96c4b86e64b60b3",
+        "rollout_ctrl_sha256": "d389879684e880697dec0a6bf7a45b1bbbc6737c61d79c40edacf0126d5e5879",
+        "lower_tube_sha256": "8a76aa416861d127f1d8953dc0ce9cb3fad527f7bc2a2acc124d6bd6fede1949",
+        "upper_tube_sha256": "8723adff7cec7e024170bbc553eef398b5c49586ae4d4ace4d11624fcfc583b1",
+        "broad_actor_m": -0.0714644999948759,
+        "broad_admitted": false,
+        "live_full_ray_frames": 801,
+        "measured_settled": true,
+        "predicted_goal_distance_m": 0.3251816986988668,
+        "predicted_goal_heading_rad": 0.01872474065214992,
+        "dense_available": true
+      },
+      "native_proposals": {
+        "REFERENCE": {
+          "status": "in_domain",
+          "command": [
+            0.08,
+            0.013104542675416891
+          ],
+          "initialize_s": 3.799400292336941e-05,
+          "solve_s": 6.292799662332982e-05,
+          "native_receipt": {},
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2717960909185092,
+            "actor_m": 0.32041136917247603,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.356548696687578,
+            "predicted_goal_heading_rad": 0.026426703052278958,
+            "rollout_state_sha256": "d010278ccd6babdda549ba7d5b5209655d7b97fd5b8eca817b14dde1e93881aa",
+            "rollout_ctrl_sha256": "79e19061b32c271c98739b5f95b74d83b0b19baf31fe2b11bef44112743649b3"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": 0.25574644169231997,
+            "actor_m": 0.2289025888744501,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": true,
+            "predicted_goal_distance_m": 0.3258530916627707,
+            "predicted_goal_heading_rad": 0.0273736705353173,
+            "rollout_state_sha256": "c5b5513f197685dced1771248f20d03545669afb6e953a024c2b4d8b0aa22f5c",
+            "rollout_ctrl_sha256": "e3da81dcbca4cb5ab283873d002f4f389d12c23a7be1278fa5ad525647136b85"
+          }
+        },
+        "RPP": {
+          "status": "in_domain",
+          "command": [
+            0.1,
+            0.012116383338806195
+          ],
+          "initialize_s": 0.05741128799854778,
+          "solve_s": 0.022501938001369126,
+          "native_receipt": {
+            "costmap_sha256": "da79a933b57b04851209f194a8f023c6e59972e5c39063ffa083e6633b84dbc0"
+          },
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2717960909185092,
+            "actor_m": 0.32043880497440713,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.356501252571788,
+            "predicted_goal_heading_rad": 0.026069841206034294,
+            "rollout_state_sha256": "3ef1b8d92c83d2fe361ea6b271f50c6729a08f177a3e894af4cb26179052f947",
+            "rollout_ctrl_sha256": "9c129bf00b521e08dd05dd07a8ce3548847ea56f2c94be1166dfc9de87c1a3e3"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": -0.3317020836821204,
+            "actor_m": 0.39097818518761973,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 1.003622007783154,
+            "predicted_goal_heading_rad": 0.024451413658847797,
+            "rollout_state_sha256": "0d60599b571a264f3ed6620e8a01172eb0228a61e13d4d7329dd9d57e03f3e79",
+            "rollout_ctrl_sha256": "e0a25a26d34939bcd5c963e1d9bc724f108024a33df2e909c317d700af847180"
+          }
+        },
+        "DWA": {
+          "status": "in_domain",
+          "command": [
+            0.01,
+            0.0069803929691885785
+          ],
+          "initialize_s": 0.0009486620110692456,
+          "solve_s": 0.01065018899680581,
+          "native_receipt": {
+            "work": {
+              "query_attempts": 1,
+              "query_returns": 1,
+              "dynamic_window_calls": 1,
+              "candidate_trajectory_calls": 9,
+              "candidate_trajectory_returns": 9,
+              "reference_motion_calls": 270,
+              "total_modelwork": null
+            }
+          },
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2717960909185092,
+            "actor_m": 0.3194101886287658,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.357885826753081,
+            "predicted_goal_heading_rad": 0.03804121657779289,
+            "rollout_state_sha256": "d24a2fca8fb756eed8e3dd4d97acac321e2244d2dbe24b2c4ab9aa5bbaf38e58",
+            "rollout_ctrl_sha256": "cde6f8684465989110ea1e6e2f1f63678082edf05aa0b9381f36573c9e7e7f17"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": 0.2717960909185092,
+            "actor_m": -0.07150666602375058,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.0307196331481903,
+            "predicted_goal_heading_rad": 0.15900484717626218,
+            "rollout_state_sha256": "1ad0eeb22bc48b6df40a5e0c2f7977fe1b98ae896529c4fa53b9d52254c36879",
+            "rollout_ctrl_sha256": "f21144696544db0525ec3fcf2e06e3a820e79ddf8aab1a4fb253d80cc133c156"
+          }
+        },
+        "MPPI": {
+          "status": "in_domain",
+          "command": [
+            0.009021732024848461,
+            8.801899821264669e-05
+          ],
+          "initialize_s": 0.026551859991741367,
+          "solve_s": 0.03771971601236146,
+          "native_receipt": {
+            "native_command": [
+              0.009021732024848461,
+              8.801899821264669e-05
+            ],
+            "costmap_sha256": "da79a933b57b04851209f194a8f023c6e59972e5c39063ffa083e6633b84dbc0"
+          },
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2717960909185092,
+            "actor_m": 0.32175497753928717,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.357949748580076,
+            "predicted_goal_heading_rad": 0.026578630154727247,
+            "rollout_state_sha256": "cf49337110d7d419291c1e821749b98c6a80dfe1f941c86da520793e9a0a3098",
+            "rollout_ctrl_sha256": "47dfe7dca41dd4d1c53e31b0f1e6a29a85b4b2bdbe67ea4b77cd66f0e72baed7"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": 0.2575921799030193,
+            "actor_m": 0.007101660035781195,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.0555080822106673,
+            "predicted_goal_heading_rad": 0.04627871190956662,
+            "rollout_state_sha256": "db254fee0e7ad52415d1b657b08bf27e24dcd38d24451e321396bb83d193f1a9",
+            "rollout_ctrl_sha256": "f00988caecd058d30bb00cc6202b4c1f6007f063d0d09e1ee786370bd956b11a"
+          }
+        },
+        "RP-CCR": {
+          "status": "native_refusal",
+          "detail": "RPCCR_LIVE_PROFILE_REJECTED:ANALYTICAL_SEARCH_CAP",
+          "error_type": "RuntimeError",
+          "scope_elapsed_s": 0.008112903000437655
+        }
+      }
+    },
+    "delayed": {
+      "observed_position": [
+        -3.54232911463404,
+        -1.9732803178685465,
+        -0.038056944454374096
+      ],
+      "frozen_macro_certificate": {
+        "pulse_native": 3400,
+        "stop_native": 2200,
+        "legal_and_settled": true,
+        "static_m": 0.25401539753709557,
+        "actor_m": 0.2693742126191525,
+        "admitted": true,
+        "floor_m": 0.24353421020226934,
+        "rollout_state_sha256": "fd232ab15944a9aeada86fdf06500fdc4a8265b662df2f5bf5093bc0a6e0db6e",
+        "rollout_ctrl_sha256": "2f04408790ccade18d879a1cddaf289a0df716e2b9204a7b5b8ef9554eef7e79",
+        "lower_tube_sha256": "e23a8c6450d316c266677de9418b0d4675ede2e1d9111428099b9ede34511cd0",
+        "upper_tube_sha256": "ea0ddf4cd179b25fdf17d26ffff8e0180ffcabd1987ffe143d17be82c15ac5bb",
+        "broad_actor_m": 0.09411060499068069,
+        "broad_admitted": false,
+        "live_full_ray_frames": 801,
+        "measured_settled": true,
+        "predicted_goal_distance_m": 0.3461334771088557,
+        "predicted_goal_heading_rad": 0.02464429486427989,
+        "dense_available": true
+      },
+      "native_proposals": {
+        "REFERENCE": {
+          "status": "in_domain",
+          "command": [
+            0.08,
+            0.014399611044589929
+          ],
+          "initialize_s": 5.1053997594863176e-05,
+          "solve_s": 6.530199607368559e-05,
+          "native_receipt": {},
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2712430030965107,
+            "actor_m": 0.3036692523025817,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.340368617594992,
+            "predicted_goal_heading_rad": 0.04124417721070509,
+            "rollout_state_sha256": "709ced42f59e96347d9724c50448d5e1019ae2ab7176a30cb6bd0f6371a834d8",
+            "rollout_ctrl_sha256": "10bc1f4aa0a3d922eacdecd7134ba2f323cd714b896dd351bef89e1a000ec8ea"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": 0.2600819883198967,
+            "actor_m": 0.2249703083237344,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": true,
+            "predicted_goal_distance_m": 0.343818111166693,
+            "predicted_goal_heading_rad": 0.01906372447671146,
+            "rollout_state_sha256": "ec6ffa075f56ba50d3c51f18191ef430b1a2548376afd13a133e39d1033f500b",
+            "rollout_ctrl_sha256": "20d1ca71c85bd8273b8636c67ac8981389a743b158332552c80da64bf5331b96"
+          }
+        },
+        "RPP": {
+          "status": "in_domain",
+          "command": [
+            0.1,
+            0.013718435516338313
+          ],
+          "initialize_s": 0.01670191799348686,
+          "solve_s": 0.022074503009207547,
+          "native_receipt": {
+            "costmap_sha256": "3d3889949dd0ce485a6f01846f115e5376ad8798ec471fb9e794943084b32312"
+          },
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2712430030965107,
+            "actor_m": 0.30484694105375576,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.3403368841088072,
+            "predicted_goal_heading_rad": 0.034769028009241434,
+            "rollout_state_sha256": "b3c61a9726718743f661380c90075ba03a5819079cd6083c971b07e22465566c",
+            "rollout_ctrl_sha256": "b9c17fbb1d25d590fc58199fcf538af04e018e7cf4c63d30cb4280ea606d6ec8"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": -0.34575663022684267,
+            "actor_m": 0.4054486442756674,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 1.018743663118557,
+            "predicted_goal_heading_rad": 0.017547477088749753,
+            "rollout_state_sha256": "b2708ed7dc61621e00e09b7725a3384bb2676c1e43d38a52729d960bdcc56454",
+            "rollout_ctrl_sha256": "96b4b209b292329a6470313d8896f28306e317da4e7276c7dd3667df4a75ad11"
+          }
+        },
+        "DWA": {
+          "status": "in_domain",
+          "command": [
+            0.02,
+            0.013962389424212324
+          ],
+          "initialize_s": 0.000796685999375768,
+          "solve_s": 0.014516076000290923,
+          "native_receipt": {
+            "work": {
+              "query_attempts": 1,
+              "query_returns": 1,
+              "dynamic_window_calls": 1,
+              "candidate_trajectory_calls": 26,
+              "candidate_trajectory_returns": 26,
+              "reference_motion_calls": 780,
+              "total_modelwork": null
+            }
+          },
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2712430030965107,
+            "actor_m": 0.30398011531011526,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.3410758510511727,
+            "predicted_goal_heading_rad": 0.043319271146942534,
+            "rollout_state_sha256": "324092b6fd66c03cb162ad3fb4809342c59b0d3b4b6b67d9cd8dc0ddd72fd16c",
+            "rollout_ctrl_sha256": "ecc8ed011627bc3b1b5c5c535b344fedfbd43675dbc62146ba9318141ae7f925"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": 0.2712430030965107,
+            "actor_m": -0.3876472389553578,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 1.7219957298765596,
+            "predicted_goal_heading_rad": 0.352568402902386,
+            "rollout_state_sha256": "e8ee7c49433fbe47f6612785dc9617efa1e6840d9805d03b3d2b8205ec9104c3",
+            "rollout_ctrl_sha256": "e5456ff5dae8b5de0ff94b968d30fd06143ee26edfd0fb8a2bf05a517288f3ba"
+          }
+        },
+        "MPPI": {
+          "status": "in_domain",
+          "command": [
+            0.008164335042238235,
+            -6.274562474573031e-05
+          ],
+          "initialize_s": 0.019182211995939724,
+          "solve_s": 0.038103215003502555,
+          "native_receipt": {
+            "native_command": [
+              0.008164335042238235,
+              -6.274562474573031e-05
+            ],
+            "costmap_sha256": "3d3889949dd0ce485a6f01846f115e5376ad8798ec471fb9e794943084b32312"
+          },
+          "five_step_common_gate": {
+            "action_native": 5,
+            "stop_native": 2200,
+            "static_m": 0.2711839923740167,
+            "actor_m": 0.3067831388158595,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": true,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.341842212744205,
+            "predicted_goal_heading_rad": 0.032272747821224725,
+            "rollout_state_sha256": "6d1c09b9da14d15620b0400c0199890608e28a209b08046ebfd39b518e554d20",
+            "rollout_ctrl_sha256": "67e474c644ba187f30014ca38fe3c74332f1cd557a7396209279904b8b612380"
+          },
+          "counterfactual_long_hold": {
+            "action_native": 3400,
+            "stop_native": 2200,
+            "static_m": 0.25765222091324536,
+            "actor_m": 0.02108224413166329,
+            "legal_and_settled": true,
+            "common_safety_prediction_pass": false,
+            "terminal_pose_prediction_pass": false,
+            "predicted_goal_distance_m": 2.0682102030898006,
+            "predicted_goal_heading_rad": 0.04028337001928371,
+            "rollout_state_sha256": "ae595d83d2916befa4449f01086aaab6b50c29874235a7425f59de01afcfe3c9",
+            "rollout_ctrl_sha256": "3bf614b1d121a061281b8c5276009324e62344313df7cd0441eac3247b44bc97"
+          }
+        },
+        "RP-CCR": {
+          "status": "native_refusal",
+          "detail": "RPCCR_LIVE_PROFILE_REJECTED:ANALYTICAL_SEARCH_CAP",
+          "error_type": "RuntimeError",
+          "scope_elapsed_s": 0.0054390760051319376
+        }
+      }
+    }
+  }
+}
