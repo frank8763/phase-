@@ -11,6 +11,18 @@ At both measured departure states, the long-commitment arm reached the strict go
 
 The short arms drove 1,285 and 1,275 steps from their respective departures, then stopped for all 2,200 steps. Their next actor-brake forecasts were 0.242614 m in the east and 0.241298 m in the west, below the registered 0.243534 m prediction floor. Their current zero-motion brakes remained admissible. Both long arms completed three motion commitments, a complete brake, and the 180-step terminal extension with another complete brake. Across the four runs, the lowest recorded net clearance was 0.297666 m. All four runs had zero bad contacts, exact numerical replay, and passed independent physical and causal audits.
 
+### Causal actor-envelope ablation at departure
+
+The saved-state ablation applied the same first 3,400 motion requests and complete 2,200-step brake to each envelope at each measured departure. It held the production predictor, actuator state, route and gates fixed. The table gives the predicted actor clearance lower bounds in metres. All standalone brakes passed the combined gate.
+
+| Causal envelope | East brake | East motion and brake | West brake | West motion and brake |
+| --- | ---: | ---: | ---: | ---: |
+| Public strip | 0.335340 | −0.976036, refused | 0.335526 | −0.975956, refused |
+| Original axis cells | 0.682364 | −0.516280, refused | 0.684266 | −0.500969, refused |
+| Periodic history | 0.682364 | 0.283006, admitted | 0.684266 | 0.308339, admitted |
+
+The periodic-history certificates reproduced the live first-block certificates exactly. All envelopes covered the measured actor at the evaluated times. At the two later handoffs per phase on the periodic-history trajectories, all three envelopes admitted the same scheduled requests and full brake. Those secondary states were reached under the periodic-history policy. V2595 added zero physical integrations and zero formal assignments. [V2595 archived certificates](https://github.com/frank8763/phase-/releases/tag/phase-v2595-vertical-causal-envelope-ablation-readout-20261206)
+
 ## Methods
 
 The shared reserved route passed the static reference and the full reference brake prediction screen before dynamic use. Both actor phases use the same public map, model, thresholds, noisy sensing model, and static route. The physical minimum clearance is 0.15 m. At each block boundary, the policy certifies the measured root's immediate zero-motion brake and the scheduled motion followed by a complete 2,200-step brake. Long motion uses a cap of 3,400 native steps. The five-step arm changes only that commitment horizon within each phase. On the first failed gate it takes the retained full brake. Actor truth is reserved for independent coverage verification. The shared terminal rule tests fixed straight requests in order and uses the first whose complete brake satisfies the original gates and whose modeled distance is at most 0.42 m. The measured strict arrival criterion remains 0.45 m, heading at most 0.15 rad, and terminal translation at most 0.03 m/s. [Shared static reference readback](https://github.com/frank8763/phase-/releases/tag/phase-v2579-vertical-local-reserve-static-reference-summary-20261206)
