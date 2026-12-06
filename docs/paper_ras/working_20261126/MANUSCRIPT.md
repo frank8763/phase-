@@ -424,6 +424,8 @@ records must identify both the source parser and actual numerical interpreter.
 
 The historical64-row snapshot and mechanism readout remain under `runs/v2111_paper_parallel_readout/`. Current72-row classifications and input hashes are under `runs/v2130_common_results_readout/`. Canonical development results are separately under V2137(PSF), V2135/V2141(PCBF), and V2144(SCCR depth acquisition). This reporting update adds no model, optimizer, physics, replay or new independent physical audit. Its provenance records exact input SHA256 values; late edits are not claimed to be included in earlier sealed Releases.
 
+[North dynamic archive verification and reproduction](NORTH_REPRODUCIBILITY_20261207.md)
+
 ## References
 
 1. Fox, D., Burgard, W., Thrun, S. The Dynamic Window Approach to Collision Avoidance. IEEE Robotics & Automation Magazine 4(1), 23–33, 1997. https://doi.org/10.1109/100.580977
