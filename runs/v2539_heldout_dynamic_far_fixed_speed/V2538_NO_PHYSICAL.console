@@ -1,0 +1,13 @@
+Started phase-v2538-heldout-dynamic-far-live-speed-bank-ready.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2538_heldout_dynamic_far_live_speed_bank/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2538_heldout_dynamic_far_live_speed_bank/dispatch.py", line 211, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2538_heldout_dynamic_far_live_speed_bank/dispatch.py", line 110, in main
+    if state["qualification"] != "admitted" or not eligible(key):
+                                                   ^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2538_heldout_dynamic_far_live_speed_bank/dispatch.py", line 77, in eligible
+    return any(case["qualifies"] for case in screened[key].get("speed_comparison",())[1:])
+                                             ~~~~~~~~^^^^^
+KeyError: 'near_wall_at_start'
+phase-v2538-heldout-dynamic-far-live-speed-bank-ready.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2538-heldout-dynamic-far-live-speed-bank-ready.service: Failed with result 'exit-code'.
