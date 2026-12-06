@@ -38,3 +38,5 @@ The frozen continuation source commit is `9e422d7eb287bd325033f4f978a8e696d466c8
 Start with the source manifest, `ASSIGNMENTS.json` and the independently read Release index. Validate the compressed archive, block and member hashes. Reuse the original native replies, and match the archived first root observation and brake proof before checking the subsequent decision log. The measured `NATIVE_TRACE.npz`, `REPLAY.json` and both independent audits bind each terminal scope.
 
 [Standard archive verifier](../../../experiments/v2725_north_reproduction_package/verify_archive.py)
+
+The [RPP terminal commitment evidence](REFRESHED_RPP_TERMINAL_EVIDENCE_20261207.md) binds the original native reverse reply and the saved forward duration bank. [Verified terminal diagnostics](https://github.com/frank8763/phase-/releases/tag/phase-v2768-refreshed-rpp-terminal-bank-readout-20261206)

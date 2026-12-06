@@ -375,7 +375,7 @@ In the north offset positive phase, the original stopped-root screen at native s
 
 The protocol required each arm to reproduce the same measured prefix through step 8,300 and check its archived first reply against the frozen root and initial brake proof. At later roots each arm used live native replies and its own causal measurements. The original physical, actuator, contact, self and full-brake gates applied throughout. Each recorded continuation was subject to exact full-state replay and independent causal and reserve audit.
 
-The five development slots yielded 1 strict arrivals, 2 safety refusals, 2 bounded nonarrivals, 0 technical censors and 0 unexecuted slots.
+Full RP-CCR was the only strict arrival in this five-arm development comparison. Two arms safely refused and two stopped without arrival under the registered bounds. All five slots have audited terminal outcomes.
 
 | Method | Outcome | New motion steps | New wait steps | Stopped distance (m) | Reused / live replies |
 |---|---|---:|---:|---:|---:|
@@ -385,11 +385,13 @@ The five development slots yielded 1 strict arrivals, 2 safety refusals, 2 bound
 | DWA | Safety refusal | 335 | 0 | 5.927 | 1 / 6 |
 | MPPI | Bounded nonarrival | 160 | 0 | 6.005 | 4 / 12 |
 
+RPP's final native reply requested reverse motion at 0.05 m/s, outside the disclosed forward domain. At the three recorded approach roots, none of the 21 predictions using the registered duration bank met both pose gates. The closest eligible prediction reached 0.442 m with a 0.239 rad heading error. MPPI returned twelve zero commands at its second continuation root. These terminations preserve the observed behavior of the registered native interfaces. [RPP terminal commitment evidence](REFRESHED_RPP_TERMINAL_EVIDENCE_20261207.md)
+
 ![Measured distance and clearance after the refreshed common root](figures/north_offset_refreshed_root.svg)
 
 **Figure 13.** The time origin is the shared refreshed state. Dashed traces are the final 2,200-step brake. Circles indicate strict arrival, squares safety refusal and diamonds bounded nonarrival. Only independently verified terminal tapes are drawn. Strict arrival also requires the original heading and stopped-speed conditions.
 
-The continuation was registered after observing the initial screen on this known layout and phase. These results describe performance conditional on the tested intervention and shared history. Nominal movement-step differences are measured in simulation. [Refreshed-root evidence and reproduction inventory](REFRESHED_ROOT_REPRODUCIBILITY_20261207.md)
+The continuation was registered after observing the initial screen on this known layout and phase. These results describe performance conditional on the tested intervention and shared history. The refresh jointly advances actor time and updates the observation history. Motion-step counts measure simulated plant time. [Refreshed-root evidence and reproduction inventory](REFRESHED_ROOT_REPRODUCIBILITY_20261207.md)
 
 ## 7. Discussion
 
