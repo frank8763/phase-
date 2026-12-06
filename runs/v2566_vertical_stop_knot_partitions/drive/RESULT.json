@@ -1,0 +1,179 @@
+{
+  "passed": true,
+  "conditions": {
+    "horizontal_east_limit": {
+      "model_mode": "recorded",
+      "actual_stopped_native": 13715,
+      "source_model_control_state_sha256": "eac6090fc82331bea4ce8cb5c2f0b1d6b24eac3736cadbc8f4f9b601ba01e775",
+      "start_brake": {
+        "native": 0,
+        "actor_lower_m": 0.3685198955600086,
+        "static_lower_m": 0.3054114081617594,
+        "legal": true,
+        "admitted": true
+      },
+      "terminal_brake": {
+        "native": 6884,
+        "actor_lower_m": 3.9951197971204975,
+        "static_lower_m": 0.2733935950852816,
+        "legal": true,
+        "admitted": true
+      },
+      "brake_summary": {
+        "tested": 2749,
+        "refused": 840,
+        "first_refusal": {
+          "native": 129,
+          "actor_lower_m": 0.24347461244663451,
+          "static_lower_m": 0.31422129222435624,
+          "legal": true,
+          "admitted": false
+        },
+        "worst_lower_m": -0.5636805603929249
+      },
+      "refusal_runs": [
+        {
+          "first_refused": 129,
+          "last_refused": 2225,
+          "before_admitted": 125,
+          "after_admitted": 2229,
+          "bracket_native": 2104
+        }
+      ],
+      "duration_cap_results": [
+        {
+          "cap_native": 100,
+          "qualified": false,
+          "reason": "gap_exceeds_cap",
+          "left_native": 125,
+          "right_native": 2229
+        },
+        {
+          "cap_native": 500,
+          "qualified": false,
+          "reason": "gap_exceeds_cap",
+          "left_native": 125,
+          "right_native": 2229
+        },
+        {
+          "cap_native": 1000,
+          "qualified": false,
+          "reason": "gap_exceeds_cap",
+          "left_native": 125,
+          "right_native": 2229
+        },
+        {
+          "cap_native": 2100,
+          "qualified": false,
+          "reason": "gap_exceeds_cap",
+          "left_native": 125,
+          "right_native": 2229
+        },
+        {
+          "cap_native": 3400,
+          "qualified": true,
+          "knots_native": [
+            0,
+            3400,
+            6800,
+            6884
+          ],
+          "lengths_native": [
+            3400,
+            3400,
+            84
+          ]
+        }
+      ],
+      "selected": {
+        "cap_native": 3400,
+        "qualified": true,
+        "knots_native": [
+          0,
+          3400,
+          6800,
+          6884
+        ],
+        "lengths_native": [
+          3400,
+          3400,
+          84
+        ]
+      },
+      "plan_sha256": "1ea0c8d1d3daf405c9d9782c41046f494f119064182c36b2a5a67f8e02e27a09",
+      "brake_nodes_sha256": "ca33ddfc78455b366fa25416e14738df3ec1fa459306dcea8cea71270141b574"
+    },
+    "horizontal_west_limit": {
+      "model_mode": "modeled_reference",
+      "actual_stopped_native": 9325,
+      "source_model_control_state_sha256": "1c082cee5160312feaff9e2edaeb60b9e7817d289db2ca7a8f53c7bb53a7eff1",
+      "start_brake": {
+        "native": 0,
+        "actor_lower_m": 0.2013911815139529,
+        "static_lower_m": 0.3085612250540346,
+        "legal": true,
+        "admitted": false
+      },
+      "terminal_brake": {
+        "native": 6862,
+        "actor_lower_m": 3.9989079601180855,
+        "static_lower_m": 0.3459540805289373,
+        "legal": true,
+        "admitted": true
+      },
+      "brake_summary": {
+        "tested": 1374,
+        "refused": 445,
+        "first_refusal": {
+          "native": 0,
+          "actor_lower_m": 0.2013911815139529,
+          "static_lower_m": 0.3085612250540346,
+          "legal": true,
+          "admitted": false
+        },
+        "worst_lower_m": -0.6142003224385074
+      },
+      "refusal_runs": [
+        {
+          "first_refused": 0,
+          "last_refused": 2220,
+          "before_admitted": null,
+          "after_admitted": 2225,
+          "bracket_native": null
+        }
+      ],
+      "duration_cap_results": [
+        {
+          "cap_native": 100,
+          "qualified": false,
+          "reason": "initial_brake_refused"
+        },
+        {
+          "cap_native": 500,
+          "qualified": false,
+          "reason": "initial_brake_refused"
+        },
+        {
+          "cap_native": 1000,
+          "qualified": false,
+          "reason": "initial_brake_refused"
+        },
+        {
+          "cap_native": 2100,
+          "qualified": false,
+          "reason": "initial_brake_refused"
+        },
+        {
+          "cap_native": 3400,
+          "qualified": false,
+          "reason": "initial_brake_refused"
+        }
+      ],
+      "selected": null,
+      "plan_sha256": null,
+      "brake_nodes_sha256": "5f28bb57c8c05bc2f9d6db4c88550cfb180b2ddf81ece7050343840d62ce52b7"
+    }
+  },
+  "new_physical_steps": 0,
+  "new_formal_outcomes": 0
+}
