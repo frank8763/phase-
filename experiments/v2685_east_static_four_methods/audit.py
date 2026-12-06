@@ -1,0 +1,8 @@
+"""Use the original independent capture audit with the signed policy."""
+import runpy
+
+from dispatch import EXP
+
+
+if __name__ == "__main__":
+    runpy.run_path(str(EXP / "v2678_prospective_static_four_methods/audit.py"), run_name="__main__")
