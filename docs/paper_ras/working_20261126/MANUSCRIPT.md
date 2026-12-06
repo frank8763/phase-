@@ -249,6 +249,12 @@ In a separate static development comparison on the staggered layout, all four co
 
 **Figure 5.** The left panel shows the shared prefix and subsequent measured trajectories. The right panel shows goal distances at each measured reverse stop and at the final full stop. The vertical line is the positional arrival limit. Actual arrival also requires the original heading and stopped-speed conditions.
 
+We subsequently gave the four methods the same commitment opportunities in two actor phases of the same dynamic corridor. Within each phase, every audited arm reproduced the measured stopped prefix. At each decision, the common predictor evaluated a proposed forward segment up to 3,400 native steps followed by the complete 2,200-step brake. RP-CCR used route-guided profiles and an approximate proposal allocator. A separate exact predictor made the admission decision. RPP and DWA queried once at each decision, while MPPI could make up to twelve queries and take the first admitted reply. The eight slots yielded 2 strict arrivals, 5 safety refusals, 1 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. The result is a conditional development comparison on one corridor. It adds zero formal assignments. [Complete endpoint table and archives](../../PHASE_VERTICAL_EQUAL_LONG_COMPARISON_20261206.md)
+
+![Goal distance from the measured shared stops](../../../runs/v2676_vertical_equal_long_paper/drive/VERTICAL_EQUAL_LONG_COMPARISON.svg)
+
+**Figure 6.** Measured goal distance in each actor phase. Solid traces show forward execution and dashed traces show complete braking. The dotted line marks the positional arrival limit. A circle marks a strict arrival.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
