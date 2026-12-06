@@ -348,6 +348,27 @@ The paired contrasts below concern strict stopped arrival. Dispositions and term
 
 These counts describe the registered development layouts and interfaces. The two phases in each layout are paired observations. The available results do not establish a ranking across unseen environments. [Supplemental evidence ledger](../../PHASE_SUPPLEMENTAL_DYNAMIC_TRANSFER_20261207.md) · [Supplemental reproduction inventory](SUPPLEMENTAL_DYNAMIC_REPRODUCIBILITY_20261207.md)
 
+### 6.11 Certified speed selection on known layouts
+
+The speed-selection rule preserves the admitted 0.08 m/s request and checks one additional 0.10 m/s alternative at the measured root with the same requested curvature and duration. The faster request is used only when its complete 2,200-step brake passes the original gates, its predicted progress improves by at least 0.005 m and any predicted pose goal is preserved. Full and axis-only RP-CCR share the same native proposer and additional certificate allowance.
+
+The twelve development slots yielded 5 strict arrivals, 7 safety refusals, 0 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. The branches reuse the previously measured layouts and initial tapes. The original comparison denominators remain intact.
+
+Strict stopped arrival across the six paired phases is compared below.
+
+| Comparator | Full RP-CCR only | Comparator only | Both | Neither | Unavailable |
+|---|---:|---:|---:|---:|---:|
+| Adaptive axis-only RP-CCR | 1 | 0 | 2 | 3 | 0 |
+| Original RPP | 0 | 0 | 3 | 3 | 0 |
+
+| Layout and phase | Adaptive RP-CCR steps | Original RP-CCR steps | Original RPP steps | Adaptive / original RP-CCR / RPP distance (m) |
+|---|---:|---:|---:|---:|
+| North offset, negative | 7,560 | 8,860 | 7,500 | 0.268 / 0.352 / 0.238 |
+| South, negative | 7,560 | 8,860 | 7,500 | 0.360 / 0.422 / 0.326 |
+| West, positive | 7,160 | 8,780 | 7,500 | 0.256 / 0.357 / 0.165 |
+
+The step differences describe simulated motion time. The additional proof counts disclose the extra decision work. The evidence supports a descriptive comparison on these layouts. [Speed-selection outcomes and reproduction inventory](CERTIFIED_SPEED_DEVELOPMENT_20261207.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
