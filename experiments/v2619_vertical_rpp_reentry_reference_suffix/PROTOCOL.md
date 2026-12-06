@@ -1,0 +1,7 @@
+# Tracked suffix from the measured rebuilt-route RPP stop
+
+Use the V2616 rebuilt-route stop at 21,515 native steps and its fully audited history. Use its V2614 public route and original goal. Recompute the V2617 standalone brake and rejected native 400-step certificate before testing a separately labeled shared geometric follower. The follower is the existing Phase reference controller, querying the same route every five steps from the analytical predicted vehicle state, with a 6,000-step cap. The data available for the actor certificate remain the actual scans through the measured stop. No synthetic future observations enter the control or prediction.
+
+Test the tracked command schedule at 200, 400, 800, 1,200, 1,600, 2,200 and 3,400 steps and at its pose trigger or motion cap, using a fresh original complete 2,200-step brake after each proposed schedule prefix. Keep the original static and actor clearances, predictor, actuator limits and slew. Report predicted progress, terminal pose, minimum static and dynamic bounds and evaluator coverage. The complete predicted route cannot grant physical authority. The changed proposal source is explicit and neither the prior RPP outcome nor a formal task result changes.
+
+One bounded isolated Phase CPU2 analytical worker with both original locks for at most 900 seconds. CPU5 freezes the scientific inputs and writes an independently verified Release and Git receipt within 2,100 seconds. Zero physical steps.
