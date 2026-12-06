@@ -1,0 +1,7 @@
+# Signed geometry screen for the two unexecuted static layouts
+
+Use exactly the registered north offset gate and staggered partition inputs, neither admitted by the original forward search. Preserve their eight unexecuted formal assignments and original results. After the active Phase transfer wave closes, run the existing signed lattice once on each original public map, start and goal. Use the same 0.26 m continuous whole-footprint route design floor, curvature magnitude at most 0.50 per meter, and a fixed 16,000-expanded-state cap per layout. Verify any returned geometry independently over the complete interpolated footprint, and require the original 0.32 m terminal distance and 0.10 rad heading windows. Distinguish whole pose routes, returned prefixes and terminal pose refusals. Any reverse segments are reported and still require separate controller admission.
+
+Also bound maximum clearance at the fixed cross-section x=0. At each y and yaw grid point, evaluate the nonnegative exact footprint separation, then add the grid translation and rotation Lipschitz remainder. The separation upper bound tests this one necessary crossing condition. It grants no physical authority and leaves other obstacles and whole-route feasibility to the signed lattice. This wave adds zero vehicle steps and no formal outcomes.
+
+The CPU4 geometry child has a strict 360-second limit. CPU5 waits for the owned V2627 wave, binds the sources, and verifies Git and the independent Release within the external 9,600-second limit.
