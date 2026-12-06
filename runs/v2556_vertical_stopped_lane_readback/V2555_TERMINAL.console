@@ -1,0 +1,21 @@
+Started phase-v2555-vertical-stopped-restart-and-lane.service - /usr/bin/python3 -B /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2555_vertical_stopped_restart_and_lane/dispatch.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2555_vertical_stopped_restart_and_lane/dispatch.py", line 94, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2555_vertical_stopped_restart_and_lane/dispatch.py", line 60, in main
+    binding.bound_git(base,path,receipt)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2397_vertical_source_continuation/dispatch.py", line 50, in bound_git
+    assert digest(base.record, path) == proof["git_readback"]["files"][str(path.relative_to(ROOT))]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2397_vertical_source_continuation/dispatch.py", line 44, in digest
+    return record.transport.sha(path.read_bytes())
+                                ^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1021, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2551_vertical_common_full_stop_departure/horizontal_east_limit/drive/MOVING_CERTIFICATES.jsonl'
+phase-v2555-vertical-stopped-restart-and-lane.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2555-vertical-stopped-restart-and-lane.service: Failed with result 'exit-code'.
