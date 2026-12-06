@@ -1,0 +1,5 @@
+# Static route geometry with extra tracking clearance
+
+Use the actual V2616 rebuilt-route stopped state at step 21,515, with the exact public map and goal. V2619 reported static rejection despite a nominal terminal pose inside the goal window. Run the existing forward lattice from the measured rear-axle pose at three fixed geometry guidance floors of 0.26, 0.29 and 0.32 m. The additional floors affect route generation only. Every search has the original 16,000 expansion limit and 60-second search limit. Retain each outcome, its entire route if found, its independent continuous whole-footprint static bound and the planned terminal pose. The observed physical and causal safety thresholds remain fixed.
+
+This wave is CPU4 geometry only, with one bounded worker up to 300 seconds. Phase CPU5 manages exact source identity, archive and actual Git and independent Release readback within 2,100 seconds. No new vehicle integration, prediction, native query, training, or recovery outcome is authorized by a geometric route.
