@@ -255,6 +255,12 @@ We subsequently gave the four methods the same commitment opportunities in two a
 
 **Figure 6.** Measured goal distance in each actor phase. Solid traces show forward execution and dashed traces show complete braking. The dotted line marks the positional arrival limit. A circle marks a strict arrival.
 
+On the prospectively registered north shifted-west opening, RP-CCR reached the strict stopped goal at 0.374 m. RPP, DWA and MPPI each completed the brake after failing to return further forward progress and remained outside the strict goal. The four arms shared the measured reset and first lidar packet, public route, motion durations and original safety gates. All four passed full-state replay and the independent physical and causal audits. The four validation slots are separate from the earlier formal denominator. The result supports a conditional static system comparison on this map. [Complete outcomes and method budgets](../../PHASE_PROSPECTIVE_STATIC_FOUR_METHODS_20261206.md)
+
+![Measured static progress and stopped pose](../../../runs/v2680_prospective_static_paper/drive/PROSPECTIVE_STATIC_COMPARISON.svg)
+
+**Figure 7.** Solid curves show forward motion and dashed curves show complete braking. Dotted lines mark the registered position and heading limits. Strict arrival also requires the original stopped-speed criterion.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
