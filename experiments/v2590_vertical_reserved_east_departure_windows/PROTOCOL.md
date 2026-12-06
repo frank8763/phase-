@@ -1,0 +1,5 @@
+# Causal departure windows for the reserved east route
+
+Retain all six V2589 fixed-clock refusals. Use the V2587 actual stopped states at native 6,515, 8,715 and 10,915: the same full-brake checkpoints and wait grid previously used for the west phase. Score 0–97 s at each integer delay with the unchanged V2579 reserved static reference suffix and original 2,200-step brake. Reconstruct each measured root's causal range history, and compare the unchanged public strip, axis cells and periodic history envelopes. Use the same nearest-pose geometry rule as the west screen. Actor truth enters only after scoring to verify coverage. Report every valid and rejected wait; a successful geometry window still needs full control-and-brake qualification at an actual stopped state before physical departure. No new model integration, formal slot or changed safety threshold.
+
+One isolated double-locked Phase CPU2 screen up to 600 s. CPU5 source and Release readback and exact transport cleanup within 1,650 s.
