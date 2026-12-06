@@ -1,0 +1,40 @@
+Started phase-v2770-south-west-stopped-root-qualification-saved-screen.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2770_south_west_stopped_root_qualification/run.py saved screen.
+[INFO] [1796590569.289985682] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796590569.290230236] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796590569.290648115] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796590569.302417565] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0018603453795883228,"v":0.10000000000000001,"w":0.0018603453795883228,"projected_pair_collision_rechecked":true}
+[INFO] [1796590569.329071558] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796590569.329100050] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796590569.329610526] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796590569.331905296] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2770_south_west_stopped_root_qualification/run.py", line 71, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2770_south_west_stopped_root_qualification/run.py", line 61, in main
+    value = evaluate(base, manifest)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2770_south_west_stopped_root_qualification/run.py", line 38, in evaluate
+    result = original.screen(base, pair, static, capture, worker, environment, policy, manifest, arm)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2758_pilot_positive_stopped_root_screen/run.py", line 76, in screen
+    selected, classification, reason = capture.select(
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2671_vertical_equal_long_four_methods/block_policy.py", line 84, in select
+    return original_select(query, method, vehicle, task, packet, origin, bounds, worker, fixed, policy, field,
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2666_vertical_native_forward_physical/run.py", line 70, in select
+    response = query(vehicle, packet, task, attempt)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2758_pilot_positive_stopped_root_screen/run.py", line 72, in query
+    response = solve(plant, current, suffix)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2678_prospective_static_four_methods/static_policy.py", line 64, in query
+    return candidate.dwa(driver, view, task, manifest, True)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2644_staggered_signed_native_entry/run.py", line 80, in dwa
+    query, counts, _, namespace, _ = solver.reference.bind(np, manifest, config)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v1676_dwa_bounded_proposal/reference.py", line 27, in bind
+    nodes,proof=source_nodes(source);namespace=dict(np=np,math=math,Enum=Enum,_phase_admissible=admissible)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v1676_dwa_bounded_proposal/reference.py", line 10, in source_nodes
+    assert source[str(UP.relative_to(R))]==hashlib.sha256(UP.read_bytes()).hexdigest(),'DWA_REFERENCE_SOURCE_CHANGED'
+KeyError: 'runs/v1675_dwa_reference_intake/upstream/PathPlanning/DynamicWindowApproach/dynamic_window_approach.py'
+phase-v2770-south-west-stopped-root-qualification-saved-screen.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2770-south-west-stopped-root-qualification-saved-screen.service: Failed with result 'exit-code'.
+phase-v2770-south-west-stopped-root-qualification-saved-screen.service: Consumed 13.682s CPU time, 1.1M memory peak, 0B memory swap peak.
