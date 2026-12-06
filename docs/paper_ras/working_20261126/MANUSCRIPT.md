@@ -90,6 +90,14 @@ We use three closed-outcome categories. An audited whole arrival satisfies the c
 
 All registered tasks remain in the denominator. Technical failures are not deleted to improve a success rate. At this stage, results are descriptive for the fixed tasks. The three courses and repeated phase structure limit independence. We do not report a population superiority test or treat exact repeats as additional independent observations.
 
+### 5.4 North dynamic paired protocol
+
+The separate north comparison pairs controllers within each registered obstacle phase. Each arm reproduces 2,200 native steps from the archived stationary state, including full state, commands, actor pose, contacts and noisy range packets. The arms receive the same public route, geometry and sensor interface. The original source and per-phase tapes are pinned before execution. Actor truth enters scene construction and retrospective measurement checks. Online decisions use only the registered public geometry and causal observations.
+
+The short-block wave offers commitment lengths of 800, 400, 160, 80 and 5 native steps at each of up to 24 decisions, with at most 19,200 new motion steps. Each accepted sequence carries a complete 2,200-step brake. The original prediction cutoff is 0.243534 m and the actual clearance floor is 0.15 m. The strict stopped goal requires position error at most 0.45 m, heading error at most 0.15 rad, terminal speed at most 0.03 m/s and the independent audits. Replay checks every recorded native state and control. The causal audit reconstructs the decision and verifies the realized reserve and actor coverage.
+
+RP-CCR queried once per decision with a ceiling of 300,000 expansions and 60 seconds per native search. RPP and DWA queried once. MPPI could query up to twelve times and used the first eligible proposal. The axis-only intervention removes the periodic-history intersection from the admission envelope and shares the RP-CCR proposal code and budgets. Compute caps are held fixed within that ablation and the realized query and expansion counts are reported separately.
+
 ## 6. Results
 
 ### 6.1 Common comparison snapshot
@@ -269,6 +277,22 @@ A separate conditional continuation on the east signed route reproduced the four
 
 **Figure 8.** Measured forward and reverse segments are colored by gear. Dashed tails are complete stops. The dotted line marks the positional arrival limit.
 
+### 6.8 Independent north dynamic layout and first-action admission
+
+The north shifted-west opening was tested with a horizontal obstacle at two registered starting phases. The long-block RP-CCR arm starting at the east-phase 2,200-step stationary state reached the strict stopped goal with 0.408 m position error and 0.137 rad heading error. Its 13,940 recorded steps replayed exactly, with zero bad contacts and both independent audits passed. The axis-only arm was technically censored by the execution-reserve audit. That long-block wave closed with one strict arrival, one technical censor and eight unexecuted slots. The audited arrival establishes feasibility for that condition. [Long-block evidence and outcome ledger](../../PHASE_NORTH_DYNAMIC_PAIRED_CLAIMS_20261206.md)
+
+In the separately registered 800-step wave, the east-phase full and axis-only RP-CCR arms reproduced the same measured state, control, contact and lidar history through native step 4,600. They returned the same native proposal at that decision. With periodic history, the 80-step proposal followed by the complete 2,200-step brake had a 0.282141 m actor clearance lower bound and passed the 0.243534 m cutoff. With axis cells alone, the same proposal and brake gave 0.190635 m, so the supervisor selected a five-step block. The first actual control difference occurred at step 4,621. This matched decision isolates the effect of the periodic-history intersection on admission.
+
+Both east-phase arms later refused further motion and completed their retained brake. The full arm advanced 2,540 steps and stopped 5.892 m from the goal. The axis-only arm advanced 2,420 steps and stopped 5.984 m from the goal. The arms used 17 and 8 native calls and 1,324 and 549 total search expansions under the same per-call and decision limits. The overall progress difference therefore includes the additional work allowed by the subsequent closed-loop decisions. Both traces passed exact replay and independent causal and physical audits. [Full RP-CCR archive](https://github.com/frank8763/phase-/releases/tag/phase-v2716-north-matched-shorter-commitment-east-rp-ccr-20261206) · [Axis-only archive](https://github.com/frank8763/phase-/releases/tag/phase-v2716-north-matched-shorter-commitment-east-rp-ccr-axis-20261206)
+
+In the west phase, the two configurations each executed 2,420 steps of forward motion and the complete brake. Their 6,820-step state, control, lidar and contact records were identical. Both used eight native calls and ended in safety refusal at 5.984 m. The two phases show that the effect of the periodic-history intersection on committed motion depended on the observed history. [Full RP-CCR archive](https://github.com/frank8763/phase-/releases/tag/phase-v2716-north-matched-shorter-commitment-west-rp-ccr-20261206) · [Axis-only archive](https://github.com/frank8763/phase-/releases/tag/phase-v2716-north-matched-shorter-commitment-west-rp-ccr-axis-20261206)
+
+The complete short-block wave contained eight safety refusals, two bounded nonarrivals and zero strict arrivals across ten slots. Every arm completed the full brake and passed exact replay and both independent audits over a combined 72,540 recorded native steps, including the repeated matched prefixes. RPP stopped 0.176 m closer than full RP-CCR in the east phase, while RP-CCR finished 0.011 m closer in the west phase. Both MPPI arms were bounded nonarrivals. These phase-specific outcomes delimit the local admission effect and leave an arrival advantage unresolved for the short-block protocol. [Verified short-block outcome ledger](https://github.com/frank8763/phase-/releases/tag/phase-v2716-north-matched-shorter-commitment-summary-20261206)
+
+![Matched east-phase admission](../../../runs/v2718_north_admission_paper/drive/NORTH_EAST_ADMISSION.svg)
+
+**Figure 9.** The left panel reports the clearance bounds for the same 80-step proposal and full brake. The right panel reports the motion selected at the same measured state. [Complete north comparison and assignment ledger](../../PHASE_NORTH_DYNAMIC_SHORTER_PAIRED_CLAIMS_20261206.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
@@ -368,7 +392,7 @@ divergence to a complete measured outcome. Exact static witnesses are in
 
 ## 8. Conclusion
 
-RP-CCR integrates recovery proposals with measured-state execution and continuation checks. Existing experiments establish complete simulated recovery examples, reproducibility under declared conditions, and identifiable functional and technical boundaries. Current comparisons and ablations do not establish general algorithmic superiority or a positive causal mechanism effect. The draft therefore reports the supported system outcomes and explicit negative evidence while reserving stronger claims for independent, activation-aware and timing-complete evaluation.
+RP-CCR integrates recovery proposals with measured-state execution and continuation checks. The experiments establish reproducible simulated recovery under the declared conditions. In the matched north east-phase decision, periodic history admitted a longer continuation under the same complete-brake requirement. The west-phase ablation produced identical trajectories, and both configurations safely stopped short of the goal in both phases. The available comparisons leave general superiority unresolved.
 
 ## Data and implementation availability — internal drafting note
 
