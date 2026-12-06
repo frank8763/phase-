@@ -1,0 +1,7 @@
+# Physical paired RPP departure from the post-retreat stop
+
+From reset, independently reproduce V2613's complete 18,915-step trace through the same final brake and measured scan. Execute the original-route suffix first and the rebuilt-route arm second. Each arm makes one fresh unchanged native RPP query on its assigned public route, with identical map, root, costmap and goal. Use the independent V2615 archived decision to require exact command and costmap identity. Require measured rest before engaging forward.
+
+Use the longest common duration admitted for both V2615 arms, 400 steps, followed by the unchanged complete 2,200-step brake. Preserve the original physical gate of 0.15 m, original causal forecast floor, original actuator and slew checks, and full physical, self-contact, root, causal and replay evidence. Recalculate the selected motion and the complete brake using the actual root. If the movement fails qualification, execute the admitted standalone brake. Retain distinct safety refusal, technical censor and audited motion outcomes. An evidentiary failure in an arm ends this wave after archiving its real record and the remaining arm's status.
+
+Two bounded development arms, each up to 21,515 recorded steps, on Phase CPU2 with the original double lock and isolation. CPU5 manages freeze, two separate physical receipts and an independent summary with an 8,400-second total bound. No changes to the old long RPP technical censor or formal denominators. The paired endpoint is motion and stopping progress at this one measured root.
