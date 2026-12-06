@@ -46,3 +46,17 @@ For this common 400-step interval the rebuilt route increased the measured goal-
 ## Qualified shared tracking recovery
 
 From the same archived post-retreat stop and public route, the original shared follower had a modeled static clearance lower bound of 0.207 m. The selected rear-axle tracker gave 0.252 m against the original 0.244 m prediction cutoff. The single measured tracker arm executed 4,215 forward steps and the complete 2,200-step brake. It ended 0.345 m from the goal, with a heading error of 0.045 rad, and was classified as strict arrival. The 25,330-step trace passed exact replay and independent physical and causal audits. This development arm uses a shared tracking proposal and adds zero formal assignments. [Saved-root model contrast](https://github.com/frank8763/phase-/releases/tag/phase-v2622-vertical-rpp-preentry-tracking-readout-20261206) · [Measured trajectory and audits](https://github.com/frank8763/phase-/releases/tag/phase-v2623-vertical-preentry-tracking-physical-physical-20261206)
+
+## Shared tracker transfer after two RP-CCR prefixes
+
+Both conditions were registered before transfer. The fixed tracker used the same 0.08 m/s request and 0.18 m response length in the two recorded actor phases. The reference and fixed tracker used the same predictor, clearance reserve and braking tail. The trajectories used one reserved layout.
+
+| Actor phase | Original predicted static floor (m) | Fixed tracker predicted static floor (m) | Audited terminal distance (m) | New-segment reserve (m) | Outcome |
+| --- | ---: | ---: | ---: | ---: | --- |
+| East | 0.225683 | 0.256962 | 0.361309 | 0.121000 | Strict arrival |
+| West | 0.226044 | 0.257330 | 0.361666 | 0.121367 | Strict arrival |
+
+The separate recovery wave produced 2 strict arrivals, 0 safety refusals, 0 bounded nonarrivals, 0 technical censors and 0 unexecuted arms. Every audited continuation uses an exact RP-CCR prefix followed by the common shared tracker and full brake. The conditional transfer uses one layout and adds zero formal assignments.
+
+[Model transfer](https://github.com/frank8763/phase-/releases/tag/phase-v2626-vertical-rpccr-fixed-tracker-pair-readout-20261206) · [Physical dispositions and archives](https://github.com/frank8763/phase-/releases/tag/phase-v2627-vertical-rpccr-tracker-transfer-physical-summary-20261206)
+

@@ -237,6 +237,12 @@ A west-phase RPP re-entry comparison started both arms at the same measured post
 
 From the same archived post-retreat stop and public route, the original shared follower had a modeled static clearance lower bound of 0.207 m. The selected rear-axle tracker gave 0.252 m against the original 0.244 m prediction cutoff. The single measured tracker arm executed 4,215 forward steps and the complete 2,200-step brake. It ended 0.345 m from the goal, with a heading error of 0.045 rad, and was classified as strict arrival. The 25,330-step trace passed exact replay and independent physical and causal audits. This development arm uses a shared tracking proposal and adds zero formal assignments. [Shared tracker model comparison and measured recovery](../../PHASE_VERTICAL_NATIVE_MATCHED_COMMITMENT_20261206.md#qualified-shared-tracking-recovery)
 
+The separate recovery wave produced 2 strict arrivals, 0 safety refusals, 0 bounded nonarrivals, 0 technical censors and 0 unexecuted arms. Every audited continuation uses an exact RP-CCR prefix followed by the common shared tracker and full brake. The conditional transfer uses one layout and adds zero formal assignments. [Two-phase shared tracker transfer](../../PHASE_VERTICAL_NATIVE_MATCHED_COMMITMENT_20261206.md#shared-tracker-transfer-after-two-rp-ccr-prefixes)
+
+![Static forecast and measured terminal distance in two actor phases](../../../runs/v2629_vertical_tracker_transfer_paper/drive/SHARED_TRACKER_TRANSFER.svg)
+
+**Figure 4.** The left panel compares the two static forecast lower bounds at each measured start. The right panel shows measured distances before and after the audited continuation. Strict arrival also uses the original heading and terminal speed criteria.
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
