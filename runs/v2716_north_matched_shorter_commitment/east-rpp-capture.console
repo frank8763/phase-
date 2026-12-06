@@ -1,0 +1,253 @@
+Started phase-v2716-north-matched-shorter-commitment-east-rpp-capture.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2716_north_matched_shorter_commitment/run.py east-rpp capture.
+V2_6_STEERING_GRID=9
+V2_9_ESCAPE_DEPTH_CAP=8
+V2_9_ESCAPE_DEPTH_USES_PARENT_CHAIN=TRUE
+V41_START_EDGE_XY_RESOLUTION_FACTOR=0.5
+V2_6_BOUNDED_ESCAPE_PATCH_ACTIVE guard_m=0.05 maximum_initial_deficit_m=0.025 dense_resolution_m=0.01 global_guard_lowered=False source_files_modified=False
+LONG_GOAL_RESET_PATCH_INSTALLED=TRUE
+V2_FULL_RESET_START seed= 95000011 output= /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2716_north_matched_shorter_commitment/east-rpp/drive/vehicle/paired
+[Phase9-H2 friction touched] ['left_front_wheel', 'left_front_wheel', 'right_front_wheel', 'right_front_wheel', 'left_rear_wheel', 'left_rear_wheel', 'right_rear_wheel', 'right_rear_wheel']
+[Phase9-H2.1 steer-first-yaw-lag-brake] enabled: base=Phase9-A, no G4/G5, rear_sync, steer_first_brake
+[Phase9-H2.2 yaw-rate closed-loop] enabled: based on H2.1 confirmed, yaw-lag adaptive speed limit
+[Phase9-H3.1-plus yaw+velocity sync] enabled: yaw compensation + planar velocity alignment
+[Phase9-I1.5 steer-lag guard] enabled
+LONG_GOAL_RESET_SELECTED {"seed": 95000011, "attempt": 40, "start_xy": [-1.6134095191955566, 4.017680644989014], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.984389781951904, "base_astar_path_length_m": 7.497056303327895, "base_astar_path_points": 36}
+[Phase8 exact scene edit] removed: ['real_circle_obs_9', 'real_circle_obs_10']
+[Phase8 exact scene edit] set box xy: [('real_rect_obs_6', -4.15, 1.1, -5.083, 1.612), ('real_rect_obs_7', 4.05, -3.1, 5.638, -4.315), ('real_rect_obs_8', -2.2, -3.8, -2.202, -4.531), ('real_rect_obs_9', 2.2, -1.85, 3.2, -2.85)]
+LONG_GOAL_NATIVE_GATE_METRICS {"seed": 95000011, "start_xy": [-1.600000023841858, 4.0], "goal_xy": [-1.2777841091156006, -2.9586408138275146], "straight_distance_m": 6.9660968319116074, "global_path_length_m": 7.476964965858983, "path_points": 588, "path_start_error_m": 0.0, "path_goal_error_m": 0.08809621157399179}
+LONG_GOAL_START_CLEARANCE = {"global_path_length_m": 7.476964965858983, "goal_xy": [-1.2777841091156006, -2.9586408138275146], "initial_map_collision": false, "initial_min_lidar_m": 0.9583333134651184, "initial_obstacle_contact_count": 0, "initial_obstacle_contacts": [], "known_map_extra_margin_m": 0.6810836791992188, "known_map_free_with_extra_020m": true, "robot_radius_m": 0.28, "start_xy": [-1.600000023841858, 4.0], "straight_distance_m": 6.9660968319116074}
+LONG_GOAL_START_CLEARANCE_GATE = PASS
+LONG_GOAL_NATIVE_GATE = PASS
+LONG_GOAL_PAIRED_ROLLOUT_START = TRUE
+[INFO] [1796572374.781999640] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572374.782253731] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572374.782693047] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572374.795338223] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-2.5276380197613718e-05,"v":0.10000000000000001,"w":-2.5276380197613718e-05,"projected_pair_collision_rechecked":true}
+[INFO] [1796572374.822582939] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572374.822601936] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572374.823163548] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572374.825485986] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572379.988857026] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572379.989100431] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572379.989542122] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572379.994542013] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0068638695415423534,"v":0.10000000000000001,"w":0.0068638695415423534,"projected_pair_collision_rechecked":true}
+[INFO] [1796572380.020700311] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572380.020720496] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572380.021178809] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572380.023435944] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572385.394964397] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572385.395199491] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572385.395647118] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572385.400821548] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0074043249110009243,"v":0.10000000000000001,"w":-0.0074043249110009243,"projected_pair_collision_rechecked":true}
+[INFO] [1796572385.426369554] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572385.426387364] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572385.426834991] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572385.429004262] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572388.494428928] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572388.494661647] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572388.495092651] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572388.499961935] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0016314613359112329,"v":0.10000000000000001,"w":-0.0016314613359112329,"projected_pair_collision_rechecked":true}
+[INFO] [1796572388.526432504] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572388.526465749] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572388.527034485] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572388.529362860] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572390.123119337] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572390.123352055] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572390.123774749] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572390.128709336] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0040039058941783211,"v":0.10000000000000001,"w":-0.0040039058941783211,"projected_pair_collision_rechecked":true}
+[INFO] [1796572390.154628979] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572390.154647976] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572390.155082543] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572390.157286247] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572390.862485769] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572390.862717300] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572390.863137619] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572390.867784870] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0044957617625521413,"v":0.10000000000000001,"w":-0.0044957617625521413,"projected_pair_collision_rechecked":true}
+[INFO] [1796572390.894240004] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572390.894282748] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572390.894865732] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572390.897127616] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572391.604102212] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572391.604337305] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572391.604755249] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572391.609812132] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0048736050146108087,"v":0.10000000000000001,"w":-0.0048736050146108087,"projected_pair_collision_rechecked":true}
+[INFO] [1796572391.635941935] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572391.635960932] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572391.636391937] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572391.638537461] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572392.348197821] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572392.348423416] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572392.348830674] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572392.353755762] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0051563123592482671,"v":0.10000000000000001,"w":-0.0051563123592482671,"projected_pair_collision_rechecked":true}
+[INFO] [1796572392.379984114] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572392.380004299] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572392.380444802] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572392.382591514] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572393.092852668] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572393.093159002] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572393.093588820] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572393.099004280] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0053357336421628078,"v":0.10000000000000001,"w":-0.0053357336421628078,"projected_pair_collision_rechecked":true}
+[INFO] [1796572393.124988039] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572393.125005849] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572393.125439229] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572393.127646495] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572393.843050021] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572393.843275616] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572393.843691185] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572393.848394241] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0051214768593602529,"v":0.10000000000000001,"w":-0.0051214768593602529,"projected_pair_collision_rechecked":true}
+[INFO] [1796572393.874290137] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572393.874307947] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572393.874752013] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572393.876865479] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572394.590656597] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572394.590902376] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572394.591329819] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572394.596214538] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0043954867986035597,"v":0.10000000000000001,"w":-0.0043954867986035597,"projected_pair_collision_rechecked":true}
+[INFO] [1796572394.622382335] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572394.622403707] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572394.622847772] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572394.625266385] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572395.336616331] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572395.336835989] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572395.337263431] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572395.342290631] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0033202354859853123,"v":0.10000000000000001,"w":-0.0033202354859853123,"projected_pair_collision_rechecked":true}
+[INFO] [1796572395.367973994] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572395.367991804] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572395.368423996] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572395.370570707] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572396.037510556] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572396.037742088] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572396.038187340] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572396.042509260] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.0020373846176285344,"v":0.10000000000000001,"w":-0.0020373846176285344,"projected_pair_collision_rechecked":true}
+[INFO] [1796572396.068775606] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572396.068796979] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572396.069229170] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572396.071377069] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572396.739780909] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572396.740051623] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572396.740473129] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572396.745494392] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":-0.00067700046060371021,"v":0.10000000000000001,"w":-0.00067700046060371021,"projected_pair_collision_rechecked":true}
+[INFO] [1796572396.771385539] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572396.771406911] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572396.771835541] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572396.773989377] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572397.448018836] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572397.448251554] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572397.448697994] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572397.453690761] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.00065104777861750562,"v":0.10000000000000001,"w":0.00065104777861750562,"projected_pair_collision_rechecked":true}
+[INFO] [1796572397.479498794] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572397.479518979] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572397.479954733] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572397.482059888] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+[INFO] [1796572398.145264363] [phase_rpp_sync_map.phase_rpp_sync_map]:
+	phase_rpp_sync_map lifecycle node launched.
+	Waiting on external lifecycle transitions to activate
+	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[INFO] [1796572398.145495895] [phase_rpp_sync_map.phase_rpp_sync_map]: Creating Costmap
+[INFO] [1796572398.145942335] [phase_rpp_sync_map.phase_rpp_sync_map]: Configuring
+[INFO] [1796572398.150432857] [phase_rpp_sync]: Activating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[V1338_PAIR] {"raw_v":0.10000000000000001,"raw_w":0.0018666397561023576,"v":0.10000000000000001,"w":0.0018666397561023576,"projected_pair_collision_rechecked":true}
+[INFO] [1796572398.176284822] [phase_rpp_sync]: Deactivating controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572398.176302632] [phase_rpp_sync]: Cleaning up controller: RPP of type regulated_pure_pursuit_controller::RegulatedPurePursuitController
+[INFO] [1796572398.176756196] [phase_rpp_sync_map.phase_rpp_sync_map]: Cleaning up
+[INFO] [1796572398.178972960] [phase_rpp_sync_map.phase_rpp_sync_map]: Destroying
+{"actual_native": 6615, "bad_contacts": 0, "formal_task": false, "independent_process": true, "live_sensor_packets": 1324, "method": "NORTH-PAIRED-HORIZONTAL_EAST_LIMIT-RPP", "minimum_clearance_m": 0.5197031459635467, "passed": true, "remote_source_barrier": true, "replay_native": 6615, "solver_calls": 16, "source_manifest_sha256": "3d298a93b9b4701dec40cda72ee2fb505817f871d9aa1f2f8f429c030b405b8f"}
+Exception ignored in: <function Renderer.__del__ at 0x79d53e250940>
+Traceback (most recent call last):
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 343, in __del__
+    self.close()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/rendering/classic/renderer.py", line 329, in close
+    self._gl_context.free()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 133, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/platform/baseplatform.py", line 487, in __call__
+    return self(*args, **named)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x79d3f6e53bc0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x79d3f6409f40>,
+	),
+	result = 0
+)
+Exception ignored in: <function GLContext.__del__ at 0x79d53e250160>
+Traceback (most recent call last):
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 138, in __del__
+    self.free()
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/mujoco/egl/__init__.py", line 133, in free
+    EGL.eglDestroyContext(EGL_DISPLAY, self._context)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/OpenGL/error.py", line 230, in glCheckError
+    raise self._errorClass(
+OpenGL.raw.EGL._errors.EGLError: EGLError(
+	err = EGL_NOT_INITIALIZED,
+	baseOperation = eglDestroyContext,
+	cArguments = (
+		<OpenGL._opaque.EGLDisplay_pointer object at 0x79d3f6e53bc0>,
+		<OpenGL._opaque.EGLContext_pointer object at 0x79d3f6409f40>,
+	),
+	result = 0
+)
+phase-v2716-north-matched-shorter-commitment-east-rpp-capture.service: Consumed 1min 25.962s CPU time, 1.4M memory peak, 0B memory swap peak.
