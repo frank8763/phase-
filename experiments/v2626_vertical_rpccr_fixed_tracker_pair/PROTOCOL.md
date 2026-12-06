@@ -1,0 +1,5 @@
+# Fixed shared tracker transfer at both measured RP-CCR stops
+
+Use the two audited V2599 RP-CCR post-brake roots and both V2625 routes. Apply V2622's already selected rear-axle tracker at 0.08 m/s and 0.18 m response length to both roots without another parameter search. Compare the existing shared follower on each route from the same matched root. Restore each actual observation history and retain the original causal periodic forecast, predictor, actuator and clearance bounds, cap, pose window and 2,200-step complete brake. No predicted future scan enters either proposal. Record both arms at each root, full certificates, terminal outcomes and independent actor coverage. Only a fully admitted terminal schedule with zero coverage error can be nominated for another physical qualification. Preserve native RP-CCR and prior native or formal outcomes separately.
+
+One Phase CPU2 analytical worker under the original double lock and isolation for at most 1,200 seconds. CPU5 authenticates inputs and reads actual Git and independent Release outputs within 2,700 seconds. No new physical integration or authority, and no formal assignments.
