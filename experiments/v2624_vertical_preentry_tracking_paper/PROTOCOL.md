@@ -1,0 +1,3 @@
+# Measured tracking-recovery readout
+
+After V2623 closes, bind the screening contrast and independent physical records to actual Git and Release readback. If the full physical evidence passed, report the measured terminal disposition, native count, complete brake, minimum physical and causal bounds, and zero change to the formal registry. Keep the model-only follower contrast distinct from the measured shared-tracker arm and the native RPP pair. Add the result to the existing evidence table and manuscript, with the exact release receipts. This CPU5 readout adds zero physical steps and is bounded to 4,800 seconds including the wait for V2623. A missing valid physical outcome blocks the manuscript edit in this wave.
