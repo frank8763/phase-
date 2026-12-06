@@ -1,0 +1,5 @@
+# Same-root five-step comparator with the common terminal rule
+
+After actual strict-arrival closure for V2585, test a single five-step arm using the same reserved public route, measured departure at native 6,915, control request tape, initial and per-step sensor history, causal actor forecast, and original physical and prediction thresholds. The only intervention before the later terminal rule is commitment duration. Re-certify every five-step block and the final remainder with the original complete 2,200-step brake. On refusal execute its retained whole brake. If the complete route and its brake reach the exact same registered V2582 endpoint, apply the same V2585 fresh terminal-extension certificate and complete brake. Audit that identical rule in both arms. Preserve the original V2582 other nonarrival and V2583 unexecuted scope. This later matched development comparison adds zero formal slots.
+
+One Phase CPU2 isolated double-locked physical trial at most 1,500 s. CPU5 source, Git and Release actual readback and exact transport cleanup within 3,050 s, including up to 420 s waiting for V2585. Preserve all prior physical inputs.
