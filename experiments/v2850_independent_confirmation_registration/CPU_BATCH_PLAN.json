@@ -1,0 +1,92 @@
+{
+  "registration_id": "V2850-independent-confirmation-20261207",
+  "status": "PREPARATION_ONLY",
+  "stage_isolation": "Stage repository, processes, models, outputs and CPUs are outside this plan.",
+  "affinity": {
+    "cpu2": "vehicle model, solver, live navigation, full-state/control replay and independent audit. One Phase child at a time under both Phase locks.",
+    "cpu4": "independent geometry and public-map screening only.",
+    "cpu5": "dispatch, queue/ownership supervision, source freeze, Git and independent Release readback, transport cleanup.",
+    "cpu6": "blind ledger assembly, layout-cluster analysis, figures, methods, claims and reproducibility material."
+  },
+  "concurrency": [
+    "CPU4 geometry screening and CPU6 paper preparation may run in parallel because neither starts vehicle simulation.",
+    "CPU5 may prefetch and verify the next batch inputs while CPU2 runs the current serial batch, without touching Stage.",
+    "CPU2 never runs two Phase vehicle children concurrently. No OpenMP or hidden worker threads are permitted in the vehicle child.",
+    "A new batch starts only after the prior batch has a terminal receipt and CPU5 readback."
+  ],
+  "batches": [
+    {
+      "batch_id": "GEO",
+      "scope": "six fixed layouts",
+      "assignments": 0,
+      "cpu": "CPU4",
+      "wall_cap_s": 420,
+      "entry": "registration files and base field only",
+      "exit": "six geometry ledgers, including refusals, no replacement"
+    },
+    {
+      "batch_id": "G1G2",
+      "scope": "method identity and capability qualification on public development fixtures",
+      "assignments": 0,
+      "cpu": "CPU2 serial",
+      "wall_cap_s": 7200,
+      "exit": "all four methods pass frozen interface, sensor, action, stop and audit checks"
+    },
+    {
+      "batch_id": "D1",
+      "scope": "development tasks 01-06, all four methods",
+      "assignments": 24,
+      "cpu": "CPU2 serial",
+      "per_assignment_cap_s": 2400,
+      "wall_cap_s": 57600,
+      "exit": "24 terminal ledgers plus replay/audit readback"
+    },
+    {
+      "batch_id": "D2",
+      "scope": "development tasks 07-12, all four methods",
+      "assignments": 24,
+      "cpu": "CPU2 serial",
+      "per_assignment_cap_s": 2400,
+      "wall_cap_s": 57600,
+      "exit": "24 terminal ledgers plus replay/audit readback"
+    },
+    {
+      "batch_id": "H1",
+      "scope": "held-out tasks 01-06, all four methods",
+      "assignments": 24,
+      "cpu": "CPU2 serial",
+      "per_assignment_cap_s": 2400,
+      "wall_cap_s": 57600,
+      "exit": "24 terminal ledgers plus replay/audit readback"
+    },
+    {
+      "batch_id": "H2",
+      "scope": "held-out tasks 07-12, all four methods",
+      "assignments": 24,
+      "cpu": "CPU2 serial",
+      "per_assignment_cap_s": 2400,
+      "wall_cap_s": 57600,
+      "exit": "24 terminal ledgers plus replay/audit readback"
+    },
+    {
+      "batch_id": "CLOSE",
+      "scope": "blind analysis, independent host restoration, manuscript and release package",
+      "assignments": 0,
+      "cpu": "CPU5+CPU6",
+      "wall_cap_s": 86400,
+      "exit": "all denominators, source and release readbacks closed"
+    }
+  ],
+  "queue_policy": "No QUEUE.once is created by this registration package. A single execution queue marker is created only after G1-G3 and explicit user continuation.",
+  "temporary_transport_policy": "Keep only byte-verified transport copies. Remove a copy only after independent Release member and Git byte readback.",
+  "estimate": {
+    "protocol_and_geometry": "0.5-1 day",
+    "G1G2": "0.5-1 day",
+    "development_D1_D2": "1-2 days",
+    "heldout_H1_H2": "1-2 days",
+    "close_and_paper": "0.5-1 day",
+    "evidence_complete": "3.5-6 days after G1-G3 start",
+    "submission_ready": "about 1-2 weeks after freeze, including author metadata and journal formatting",
+    "critical_path": "CPU2 serial vehicle batches"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "registration_id": "V2850-independent-confirmation-20261207",
+  "primary_endpoint": "audited strict stopped arrival",
+  "primary_scope": "held_out tasks only, with development tasks reported separately",
+  "secondary_endpoints": [
+    "safety refusal",
+    "bounded nonarrival",
+    "technical censor",
+    "unexecuted",
+    "minimum measured clearance",
+    "minimum predictive clearance",
+    "proposal calls",
+    "native motion steps",
+    "wall time"
+  ],
+  "denominator_rule": "Each of 24 task identities is one paired task cluster. Each method has 24 assignments. The natural generalization unit is the six layout clusters, not the 24 task rows.",
+  "comparison_plan": {
+    "primary_pairs": [
+      "RP-CCR vs RPP",
+      "RP-CCR vs DWA",
+      "RP-CCR vs MPPI"
+    ],
+    "holdout_only": true,
+    "paired_effect": "task-level strict-arrival difference and layout-clustered paired permutation interval",
+    "descriptive_development": "development split is capability and interface qualification, not independent confirmation",
+    "no_posthoc_tuning": "no source, parameter, map, actor, task order, or eligibility change after any held-out outcome"
+  },
+  "outcome_categories": [
+    "strict_arrival",
+    "safety_refusal",
+    "bounded_nonarrival",
+    "technical_censor",
+    "unexecuted"
+  ],
+  "stopping_rules": [
+    "Any source, model, sensor, state, control, replay, contact, ownership, or integrity anomaly stops the current batch and preserves remaining slots as unexecuted.",
+    "Safety refusal and bounded nonarrival are valid scientific terminal outcomes and do not trigger retries or replacements.",
+    "Technical censor is retained in the denominator and separately reported. No result-driven retry is allowed.",
+    "A batch cannot advance until CPU5 verifies source, ownership, queue terminal state, Git and independent Release readback."
+  ],
+  "reporting_rules": [
+    "Report every task and method assignment, including all failures and unexecuted slots.",
+    "Report layout-level paired differences and holdout uncertainty. Do not use ordinary independent-binomial intervals across task rows.",
+    "Do not claim overall superiority, unseen-layout generalization, real-time performance, equal computation, hardware performance, or statistical significance unless the locked evidence supports it."
+  ]
+}
