@@ -1,0 +1,60 @@
+{
+  "status": "FROZEN_ANALYSIS_DRY_RUN_PASSED",
+  "checkpoint_time_utc": "2026-12-07T19:38:44+00:00",
+  "result": {
+    "path": "runs/v2856_confirmation_analysis_dry_run/drive/RESULT.json",
+    "sha256": "62ee6c488f5dbb2811adfa0fdc5f16696807ba0dad86760bf0bbd90926b99323",
+    "bytes": 441453
+  },
+  "analysis_cpu": 6,
+  "analysis_command": "taskset -c 6 timeout 600 python3 -B experiments/v2856_confirmation_analysis_dry_run/rehearse.py",
+  "frozen_v2852_files_verified": 21,
+  "bound_inputs_and_source_sha256": {
+    "experiments/v2852_confirmation_redesign/FREEZE_MANIFEST.json": "477fedc0c0b1610d8ebefb2e78a3d2c9b73c04a2a9f81e3b21876359b724f9d3",
+    "experiments/v2852_confirmation_redesign/ANALYSIS_PLAN.json": "2185e12e2e0bf35d86271ba451df860ed99c10f25fc64daedd1ea92592644253",
+    "experiments/v2852_confirmation_redesign/ASSIGNMENTS.json": "52f9ee6c04968507bc7eb9dde92c90f2c6f039fc3db227c7ff8f6a7583277a93",
+    "experiments/v2852_confirmation_redesign/REGISTRATION.json": "250593fd1e6bbe19e99cbc20e6e3fc5a3ee710b821d370a91faa29766f7589ec",
+    "experiments/v2852_confirmation_redesign/TASKS.json": "aacfa456e79dec9699c5bb3a25ede35b65a2be627cc6d78c73fad3824dc716ab",
+    "runs/v2851_confirmation_preparation_audit/BLIND_LEDGER.json": "6d0dfb133502dbac68f6daf139cd7f75707a340eab7a3b7b102150a7ff64941f",
+    "experiments/v2856_confirmation_analysis_dry_run/analysis.py": "2b85c04d331e42a23ca3d31366ed2740debcec4aecf2e96b5e8a3cacc6f127c4",
+    "experiments/v2856_confirmation_analysis_dry_run/rehearse.py": "b418ad41c5ef5568317fb0de9e22fe9a3cf81b96fe69f1183edae3c11d6e25e6",
+    "experiments/v2856_confirmation_analysis_dry_run/PROTOCOL.md": "630ec307d54d3c36a36e0ba1bdc72b1e7dc1824c5777d5f48f478e1079991260"
+  },
+  "report": {
+    "path": "docs/paper_ras/working_20261126/CONFIRMATION_ANALYSIS_REHEARSAL_V2856.md",
+    "sha256": "fe96aae2d31181d89ed59a4d13a759678b697cb6b01e1d39912cb123638fbef2",
+    "bytes": 1561
+  },
+  "g1_offline_checkpoint": {
+    "path": "runs/v2855_confirmation_offline_runtime_adapters/CHECKPOINT.json",
+    "sha256": "12b55847ce667c794d6a88cc2154f4ce8ea83003a597cba3f3dc6de6f4a8da8e",
+    "bytes": 10221
+  },
+  "actual_ledger": {
+    "v2850_unexecuted": 96,
+    "v2852_unexecuted": 672,
+    "v2852_primary_dynamic_arms": 320,
+    "v2852_primary_dynamic_arms_unexecuted": 320,
+    "confirmatory_tests_performed": false
+  },
+  "checks": {
+    "synthetic_fixture_count": 3,
+    "negative_ledger_checks": {
+      "missing_assignment": true,
+      "duplicate_assignment": true,
+      "valid_outcome_without_independent_audit": true
+    },
+    "phase_services_idle": true,
+    "phase_dual_locks_available": true,
+    "v2852_or_v2856_owned_child_present": false
+  },
+  "new_execution": {
+    "vehicle_steps": 0,
+    "model_initializations": 0,
+    "solver_calls": 0,
+    "physical_replays": 0,
+    "queue_once_created": false
+  },
+  "vehicle_execution_authorized": false,
+  "next_gate": "G2_ACTUAL_LOADER_AND_PHYSICAL_QUALIFICATION_ON_EXPLICIT_USER_RESUME"
+}
