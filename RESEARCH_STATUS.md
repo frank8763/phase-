@@ -4296,3 +4296,4151 @@ middleware thread and is excluded from timing ranks. The guarded launcher
 blocks affinity changes and was verified on the resumed Phase services.
 Twelve independent remote archives were verified. Two dynamic tasks and
 the narrow-passage candidate evaluations remain unexecuted.
+
+V2294 is a distinct exposed development regression for the V2291 turn.
+The user authorized continuation. DWA admits samples only inside the original
+common curvature limit, and RP-CCR regenerates the C++ search and Python
+verification from one aligned target grid. The saved true initial frame
+gave 2,325 analytical steps with complete original checks and predicted
+minimum clearance 0.245000094 m. Two fresh-source vehicle runs are
+scheduled serially on guarded Phase CPU2 with unchanged action and safety
+gates. All prior attempts and the formal denominators are preserved.
+
+## 2026-12-05 · V2299 visible crossing feasibility
+
+V2299 freezes two exposed dynamic development examples and one fixed-delay
+reference witness per example before running. The reference schedule uses
+the V2297 offline scene and is an oracle feasibility witness. The frozen
+production runner retains the physical safety checks, the 2,200-tick parked
+suffix, replays, independent evidence audit and a separate saved mocap and
+command timing audit. This scope has no candidate or formal assignment.
+The guarded supervisor uses Phase CPU5 and launches each vehicle on Phase
+CPU2 under both locks. The first supervisor invocation used a relative
+path from the systemd service working directory and exited before source,
+model or physics activity. Its console is retained. The absolute-path
+supervisor continues within the same 22:00 cutoff and one attempt per task.
+
+V2294–V2301 closed with six actual development traces and 36,530 exact
+replayed ticks. DWA completed the exposed aligned-curvature turn. The
+post-stop RP-CCR pose modification and MPPI path-density modification
+remained non-arrivals. The V2298 forward-only analytical recovery reached
+its finite search limit on the same saved stop and used zero physical steps.
+
+V2299 independently verified two oracle crossing arrivals with 8,520 and
+8,020 ticks, full 2,200-tick stops, zero replay and contact mismatches, and
+minimum clearances of 0.251 and 0.406 m. The first returned foreground
+ranges occurred at 7.15 s and 0 s. Both releases were fully read back and
+only verified transport duplicates were removed (17,162,240 allocated
+bytes). V2300/V2301 ran zero physical steps. Under the tighter common
+declared class the dynamic lower bound passed on 657/664 and 618/664
+moving reference frames. All tracked forecasts covered their saved
+evaluator cases, and 53 moving frames still fail the clearance gate. No
+dynamic candidate assignment or new formal assignment ran. Report and
+32-blob Git verification are in docs/V2294_V2301_COMPARISON_DEVELOPMENT_20261205.md
+and runs/v2301_crossing_motion_class/REPORT_REMOTE_READBACK.json.
+
+## 2026-12-05 · V2303 four-method paired narrow courses
+
+The user authorized real runs of RP-CCR, DWA, RPP and MPPI. V2303
+registers eight exposed development assignments on the two V2292 static
+narrow courses. Both reference runs have full stops, exact replay,
+independent audits and verified Release bytes. The candidates bind their
+exact model, native initial state and first causal sensor packet. All eight
+share the original command and safety gates, 5,000 normal step budget and
+2,200-step stop. The Phase CPU2 queue runs serially under both locks, and
+CPU5 verifies each archive before the next case. The source and time
+window are explicit in experiments/v2303_narrow_four_methods/PROTOCOL.md.
+
+V2303 closed at 6 arrivals, 1 conservative predicted-root refusal and 1
+zero-step RPP ROS-entry technical censor; all eight assignments archived.
+All four methods achieved actual motion and at least one development
+arrival. RP-CCR admitted the north course and refused the east course
+before expansion. Exact saved-state static geometry on its frozen binary
+measures 0.241506 m against the original 0.243534 m predicted-root floor.
+The stationary east refusal completed all 2,200 stop steps and exact
+replay. The interface's original mislabeled search-cap status is preserved.
+
+V2304 independently recovered the RPP north entry with the restored ROS
+launcher and the same model, task, source and sensor origin. It arrived
+after 2,450 normal and 2,200 stop ticks, with exact replay and all audits.
+The first publication attempt missed a Git launcher receipt before any
+physics; the follow-up bound the same recovered receipt. Nine Releases
+were downloaded and verified. Across V2303 and V2304, 39,005 actual steps
+exactly replayed and 59,932,672 allocated transport bytes were removed
+after verification. Report Git commit 7c1c15a8bcfd1ac24b9050decf795a6d45fc8376,
+14 Git blobs actually read back. All work stayed on Phase resources,
+the two locks are idle, and no formal or dynamic runs were added.
+
+## 2026-12-05 · V2305 crossing brake reserve
+
+V2305 preregistered saved-trace braking at all 53 deficient nominal
+frames and their preceding 1 s windows. It uses the prior full prediction
+floor, exact V856 brake allocation, and the existing 2,200-step stop
+with 0.15 m actual clearance. The corrected all-frames screen produced
+zero physics. From identical causal ranges, 0/132 roots pass the
+full-duration forecast with the original speed and acceleration class.
+A separately declared common transverse-only class passes at 3/27 A
+roots and 103/105 B roots, with no tested evaluator coverage violations.
+The fixed rule selects A tick 3200 and B tick 2910 for one physical branch
+per case, conditional on independent source readback. The tested prefix
+is the original oracle history; the branch applies only zero commands and
+records new scans. This remains a non-formal brake component experiment.
+
+V2305 closed with two exact-history physical brake branches. A and B
+completed 2,200 new stop ticks each and settled in 0.11/0.14 s.
+Minimum actual new-tail clearance was 0.266539/0.578692 m. The
+439 fresh post-branch scans per case contained 336/196 certified
+foreground frames. Prediction envelope deviations were within the
+retained reserve. The initial zero-model screen exposed incompatible
+legacy rear allocation and remains retained; the corrected screen and
+actual brakes use the same V856 allocation as the physical runner.
+
+V2306 tested hold versus a registered one-second start on seven
+post-brake observations per case. The transversely constrained class
+admitted 0/7 A and 7/7 B, compared with 0/7 each under the general
+speed/acceleration class. A's straight start was blocked by the static
+prediction floor. The B branch at 3010 exactly reproduced the saved
+history, drove 0.066726 m over the new 100-step pulse, and finished a
+full 2,200-step stop at 0.073593 m net progress and 0.560574 m minimum
+new-phase clearance. Actual and precise replay each total 15,820 ticks,
+of which 6,700 physical ticks execute new controls. All three Release
+readbacks closed, reclaiming 20,602,880 allocated bytes of verified
+transport. The report Git commit is cf2f8f9c2982b8d52ce080431cbe913a7595076e.
+All results are development components with historical oracle prefixes.
+No end-to-end candidate, formal, or new hardware assignment ran.
+
+## 2026-12-05 · V2307 causal complete-course reference
+
+The user authorized the next round. V2307 preregisters one actual B
+causal-reference run from native tick zero. Only the fixed announced
+transverse motion class, public map and live ranges/vehicle state enter
+the gate. An accepted 100-tick motion or hold must retain a complete
+2,200-step brake. The startup guard reproduced the A refusal and B
+admission on saved post-stop inputs and certified the B initial hold
+at 0.543000 m with zero physical steps. The original thresholds remain,
+and source readback precedes the isolated CPU2 start. No oracle commands,
+one launch, no formal or candidate assignment, hard close 22:00.
+
+V2307 closed as safe non-arrival. From real tick zero, its causal B
+reference took 8 positive and 3 holding windows, then at 1,100 native
+ticks the fresh forward/hold certificates were 0.150736/0.234698 m
+against the unchanged 0.243534 m threshold. The retained certificate
+covered the full actual 2,200-step stop, minimum true clearance 0.417315 m.
+Exact replay and independent causal reconstruction passed, with zero
+coverage violations over the 11 accepted windows and no oracle control.
+V2310 fixed-x history tightened the saved origin and recovered its hold
+certificate, but not the 100-step forward certificate. The V2312
+saved-input factorial screen admitted 5, 25 and 50 steps only with
+the persistent x bound. Both screens executed zero physics.
+
+V2314 independently reproduced all 1,100 actual V2307 prefix ticks and
+applied 50 forward plus 2,200 consecutive brake ticks. It advanced
+0.027491 m during the pulse, below the unchanged 0.03 m component
+condition. It remained safe with the complete record, exact replay and
+audits passing, minimum new-phase true clearance 0.391382 m.
+V2308's static math found four of seven A routes clear the direct
+geometry gate; the common live 2 mm margin still fails at the given
+start, before choosing any route. A was not run. All four dynamic
+candidate assignments per crossing and new formal tasks remain
+unexecuted. Source and reports linked at
+docs/V2307_V2314_CAUSAL_CROSSING_20261205.md, with actual Git readback
+7326f8ebf21b5b4b990b1adf2ddd9b118d9dd80b. Both Releases read back,
+6,650 ticks replayed exactly, 12,931,072 allocated transient bytes
+removed. Phase service units settled and both Phase locks idle.
+
+## 2026-12-05 · V2315 adaptive causal reference
+
+The user authorized this one new-source B vehicle run until 22:45
+Asia/Shanghai, keeping all prior closed scopes. V2315 uses the declared
+fixed transverse-axis history and proposes 100, 50, 25 or 5 native ticks.
+A proposal must retain its complete 2,200-tick brake with the earlier
+physical and forecast thresholds. Zero-physics preflight reproduced
+the original saved baseline and selected 50 at the held V2307 tick 1100.
+Live source readback, actual recording, full replay, and independent
+causal/envelope reconstruction are required. CPU2 owns all vehicle work.
+
+V2315 completed all recorded physical, replay and independent work as
+safe non-arrival at 1,070 normal plus 2,200 stop steps. Four forward
+commitment lengths were actually executed (8/1/1/9 blocks at
+100/50/25/5). V2316 reconstructed the exact new causal inputs from
+the saved stop. With persistent x, the first new stationary certificate
+returned after 0.75 s and the first joint hold/5-step motion certificate
+after 3.25 s. All cases use the original required clearance and complete
+stop. The user separately authorized V2317, one distinct B run until
+22:45, with an explicit reservation-reobservation mode. Zero-model
+preflight reproduced the first joint certificate, and the new source
+must be read back before the single CPU2 physical start.
+
+V2317 initially failed symbol import before any entry point, model or
+native physics. Its failed release is preserved. V2318 incrementally
+recovered the same authorized vehicle stage after fresh isolated zero-step
+runner and standalone-audit import checks. It achieved three actual
+causal resumptions at ticks 1395, 1765 and 2660. V2318 ended at 2,720
+normal plus 2,200 full terminal brake steps, 0.264 m actual minimum
+clearance, 2.049 m final distance, safe non-arrival. The folded post-stop
+observations enabled progress until the fourth held stop at tick 2720
+had no restored forward certificate for the full 22 s.
+
+V2319 offline evaluator substitutions isolate fixed-x uncertainty at the
+first and last settled slots of that final stop. V2320's physical range
+lattice contracts the public fixed-x interval from approximately 29.6 mm
+to 8.7 mm, with zero reconstructed-range exclusions across 20,349 rays.
+The full stationary certificates recover, while the two native five-step
+then stop bounds, 0.241645 and 0.241656 m, remain below 0.243534 m.
+V2321 adds a circle-body y-conditioned projection, which preserves the
+controlling x lower bound and both negative motion decisions. All later
+analytical results have zero physical steps. Both actual development
+runs completed 8,190 total recorded/replayed ticks, zero contact and
+independent audit all pass. Three Release readbacks closed, including
+the zero-physics import failure, and 12,984,320 allocated temporary
+transport bytes were reclaimed. No new formal or four-candidate dynamic
+assignments ran. See docs/V2315_V2321_CAUSAL_B_RECOVERY_20261205.md,
+14+4 actual Git byte readbacks on 7a35e823d867252256cec60b8d7cdfc1f09d1f18.
+Only Phase CPU2 handled vehicle work and the locks are idle.
+
+## 2026-12-05 · V2322 static paired review
+
+The user requested fresh static driving results before any dynamic work.
+Two geometry-registered tasks on the same static map and their two
+references completed. Four methods on the offset east passage reached
+the settled pose. On the gentle turn, RPP and DWA arrived, MPPI went
+past its closest point without matching heading, and RP-CCR settled
+within position tolerance but at 0.188355 rad heading error. Its frozen
+analytical prediction was 0.149158 rad against the unchanged 0.15 rad
+threshold. No technical censors, refusals, unexecuted candidates, or new
+formal/dynamic assignments. Ten independently audited records cover
+45,495 actual and exact replay ticks each, zero bad contacts, and
+minimum measured clearance 0.316419 m. Ten Release readbacks recovered
+67,526,656 allocated bytes of temporary transfers. GitHub EOF on the
+original east DWA readback was recovered from the same saved data.
+Report: docs/V2322_STATIC_PAIRED_VALIDATION_20261205.md.
+Git 4896756679182c80492e84dccf0c3a2270762a21 actually read back 21 paths.
+Phase CPU2 done, both execution locks quiescent before finalization,
+and REVIEW_PENDING holds the dynamic transition for user review.
+
+## 2026-12-05 · V2323 global static start
+
+User requested an actual full-course comparison after reviewing V2322.
+The bounded original eight-meter West–East static task and comparison
+roles are specified in experiments/v2323_global_static_pair/PROTOCOL.md.
+The yaw-margin candidate adds a 0.065 rad predictive reserve without
+changing the physical arrival threshold. Dynamic review remains pending.
+
+## 2026-12-05 · V2323–V2329 whole-course static closure
+
+The original West–East endpoints are 8.0 m apart. The baseline RPP
+arrived. Original and yaw-margin RP-CCR stopped 4.915 m short. DWA
+crossed and then tripped the physical clearance floor at tick 16,238
+with reconstructed clearance 0.149525498 m and zero bad contacts at
+that tick. Exact replay verified this safety prefix. Original MPPI
+was unexecuted.
+
+V2324 reproduced 4,400 normal ticks exactly. Its stationary renewal
+requested 1,000 reverse ticks and the common forward domain rejected
+the plan. V2325 recovered the extra audit on archived bytes, then
+recorded a separate allocator-interface failure after five actual
+ticks. V2326 aligned the production allocator and matched six
+analytical traces before comparing all four controllers. V2327 added
+a fixed curvature bank. All runs at the original start still stopped
+before the midpoint under the shared predictive guard.
+
+On the separately registered four-centimeter offset task V2328,
+the reference arrived. All four guarded candidates were safe
+refusals. Guided RP-CCR crossed at tick 5,358 and stopped with
+0.910046 m remaining. V2329 shared all original 9,480 normal ticks
+exactly, held 50 ticks, resumed for 90, and stopped at 0.866701 m,
+yaw error 0.301186 rad and minimum actual clearance 0.287713 m.
+Full 2,200-step stop, exact replay and both independent audits passed.
+Only terminal recovery progress on an exposed route is established.
+
+Full-stop records and exact replays each cover 136,650 ticks.
+The DWA safety prefix replay covers 16,238 separately.
+All 21 Release assets were actually verified and
+177,655,808 allocated temporary bytes reclaimed. Report Git
+6bb1ce4b2f4c5c1ba28b30b7ebd538825cf93a73 actually read back 44 selected paths.
+Zero new formal or dynamic tasks. Phase CPUs and locks are idle,
+with dynamic review pending. Report: docs/V2328_GLOBAL_STATIC_ENTRY_CLEARANCE_20261205.md.
+
+## 2026-12-05 · Overnight authorization and V2330 static queue
+
+User authorized continuous Phase work until takeover, with static
+multi-method whole-course experiments first, then dynamic paired
+mechanism and paper claim verification. V2330 starts with two
+geometry-screened full-course routes and a shared terminal alignment.
+See docs/PHASE_20261205_OVERNIGHT.md and the versioned protocol.
+
+V2330 west-east physically reached with the reference and RP-CCR guided
+prototype, each 10,420 normal and 2,200 stop steps; RPP also reached in
+8,540 normal steps. Independent records and actual Release restoral
+checks closed for these three. Other assignments are in the detached
+bounded V2330 queue. V2331 waits for terminal evidence before the
+actual B dynamic axis-memory ablation. An alternate 3π/2 B phase is
+registered in V2332 before any V2331 driving. The current summary is
+runs/v2330_static_terminal_alignment/LATEST_RESULTS.md.
+
+## 2026-12-06 · Measured dynamic refuge branches
+
+V2330 closed with three of eight candidates arriving and five safe
+refusals. The original V2331/V2332 root-level-axis dynamic pairing
+remains zero arrivals in four candidates, with full braking, replay
+and audit. The full actor-sweep bypass is blocked in V2343 at the
+unchanged predictive clearance even with the body-inscribed disk.
+V2346 and V2348 then closed two physical refuge branches to arrival,
+including one from the original causal controller after it settled.
+The stopped root is reproduced exactly and the new motion carries
+the original 2,200-step brake certificate. Both exact replays and
+independent audits passed. The original comparison and formal sample
+counts are unchanged. See docs/V2348_DYNAMIC_REFUGE_EVIDENCE_20261206.md
+and the current overnight handoff. V2349 prospectively specified the
+first-settled observation rule and applied it to archived histories.
+The complete prospective controller from reset is still unexecuted.
+
+## 2026-12-06 · Two matched visible-start A comparisons
+
+The original A initial pose lacked a causal track and then missed the
+static prediction gate by 0.489 mm. The V2355 fixed grid registered
+two tested visible-start alternatives. Their full reference vehicles
+arrived and all four causal candidates safely refused after complete
+stop. Within either pair the trace and all commands were identical.
+The long extension was rejected at the measured recovery roots.
+Both A development pairs, exact replay, audits, and all four archive
+readbacks closed. Original formal counts are unchanged. See
+docs/PHASE_A_VISIBLE_START_COMPARISON_20261206.md. V2365–V2367 separate
+physical timing limitations from uncertainty in the causal actor tube.
+
+## 2026-12-06 · Prospective B mechanism reproduction from reset
+
+V2368 recorded both physical arms and their complete 2,200-step stops.
+The short arm safely refused at 2.032718 m from the goal. The long arm
+admitted the causal action at step 3,480 and stopped at 0.397377 m.
+Both exactly replayed. The original long result remains a technical
+censor after a one-bit actuator-rate reconstruction error broke causal
+prediction hashes. V2372 verified both archives and reconstructed all
+7,780 long requests and their applied controls with the exact native
+allocator. All original causal logs and prediction fingerprints matched,
+the actor stayed within the forecast envelopes, and the physical command,
+state, contact and measurement prefix was identical through 3,480 steps.
+The original long arm's measured arrival and the supplemental causal audit
+are recorded together without editing the original terminal failure or
+changing any formal denominator. See the overnight handoff and Release
+470569838. V2373 runs the two fixed shifted B phases screened in V2370,
+on the separate observation seed 10060101.
+
+The V2375 shifted-phase results are complete. Both long arms arrived at
+0.395638 and 0.406057 m. The short arms ended at 2.029667 and 2.040112 m;
+the −4 s short outcome was determined by supplemental audit of its existing
+trace and retains the original technical censor. Across the three B phase
+conditions, causal continuation drove arrival after identical measured
+prefixes. The two distinct A conditions still refused in both arms. See
+docs/PHASE_SHIFTED_DYNAMIC_AND_STATIC_TRACKING_20261206.md. This establishes
+mechanism evidence for the tested B geometry only. The overall claim and
+formal denominators remain unchanged.
+
+V2378 tested fixed near-goal heading feedback on the unchanged reverse
+eight-meter course and common guard. The verified physical run stopped
+0.687460 m from the goal with its full 2,200-step brake. It did not resolve
+the reverse tracking constraint. The last best predicted stop was
+0.242837 m against the 0.243534 m acceptance floor. Release 470584797.
+V2379–V2381 test different spatial actor positions and the possibility of
+causally acquiring a track after a certified stationary start.
+
+V2382 safely acquired the actor at both new positions, but all four
+original candidate arms refused after complete braking. V2386 rejected
+all 56 original-forecast time and duration cells. V2387 did not improve
+goal eligibility with sparse periodic history. V2388 isolated sensitivity
+to future y, rather than exact fixed x, as an evaluator-only result.
+V2389 verified covered causal action candidates from 0.5-second samples of
+past observed intervals. V2390 ran the denser history and goal-aware pulse
+selection from reset. Both spatially shifted B variants arrived at
+0.305519 m and 0.091893 m, with 8,275 and 7,765 exact native replays and
+complete 2,200-step stops. The paired baseline histories were identical
+before native steps 3,475 and 3,465. All evidence and the paper readout
+were verified from Git and independent Release 470613072. The result is
+conditional on the declared periodic class and reports the combined
+intervention. No formal denominators or original negatives changed.
+
+### 2026-12-06 · vertical static development continuation
+
+V2396 north-to-south reference arrived. RP-CCR-GUIDED and RPP refused
+under the common brake gate. DWA initialized and was technically censored
+at zero physical steps because its original registered source key was
+absent from the vertical manifest. Archive receipts and summary were
+actually read back. V2397 restored the verified inherited source map,
+checked the DWA and MPPI callbacks on the measured first packet, and
+continued only the six previously unexecuted assignments. North-to-south
+MPPI refused at 3.747259 m after 9,300 physical steps. The south-to-north
+reference arrived at 0.203539 m after 11,500 steps. Those two complete
+records, replays, audits and archives were verified. South-to-north
+candidates and the saved-root static diagnosis are governed by their
+current queue records. All results are development evidence, with zero
+changes to formal denominators.
+
+V2397 closed with both vertical references arriving, seven candidate
+safety refusals and one preserved zero-step DWA technical censor.
+Together the four directed static development courses have 3/16
+candidate arrivals, 12 refusals and one technical censor. V2398 found
+5/45 and 7/45 certified commands at the two moving refusal roots,
+45/45 and 21/45 after their full stops. Its archived representative
+predictions match the independent 2,205-point state and control
+reconstruction exactly. V2400 uses the same extra fallback grid for
+all four methods in both vertical directions. It preserves the
+reference anchors, original safety thresholds and formal counts.
+
+V2399 closed the matched −0.30 m fixed-duration ablation with full
+braking, precise replay, causal audit and remote readback. The original
+broad/fixed arm stopped at 2.339279 m, dense/fixed at 0.702913 m and
+dense/goal-aware at 0.305519 m. The dense/fixed arm had 7,775 recorded
+and replayed physical steps. The first command differences occur at
+3,475 for the forecast contrast and 5,575 for the duration contrast.
+These measured effects support the registered periodic class at this
+fixed development condition. They leave overall superiority and
+independent task-population performance open.
+
+V2400's first expanded-grid static pair exposed five and two certified
+fallbacks but still refused. RPP's original archive interrupted on GitHub
+TLS after complete physical evidence. V2402 verified the original Git
+commits and RPP record and kept the original dispatcher failure. V2403
+continues only the six unused expanded-grid assignments within the
+original time and joint data budget. V2405 preregistered both combined
+position and phase shifts on a new measurement seed. Its archived-pose
+geometry found clearance and observations within the original bootstrap
+cap for both. V2406 waits for the static handoff and then verifies the
+geometry archive and performs the bounded physical references. These
+jobs share Phase CPU2 serially for execution and audit.
+
+V2403 closed the expanded fallback batch with eight independently
+verified safety refusals, zero arrivals, zero censors and zero unused
+assignments. All eight Git and Release records were read back across
+V2400, V2402 and V2403. V2404 published the paired evidence and corrected
+static report in Release 470643814. The expanded grid admitted thirty
+additional fallback actions across the eight trajectories. This finite
+shared repair did not establish a full-course arrival. V2406 now owns
+the joint-shift reference queue, with V2407 awaiting actual departure
+admission before any held-out dynamic candidate.
+
+### Joint position-phase transfer, 2026-12-06
+
+Both V2406 references arrived and passed complete replay, physical, actor
+and archive checks. V2407 used the same seed and initial state within each
+new frozen pair. The fixed broad baselines refused at 2.341288 and
+1.739070 m. Dense goal-aware runs arrived at 0.308560 and 0.103309 m after
+7,845 and 8,175 steps. The physical, contact and sensor prefixes were
+exact for 3,045 and 3,875 steps. Both passed complete 2,200-step braking,
+exact native replay and independent causal audits. The two pair archives
+470649711 and 470652773 and summary 470652888 were read back. The results
+extend the mechanism to two joint perturbations under the declared B
+actor class. All four are development assignments and the old A failures
+remain in their original ledger.
+
+V2408 reconstructed all 22,945 original vertical-reference native actuator
+controls exactly. There were 26 and 52 recorded moving roots with no
+certified action even in the fixed 45-command fallback. V2410 found two
+new public paths with continuous bounds 0.321491 and 0.323962 m under a
+single preregistered 0.30 m design floor. V2411's north-to-south reference
+arrived at 0.317838 m in 11,050 steps. All 1,770 reference nominal requests
+and the terminal stop passed the same original production test. The new
+RP-CCR-GUIDED run also arrived in 11,050 steps and all evidence was
+verified. RPP's 7,425-step safety refusal at 2.110140 m was fully verified.
+The remaining candidate and reference runs continue in the bounded queue.
+These are development results under the same vehicle thresholds.
+
+V2411 closed the track-reserve routes with three arrivals and five verified
+safety refusals across the eight candidate assignments. Both reference
+traces met every nominal query and the terminal complete-stop certificate.
+RP-CCR-GUIDED arrived in both directions, and RPP arrived south-to-north
+in 9,700 steps at 0.249444 m. DWA's 0.217998 m south-to-north stop missed
+the full pose criterion with 0.501267 rad heading error. All records were
+read back. V2415 compares the two guided tracks with their references and
+finds exact complete state, control, contact and sensor equality. This
+binds the result to the guided reference tracker configuration. V2414 now
+checks denser causal conditioning at both old A starts before departure,
+using recorded observations and no new physics.
+
+The V2414 observation-first A study found no admissible goal-reaching
+action among 104 recorded-root checks, with continuous stationary hold
+coverage at all 26 registered origins. V2417 fixed two geometrically
+plausible actions and replaced one actor coordinate at a time for offline
+assessment only. y truth increased the certificates to 0.441288 and
+0.361851 m, while x truth alone still failed. The fixed 40-second wait
+also failed the two same-path evaluator geometry checks. V2419 found
+late geometric visibility from alternate 0.20/0.40-m observation points.
+V2420 confirmed the real first A packet certifies the 250-step move plus
+a full stop, while the registered second A 500-step move failed the
+original prediction floor. V2421 continues only the qualified sensing
+arm under a separate physical and causal audit. Formal counts remain
+unchanged.
+
+V2421 closed the first A actual active-view acquisition in 5,200 native
+steps, including a full 2,200-step final stop. The vehicle moved about
+0.179 m, maintained 0.270000 m measured minimum clearance, and passed
+exact full replay and all 13 causal audit spans without forecast
+excess. V2422 compared the actual view against the stationary records at the
+12 shared checked hold roots with four fixed long durations per root.
+The best active dense goal-eligible geometry had an actor bound
+0.048084 m, with independently evaluated actor and static minima
+0.386062 and 0.253912 m. No long action qualified against the original
+0.243534 m gate, and no goal-reaching physics branch was attempted.
+All Phase evidence was read back and the dawn heartbeat remains active.
+
+V2423 tested three-observation harmonic support on 12 analytic signals
+and 32 original physical-root actions. The original A best actor certificate
+remained 0.048084 m and no whole action was admitted. V2424 verified exact
+noisy first-return lattice bounds on 122 measured frames with the clean
+ray geometry and actor truth used only for evaluation. The new ray tiles
+did not tighten the original chosen y intervals. V2425 found that both
+native-2,750 roots support 750 forward steps and a full original stop in
+the broad forecast. The saved stationary frontier was 1,000 steps and
+the active frontier 750, without a goal arrival. V2426 tests the registered
+750-step late move prospectively in both arms and will compare newly acquired
+measurements after exact prefix, replay, physical and causal audits.
+
+### V2426–V2435 · Paired sensing and held-out mechanism isolation
+
+V2426 completed both matched observation arms. Each measured 5,700
+physical steps with 2,200 steps of final braking and exact replay and
+independent audits. Each also reproduced its own previous 2,750-step
+prefix including measured ranges. The stationary and active arms
+ended 2.537014 and 2.358556 m from the goal. Their minimum measured
+clearances were 0.269645 and 0.270000 m. The observation arms add zero
+navigation assignments. Archived evidence was read back in Releases
+470684057, 470684953 and 470685111.
+
+V2427 at native 3,750 found causal actor bounds of 0.037548 and
+0.111939 m for the shared 3,400-step request and full stop, both
+below the original 0.243534 m floor. V2430 found no common subsequent
+short move of at least 0.35 m. V2433's 50 counterfactual heading
+configurations achieved no increase in the number of sampled frames
+with significant returns at either measured view. No turning
+maneuver was performed. Reports and evidence were read back in
+470685977, 470688862, 470689391 and 470691134; the V2428 and V2431
+failures remain retained.
+
+V2434 reproduced the checked original broad and dense certificates
+on the two held-out B joint crossings. The goal-aware action bank alone
+admitted zero checked roots under the broad forecast. At −0.30 m/+4 s
+the dense fixed and goal-aware rules certified 2,100 and 2,600 steps
+respectively at native 3,045, giving predicted terminal distances
+0.702195 and 0.302121 m. At +0.30 m/−4 s both dense rules select
+2,100 steps at native 3,875. All 16 cells preserved the full stop and
+the original clearance floor. Release 470693271 was read back. V2435
+qualifies the new physical dense fixed arm in the former case, before
+a one-shot actual run with exact replay, independent audits, and return
+to the idle Phase gate. No new formal assignments.
+
+V2435 completed the previously unused dense fixed-duration arm on the
+held-out −0.30 m/+4 s crossing. The actual 7,345 steps include the full
+2,200-step stop. It safely completed the shorter motion and stopped at
+0.705132 m from the goal. The broad fixed arm refused at 2.341288 m and
+the dense goal-aware arm arrived at 0.308560 m. The forecast and
+duration contrasts have exact full physical prefixes of 3,045 and
+5,145 steps respectively. All three minimum physical clearances are
+0.262244 m and the new arm passed both audits and replay. Releases
+470695138, 470696337 and 470696543 were read back. The three-arm
+scientific accounting is one arrival, one safety refusal and one
+completed safe motion short of arrival, with no technical censor or
+unexecuted physical arm in this matched triple.
+
+V2436 found 12 fixed-x periodic alternatives per A viewpoint that
+reproduce all clean ray bins over 751 measured frames. Their closest
+full-action evaluator clearances, 0.354569 and 0.469265 m, remain
+above the predictive floor. This finite witness search used offline
+clean measurements and the evaluator sweep. It neither resolved
+the live noisy-sensing certificate nor removed any old refusal.
+Release 470697615 was read back with 13 members verified.
+
+V2437 reached an output-serialization error on native 3,750. Its
+child exited 1 and its outer dispatcher reported 0 on file presence.
+The partial file has no usable full-history result. Both artifacts
+and the B physical ablation report were read back in 470699728.
+V2438 corrected the outer status and evaluated the unused native
+4,000 and 4,250 roots. With 801 real noisy frames, the active view
+at native 4,000 achieved 0.318029 m causal actor clearance and
+0.254889 m static clearance against 0.243534 m required. The
+every-tenth-frame result was 0.174096 m and the original dense
+result was 0.097706 m. The other three all-frame certificates
+refused. All coverage checks passed, with no plant steps. Release
+470700939 was verified. V2439 separately preregisters the same
+checkpoint and action in two prospective first-A development arms,
+each with live sensing, retained fallback, complete braking and
+independent causal and full-state audit.
+
+V2439 completed the prospective matched first-A navigation trial.
+The active arm passed the live full-ray forecast at native 4,000,
+then reached the goal at the end of 9,600 physical steps with
+2,200 steps of full braking, terminal distance 0.322411 m and
+heading error 0.020481 rad. Its minimum measured clearance was
+0.270000 m. The stationary arm refused at the same checkpoint
+and stopped at 2.537014 m after 5,700 actual steps, with minimum
+measured clearance 0.269645 m. Both have zero bad contacts,
+exact replay, independent physical and causal audits, and verified
+remote closures 470704524, 470706064 and 470706247. V2440 independently
+confirmed their common reset and first packet, archived the static,
+A and B summary in 470706502, and added no formal assignment.
+
+V2441 closed the second-A active observation, using 250 forward
+steps and renewed safe hold before full stop. The actual 6,200
+steps had no bad contacts, minimum clearance 0.346533 m, exact
+replay and independent audit. Release 470708404 was read back.
+V2442 ran the first-A full-ray policy on second-A archived roots.
+At native 3,000 the active 3,400-step request yields 0.246327 m
+causal actor clearance against 0.243534 m required. The stationary
+root on the same request yields −0.047036 m. All three active
+requests at native 4,000 refused. The screen used zero physical
+steps and is archived in 470709322. V2443 prospectively tests the
+common 3,000 checkpoint and 3,400 action in both second-A arms.
+
+V2443 ran both prospective second-A arms. Both completed exact
+replay, original independent physical audits and causal span
+reconstruction. The extra prefix audit compared recorder wall-clock
+timestamps and caused original technical censors for both. V2444
+used only those archived records, verified the 3,000-step prefix
+including actual inputs, native time, exact state, controls, lidar
+and contact, and independently confirmed their common reset and
+first packet. Recovered physical outcomes are a stationary safety
+refusal at 2.800590 m after 5,200 steps and active arrival at
+0.071411 m after 8,600 steps. Both have 2,200 steps of full stop and
+zero bad contacts. The original censors remain. The physical
+recovery added zero steps and was read back in Release 470714082.
+
+V2445 screened seven fixed actor-phase offsets on the two recorded
+arriving trajectories. The +2 s offset retained sampled minimum actor
+clearances of 0.287620 and 0.378608 m. The first A +6 s offset and
+second A −6 s offset gave 0.100361 and 0.023953 m respectively,
+below the original physical clearance floor. Release 470715419
+was read back. These are evaluator geometries and no new causal
+measurements or physical trials were made at the shifted phases.
+
+V2446 freezes one novel A1 transfer condition with a +2 s actor phase
+shift and seed 10060105. The actual native-zero packet was acquired
+without integration on the same compiled model as V2439. Both the
+0 and 250-step entry certificates passed with full 2,200-step stops.
+The measurement and source bytes were read back in 470718841.
+The original stationary and active schedules now run on separate
+same-reset arms, sequentially on Phase CPU2. The 750-step request
+uses a fresh broad certificate in this changed condition. Actual
+navigation and formal assignments remain distinct.
+
+V2446 closed the +2 s / seed 10060105 prospective A1 pair with
+zero arrivals, two safety refusals, zero technical censors and zero
+unexecuted arms. Both arms have 5,700 native steps, including a full
+2,200-step stop, exact replay, full causal and physical independent
+audits and a verified same full reset and first packet. The stationary
+and active causal actor lower bounds at native 4,000 were 0.009358 m
+and 0.223997 m, both below 0.243534 m. Their terminal distances were
+2.537014 and 2.358556 m. Releases 470718841, 470719720, 470720613
+and 470720805 were read back. V2447 separately reads four fixed
+checkpoints from the measured shifted records and keeps these
+prospective failures unchanged.
+
+V2447 exactly reconstructed both live 4,000-step decisions and
+screened 24 fixed command/root cells. Only the active 3,750 root
+admitted the registered 3,000 and 3,400-step actions including
+complete braking. At 3,750 the active 3,400-step actor lower bound
+was 0.321678 m with a 0.254890 m static lower bound; the matched
+stationary actor bound was 0.037091 m. All later checked roots
+refused. No new physical assignments were made and the output
+was read back in 470721988. V2448 is a separately registered
+same-condition development test moving the common decision from
+4,000 to 3,750 and preserving the original two V2446 refusals.
+
+V2448 reproduced the earlier decision on the same +2 s and
+seed 10060105 development condition. Its active arm reached the
+strict endpoint after 9,350 physical steps, including the full
+2,200-step brake, at 0.322414 m from goal and 0.020479 rad heading
+error. It maintained 0.270000 m measured minimum clearance and
+zero bad contacts. Its stationary counterpart safely refused at
+2.537014 m after 5,700 steps. Both exact physical prefixes, repeat
+capture, replay and independent audits passed; both remote arms
+and summary were verified. The 4,000-step V2446 failures remain.
+V2449 archives the timing comparison and plot in Release 470726139.
+The 3,750 checkpoint was selected using the same condition's
+measured development data, and the formal counts are unchanged.
+
+V2450 verified the prescribed first-admissible two-checkpoint
+policy on a newly fixed +1 s / seed 10060106 condition. Both arms
+refused the 3,750 branch. At 4,000 the active measured actor bound
+was 0.249623 m and the stationary bound was 0.080699 m. The active
+vehicle strictly arrived after 9,600 steps, with terminal distance
+0.322411 m and minimum observed clearance 0.270000 m. The stationary
+arm safely refused after 5,700 steps at 2.537014 m. Both include the
+complete 2,200-step stop, their common measured initial state and
+packet, exact replay and independent physical and causal audits.
+Zero technical censor and unexecuted arm. V2451 binds the live
+decisions and the separate earlier timing scope in the verified
+Release 470730185. Phase and seed changed jointly and formal
+assignment counts are unchanged.
+
+V2452 registers the three unused cells of the phase (+1 s, +2 s)
+and sensing/reset seed (10060106, 10060107) cross. All cells retain
+the original V2450 two-checkpoint live rule and the paired
+observation intervention. V2450 supplies the completed first cell
+without repetition. This crossed Phase development wave is bound
+separately; the older single-checkpoint experiments are not pooled.
+
+V2452 completed the +2 s / 10060106 and +1 s / 10060107 measured
+pairs. Both active arms arrived and both stationary arms safely
+refused. Each complete physical archive was independently audited
+and read back. The outer dispatcher then failed on an exclusive
+create for its cumulative ledger. The completed per-cell records
+and original failed outer ledger are preserved. The +2 s / 10060107
+cell had frozen source only and no owned measurement or physical
+attempt. V2454 executes only that untouched cell under a new
+bounded scope with identical frozen task bytes and policy.
+
+V2454 completed only the previously unexecuted +2 s / 10060107
+cell. Full records, 2,200-step stops, exact replay, independent
+physical and causal audits, and actual archive readback passed.
+V2455 closes the A1 cross as four active-observation arrivals and
+four stationary-observation safety refusals, with zero technical
+censors and zero unexecuted arms. Both seeds passed first at 40 s
+under +1 s phase and at 37.5 s under +2 s phase. The compiled model
+matches across all four cells. Within each phase the reset and
+clean initial ranges match by seed, and 28 noisy rays differ.
+Release 470743247 holds the verified readout. V2452 original
+dispatcher failure and formal assignment counts remain unchanged.
+
+V2456 registers one prospective +1 s transfer at the second A
+start with original sensing seed 10060001. Both arms retain the
+same fixed 30 s decision and original 3,400-step action and full
+2,200-step stop. It takes at most one new measured reset and two
+physical attempts under the original gates and isolation. Use the
+actual V2456 service and recorded outcomes before classifying.
+
+V2456 measured both arms at the second A start with the new
+phase. The stationary and active arms recorded 5,200 and 8,600
+native steps, including a full 2,200-step stop each. Numerical
+replay and independent physical audits passed. Both original
+assignments retain technical censor from an audit argument error.
+The two full physical archives, 470745485 and 470746584, were read
+back. The dispatcher summary failed on a missing output directory.
+V2458 and V2459 retain their own saved-input audit failures. The
+actual first packets match the archived arm-specific preflights.
+V2460 binds those inputs and audits existing records without new
+physical integration. V2461 waits for V2460, then uses only saved
+A1 observations to cross the planned vehicle path and actor
+envelope at six measured common decision points.
+
+V2460 recovers the two V2456 physical endpoints using the
+original recorded inputs, with no new integration. The active
+arm arrives after 8,600 steps at 0.071411 m and the stationary
+arm safely refuses after 5,200 steps at 2.800590 m. Both have
+2,200-step stops, exact replay, complete independent physical
+and causal audits and common measured entry. Original V2456
+censors remain. Release 470749691 verifies the supplement.
+
+V2461 reconstructs all 12 original certificates at six shared
+A1 checkpoints. The matched live stationary and active arms
+pass 0 and 4 gates. With only the stored actor envelope exchanged,
+the stationary path passes 0 gates and the active path passes
+2. The cross substitutions are offline. Releases 470751402
+and 470751563 verify the experiment, paper table and figure.
+Formal assignment counts remain unchanged. V2463 computes one
+new delayed command at an archived root to test whether the
+decision pose can be matched under the original full safety gate.
+
+V2463's fixed delayed 1,000-step straight command passed its
+original safety certificate and missed the pose match on yaw.
+V2464 tests exactly one fixed yaw correction, −0.005323205376
+rad/s. The matched prediction is 0.016880 m and 0.029963 rad
+at 40 s, with original actor and static bounds of 0.278980
+and 0.256035 m. Both diagnoses use saved inputs and integrate
+zero new vehicle steps. V2465 registers only one new delayed
+physical arm and reuses the matched A1 active comparator;
+check the joint actual pose, classification and archive
+before interpreting the first-observation contrast.
+
+V2465 recorded 9,600 new delayed-observation physical steps.
+The original causal audit wrapper raised an import attribute
+error after exact replay and physical audit. Its technical
+censor remains in the original ledger. V2466 completed the
+causal audit using the same recorded evidence, audited 15
+spans, confirmed the common first packet and measured pose
+match, and verified Release 470757408. The delayed arm reached
+0.343631 m, the earlier active arm reached 0.322411 m. Their
+measured decision poses differ by 0.016218 m and 0.005557 rad at
+40 s, with actor bounds 0.269374 and 0.249623 m under the same
+0.243534 m threshold. Both include the original 2,200-step
+stop and exact replay. The distinct control histories limit
+the comparison to this A1 condition. V2467 publishes the
+supplemental paper result. New formal assignments remain zero.
+
+V2467 published and read back the matched-pose A1 supplement
+as Release 470757932. V2468 takes one frozen native proposal from
+RPP, DWA, MPPI, RP-CCR and the public-route reference at each of
+the two already measured 40 s roots. Each accepted-domain command
+receives the same 5-step full-stop gate. Holding the native output
+over 3,400 steps is a separately identified offline diagnostic.
+There are zero new physical steps and zero formal assignments in
+the screen. It runs on isolated Phase CPU2 with both locks and
+retains solver failures and original classifications separately.
+
+V2468 closed before launching any solver when its dispatcher parsed
+a verified JSON Lines journal as one JSON object. V2469 preserves
+that precompute failure and binds the journals by bytes. It retains
+the same two roots, method list and prediction contracts.
+
+V2469's 10 native queries closed and verified Release 470762238.
+RPP, DWA, MPPI and route reference gave eight in-domain
+five-step proposals with admitted full braking across the two
+roots. Holding each for 3,400 steps passed neither joint
+safety-and-terminal check. The static RP-CCR proposal adapter
+reached its bounded search cap at both. The actual successful
+macro certificates are reconstructed exactly from the stored
+causal histories. The original V2468 precompute failure remains
+recorded. V2470 is the bounded physical comparison with actual
+RPP feedback and the same causal safety setting; no result is
+counted until its terminal audits and remote readback.
+
+V2470 executed the independent RPP feedback arm over the same
+measured first 4,000 native steps as the V2465 long commitment.
+It applied 13 five-step commands and safely refused at 4,065
+native when the shared actor bound fell to 0.238502 m. Full
+physical total is 6,265 steps with original 2,200-step stop,
+terminal distance 2.284415 m and exact full replay and
+causal, physical and prefix audits. Release 470765225 and
+summary 470765548 were verified. V2471 checks a fixed
+16-cell analytic grid at the actual refusal. A refreshed
+forecast gives 0.239135 m for the refused command. All eight
+five-step cells fail the original 0.243534 m floor and the
+four long numeric passes come from a moving root ineligible
+for the original stationary launch. Release 470766393 verified.
+V2472 is the serial DWA/MPPI physical completion under the same
+matched prefix; V2473 waits on terminal archives for the paper table.
+
+V2472 completed physical DWA and MPPI under the same measured
+first 4,000 steps and shared safety gate. DWA executes 115
+post-root feedback steps, ends at 6,315 total and 2.286261 m.
+MPPI executes 130, ends at 6,330 and 2.305456 m. Both safely
+refuse and preserve full 2,200-step stops, exact replay, measured
+prefix, independent physical and causal audits and zero bad
+contacts. V2473 publishes the four-row developmental comparison
+in Release 470770489, read back with the two original physical
+archives. V2471's fresh envelope includes the 13 measured packets
+acquired after the common root. The comparison establishes a
+commitment effect on this actor realization and observation
+policy. The overall ranking, independent task coverage and
+formal denominators remain distinct. All current bounded waves
+closed with actual readback, and the heartbeat continues.
+
+V2474 reproduced the studied B minus-0.30 m / plus-4 s causal
+prefix and actual long certificate before a native wrapper
+argument failure. It executed no native solver and no vehicle
+step; original console read back in Release 470773483. V2476
+reconstructed the same physical record and qualified the B
+hold and the three native five-step commands, all under the
+unchanged full braking gate. Verified Release 470774801.
+V2475 registers the new physical RPP, DWA and MPPI feedback
+arms on separate live resets for that B condition. It reuses
+the original verified long comparator and runs each method
+once. V2477 waits for both sites' actual terminal evidence and
+remote archives. This is a new feedback comparison on a
+development case, with zero added formal assignments.
+
+V2475 recorded 5,285, 5,330 and 5,330 native steps for B RPP,
+DWA and MPPI, with exact full numerical replay. The original
+pair audit compared absolute recorder wall-clock numbers and
+assigned technical censors. Comparing the first 3,045 measured
+steps shows exact control fields, simulated time, full state,
+contacts and lidar; only the recorder clock differs across
+runs. V2478 repeats the independent model-free causal audit
+from the saved data in a separate scope. V2477 was stopped
+before its report once gate, so V2479 can include the verified
+supplement. V2480 is queued after that report and compares
+retained and updated actor forecasts using the archived B
+refusal inputs. None of these supplements integrates the vehicle.
+
+V2478 closes the three B supplemental causal audits with original
+technical censors preserved. All completed prefix checks are exact
+through 3,045 native steps, including simulated time and all
+measured fields. RPP ends at 5,285 steps and 2.309480 m, DWA at
+5,330 and 2.320610 m, and MPPI at 5,330 and 2.321801 m. All are
+audited physical safety refusals with 2,200-step brakes, exact
+replay and zero bad contacts. The existing B dense long arm
+arrived at 0.308560 m in 7,845 steps. The supplement adds no
+vehicle integration, and Release 470781114 has been verified.
+
+V2479 published the two-scene physical comparison, verified
+Release 470781393. V2480 updates the B actor prediction at
+three saved native refusal roots, keeping each command,
+full-state root and 2,200-step braking calculation identical.
+With the original floor, fresh lidar admits the recorded DWA
+and MPPI commands and still refuses the RPP command. This is
+saved-input evidence only. V2481 prospectively tests one
+live refresh on the first refusal for each of DWA and MPPI
+with their original controllers, model and finite time tube.
+V2482 waits for complete audited physical outcomes.
+
+V2481 physically ran one native refusal-triggered refresh for
+each of B DWA and MPPI. Each revalidated exactly one five-step
+command and then safely refused at its next opportunity. DWA
+ended at 5,335 steps and 2.317528 m. MPPI ended at 5,340 steps
+and 2.319593 m. Complete 2,200-step braking, exact replay,
+causal and physical audits and zero bad contacts passed.
+V2482 publishes the paper supplement in verified Release
+470787041. V2483 verifies DWA identical through its refresh at
+3,130, while MPPI commands already diverge at 3,045, before
+its refresh at 3,135. Release 470787191 verified. Both original
+B and A1 censors and the complete supplements remain available.
+New formal assignments zero; heartbeat remains active.
+
+V2484 verifies the archived 3,875-step measured root for B +0.30 m/−4 s,
+seed 10060104. Shared hold and all three native first proposals pass.
+Release 470789781 received actual readback. In the new V2485 native
+feedback wave, RPP and DWA have completed full braking, exact replay,
+independent audit and remote verification (470791136, 470792207).
+Both are safety refusals. MPPI is executing. V2486 publishes the
+closed comparison, then V2487 tests the original forward command with
+five-step certification on the shared exact archived prefix. V2488 is
+guarded by this distinct causal witness and takes no physical steps
+until it is verified. No new formal assignments. Stage untouched.
+
+V2485 completed 6,095, 6,200 and 6,155 native steps for RPP,
+DWA and MPPI respectively. All three safety refusals passed
+full braking, exact replay, both audits and actual remote
+readback. V2486 report Release 470793792 includes the archived
+8,175-step arrival at 0.103309 m. V2487's original ROOTS import
+failure is retained with zero integration (470794039). V2488,
+V2489 and V2490 were blocked before their once markers.
+
+V2491 verifies the exact short refusal at step 3,900 with
+the original 0.08 m/s straight command. RPP's saved native
+command qualifies for 2,100 steps, and no checked long duration
+qualifies for DWA or MPPI. Verified Release 470795128.
+V2492 executed 6,100 physical steps with exact agreement with
+the long comparator through all 3,900 common steps. It safely
+refused at 1.722813 m, with complete braking, exact replay,
+independent audits and Releases 470796247 and 470796478.
+V2493 publishes the contrast. V2494 attempts one new live RPP
+long-action comparator, and V2495 waits for its audits and
+remote readback. No formal tasks added.
+
+V2494 RPP arrived after 8,175 actual steps at 0.306769 m
+with the same long-duration opportunity, complete full brake,
+exact replay, independent audits and verified Releases
+470797907 and 470798161. Its original five-step run and the
+new long run have the same first solver request, costmap and
+command. The controlled commitment effect transfers to RPP
+in this registered B development condition. V2495 publishes
+that comparison, V2496 improves figure layout without data
+changes, and V2497 checks the original opposite-sign B root
+under the same native-duration rules without integration.
+
+V2498 reproduced RPP transfer at the other B perturbation,
+arriving in 7,345 native steps at 0.297172 m. V2499 differed
+from the archived long comparator after 3,095 exact common steps
+and safely refused at 2.307910 m with 5,295 actual steps.
+Release 470802710 reports both perturbations and identical
+first native requests, costmaps and commands in the RPP pairs.
+
+V2501 recovered fixed-command short refusals for early and
+delayed A1 at 4,090 and 4,075 respectively. V2502 prospectively
+executed the delayed short arm through 6,275 steps and refused
+at 2.288229 m, while the archived long arm arrived at 0.343631 m.
+Both share 4,075 exact measured steps. Full brake, replay,
+independent physical and causal audits, and remote readback
+470804412 and 470804673 passed. V2503 consolidates the three
+physical condition comparisons in Release 470804898.
+V2504 is the new early A1 physical arm. Eight completed new
+physical development arms, 51,640 steps, two arrivals and six
+safe refusals; the zero-step V2487 entry failure remains separate.
+No new formal assignments. Phase continues until takeover.
+
+V2504 closes the early A1 live same-command arm. It matched
+the archived early comparator through 4,090 actual steps,
+then safely refused in 6,290 total steps at 2.292332 m while
+the original long arm arrived at 0.322411 m. Complete braking,
+exact replay, independent audits and Releases 470805895
+and 470806139 verified. V2505 unifies the four within-condition
+controlled physical contrasts in verified Release 470806300.
+
+This continuation closed nine new physical development arms
+and 57,930 native steps, two arrivals and seven safe
+refusals. No new formal assignment, and the V2487 zero-step
+failure and original censors are retained. Actual readback of
+28 new Releases and exact temporary cleanup of 69,545,984
+allocated bytes completed. The Phase heartbeat remains active.
+
+V2506 executed both registered A1 arms on held lidar seed
+10060108. Active arrived in 9,600 steps at 0.322411 m;
+stationary fully braked in 5,700 steps at 2.537014 m.
+Both physical and causal audits, exact replay and original
+physical Release readbacks completed before the missing
+summary-directory error. V2509 reconstructs the summary in
+verified Release 470810954. All 1,920 active and 1,140
+stationary noisy frames differ from seed 10060106 while the
+two corresponding native traces, initialization, controls and
+contacts are exact. V2507 and V2508 exited before their once
+markers. V2510 and V2511 continue only the registered
+same-command probe and gated active physical arm, with no
+repetition of V2506. No new formal assignments.
+
+V2510 recovered the held-seed active root and the 4,090-step
+short-action refusal (verified 470811469). V2511 executed the
+registered fixed-command counterpart through 6,290 native
+steps, fully stopped and safely refused at 2.292332 m.
+It shares 4,090 exact measured steps with the held-seed long
+arrival at 0.322411 m. Full replay and independent audit pass,
+verified physical and summary Releases 470812702 and 470812980.
+Zero new formal assignments.
+
+On 2026-12-06 the user authorized fresh confirmation after
+the scene-level evidence. V2512 froze two changed maps and
+eight four-method assignments. The north map retains four
+unexecuted slots after its bounded geometric rejection. The
+south map has a verified 7.679984 m route and 0.322331 m
+continuous geometric margin. V2513 verified its new compiled
+physical map, six independent collision rays and zero-step
+initial state and lidar. V2514 is the new registered comparison
+using the full RP-CCR entry. The reference arrived in 11,670
+steps and all 1,894 nominal commands certified. RP-CCR and RPP
+closed as independently audited safety refusals. DWA and MPPI
+remain in the active wave; final counts follow the verified
+summary. V2516 closes the static table. V2515 freezes the
+dynamic geometry conditions, while V2517–V2519 register,
+qualify and compare a second fixed pair of layouts.
+
+The first held-out static group closed (470825460, 470826400):
+0 strict arrivals, 4 audited safety refusals, 0 technical censors
+and 4 unexecuted among eight registered assignments. The public
+reference on the admitted south map arrived, but all four full
+controller entries stopped. DWA was 0.435120 m from the target
+with 0.328721 rad heading error. The least measured clearance
+among the four physical arms was 0.270731 m. V2515 registered the
+two dynamic phases on this map; neither showed an initial geometric
+actor ray. V2520 tests delayed visibility under the unchanged
+certified public strip. V2517 qualified one of two additional
+static layouts; V2518 verified its native-zero scene and V2519
+is the subsequent bounded four-method wave.
+
+The held-out vertical corridor reference and all 1,919 nominal
+commands passed (470831488, 470831784). The active V2519 comparison
+has closed RP-CCR and RPP safety refusals with verified Releases
+470832221 and 470832829, while DWA and MPPI remain in its queue.
+V2521 waits for the delayed geometry wave and combines the original
+16 registered static slots. V2522 is conditionally queued for
+native-zero dynamic admission, using only the published public
+strip for the original complete stop check.
+
+V2519–V2522 closed and remotely verified. The formal combined
+held-out static table covers 16 registered assignments: one
+strict arrival, seven safety refusals, zero other nonarrivals or
+technical censors, and eight unexecuted. Eight physical arms
+recorded 65,500 steps with complete brake, replay and audits.
+DWA arrived on the vertical offset corridor at 0.333790 m and
+0.081689 rad after 16,340 steps. Full RP-CCR refused both layouts,
+with best terminal braking certificates missing the unchanged
+gate by 0.2233 and 0.3791 mm. The two layouts do not establish a
+cross-layout ranking. V2521 actual remote readback 470836062.
+
+The two held-out dynamic initial conditions passed the 0.558 m
+public-strip stop and real native-zero packet check (470836949).
+V2523 and V2524 had zero-step startup censors on both phases
+from a conflicting audit import and a 2,300-versus-2,200
+forecast/tail mismatch, respectively. Their individual records
+and updated short-wave summary are remotely verified. V2525's
+binary-float comparison failed before geometry and is retained.
+V2527 reduces the archived grid and independently reproduces the
+shared 28-second departure with a 0.249215467 m worst measured-pose
+bound under ±0.5 s actor timing error. V2526 is the separate gated
+physical departure-hold wave. No new dynamic navigation outcome.
+
+V2526 closed with two actual dynamic stationary runs of 5,000
+native steps each, including 2,200 full braking per arm. The
+first three consecutive actor-attributed causal returns began
+at steps 665 and 790. Both arms passed full-state and contact
+replay, sensor reconstruction and independent audits. Minimum
+clearance was 0.669408 m and departure position drift 0.3401 mm.
+Physical and aggregate Release readbacks were 470843562,
+470844211 and 470844505. V2527's verified archive is 470842630.
+
+V2528 read back in Release 470845791. Both forecasters covered
+all 2,301 forecast samples at each of the three fixed checkpoints
+in both phases, and all five registered departure prefixes plus
+full brakes certified for both methods and phases. Axis memory
+only changed the median transverse envelope at the farther
+phase's departure, by 4.43 mm, with no admissibility difference.
+No moving dynamic navigation result was added. V2529 stopped
+before deletion because its reader requires an expected copy of
+a large archive. V2530 is the independent bounded cleanup using
+fresh remote readback of the two zero-step model duplicates.
+
+V2530 actual cleanup and verification closed in Release 470846556.
+Two identical zero-step model duplicates freed 19,881,984 allocated
+bytes after independent whole archive, block, index and member
+checks. V2522 anchors and both V2526 traces remain local.
+
+V2531 bound the unmodified production steering predictor to the dynamic
+actor envelopes at both measured V2526 departure roots. All 12 fixed
+trials passed, including an original positive and negative turn and the
+straight command. Maximum C++/Python trace difference was 5.56e-17,
+including the entire 2,200-step brake. Minimum combined forecast lower
+bound was 0.659515 m. Verified Release 470848831. V2532 starts the two
+bounded true moving references under the same public route follower and
+online axis-memory gate, serially on CPU2. No formal outcomes added yet.
+
+V2532 physically executed both live dynamic references. The near/far
+phase runs recorded 6,060/6,050 steps, including 1,060/1,050 moving steps
+after the common departure and an unchanged 2,200-step stop. Numerical
+and original physical audits passed with zero bad contacts. First
+dynamic stop refusals were at 3,860/3,850; lower bounds were 0.240922900/
+0.243363699 m versus the unchanged 0.243534210 m floor. Both original
+causal subprocesses hit a deterministic module-name collision and
+remain technical censors. Physical archives 470850431 and 470851136
+were actually read back. V2533 restores independent causal checks on
+the exact records, and V2534 is the fixed-root periodic contractor
+test contingent on this audit. No change to formal denominators.
+
+V2533 recovered the complete independent causal audits on both
+original V2532 physical traces. Supplemental observations are
+two safe refusals at 6.896051 and 6.904840 m terminal distance,
+with 0.669640 and 0.321919 m measured clearance. Original process
+censors remain preserved. Verified reads 470852018, 470852434,
+470852702. V2534 re-evaluated the same first-refused commands.
+Periodic interval contraction raised the near phase's stop
+bound from 0.240922900 to 0.255530659 m, above the unchanged
+0.243534210 m floor. The far phase remained at 0.243363699 m.
+No actor coverage misses in either comparison. Verified Release
+470853230. V2535 tests only the qualified near phase in a
+new same-command physical arm. V2536 queues two fixed reduced
+speed requests on the far refusal's exact recorded root only.
+
+V2535 physically exercised the qualified near-phase renewal. It allowed
+exactly five additional live steps at 3,860 before the original gate
+refused again at 3,865. The actual 6,065 samples include complete
+braking, exact replay and independent physical audit. The original
+causal audit had an incompatible scoped-loader signature, preserved
+as originally recorded. The V2537 read-only supplemental audit is
+queued after V2536. No formal assignments changed.
+
+V2537 verified the V2535 refresh trace's exact 3,860-step
+measured common prefix against V2532 and independent actor
+coverage and retained stopping margin. The refresh executed
+five additional commanded steps and then safely stopped at
+6.891992 m, from 6.896051 m without refresh. Original V2535
+causal startup censor stays recorded. Actual archive readbacks
+470854774, 470855120 and 470856034. V2536 found the far case's
+same-curvature 0.06 and 0.03 m/s requests certify at 0.245942725
+and 0.246863383 m, respectively, on the original causal forecast.
+V2536 Release 470855538. V2538 is one bounded physical far-phase
+speed fallback on CPU2. The first V2538 scheduler exit before
+once (singleton membership) remains in the prequeue record.
+
+V2539 physically matched 3,850 original states, controls and noisy
+scans, then accepted two curvature-preserving 0.06 m/s actions,
+extending motion by ten steps. The next 2,200-step dynamic stop
+certificate refused at 0.242232178 m. Full braking, zero exact
+replay error and independent causal audit passed. Terminal distance
+6.899391 m and minimum actual clearance 0.322030 m.
+Verified actual physical Release 470858123. No formal outcome added.
+
+V2540 reconstructed the two latest first refusals and used their actual
+noisy scans through full braking. At the far phase's measured stopped
+root 6,060, the same rejected command now certified at 0.244281416 m and
+stationary hold at 0.245536551 m against the unchanged 0.243534210 m
+floor. Neither command nor hold certified at the near phase's final
+stopped root. No coverage gaps. Actual Release readback 470860342.
+V2541 is one bounded far-phase live post-stop restart, requiring exact
+reproduction of the entire original physical and sensor history and
+full-stop recertification every five steps. Near is unexecuted.
+
+V2541 reproduced all 6,060 original far-phase physical states and
+noisy scans including its complete stop. A new same-command move
+then certified once and advanced five native steps. The next
+dynamic stop bound fell to 0.236478633 m and the original gate
+refused again. The 8,265 recorded steps include a second complete
+2,200-step stop. Terminal distance 6.896792 m, minimum physical
+clearance 0.263347 m, no bad contacts, exact replay and independent
+causal audit passed. Near remained unexecuted, formal counts kept.
+V2542 evaluates periodic refinement at the distinct near-phase
+fully stopped root after actual remote closure.
+
+V2541 actual readbacks 470862654 and 470862848 closed. V2542
+readback 470863312: the periodic contractor did not improve the
+near final stop margin for either restart or continued hold. The
+near phase earlier had a certified hold at 4,865, while the
+final 6,065 root has neither admission. All original counts hold.
+
+V2543's near-wall early renewal physically extended the safe wait by
+1,000 steps after the original complete stop. At 7,065 neither restart
+nor a renewed stationary certificate passed the unchanged prediction
+floor. Record and both audits passed with zero replay error and zero
+bad contacts (470866506, 470866728). V2545 matched the live axis-memory
+ablation on both original held-out phases: the memory arms moved 70
+and 25 more steps, with final translation distances improved by 55.45
+and 22.66 mm. All four trajectories audited as safety refusals, with
+zero arrivals and original process censors visible. Actual remote
+readbacks 470868674, 470869628, 470870027.
+
+V2544 and V2546 froze independent horizontal actor phases on the
+vertical-offset map. Continuous static and protected clearance were
+0.1995 and 0.2495 m. First phase-specific feasible recurring timing
+windows were 0 and 46 seconds; neither the old 0–40 grid nor the whole
+period has a common qualifying integer delay. Actual releases
+470867031 and 470870346. V2547 zero-step import censors and V2548
+unexecuted are preserved. V2550 failed before a physical child when
+its incorrect dependency hit the occupied Phase lock. V2549 recorded
+and audited 2,200 full stationary native steps in each vertical phase,
+with exact replay and rotated forecast equivalence error zero
+(470872084, 470872610, 470872872). V2551 moves from the matched
+physical prefix without oracle timing. V2552 will check the 5–2,100
+step causal duration bank on the far stopped root. Formal denominators
+unchanged.
+
+V2551 completed both independent vertical-route moving references
+with exact 2,200-step admitted stopping prefixes. Actual moving
+steps 2,680/2,710 and recorded/replayed steps 7,080/7,110.
+Terminal distances 5.819964/5.798630 m, both safety refusals
+with zero bad contacts and exact physical and causal audits.
+The dynamic stop prediction was limiting on both phases
+(0.241501101/0.240977323 m at the unchanged 0.243534210 m).
+Git and Release actual readbacks 470874046/470874988/470875269.
+V2553 is the separately registered paired axis ablation on this
+independent route, gated on the prior scheduler exit.
+
+V2552 actual Release 470875710: at the far measured fully stopped
+root only the five-native commitment certified. Both original and
+periodic actor tubes refused the fixed 100, 250, 500, 1,000, 1,500
+and 2,100-step candidates with the whole 2,200-step reserve. At 100
+steps both worst forecast margins were 0.186565307 m against
+0.243534210 m. Truth coverage remained exact over all tested
+forecasts. No new physical outcomes; V2553 follows on the independent
+vertical route.
+
+V2553's independent vertical-route ablation replicated the progress
+difference. Exact common traces were 4,210 and 4,740 native samples
+before the first distinct commands. With axis memory the east/west
+arms moved 670/170 more steps, ending 0.530978/0.132774 m nearer
+the target. Both new real traces had complete stops, exact replay
+and causal audits. Across the four development pairs on the south
+and vertical layouts, strict arrivals remain zero and all physical
+outcomes are safe refusals. These results support paired progress
+effects and leave broader arrival claims open.
+
+V2556 reconstructed the V2551 first refusal exactly and verified
+both original restart commands and their full stationary reserves
+at the two measured full-stop roots. The motion brake margins were
+0.249475442 m and 0.245165036 m at the unchanged 0.243534210 m
+floor. Intersecting with the public horizontal strip did not
+change any tested admission. The independent saved-state result
+added zero physical integration, and Git and Release 470882280
+were read back. V2555's pre-once wrong journal filename failure is
+retained. V2557 registers an actual continuation on both original
+phases with five-step rechecks and a full brake at each refusal.
+
+V2557 east recorded and exactly replayed 13,700 native steps,
+including 20 additional moving steps across three restarts.
+The independent record audit passed. The causal audit failed at a
+generic module-name collision before reading data, so the original
+outcome remains a technical censor. West was unexecuted. East
+records and failure were actually read back from Release 470885213.
+V2559 uses saved east data for causal audit recovery, followed by
+the unused west phase only if east's remote recovery closes.
+
+V2559 recovered the existing east causal audit and completed the
+unattempted west phase. The east and west continuations added 20 and
+5 moving native steps, finishing 5.809707 and 5.795281 m from goal.
+The supplemental east outcome and west outcome were safety refusals.
+Complete records, exact replay, actuator and actor coverage checks
+passed, and Release 470887215/470888800/470888913 were actually read
+back. The original east technical censor remains. Formal denominators
+are unchanged. V2558 runs a fixed preserved-input contrast at the
+first moving recertification refusal in each of these phases.
+
+V2558 exact saved-root intervention evidence: the east first
+post-restart refusal admits the same-curvature 0.050 m/s command
+under the original tube (0.244067434 m), and the west admits the
+original command under the causal periodic intersection
+(0.245624402 m). The floor is unchanged and the independent
+coverage gap is zero. Release 470889599 was read back. V2560
+uses one identical causal recovery decision rule on both phases,
+with original braking, replay, and independent authority checks.
+
+V2560 closed two actual vertical development recoveries under one
+policy. Full physical traces and exact replays were 13,715 and
+9,325 native steps. The east/west ran 35/15 native moving steps
+after their original full stops, up 15/10 over the audited restart
+reference. Terminal distances 5.803084 and 5.787941 m remained
+safety refusals, with no technical censors or unexecuted cells in
+this wave. Each passed 550 causal authority spans, full parking,
+zero actuator/actor coverage error and no bad contacts. Releases
+470892685, 470893903 and 470894054 were actually read back. Formal
+counts and the original east technical censor remain. This shows
+a real bounded recovery effect and leaves whole-route arrival open.
+
+V2561 found no causal whole-route departure geometry after up to
+2,200 actual stationary steps, including the full archived final
+stop. The west phase still had no causal track at that checkpoint.
+All available enclosures covered the evaluator's actor samples.
+Release 470897245 was actually read back. V2562 adds the same
+stationary observation budget in both phases, with full renewed
+braking certificates and complete audit, to supply genuine later
+observations for the identical V2563 geometry comparison.
+
+V2562 completed 6,600 actual stationary native steps in each
+phase with original stopping contracts and exact replay. The west
+phase first gained a causal track at native 2,650. V2563 used the
+new 4,400 and 6,600 stationary checkpoints. The west full-route
+periodic interval improved the best lower bound to -0.193605117 m,
+still below 0.243534210 m, with zero measured-actor coverage gap.
+Neither phase earned a causal whole-route geometry window. V2563
+Release 470901516 and V2562 releases 470899906/470900583/470900701
+were actually read back. The next experiment can start from the
+existing audited stopped approach, whose short position mismatch
+against the physical static reference enables a bounded route-suffix
+test. No formal outcome changed.
+
+V2564 found a common immediate causal geometry window at both
+latest measured stopped roots. The full reference suffix and its
+2,200-step terminal stop had a 0.251668017 m lower bound, above
+the unchanged floor, and zero actor coverage gap. The two earlier
+stopped roots had no admissible suffix even with oracle evaluation.
+The late roots are stationary while the matched reference states
+are already moving. V2565 is the bounded modeled command-transfer
+and every-boundary braking check. Release 470904984 was actually
+read back. V2564 added no physical steps or formal outcomes.
+
+V2565 mapped the measured stopped actuator states into the original
+predictor, matching its C++ five-step and full-brake outputs within
+5.56e-17. Late east recorded commands and late west modeled reference
+each reached strict pose in the model with whole-course clearance.
+East nevertheless had 840 of 2,749 contingency refusals, first at
+step 129. West had 445 of 1,374, with a 0.201391182 m stationary backup
+at the initial root. No method earned physical start qualification.
+Release 470907609 was actually read back. The next diagnostic is to
+locate certified stopping knots and intervening gaps for a whole
+commitment, retaining the west stationary-start obstruction.
+
+V2566 exactly reproduced the V2565 modeled courses and published
+every braking boundary. On the east recorded course the nearest
+admitted knots around the refusal run were 125 and 2,229, a gap
+of 2,104 native steps. The first registered passing cap was 3,400,
+giving knots 0/3,400/6,800/6,884 with full reserves. The west
+initial brake remained refused. Release 470910030 was actually
+read back. V2567 is one bounded east-only actual development trial:
+reproduce the entire late prefix, then re-certify each fixed whole
+block and brake from the measured states. West remains unexecuted.
+
+V2567 executed all three east blocks and the complete brake, recording
+and exactly replaying 22,799 physical native steps. The archived
+terminal pose was 0.348042151 m from goal, heading error 0.023721868
+rad and stationary. Minimum physical clearance was 0.236049159 m.
+The original independent scalar transfer audit failed at the first
+new segment by 0.022525535 m because it paired block-wide extrema.
+The original outcome remains a technical censor. Releases 470914334
+and 470914691 were actually read back. V2569 is a separate same-tape
+supplemental pointwise clearance-transfer audit under the unchanged
+thresholds. No new physical integration or outcome is authorized
+by this supplemental assessment.
+
+V2569 independently reconstructed all 22,799 recorded east steps,
+554 causal authority spans and 4,560 noisy packets. The original
+first-block scalar reserve remains -0.022525535 m. Using the same
+prediction and matched native-time displacement gives a supplemental
+minimum of +0.014044470 m, with zero actor coverage gap and exact
+control reconstruction. The actual terminal is 0.348042151 m from
+goal, 0.023721868 rad and stationary, satisfying strict pose in
+the supplemental evidence. The original V2567 technical censor and
+formal denominator are unchanged. Release 470917129 was read back.
+
+V2570 recovered the shared upstream brake screen while preserving
+the V2568 type-error failure. Both physical prefixes are identical
+in poses, velocities and controls through 4,415. The last registered
+common passing brake starts at 4,315 with static and actor lower
+bounds 0.293017598 and 0.329230573 m. It yields a new measured-root
+west development option after physical requalification. Release
+470917503 was read back. V2571 is the one-shot actual east short
+comparator with the same late root, causal tube and body commands.
+
+V2571 closed with 16,045 recorded and exactly replayed steps and
+passed independent audits. East short blocks matched the long arm
+through native 13,845 before taking the certified complete brake.
+Its result is a safety refusal at 5.709993 m. The long arm has a
+supplemental strict-arrival witness at 0.348042 m, with its original
+technical censor retained. Releases 470920117 and 470920238 were
+actually read back. See docs/PHASE_VERTICAL_COMMITMENT_PAIR_20261206.md.
+
+V2572 completed the physical west observation refuge. It exactly
+reproduced the 4,315-step approach, then three full 2,200-step stops
+and observation extensions. All 10,915 steps were recorded, exactly
+replayed and independently audited. Release 470922472 and summary
+470922591 were actually read back. West passage remains unexecuted.
+V2573 used only the observed states and causal histories at 6,515,
+8,715 and 10,915. The earliest root has a 4–15 s geometry window
+with the periodic-history bound and zero actor coverage gap, while
+the later two permit no geometry window. Release 470923654 was
+actually read back. V2574 is the next isolated zero-plant control
+and complete-brake qualification at the already measured states
+6,915, 7,415 and 8,015. No new formal tasks were counted.
+
+V2574 qualified partitioned modeled-reference motion at all three
+saved west roots. The earliest root at 6,915 has a 1,540-step gap
+in its five-step brake grid and an admitted partition with motion
+lengths 1,240/2,100/2,100/2,033. Release 470926534 was actually read
+back. V2575 is the registered physical west pair from that one
+identical root. Two arms run serially with unchanged safety and
+prediction floors. Read its actual owners and receipts before any
+further experiment. No new formal tasks are counted in this pair.
+
+V2575 closed with two safety refusals. The arms shared every
+recorded state, actuator control, range and contact through native
+8,130. Their additional motion was 1,240 and 1,215 steps, with
+terminal distances 5.328470 m and 5.352091 m. Both full braking
+tails, replay and independent audits passed, and Releases
+470929583, 470930977 and 470931090 were actually read back. V2576
+is executing the previously computed 3,400-step cap at the same
+real root, with the same request tape and causal input. This
+follow-up was selected after the earlier actual refusal.
+
+V2576 completed the 3,400-step west block and the retained 2,200-step
+brake. All 12,515 steps were exactly replayed and independently audited.
+At the next actual state, the fresh static brake floor was 0.205019 m
+against the unchanged prediction floor. The terminal distance was
+3.612397 m. Result: safety refusal. Releases 470932751 and 470932896
+were actually read back. V2577 is the fixed eight-root brake screen
+on the same measured tape, with no new vehicle integration. The
+paired west manuscript table is docs/PHASE_VERTICAL_WEST_COMMITMENT_20261206.md.
+
+All eight V2577 measured brakes refused. The actor margin recovers by
+relative native step 2,800, while every static brake lower bound is
+0.200046–0.219246 m. Measured lateral displacement relative to the
+model is 0.065087–0.075174 m leftward. Release 470933570 was read
+back. V2578 applies a fixed 0.08 m local tracking reserve to the
+unchanged public map and endpoints, using CPU4 geometry and full
+continuous footprint checking. A new qualified route would be shared
+by both phases. Current formal outcomes and physical thresholds stand.
+
+V2578 found a new shared route. The continuous static footprint clearance
+lower bound is 0.326468 m. After subtracting the local tracking reserve and
+its separate interpolation allowance, the lower bound is 0.323755 m against
+the original 0.30 m route-design floor. Release 470935145 was actually read
+back. V2579 is the once-only static physical reference for this route on the
+unchanged native-zero state, with the full static predictive brake screen
+conditional on recorded strict arrival. The two dynamic phases on this
+route remain unexecuted and no formal assignments are added.
+
+V2579 closed with actual strict static arrival on the shared reserved
+route. All 11,780 steps, including the 2,200-step brake, were exactly
+replayed and independently audited. Goal distance was 0.333055 m;
+minimum measured clearance was 0.296890 m. The full 1,916-decision
+prediction and braking screen had zero nominal rejections. The
+reference, certificate and summary Releases 470936663, 470936932 and
+470937040 were actually read back. V2580 is the next physical transfer
+of the shared route into the two original horizontal-actor phases. It
+preserves the measurement prefixes and formal denominators.
+
+V2580 closed with two safety refusals on the reserved route. East and
+west recorded 7,080 and 7,110 steps. Both full braking tails, exact
+replay, physical and causal audits passed. The first actor-brake
+refusals remained at steps 4,880 and 4,910. The original and reserved
+route runs match exactly through 4,705 steps in each phase. Releases
+470938735, 470939497 and 470939588 were read back. V2581 screens the
+same three earlier measured west roots on the revised static reference,
+including nominal and local tracking-reserve brake partitions. See
+docs/PHASE_VERTICAL_RESERVED_ROUTE_TRANSFER_20261206.md.
+
+V2581 completed six saved-state candidate screens with zero actor
+coverage gap. At the original V2576 start and 3,400-step cap, the
+reserved route increases the first modeled transfer's static brake
+floor from 0.278474 m to 0.360710 m. The new three lengths are
+3,400/3,400/658. Release 470940923 was actually read back. V2582
+registers one physical west route comparison at that same measured
+root and cap, with the original predictive and physical gates and
+full brake. No formal outcomes have been added.
+
+V2582 completed all three reserved-route west commitments and the full
+brake from the original measured start. The previously refused transfer
+has a new actual static brake forecast of 0.343261 m. All 16,573 steps
+were recorded, exactly replayed and independently audited. The final
+distance 0.487123 m is outside the 0.45 m strict arrival threshold;
+classification is other nonarrival. Releases 470943357 and 470943550
+were actually read back. V2583 has no physical attempts. V2584 screens
+three fixed complete-brake terminal extensions from the actual stopped
+root, preserving the original result and all formal denominators.
+
+V2584 chose the fixed 180-step straight terminal extension after all
+three configured durations passed the original complete-brake gate.
+Its predicted final distance is 0.414659 m. The 0.45 m actual arrival
+cutoff still applies. Release 470944921 was actually read back. V2585
+requires exact reproduction of the complete 16,573-step V2582 tape,
+then the fresh certificate, actual extension and full brake, exact
+replay, independent audits and readback. The original V2582 nonarrival
+and formal denominators remain recorded.
+
+V2585 reached strict west-phase arrival after exactly reproducing the
+entire V2582 tape, moving another 180 steps and completing the full
+2,200-step final brake. The distance was 0.415367 m with 18,953 exact
+replay steps, zero bad contacts and zero actor coverage gap. The two
+actual Release readbacks are 470947868 and 470948001. The original
+V2582 nonarrival remains recorded. See
+docs/PHASE_VERTICAL_RESERVED_WEST_ARRIVAL_20261206.md. V2586 is the
+same measured root, route, fixed requests, forecast and terminal rule,
+with the planned five-step commitment comparator. No formal slots added.
+
+V2586 closed as a safety refusal at 5.307179 m. Its 10,390 steps
+include the complete 2,200-step brake, exact replay, physical and
+causal audits and zero bad contacts. It shares the first 8,190 measured
+steps with the V2585 strict-arrival arm. Releases 470950081 and 470950207
+were read back. V2587 recorded the matched east observation schedule,
+10,915 exact replay steps and full physical and causal audits. Releases
+470951714 and 470951864 were read back. V2588 paired the east original
+route and west reserved route separately in the archived manuscript
+figure and ledger, Release 470952100. The original east technical
+censor is preserved alongside its supplemental arrival evidence.
+V2589 screens the corresponding measured east roots on the reserved
+route using the same clock checkpoints and forecast contract as the
+west qualification. No formal assignments were added.
+
+V2589 closed with six predictive refusals. All three west-aligned
+clock checkpoints in the east phase had adequate static predictions
+but inadequate actor margin. Source readback Release 470953231 was
+verified. V2590 tests the identical east refuge's three full-brake
+checkpoints and the original 0–97 s departure-window grid on the
+reserved route, with no new vehicle integration. Verified duplicate
+cleanup covers 15 reconstructions, 2,158,592 allocated bytes, with
+original measurements and formal denominators preserved.
+
+V2590 found a geometry window at the east native 10,915 measured
+refuge: 15 integer waits from 8 through 22 s, best full-route and
+brake lower bound 0.292791 m, causal coverage gap zero. Neither earlier
+east refuge checkpoint has an eligible geometry window. Release
+470954928 was actually read back. V2591 is the bounded physical
+continuation from the exact previous 10,915-step tape for one new
+2,200-step stationary observation block. No moving departure or formal
+assignment is counted in that wave.
+
+V2592 is queued behind actual V2591 readback. The three registered
+measured departures within the east window are 11,715, 12,415 and
+13,115. Use the unchanged reserved route, complete brake, original
+control caps, and the same reserve-aware screen as the west phase.
+The six early east control refusals and formal counts remain intact.
+
+V2591 exactly recorded and replayed the east observation through
+13,115 steps, with a new complete 2,200-step hold and independent
+physical and causal review. Releases 470957585 and 470957726 were
+read back. V2592 qualified both modes at all three later measured roots
+under the reserve-aware cap. The first root is 11,715, with modeled
+reference lengths 3,400/3,400/657 and static/actor lower bounds
+0.285086/0.283006 m. Release 470959165 was actually read back. V2593
+is the two-arm physical east comparison on the shared reserved route
+and terminal rule, under the unchanged gates and formal denominators.
+
+V2593 closed with the east reserved-route long arm at strict arrival
+(0.415595 m, 23,752 exactly replayed steps) and the matched five-step
+arm at safety refusal (5.297803 m, 15,200 exactly replayed steps).
+Their states, controls, ranges and contacts match through native 13,000.
+Both full physical and causal audits passed. Releases 470962324,
+470964420 and 470964554 were actually read back. Together with the
+west pair, there are two strict arrivals and two safety refusals on
+one reserved route in two measured phases. No formal outcomes were
+added. See docs/PHASE_VERTICAL_RESERVED_MATCHED_PHASES_20261206.md
+and V2594 for the paired figure and reproducibility sources.
+
+V2594 closed with the actual figure and source readback, Release
+470965680. A byte-verified cleanup reclaimed 1,146,880 allocated bytes
+from ten audit reconstructions while retaining all original tapes.
+V2595 is an isolated, no-plant ablation of the public strip, original
+axis cells and periodic-history envelope at the same measured east
+and west start states and fixed long commitments. The live periodic
+certificates are required to reproduce exactly. No formal assignments.
+
+V2595 closed with exact reproduction of the periodic-history certificates.
+At the two measured starts, it admitted both first 3,400-step requests plus
+2,200-step braking, with actor bounds of 0.283006 m east and 0.308339 m
+west. The axis-cell envelope refused both at −0.516280 m and −0.500969 m
+and admitted both standalone brakes at 0.682364 m and 0.684266 m. The
+public strip also refused both initial motion blocks. All three envelopes
+admitted the two secondary saved handoffs per phase, with zero measured
+coverage gaps throughout. New physical integrations and formal assignments
+were zero. Git a8b0e791 and Release 470966739 were read back, including all
+34 members. The paper evidence table records this as a saved-state ablation.
+
+V2596 reproduced the certified measured approaches and compared the
+original axis cells against the archived periodic-history long arms.
+Both axis arms refused the first 3,400-step block and completed the
+admitted 2,200-step brake. East recorded 13,915 steps and ended 6.271156 m
+from the goal. West recorded 9,115 steps and ended 6.271322 m away.
+Replay, physical and causal audits passed. The minimum physical clearance
+was 0.297666 m, and bad contacts and actor coverage gaps were zero.
+Releases 470972616, 470974445 and 470974671 were read back. The two
+original-axis arms add no formal assignments. The designated mechanism
+readout combines the departure-certificate and physical-outcome panels.
+
+V2597 published the two-panel figure, reproducibility index and working
+manuscript section 6.7. The manuscript retains the held-out static
+denominator and the equal-commitment RPP control. Git 9101c044 and Release
+470976259 were read back with 33 verified members. Eight byte-identical
+audit and preflight copies were removed after verification against the
+physical Release indexes, reclaiming 1,146,880 allocated bytes. The
+original records and formal outcome counts remain available.
+
+V2598 registers one cold native query for RP-CCR, RPP, DWA and MPPI at
+each already measured reserved-route departure, with the public-route
+tracker for calibration. Each in-domain request receives the same fixed
+five-duration bank and complete brake under the unchanged periodic envelope
+and predictor. Public input consumption and solver work remain explicit.
+This screen prepares a matched physical-block comparison and adds no
+physical steps or formal assignments.
+
+V2598 closed with eight in-domain native queries, 28 admitted certificates
+out of 40 duration checks, and 12 certificates reaching the registered
+0.10 m modeled progress floor. At 3,400 steps, RP-CCR and DWA qualify in
+both phases and RPP qualifies in the west phase. The two MPPI commands
+are zero and the eastern RPP long certificate is refused. Git 633e9ac3
+and Release 470980566 were read back with 57 verified members.
+V2599 registers the five qualified fixed-length physical arms, requiring a
+fresh measured query, exact certificate reproduction, full braking and
+independent measurement and retrieval. Three registered physical slots
+remain unexecuted under the original screening rule.
+
+V2599 closed with four independently audited bounded nonarrivals, one
+technical censor and three unexecuted arms. At the same 3,400-step
+commitment and complete brake, measured goal-distance reductions were
+2.636304 m and 2.636355 m for RP-CCR and 0.309727 m and 0.309739 m for
+DWA. West RPP's 12,515 steps exactly replayed, but its native-time
+clearance reserve failed at −0.197728 m. The original technical censor
+is retained. The physical summary is in Release 470991971, and the
+paper table and updated discussion are in Release 470992792 with 45
+members actually read back, Git bb33f421. V2601 works from the existing
+RPP and DWA tapes to localize the failed reserve check.
+
+V2601 reproduced the first negative west RPP reserve at native 10,141
+and the minimum of −0.197728 m at native 10,342. The position error at
+that point was 0.285524 m and the heading allowance was 0.081448 m.
+Departure pose, clock and actor coverage matched. The same calculation
+on west DWA remained nonnegative at 0.142647 m. Release 470993550 and
+Git 57fd112e were actually read back. No new physical integration and
+no change to the original technical censor.
+
+V2602 registers the same west RPP and DWA proposals at a common
+2,600-step commitment. It first checks the previously observed
+motion prefix and the complete brake from the measured switch state.
+Only a jointly admitted saved-state preflight opens the new bounded
+physical pair. The earlier 3,400-step RPP technical censor and all
+formal outcome counts remain in their original ledgers.
+
+The V2602 west pair closed with two independently audited bounded
+nonarrivals. At 2,600 native steps plus the full brake, RPP reduced
+distance by 2.342139 m and DWA by 0.238043 m. Their minimum audited
+reserves were 0.052532 m and 0.112226 m. Both 11,715-step runs replayed
+exactly. V2603 confirmed exact state, command, range and contact prefixes
+through step 9,515 against the respective longer arms, and delivered
+Figure 3 and the methods and results update in Git 112b8a67 and Release
+471000728 with actual readback. V2604 screens continued progress using
+the three own measured full-stop roots with unchanged gates.
+
+V2604 qualifies only the 1,600-step RPP and DWA continuations from
+their own full stops. The modeled progress is 0.768021 m and 0.157514 m.
+The frozen native RP-CCR proposal reaches its bounded search cap. Git
+34c4e3bc and Release 471002522 were read back. V2605 registers the two
+physical extensions, with exact reproduction of each 11,715-step recorded
+prefix, a fresh native query and the full 2,200-step brake. These different
+post-stop roots are kept separate in the outcome ledger.
+
+V2605 stopped on a transient GitHub blob readback error after its once
+marker and before a CPU2 worker or a physical attempt. V2606 retains the
+original exit and recovers the same frozen sources and the two unstarted
+physical opportunities within the original deadline.
+
+V2606 reproduced both original 11,715-step physical prefixes and added
+1,600 motion steps and 2,200 full-brake steps. Both 15,515-step results
+replayed exactly and passed causal and physical audits. RPP reduced the
+remaining distance by 0.754366 m to 3.174894 m; DWA reduced it by
+0.155096 m to 5.878259 m. The two arms closed as bounded nonarrivals.
+Git 7d24f5ba and summary Release 471011139 were read back. V2607 uses the
+two newly verified full-stop roots for a target-directed native screen.
+
+V2607 stopped on a remote Git disconnect before creating a child.
+V2608 recovered its verified frozen source and screened both second
+stops. Under the original 1,600-step candidate, RPP was constrained by
+static clearance at 0.003050 m, and DWA by actor clearance at 0.022917 m.
+Neither had a qualified meaningful continuation. The five-step candidates
+admitted only millimeter-scale progress. Git bc795e62 and Release
+471013536 were read back. The outcomes preserve existing gates and
+registries, with zero new vehicle steps in this screen.
+
+V2609 registers a bounded geometry and timing screen at the two
+audited second stops. It reproduces the V2608 native failure and
+full-brake certificates, then evaluates a shared forward arc bank at
+the RPP root and causal wait candidates for the original DWA command.
+No added physical or formal outcome is inferred from this screen.
+
+V2609 rejected all 56 tested forward arcs at the RPP root. At the DWA
+root it qualified the original command for 800 steps after waits of
+1,600 or 2,000 steps, with the complete original brake. The registered
+earliest window predicts 0.155190 m progress. Git 1c2e734a and Release
+471018198 were read back. V2610 registers that one physical wait and
+fresh causal revalidation after exact reproduction of the prior trace.
+
+V2610 completed the audited DWA wait continuation. The fresh observation
+admitted the 800-step command and the complete 2,200-step brake with a
+0.414178 m dynamic lower bound. The vehicle advanced 0.151688 m and
+stopped 5.726572 m from goal. Its 20,115 physical steps were recorded,
+exactly replayed and independently audited. Git d3864299 and 867492ad
+and independent Releases 471023705 and 471023882 were actually read
+back. This was a bounded nonarrival. RPP was unexecuted in that wave.
+
+V2611 found a geometrically qualified full route after a 0.48 m reverse
+arc at the measured west RPP stop. Its static lower bound was
+0.282115 m and its planned goal distance was 0.314179 m. The forward
+search from the original stop had failed. Git f6fbbe50 and independent
+Release 471024487 with 18 members were read back. V2612 registers
+27 analytical reverse and full-brake queries at that measured stop,
+including actuator, causal actor coverage and route-join tests. Read
+its one-shot queue, owned CPU2 worker and terminal archive before
+taking any dependent step. Both screens add zero formal assignments.
+
+V2612 read back Git 3bde2102 and independent Release 471028208.
+All 27 modeled reverse and complete-brake candidates passed the
+unchanged prediction bounds. Four met the geometric join tolerances.
+The selected −0.04 m/s and −0.02 rad/s candidate has 0.374323 m
+static and 0.929695 m dynamic prediction bounds and zero actor
+coverage error. V2613 registers one physical execution of this retreat
+and the complete brake after exact reproduction of the measured root.
+The forward gear change remains outside this wave.
+
+V2613 recorded the one signed RPP experiment through all 18,915
+native steps. Actual rear-axle retreat displacement was 0.458710 m.
+The two measured join errors were 0.024574 m and 0.017105 rad. Full
+braking, exact replay, physical and causal audits passed. The
+retreat was a bounded nonarrival, 3.623969 m from goal. Git 91ef7e24
+and Release 471032010 were read back. From that actual stopped
+pose, V2614 found a new 3.359986 m forward path with continuous
+static clearance 0.291334 m. Git 48ce8700 and Release 471032545
+were read back. V2615 tests native RPP on the original and updated
+routes at the same measured stop with the same forecast, commitment
+durations and brake. These waves add no formal assignments.
+
+V2615 physical integration was zero. The archived RPP queries on
+the same measured stop and costmap produced different commands.
+The original route certified six progress-bearing durations
+from 400 to 3,400 steps, while the rebuilt route certified 400
+steps. At 400 steps the predicted goal-distance reductions
+were 0.186253 m and 0.374375 m, respectively. Git 9695e67d and
+independent Release 471033816 were read back. V2616 was dispatched
+to execute both common-length conditions from the same measured
+stop, with fresh native queries, the complete brake and independent
+replay and audits. No formal assignments were added.
+
+V2616 closed with both arms fully recorded and audited through
+21,515 native steps. The original and rebuilt RPP routes reduced
+goal distance by 0.179401 m and 0.368361 m over the common 400
+native steps and complete brake. Both were bounded nonarrivals.
+The two actual traces and summary were read back from Git and
+Releases 471037477, 471040015 and 471040173. The manuscript and
+native comparison report record the measured local effect and its
+scope. V2617 tests further native commands at each actual stop,
+keeping the different continuations separate and adding no formal
+assignments.
+
+V2617 read back Git 2356c222 and independent Release 471041242.
+The original route still admitted continuous requests at 400 to
+3,400 native steps. The rebuilt-route request admitted 200 steps
+with the complete brake at a 0.244332 m static bound, while 400
+steps failed the unchanged static prediction gate at 0.194549 m.
+The new roots are distinct measured outcomes of the earlier pair.
+V2618 verified the manuscript and local outcome table in Git
+3db836f7 and Release 471041592. V2619 runs one bounded analytical
+tracked-suffix screen at the measured rebuilt-route stop, including
+an exact reproduction of the refused native request and the same
+complete brake for each reference prefix. The proposal source is
+reported separately and the formal allocations are unchanged.
+
+V2619 read back Git 8b223caa and Release 471043119. The shared
+reference reached the positional and heading windows in the
+model after 3,790 steps and braking, but the static prediction
+lower bound was 0.211728 m and the original gate refused the
+complete suffix. Its dynamic lower bound was 1.448713 m. The
+200-step reference prefix and complete brake qualified, with
+predicted progress of 0.140667 m. V2620 registers three fixed
+static geometry guidance clearances from the same measured
+stop to test whether extra route tracking clearance is feasible.
+
+V2620 read back Git c366296b and independent Release 471044090.
+All three fixed geometry guidance floors left only the actual
+root expandable. V2621 tests a fixed shorter forward entry
+bank with the original 0.26 m continuous whole-footprint
+geometry gate before the unchanged forward lattice. Both waves
+are geometry only and preserve the measured ledger.
+
+V2621 closed and read back Git b20b58c3 and independent
+Release 471045243. Seventeen of 28 short forward primitives
+passed route clearance at the later measured stop. None of their
+end states produced a qualified whole route using the original
+lattice. V2622 uses the earlier audited stop and the previously
+qualified full geometric route. It compares the shared
+reference follower to fixed rear-axle tracking settings, with all
+original predictors, brake lengths and terminal rules retained.
+No measured result or formal allocation is replaced.
+
+V2622 read back Git 769e9a4e and independent Release 471047163.
+Three of nine rear-axle tracker designs reached the strict modeled
+terminal windows with complete braking and the original predictor.
+The fastest admitted schedule was 4,215 motion steps, with static
+lower bound 0.251671 m and terminal distance 0.327961 m. The original
+shared follower was refused at static lower bound 0.206975 m from
+the same measured root. V2623 registers one physical test with
+fresh causal certification of each block and its full brake. The
+new proposal has a separate label and adds no formal assignments.
+
+V2623 achieved a strict measured arrival with the separate shared
+tracker after the audited post-retreat prefix. It executed 4,215
+forward steps and the complete 2,200-step brake. The final distance
+was 0.345112 m and heading error 0.045132 rad. All 25,330 steps
+replayed exactly and both independent audits passed. The new segment
+reserve was 0.115101 m, with zero actor coverage error or bad
+contacts. Git a947fd7d and Release 471051192 were read back.
+V2624 read back the manuscript and evidence table in Git c2bab6e1
+and Release 471051467. V2625 checks the unchanged geometry
+generator at both measured V2599 RP-CCR phase stops. The V2623
+shared-tracker arrival replaces no native or formal outcome.
+
+V2625 read back Git 73b23230 and Release 471052271. Both
+V2599 RP-CCR post-brake roots yielded whole geometric paths at
+the unchanged floor. V2626 applies the earlier frozen tracker
+and the original shared follower to both measured phase histories
+with no parameter search and complete original prediction
+contracts. The comparison adds zero vehicle steps or formal
+assignments.
+
+V2626 read back Git 26ebd52a and independent Release 471053850.
+The unchanged selected tracker certified a 4,210-step modeled
+motion and full brake at each measured RP-CCR root. Static
+prediction bounds were 0.256962 and 0.257330 m, exceeding the
+original follower's 0.225683 and 0.226044 m refused values.
+V2627 dispatched the east and west physical transfer arms in
+order on Phase CPU2 with fresh block certification and complete
+independent evidence. These remain separate shared-tracker
+continuations, with zero formal additions.
+
+V2627 east strictly arrived at 0.361309 m after 4,210 forward
+steps and the complete 2,200-step brake. All 23,725 steps passed
+exact replay and both independent audits. Git fd7645d9 and
+Release 471058016 were read back. West is the next owned arm.
+V2628 registers signed geometry on the two unchanged maps with
+unexecuted formal slots. V2629 will bind the measured transfer
+dispositions and regenerate the manuscript figure. V2630 registers
+a same-observation native MPPI route-context diagnosis on the
+previous two exact-zero returns. All three waves add zero formal
+assignments and preserve the previous failure evidence.
+
+V2627 closed with two strict arrivals after exact V2599 phase
+prefixes. East and west terminal distances were 0.361309 m and
+0.361666 m, with full braking, exact replay and both audits.
+The western evidence and summary were read back from Git
+6d06ccf6 / 95f8ab22 and Releases 471060268 / 471060439.
+V2629 Figure 4 and the two-phase manuscript comparison were
+read back in Git 31ef531b and Release 471061307. The shared
+tracker transfer is separate from the native method outcomes.
+
+V2628 signed geometry returned only a north prefix and a
+staggered position path which failed continuous clearance and
+goal heading. Release 471060962 was read back. V2631 failed
+before its one-shot marker or geometry child due to a dispatcher
+name error. V2633 registers only the corrected entry and the
+identical geometry scientific worker. V2630 read back Release
+471062004. The east MPPI original-route return did not repeat
+the historical zero despite identical costmap, so the suffix
+effect is unresolved. V2632 registers balanced original and
+suffix queries on both measured roots with no physical field
+exposure. Formal denominators are unchanged.
+
+V2632 read back Git c5a3f340 and Release 471063367. In each
+of the two measured phase roots, original-route MPPI returned
+three progress-qualified native commands in 12 fresh calls, and
+the nearest-route suffix returned one in 12. All 48 outputs
+were in domain. The positive commands kept the original
+complete brake and coverage checks. The result describes
+these two saved roots and the declared call order, with zero
+new physical or formal outcomes.
+
+V2633 read back Git 80ad78f0 and Release 471063812.
+The unchanged staggered layout admits a signed geometric path
+with two reversals, continuous clearance 0.265844 m, planned
+goal distance 0.232099 m and heading error 0.080000 rad.
+North still had no admitted route within 16,000 expansions.
+V2634 reuses the unchanged native-zero vehicle and compiled
+map audit on the staggered layout. It authorizes no motion
+and does not change the old eight unexecuted formal slots.
+
+V2634 read back Git 6e2f02ae and Release 471064677.
+The unchanged staggered map passed the reconstructed vehicle
+native-zero and six compiled geometry ray checks at 0.570 m
+initial clearance. V2635 screens the same frozen signed
+route with forward, reverse and forward segments and the
+original complete brake at each cusp and the goal. It adds
+zero physical steps and leaves the original static slots unchanged.
+
+V2635 read back Git 9a9034f5 and Release 471066265. The first
+forward and reverse segments and both complete brakes qualified
+in the model. The terminal motion reached the position and
+heading window, but failed the unchanged prediction floor at
+0.232066 m. V2636 changes only the final forward tracking
+settings and requires exact reproduction of the prior two
+gear segments. No vehicle steps or formal assignments are added.
+
+V2636 closed with one of nine final-segment settings admitted on the unchanged
+staggered map. The selected 0.08 m/s and 0.12 m response length reproduced the
+earlier two segment results. The final segment's modeled clearance lower bound
+was 0.244141 m against the original 0.243534 m floor. Modeled terminal error was
+0.221094 m and 0.141560 rad. Git 257e6020 and all 20 members of Release 471067067
+were read back. This wave added zero physical steps.
+
+V2637 registers one real static development reference on the same layout. The
+reference binds the measured V2634 initial state and scan to the archived V2636
+requests. Each motion block requires a fresh certificate with a full 2,200-step
+brake. The CPU2 simulator, replay and audits share the Phase locks. See
+`experiments/v2637_staggered_signed_reference_physical/PROTOCOL.md` and the
+overnight checkpoint for the owned service. The prior eight formal assignments
+remain unexecuted.
+
+V2637 executed all 12,195 motion steps and three complete braking tails.
+All 18,795 native steps replayed exactly, and independent physical and causal
+audits passed. Minimum physical clearance was 0.291124 m and bad contacts were
+zero. Final distance was 0.090342 m and the vehicle stopped. Final heading
+error of 0.186430 rad exceeded 0.15 rad, so the outcome is bounded nonarrival.
+Git 15f71030 and all 49 members of Release 471071543 were read back.
+
+V2638 registers a saved-state diagnosis of the gear-boundary heading residual
+and a fixed twelve-command terminal correction screen on V2637's exact
+stopped root with complete braking. No new physical or formal steps are
+authorized in V2638. The original nonarrival stays in the record.
+
+V2638 identified a 0.041900 rad model-to-actual yaw discrepancy before the final
+brake and a 0.044870 rad discrepancy after it. The 320-step reverse correction
+from the measured stopped root passed the unchanged prediction gate with its
+full 2,200-step brake. It predicted 0.208949 m and 0.067822 rad terminal errors.
+Git 3c3c358f and all 17 members of Release 471072875 were read back.
+
+V2639 registers one new development reference. It will execute and verify the
+entire V2637 prefix, re-certify the frozen correction at the identical measured
+stopped root, and audit the full recorded trajectory. Original physical and
+strict endpoint gates stay in force.
+
+V2639 executed the full reference and the 320-step reverse correction,
+recording and exactly replaying 21,315 steps. The added independent audit
+entry encountered a top-level Python module-name collision. Git 807f922b and
+Release 471074647 retain the original failure and the physical record.
+V2641 runs only the missing independent audit on the archived bytes.
+
+V2640 prepares the common public raster for the same staggered geometry
+before any four-method comparison. It runs the original RPP and MPPI
+frontends on the same measured first frame, matching the prior conservative
+0.05 m grid convention and independently checking all cells. Neither
+qualification creates a formal assignment.
+
+V2641 resolved the Python import but failed before running the independent
+checks because a nested vehicle input path was routed into the output
+directory. Release 471075832 preserves the failure. V2642 verifies all path
+routes before restoring the missing audit on the archived V2639 record.
+V2640's geometry dispatcher stopped before its once marker because it
+required the unrelated audit to pass. V2643 runs the byte-identical
+geometry worker from the certified V2634 public inputs after Phase is
+quiescent.
+
+V2642 restored the full independent audit for the existing 21,315-step V2639
+record. The corrected reference reached the strict endpoint at 0.206928 m,
+0.068473 rad and approximately 0.000009 m/s, with zero bad contacts and
+0.291124 m minimum actual clearance. Git c706c217 and 21 members of Release
+471077186 were read back. The original technical entry failures are retained.
+
+V2643 rebuilt the legacy raster exactly and independently certified all
+57,600 cells of the staggered raster. The new public map changes 676 cells.
+At the same measured first frame RPP and MPPI receive identical corrected
+local costmaps with 1,109 changes from their legacy public map input. Git
+cce7050d and 24 members of Release 471077706 were read back.
+
+V2644 registers an isolated native four-method capability screen at the
+initial and first stopped reverse roots on the new shared public map.
+It records signed replies and tests the original full-brake prediction gate.
+No new vehicle integrations or formal assignments are created.
+
+V2644 verified native signed command output on two identical measured roots.
+At the reverse entry RPP and signed-sampler DWA returned -0.1000 and
+-0.010004 m/s, respectively. Both passed the common 320-step prediction
+and complete brake. The original DWA returned positive speed. RP-CCR
+replanning reached its existing wall limit, and MPPI returned zero in all
+four calls at each root. Git 0996a45e and 27 members of Release 471080366
+were read back. This is saved-state capability evidence.
+
+V2645 registers one physical reverse entry per qualified method from the
+same verified stopped state. It retains the existing comparison denominator
+and requires exact full replay, independent audits and actual readback for
+both arms.
+
+V2645 completed both matched physical reverse-entry arms. RPP moved 0.292696 m
+and signed-sampler DWA 0.026449 m in reverse along the initial heading.
+Each arm recorded and exactly replayed 5,930 steps and passed independent
+physical and causal audits with zero bad contacts. Git ea574b1a and 6020d1a9
+and Releases 471082458 and 471083132 were read back. Neither arm is an
+end-to-end comparison. The full common-route comparison remains open.
+
+V2646 registers a saved-state diagnosis on the exact two V2644 measured
+roots. MPPI tests the unchanged mission suffix and a route restricted to
+the current signed gear segment with twelve fresh calls per cell and
+identical costmap bytes. RP-CCR tests public-route queue priority only at
+the measured first reverse root under the original 60 s and 300,000-node
+caps, with the archived baseline and original prediction and braking
+checks. The new wave contains no physical integrations or formal trials.
+
+V2646 read back Git b67b2f19 and 19 members of Release 471086178.
+At the identical measured reverse root the public-route RP-CCR queue priority
+produced a complete analytical goal profile in 253 expansions and 0.093 s.
+The original queue had reached 60 s and 188,770 expansions. The first signed
+action passed the 2,200-step brake screen. MPPI qualified 3/12 versus 1/12
+at the initial root and 3/12 versus 4/12 at the reverse root for the full
+mission suffix versus the current gear leg, with identical costmap bytes.
+V2647 tests the accepted profile under the full brakes and strict goal pose.
+
+V2647 stopped on the original command-domain assertion before the full-brake
+schedule was admitted. The largest raw steering command has curvature
+0.758770385/m versus the common 0.757575758/m bound. V2648 registers one
+projection into the existing bound, then checks the exact projected profile
+with complete brakes. The raw source and V2647 failure stay archived.
+
+V2648 completed the projection and full-brake screen. The 1,250-step reverse
+leg passed. The subsequent forward leg fell to a predicted 0.154021 m static
+clearance and did not satisfy the 0.243534 m gate. V2649 places the common
+curvature, complete gear-transition and terminal brakes and goal-heading
+conditions inside the same bounded search from the measured root.
+
+V2649 built but encountered a Python list versus ndarray argument mismatch
+before native search. V2650 supplies the same measured state as a contiguous
+float64 vector. The full-stop native search generator is byte-identical.
+
+V2650 completed 331 native expansions in 0.310 s with the full-stop search.
+Independent reconstruction under the common actuator rejected the forward
+leg at -0.299416 m predicted clearance and 1.352604 m terminal distance.
+Git 8ac55139 and 18 members of Release 471090308 were read back. No
+physical continuation was issued for this plan. V2651 registers the MPPI
+physical reverse branch, with a disclosed at-most-12-fresh-solves budget
+and first-admitted signed command policy at the exact V2645 stop.
+
+V2652 registers a three-way saved-state replay of the exact returned
+V2650 action sequence through the native expansion, the original Python
+analytical allocator and the common production-allocator predictor.
+It locates the first state and control disagreement with the same root,
+curvature and command sequence. No plant replay or new physical
+integration is involved.
+
+V2651 completed a measured 0.019033 m reverse displacement from the exact
+shared root on its first fresh MPPI proposal. All 5,930 steps were recorded
+and replayed exactly, and physical and causal audits passed. Git 476a5f7c
+and 46 members of Release 471091855 were read back.
+
+V2652 reproduced the C++ search path with the original analytical Python
+allocator to 2.56e-15 in state and 6.67e-16 in control on 15,400 steps.
+The production-allocator rollout diverged at the first tick and differed
+by 1.129495 m at the final brake. V2653 admits a new search only if
+the native production-allocator replacement first reproduces that whole
+common-allocator fixture within 1e-8.
+
+V2653 failed the complete production expander equivalence check before
+search. Maximum state and control differences were 0.084632 and 0.033010.
+V2654 reuses the archived binary to capture the first discrepant output,
+its preceding vectors, and the signed action in which the difference occurs.
+
+V2654 found the replacement C++ expander first diverges at the 1e-8 scale
+at tick 87. Both versions of the production model reject the legacy
+path. V2655 registers the archived C++ expander as proposal-only. Any
+returned sequence must independently pass the unmodified common allocator
+and complete-brake gate before any physical experiment is registered.
+
+V2655 archived an independently admitted common-allocator proposal. The native
+generator took 259 expansions and 0.206 s. The exact verification passed the
+1,125-step reverse and 9,750-step forward legs with their complete brakes.
+The modeled terminal pose was 0.218229 m and 0.148412 rad, with 0.254863 m
+minimum forward clearance. Git aa6b2bf7 and 16 members of Release 471095445
+were read back. The earlier allocator equivalence failure remains closed.
+
+V2656 registers one physical conditional RP-CCR continuation after the exact
+reference prefix through native step 3,410, re-certifying every actual-state
+block under the original static floor and complete brake. Zero added formal
+assignments.
+
+V2656 completed all 18,685 physical steps and three complete brakes, with
+exact replay, zero bad contacts, 0.273069 m minimum physical clearance,
+and successful physical and causal audits. The pose stopped 0.135869 m
+from the goal with 0.161984 rad yaw error, outside the 0.15 rad contract.
+Git 97b19807 and all 45 members of Release 471097908 were read back.
+V2657 reuses the previously registered terminal correction screen at
+this archived stopped root. The original nonarrival remains recorded.
+
+V2657 selected a 160-step reverse correction with the full brake from the
+V2656 stopped state. It predicts 0.159243 m terminal distance, 0.086493 rad
+heading error and 0.711941 m minimum clearance for the correction.
+V2658 registers one physical validation with an exact archived prefix
+and fresh certification at the actual stopped root.
+
+V2658 completed a strict conditional static arrival after exactly reproducing
+the entire 18,685-step V2656 prefix, adding 160 reverse steps and the full
+2,200-step stop. All 21,045 steps replayed exactly and independent physical
+and causal audits passed. The measured terminal distance and heading were
+0.157829 m and 0.088277 rad, with 0.273069 m minimum physical clearance
+and zero bad contacts. Git 6d9e8014 and 39 members of Release 471100544
+were read back. The earlier nonarrival remains in the record. The combined
+reference prefix, RP-CCR suffix and common correction qualify one static
+layout. Formal full-route four-method and matched dynamic comparisons
+remain open.
+
+V2659 registers one conditional static whole-suffix development case each for
+RPP, signed-sampler DWA and budgeted MPPI at the exact V2645 stopped root.
+The same registered public route, physics, full-stop, initial root and
+terminal criteria support comparison to the archived V2658 RP-CCR
+conditional arrival. Each method's route interface and solve budget are
+retained in the protocol. The CPU2 lane is serial and isolated.
+
+V2659 RPP physically executed 640 reverse steps after the common stopped
+root. Its next native result was positive at step 4,050, before an admissible
+gear change. It used the full retained brake, with 6,250 steps exactly
+replayed and audited. The bounded nonarrival was read back as Git 584715fe
+and Release 471104715. The other two method slots continue in the same
+owned serial queue. V2660 queues one saved-state route-context check at
+that exact early change, preserving the original physical disposition.
+
+V2659 signed-sampler DWA recorded 7,530 native steps, exact replay and
+successful independent audits with zero bad contacts. It produced no
+admissible signed progress at the next reverse decision and stopped.
+Git c48037ff and 47 members of Release 471105448 were read back.
+The MPPI whole-suffix branch is active in the same serial queue.
+
+V2659 closed all three conditional whole-suffix arms. RPP, signed-sampler
+DWA and budgeted MPPI recorded 6,250, 7,530 and 10,410 steps respectively,
+all replayed exactly with successful independent audits and zero bad
+contacts. All three used the retained full brake when the next native
+reply no longer provided admissible reverse progress. This gives one strict
+arrival and three bounded nonarrivals including V2658 on the same development
+layout. The tested native route followers have the registered cusp-heading
+condition, while the RP-CCR profile uses its own signed plan and brake
+schedule. An equal transition-policy comparison remains open. The
+formal denominators remain unchanged.
+
+V2660 reproduced the RPP forward response at native step 4,050. Trimming
+the route to the reverse leg still yielded a positive 0.050000 m/s native
+command. Git e042a901 and 17 members of Release 471106754 were read back.
+A posteriori rear-axle distance and yaw error relative to the registered
+public cusp at each actual full stop were 0.036321 m and 0.166242 rad
+(RPP), 0.261590 m and 0.029938 rad (DWA), 0.033504 m and 0.220880 rad
+(MPPI), and 0.131431 m and 0.057388 rad (RP-CCR). All four miss at
+least one of the 0.10 m and 0.15 rad route-cusp conditions used by
+the baseline supervisor. This identifies a transition-policy parity gap
+before a superiority claim. The joint physical safety and final-goal
+thresholds remain fixed.
+
+V2661 records an equal stopped-to-forward certification condition at all four
+audited reverse endpoints. It checks a shared straight diagnostic and each
+method's forward proposal with original prediction, path-independent shift
+standstill and full-brake rules. It preserves the previous cusp outcomes
+as counterfactual and contains no new vehicle integration or formal trial.
+
+V2661 read back all four archived stop states. Each method has an admissible
+320-step forward request with the full brake under the same transition
+rule. The modeled clearance minima for RP-CCR, RPP, DWA and MPPI are
+0.433666, 0.530858, 0.510698 and 0.546129 m. The previous public-cusp
+position and heading gate rejects all of these same observed stops.
+Git f997a27f and 34 members of Release 471110135 were read back.
+
+V2662 registers the three physical continuations from each archived stop,
+including exact physical prefix and raw reply reproduction. New movement
+uses live measured replies, one common transition and terminal contract,
+and the original full recording, replay and independent audit. The
+RP-CCR V2658 comparator is retained.
+
+V2663 registers a dynamic input-parity check after the static physical queue.
+Both measured vertical corridor stops have the same public geometry and
+different actor phases. The replacement raster follows the certified 0.05 m
+procedure. RPP and MPPI frontend grids are generated from the same archived
+phase-specific scan before and after the public map correction. No native
+solve or physical step is added.
+
+V2664 waits for actual readback of the corrected dynamic grid. It registers
+the same-phase native proposal checks from two audited dynamic stops using
+their public routes, original causal envelopes and complete brakes.
+Physical tracker-transfer feasibility and native outcomes remain separate.
+
+V2662 closed all three actual forward continuations. RPP and budgeted MPPI
+safely refused later motions and signed DWA stopped after returning reverse
+in the forward leg. New forward motion was 735, 640 and 5,125 native ticks,
+respectively. All trajectories replayed exactly, with zero bad contacts
+and independent physical and causal audits. Releases 471112300, 471113290
+and 471114681 were read back. The equal-transition comparison is
+descriptive for the one measured layout.
+
+V2663 and V2664 qualified the corrected dynamic grid and native entry
+in both actor phases. The RPP, DWA and MPPI 800-step proposals with
+complete brakes passed in both. Native RP-CCR reached its search cap
+at both roots. V2665 registers a scoped manuscript figure and archived
+static evidence table with no physical or formal additions.
+
+V2665 completed the static evidence figure, comparison report and
+manuscript update. Git ccff1570 and independent Release 471117473 were
+read back. The one-layout conditional development counts were one strict
+arrival, two safety refusals, and one bounded nonarrival.
+
+V2666 registers the six qualified dynamic baseline continuations at the
+two V2599 measured stopped roots under the corrected public map. The
+original native RP-CCR search caps remain two unexecuted physical arms.
+Follow the dedicated V2666 protocol, one-time queue gate, CPU2 ownership,
+per-arm physical records, exact replay, independent audits and remote
+readback. Shared-tracker V2627 arrivals have distinct attribution.
+
+V2666 recorded the east RPP arm through 20,475 physical ticks and an
+exact replay, including 960 new forward ticks and the full brake.
+Independent physics passed, and the original causal audit import collision
+was kept as a technical censor. V2667 runs the audit only on the same
+tape after archived readback. V2668 gates the five unused baseline arms
+on that audited result and never reruns the east capture. Saved RP-CCR
+roots show disjoint steering-rate curvature intervals at the first
+analytical expansion in both phases.
+
+V2669 registers paired first-expansion probes on the two observed root
+states and one archived production-allocator route proposal per phase.
+The unchanged common dynamic predictor independently checks the proposals
+and complete braking. It follows the V2668 queue receipt and creates
+zero physical steps or formal assignments.
+
+V2668's west RPP safety refusal is fully audited and archived
+(Git db3fad1f, Release 471127663). Both RPP records advance 960 ticks,
+then stop on static predicted clearance. The original east censor remains
+with its separate audit recovery. East DWA owns the active CPU2 arm.
+
+Both V2668 DWA arms stopped on the static prediction gate after 2,800
+new forward ticks. Complete braking, full replay and both audits passed.
+Actual readback completed for Releases 471130446 and 471133018. The CPU2
+owner is now east MPPI. V2669 continues to wait for the queue summary.
+
+V2670 freezes six new layouts before CPU4-only public geometry checks.
+Keep every registered layout and its geometry outcome. No physical or
+formal comparison is started by this wave.
+
+V2670 found one geometry-qualified prospective route without controller
+rollouts. All five other geometry dispositions remain in its ledger.
+V2672 queues zero-state map and sensor binding plus one verified whole
+reference for the eligible layout. V2671 queues the eight paired dynamic
+long-block slots on the existing corridor, subject to V2669 entry and
+CPU2 ownership. These waves preserve the original formal denominators.
+
+V2668 closed five baseline continuations, three safety refusals and two
+bounded nonarrivals, with exact replay and verified archives. V2669's
+production-based proposals passed both saved dynamic entry roots under
+the exact common safety check. V2671 east RP-CCR is now active. V2672's
+prospective static reference censored at a physical gate interruption;
+its original evidence was read back. V2673 found two geometry-qualified
+routes without physical execution. These results remain separate.
+
+V2671's first matched dynamic pair closed with east RP-CCR strict
+arrival (0.337829 m) and east RPP safety refusal (2.729517 m).
+Both passed exact replay and physical and causal audits, with Git
+and Release readback. V2674 queues fixed pose-tracking and full brake
+prediction on the two newly geometry-qualified prospective routes.
+
+East DWA closed as an audited safety refusal in the same long-block
+comparison. V2675 is queued to execute a physical static reference only
+for each V2674-qualified layout, with a fresh full brake certificate at
+each motion block and no new formal candidate assignments.
+
+West RP-CCR reached the strict stopped goal in the same paired corridor
+scope and west RPP safely refused. Both tapes passed exact replay and
+both independent audits with verified remote readback. The west DWA
+and MPPI complete the remaining two slots. V2676 records all eight
+outcomes in the manuscript after summary readback.
+
+V2671 is archived with two strict arrivals, five safety refusals and
+one bounded nonarrival. V2676 rendered the measured comparison for both
+phases and drafted the manuscript result scoped to the shared corridor.
+V2674's first prospective static reference passed full modeled braking.
+V2677 is registered to screen the common terminal arc bank from the
+eligible archived near-goal nonarrival without reopening the comparison.
+
+V2675 verified and archived the first independent static reference,
+with a strict stopped arrival and 15,000 exact physical replay steps.
+V2676's figure and manuscript entries are archived. V2677's common
+terminal screening gave no modeled strict result on west DWA. V2678
+registers four separate paired method slots on the admitted new map.
+
+V2678 closed all four independently registered slots on the north
+shifted-west opening. RP-CCR was the only strict stopped arrival at
+0.374069 m. RPP, DWA and MPPI ended as bounded nonarrivals after the
+complete brake. No safety refusals, technical censors or unexecuted
+assignments occurred in this wave. All 62,380 native steps replayed
+exactly, with no bad contacts and all independent audits passed.
+The four records and summary were read back through Git and Release.
+V2680 archived the static endpoint table, paper figure 7 and the scoped
+manuscript result. The earlier DWA success and formal denominator remain.
+
+V2679 exactly reproduced the old east-layout cap failure and qualified
+five signed reference legs using a separately counted motion budget and
+all five original brake tails. The model reached 0.298547 m with zero
+new physical steps. V2681 is the separate physical reference attempt
+under the live block-and-brake gates. Check its ownership and terminal
+record before any additional method registration for the east layout.
+
+V2681 completed the east reference physical schedule and all five
+brakes with 27,170 exact replay steps. Its original causal-audit entry
+failed on a module-name collision and remains a technical censor.
+V2682 passed the unchanged causal audit on that archived tape and
+verified a strict stopped arrival at 0.298300 m and 0.144988 rad. No
+vehicle steps or solves were added by the audit recovery. The original
+tape and the recovery were read back from separate Releases. V2683
+screens the frozen native interfaces at all five recorded leg entries
+under the same signed route context and full brake. This is a saved-root
+comparison before any new four-method physical assignment on the map.
+
+V2683 completed forty native replies or exceptions at five archived
+east leg entries. RPP passed the signed domain and full 320-step motion
+plus brake at all five roots. Signed DWA passed at the three forward
+entries, and MPPI passed at four roots under the fixed four-call screen.
+Legacy short-command RP-CCR passed one root, returned its registered
+search-cap status at one, returned zero at one and retained two technical censors.
+V2684 reproduced the two archived inputs with the profile directory
+created before the same call. Both underlying failures were old
+steering coordination assertions. Git and independent Releases were
+read back for both waves, with no physical additions. V2685 runs a
+separately registered four-method physical comparison from reset on
+this map, using the V2678 route-guided RP-CCR proposal with its archived
+reverse encoding and the same signed cusp, full brake and safety rules
+for all methods.
+
+V2685 closed the second prospectively registered static comparison with
+four bounded nonarrivals, zero arrivals, zero safety refusals, zero
+technical censors and zero unexecuted slots. All 27,420 recorded steps
+replayed exactly, passed both independent audits and had zero bad
+contacts. V2687 published all eight assignments from the two layouts
+and updated the manuscript with the east negative result after verified
+Git and Release readback. The separate east physical reference still
+qualifies at 0.298300 m.
+
+V2686 replicated the original wait-only reply at the moving reverse
+root and intervened on the production search's terminal gear and cusp
+pose separately and jointly. All four variants first proposed a full
+brake. V2688 checks the archived, measured state after that brake with
+identical public route, goal, budget and physical admission rules.
+
+V2688 closed with the original proposal in the wrong gear at the
+observed stopped root. The adjusted proposal passed independent
+admission for 400 reverse steps and the full brake. The predicted
+cusp distance of 0.074547 m remains outside the 0.07 m transition
+criterion. Both variants and their selected evidence were read back.
+V2689 runs the single admitted development continuation with an
+exact archived prefix and a fresh certificate, then stops. It does
+not open a new method comparison or permit a gear transition.
+
+V2689 recorded the complete 5,440-step stopped prefix and was censored
+before the new motion by a host monotonic timestamp comparison. The
+full physical simulation state, commands, controls, simulation time,
+contacts and measurements were equal across the two tapes. V2690 is
+the single separately registered continuation. The repaired prefix
+check retains every physical equality and ignores only that unrelated
+host clock column. The V2689 original technical censor and remote
+archive remain intact.
+
+V2690 closed with zero model construction or physical execution due
+to a missing re-export of the frozen brake-length constant. Git and
+Release readback preserved the original startup record. The actual
+capture and audit entry modules pass the import regression with the
+unchanged constant re-exported. V2691 is the separate bounded entry
+repair for the still-unexecuted same continuation.
+
+V2691 executed the 400 reverse steps and full 2,200-step stop after the
+exact 5,440-step prefix. All 8,040 steps replayed exactly and passed the
+independent physical audit. The original causal audit recorded a
+technical censor for one identical duplicate scan at tick 5,440. Git and
+Release readback preserved that record. V2692 checks the unchanged
+physical tape in an audit view with only that duplicate removed.
+
+V2692 passed the unchanged audit on all 8,040 archived steps and 1,609
+unique observations with verified remote readback. The new reverse
+continuation moved the stopped cusp distance from 0.186442 to 0.076930 m
+without a gear change or full mission arrival. V2693 is the bounded
+24-candidate saved-state correction screen under the original cusp and
+complete-stop gates.
+
+V2693 read back its 24 admissible modeled corrections, including 12
+inside the original predicted cusp pose. The selected 80-step straight
+reverse and full stop model ended at 0.047358 m. V2694 is the one new
+physical correction with an exactly matched 8,040-step prefix and
+unchanged safety and audit gates. It closes at its stopped pose.
+
+V2694 closed after 80 reverse steps and the full brake. Its 10,320
+steps replayed exactly and passed both independent audits. The
+observed cusp distance was 0.048464 m and heading error 0.109837 rad,
+within the original stopped transition tolerances. The experiment
+ended before shifting and remains a bounded mission nonarrival.
+Git and Release readback passed. Use this observed root for the next
+gated third-leg entry screen rather than reopening the V2685 results.
+
+V2695 qualified the first 2,600-step forward block with a valid
+complete brake and 2.015246 m of predicted third-leg progress.
+Its original reply and certificates were read back from Git and
+Release. V2696 is the single development arm for the measured
+reverse-to-forward transition and that same certified block.
+
+V2696 demonstrated the measured reverse-to-forward transition and
+advanced 2.022227 m toward the third cusp before completing the full
+stop. The 15,120-step tape and both audits were read back. The stopped
+pose still misses the next cusp gate. V2697 admitted the first reply
+of each method at the same archived start under the same supervisor.
+It reports separate durations and predicted progress. Only the V2696
+RP-CCR continuation has physical evidence at this entry. V2698 is
+the forward correction screen at its measured full stop.
+
+V2698 completed 90 certified forward corrections, four of which
+met the unchanged predicted third-cusp pose. The selected 400-step
+arc and full brake ends at 0.052823 m and 0.018221 rad in the model.
+V2699 is the separately registered measured correction with the
+exact 15,120-step prefix and no fourth-leg motion in this scope.
+
+V2699 completed the physical correction and stopped inside the third
+cusp gate at 0.050394 m and 0.022493 rad. All 17,720 steps replayed
+exactly and passed independent physical and causal audit. Git and
+Release readback passed. The full mission remains a bounded nonarrival.
+V2700 screens the fourth-leg reverse proposals from that measured stop.
+
+V2701 passed the fourth-leg reversal and stop. V2702 then completed
+the final east leg as a strict stopped arrival at 0.310351 m,
+0.050333 rad and near-zero speed, with 30,120 exact replay steps and
+both independent audits. This is a conditional continuation outside
+the sealed four-method denominator. V2703 screened a newly registered
+north dynamic actor geometry. Static sweep and protected-region checks
+passed and each phase had its own offline witness. The fixed phases
+had no common admissible delay. V2704 published figure 8 and the scoped
+east arrival. V2705 stopped before its one-time claim on an unbound
+local variable. V2706 checks the original two phases at their natural
+resets with the same public strip and no oracle delay or new navigation.
+
+V2700 admitted 70 modeled reverse corrections. Fourteen also met the
+original next cusp gate. The selected 400-step straight reversal
+and full stop predicts 0.063525 m and 0.084868 rad with verified
+remote readback. V2701 is the bounded physical test before leg five.
+
+V2706 measured and admitted both natural resets for the independent north
+dynamic map. The original dispatcher exited on a west Git readback timeout
+after recording both results. V2707 recovered the archive from those records
+with zero model or vehicle calls. Both measurements and the separate recovery
+summary passed actual Git and Release readback. V2708 registers one physical
+2,200-step stationary reference per phase under the same public strip, with
+the original model, state and first packet binding. No new method outcomes.
+
+V2708 east completed 2,200 stationary steps with exact replay and a passed
+physical audit. Its second audit collided with the inherited run module and
+the original east is technically censored. The original west is unexecuted.
+Both records are archived. V2709 registers a saved-tape east audit with an
+isolated import name and conditionally continues the never-executed west.
+
+V2709 completed the east saved-tape audit and the physical west reference.
+Both natural-reset stationary histories now qualify, with 2,200 exact replay
+steps each and 0.519703 m minimum actual clearance. Original V2708 censor
+and unexecuted classifications are preserved. V2710 uses the same 2,200-step
+boundary and frozen north command schedule for both moving references and
+requires a new causal five-step certificate with a retained 2,200-step brake
+at every decision. Method assignments remain unchanged.
+
+The V2710 east moving reference executed 3,265 movement steps after the
+matched stationary prefix, then completed the retained 2,200-step stop.
+The next prediction was below the original actor-clearance gate, so its
+classification is safety refusal. All 7,665 recorded steps replayed exactly
+and both audits passed. Git and Release readback passed. The west arm follows.
+
+V2710 closed with two audited safety refusals. The west reference executed
+3,275 moving steps and its full 2,200-step stop. Its 7,675 steps replayed
+exactly with no bad contact, as did the east reference's 7,665 steps. Both
+Git and Release readbacks and the summary readback completed. The two
+measured stopped roots and matching lidar histories are available for the
+next fair proposal and full-stop comparison. This wave adds no method
+outcomes.
+
+V2711 registers an independent north dynamic comparison at both authenticated
+V2710 stops. Four methods share the causal safety and motion budgets.
+Two additional RP-CCR runs share the exact proposal and decision ceilings
+and remove only the periodic-history intersection from admission. All ten
+outcomes are tracked separately from sealed formal denominators.
+
+V2711 east RP-CCR reproduced the later stopped tape and safely refused
+before a solver call because the retained physical stop had ended and a
+new standstill certificate fell below the original threshold. V2712 binds
+the earlier qualified 2,200-step stationary roots in a separate queue
+with the same methods, arm budgets and ablation. It waits for V2711
+closure and readback.
+
+Both V2711 east RP-CCR arms were refused before any solver call. The later
+west RP-CCR arm moved 7,200 steps, stopped 0.361456 m from the goal and
+missed the heading gate at 0.194904 rad. Its 17,075-step replay and both
+audits passed. V2713 waits for both registered queues and independently
+binds their paired evidence and claim scope.
+
+The two V2711 west RP-CCR arms produced byte-identical native trace files
+and both ended in bounded nonarrival with identical distance and heading.
+Each performed four queries and 130 total expansions. The east arms both
+safely refused before solving. The tested periodic-history intersection
+produced no observed progress or arrival improvement in this wave.
+
+V2711 closed with zero strict arrivals, five safety refusals, two bounded
+nonarrivals, one technical censor and two unexecuted slots. West DWA's
+18,035-step physical tape replayed exactly and passed the physical audit.
+The causal execution-reserve audit remained negative by 0.020251 m in
+one interval. Both MPPI slots remain unexecuted. V2712 claimed the earlier
+reset wave. V2714 follows with a read-only DWA reserve diagnosis.
+
+The V2712 early-root east RP-CCR reached the strict stopped goal at
+0.408252 m and 0.136509 rad. It executed 9,540 moving steps after the
+shared prefix, completed the 2,200-step brake and replayed all 13,940
+steps exactly. Both audits passed. The matched comparison is in progress.
+
+V2712 closed with one strict arrival, one technical censor and eight
+unexecuted slots. The east history ablation replayed all 14,100 steps
+exactly and passed the physical audit. Its independent causal margin at
+4,460–7,860 was negative by 0.020139 m. V2713 archived the comparison
+and claim review. V2714 and V2715 diagnose the two reserve failures,
+and V2716 registers a new equal comparison with a common 800-step
+maximum commitment and unchanged prediction, physical and brake gates.
+
+The two read-only diagnoses reproduced the original negative block
+reserves. The minima after time-aligning predicted clearance and measured
+drift were +0.008486 m for west DWA and +0.062624 m for the east ablation.
+No original outcome changed. Both diagnostic archives passed Git and
+Release readback. V2716 has the same matched inputs, original gates and
+800-step maximum motion blocks.
+
+V2716 east matched the full and axis-only RP-CCR states, contacts, lidar
+and native proposal at step 4,600. The periodic intersection admitted an
+80-step block and complete brake at a 0.282141 m actor bound. The axis
+variant refused that block at 0.190635 m and selected five steps. Both
+ended in safety refusal. The full arm moved 120 additional steps and
+finished 0.091713 m closer, with 17 versus eight native calls under
+identical limits. Both audits and actual Git and Release readbacks passed.
+
+Both V2716 west RP-CCR arms produced identical 6,820-step physical and
+sensor records. Each used eight proposals, executed 2,420 moving steps and
+completed the full brake with safety refusal. Git and independent Release
+readbacks passed for both. The four RP-CCR arms are closed and the six
+baseline slots follow. The manuscript records both phase-specific
+mechanism results, with the figure and final ledger queued under V2718.
+
+The V2716 short-block RPP baseline safely refused in both phases with
+audited full stops. Its east endpoint was closer than full RP-CCR by
+0.176445 m, while its west endpoint was farther by 0.011220 m. East DWA
+also safely refused with exact replay and independent audits. All three
+archives passed actual readback. The manuscript now states the matched
+protocol and distinguishes the local admission effect from goal arrival.
+
+V2716 closed all ten 800-step assignments with eight safety refusals,
+two bounded nonarrivals, zero strict arrivals and zero censors or
+unexecuted slots. All 72,540 recorded steps replayed exactly, both
+independent audits passed, and the full archive readback completed.
+V2717 and V2718 bind the denominator, method scope and mechanism
+figure to the paper. The finding supports local admission behavior.
+
+V2719 registers the pre-existing 2,100-step duration as the midpoint
+between the tested caps. It is a separate same-layout sensitivity wave.
+It preserves the two measured starts, methods, ablation, compute and
+decision budgets and all safety evidence requirements.
+
+V2717 archived the complete short-block claim review. V2718 archived
+the paired protocol, north results, conclusion and Figure 9 with
+actual Git and Release readback. The 2,100-step V2719 comparison
+claimed its separate execution window.
+
+The first V2719 arm, full RP-CCR in the east phase, reached the
+strict stopped goal at 0.334548 m and 0.036575 rad. Its 14,010
+native steps replayed exactly, both audits passed and Git and
+Release readbacks completed. The matched ablation and baselines
+retain their slots. V2720 awaits the complete sensitivity ledger.
+
+The V2719 east history ablation safely refused and stopped 5.976148 m
+from the goal. At the common step 4,300 the two arms returned the same
+native profile. With the periodic intersection the 400-step candidate
+and full brake had a 0.247432 m actor bound and were admitted. Axis cells
+gave 0.180065 m for the identical predicted pose and control sequence.
+The first actual control difference was step 4,501. The west variants
+safely refused with identical 6,825-step tapes. All four outcomes and
+audits passed Git and Release readback. The east strict-arrival contrast
+is conditional on this phase and cap. Baselines remain in progress.
+
+V2719 east RPP completed 10,760 replay-exact steps and both independent
+audits, ending as bounded nonarrival. Its asset upload disconnected after
+the archive was stored. V2722 verified that original archive and recovered
+the missing index with no physical calls. It continues only the five
+never-started slots, with the original assignment and time budgets.
+The pre-claim V2720 and V2721 exits remain recorded. V2723 and V2724
+await the joined ledger for the paper and the intermediate-cap figure.
+
+The continuation archived west RPP and both DWA phases as safety
+refusals with exact replay and passed independent audits. West DWA
+stopped closer to the goal than west full RP-CCR. East MPPI is active.
+V2725 prepares the north reproduction supplement and checked a fresh
+download of the original paper archive, including rejection after a
+same-size byte change. A fresh outside-host simulation remains untested.
+
+V2726 prospectively fixed four new offset-opening layouts. All four
+passed the unchanged 0.30 m continuous forward geometry screen.
+Native results remain pending. V2727 is queued to verify zero-state
+model binding and complete-brake reference prediction after actual
+geometry archive readback, with no motion or method test in that wave.
+
+The 2,100-step north cohort is closed and its ten assigned arms have
+complete audited results and actual archive readback. Full RP-CCR was
+the only strict arrival in the east phase at 0.335 m, compared with
+5.976 m for the axis-only ablation and 3.183 m for the closest baseline
+(RPP). Neither RP-CCR arm arrived in the west phase, where both arms
+were identical and DWA stopped 0.317 m closer to goal than RP-CCR.
+Across both phases there was one strict arrival, seven safety refusals,
+two bounded nonarrivals, zero technical censors and zero unexecuted.
+All 100,920 recorded native steps, including shared prefixes, replayed
+exactly. All causal and physical audits passed with zero bad contacts.
+The paired report and manuscript are bound to Git `d7fd36503` and
+Release `471353048`. The results support a phase-specific advantage
+and a matched contribution from periodic history in that phase.
+General superiority across independent layouts remains unresolved.
+
+V2727's waiting dispatcher was corrected before its one-time gate.
+The real upstream results were used in an offline exercise of the
+four input writes. Every map retained its registered hash and every
+path retained its original poses. The CPU5 wait resumed with the
+original service deadline. The repair used zero model calls.
+
+The matched-input figure, north reproduction material and four-layout
+geometry screen are archived and verified in Releases 471353703,
+471354067 and 471354289. The first V2727 layout passed native-zero and
+complete-brake prediction with a 0.676829 m static prediction bound.
+V2728 waits for the closed V2727 evidence, then dispatches the eligible
+references through the existing isolated physical verifier. This
+qualification and reference sequence adds no dynamic method results.
+
+All four V2727 layouts have now passed native-zero qualification and
+complete-brake prediction. The V2727 ledger was read back from Git
+`9e7c9a282` and Release `471358234`. V2728 claimed its one-time gate
+after verifying the bound inputs. It is preparing the serial physical
+references on CPU2, with administration and archiving on CPU5.
+
+V2728 closed with the south arm technically censored and three arms
+unexecuted. South completed 14,210 measured steps including the full
+2,200-step stop, replayed exactly, and passed the independent physical
+audit with a 0.702339 m minimum measured clearance and zero bad contacts.
+The final audit entry had a Python module-name collision. The original
+failed entry and ledger were actually read back from Releases 471360746
+and 471361160. V2729 is authorized to audit that saved tape once through
+a uniquely named module and then dispatch only the three unused slots
+within the original cutoff.
+
+The V2729 saved-tape audit passed with 2,843 verified packets, zero
+actuator reconstruction error and a 0.517691 m minimum measured
+reserve. The recovered south reference strictly reached the goal
+at 0.320312 m with the full brake. This adds zero vehicle steps and
+leaves the original censor in V2728. Git `221406dfe` and Release
+`471363331` were read back. The previously unused west reference
+now owns the two Phase locks on CPU2.
+
+West, north, and east all strictly arrived in V2729 with complete
+stops, exact replay and independent audits. Their terminal distances
+were 0.322205, 0.316859 and 0.238357 m. The four verified static
+references include the recovered south tape. The V2728 censor
+remains in its original ledger. V2729 is archived in Release 471367756.
+
+V2730 prospectively screened the four crossings. All met the actor
+sweep gates. East met the trace gate in both phases, with a first
+common evaluator delay of 12 s. The other three missed one phase
+witness each. V2731 verified both east natural-reset states,
+independent lidar and full-brake certificates. Its eight phase slots
+include two admissions and six unexecuted. Both ledgers have actual
+Git and Release verification. V2732 is registered to generate the
+paired 2,200-step stationary histories.
+
+V2732 recorded both east 2,200-step stationary references with exact
+replay and independent state, sensor and actor coverage checks.
+Each had a 0.594920 m minimum measured clearance and zero bad
+contacts. Both artifacts and ledger 471373413 passed actual archive
+readback. V2733 is registered to run the same frozen forward
+schedule in both phases, after the exact recorded prefix.
+
+Both V2733 moving references safely refused further motion and
+completed their brakes. Their audited paths covered 6,685 and 6,665
+recorded steps with zero replay error, zero bad contacts and zero actor
+coverage gap. The moving-reference ledger has actual Git and Release
+readback at 471377991. The V2734 2,100-step transfer has ten prespecified
+slots on this separate layout. The CPU4 map audit checked 57,600 cells,
+and the coordinate test preserved the public strip and axis-only hull.
+The dynamic method outcomes of this layout remain pending.
+
+V2734 claimed its single physical gate and read back source freeze
+`93354b53f`. Full RP-CCR in the positive phase began live decisions
+on CPU2 with both locks. The implemented order follows V2719's
+grouped full/ablation pairs within each phase, then the three
+baselines across phases. This differs from the text order for the
+first four arms. The ten registered slots and all common conditions
+remain bound to the frozen source.
+
+The four east RP-CCR and ablation slots all stopped safely and
+passed both independent audits and exact replay. The positive pair
+has identical 6,055-step tapes and terminal distance 6.005547 m.
+The negative pair gives a matched five-step admission contrast at
+step 3,880. Periodic history was admitted at 0.251664 m and the
+axis-only bound was 0.241131 m. First actual control difference
+was step 3,881. Both arms remained short of the strict goal at
+5.977056 and 5.987532 m. The four Releases were read back. The
+baseline slots continue in their original order.
+
+V2735 is queued for the complete two-layout readout and manuscript
+update, with a paired tape and candidate comparison. V2736 is
+queued to re-evaluate the final refused proposal at each measured
+stopped state, using archived inputs and the unchanged complete
+brake. It adds no vehicle steps or new solver queries.
+
+Positive-phase RPP safely stopped at 5.986593 m, 0.018954 m
+closer than full RP-CCR. It replayed all 5,750 recorded steps
+exactly, passed both audits and was read back in Release 471387088.
+Five slots are archived as safety refusals. Negative RPP is active.
+
+Negative RPP stopped 0.569627 m from goal on the east layout. Its
+last reply was a reverse command outside the registered forward
+domain. This was a bounded nonarrival with exact replay and both
+audits. Positive DWA safely refused further motion after 4,200
+movement steps and ended at 6.012342 m. Both arms were read back
+in Releases 471389129 and 471390751. Seven slots are archived
+with six safety refusals and one bounded nonarrival.
+
+V2737 completed the supplementary 41–96 s geometry screen on CPU4.
+The south, west, and north layouts each have two-phase witnesses
+when the original and supplementary integer grids are considered.
+Their positive and negative witness pairs are 52/4, 4/52 and
+54/5 s. None shares one feasible integer delay across both phases.
+The original V2730 ledger stays intact. V2738 waits for its new
+archive readback and then binds the six zero-state slots. Neither
+wave adds a new physical navigation or method outcome.
+
+Negative DWA safely refused with a complete stop, exact replay
+of 8,600 recorded steps and zero bad contacts. It stopped at
+6.012342 m and has verified archive 471392396. Eight slots are
+archived with seven safety refusals and one bounded nonarrival.
+Both MPPI slots remain in order, with the positive slot active.
+
+The east V2734 transfer finished all ten assigned slots. There were
+zero strict arrivals, seven safety refusals and three bounded
+nonarrivals, with zero technical censors and zero unexecuted slots.
+Both MPPI trials stopped short. All 82,630 recorded native steps,
+including repeated prefixes, had exact replay. The full ledger has
+verified Release 471396910. V2735 is publishing the two-layout
+readout. The east evidence establishes a local admission contrast
+and does not establish an arrival advantage.
+
+V2739 is registered to generate six matched stationary anchor slots
+after actual V2738 readback. A layout can enter only with both
+audited natural resets. The six original slots remain visible, with
+no new method outcomes from the stationary wave.
+
+The two-layout outcome readout and Figure 11 were verified in Git
+`65dcde6a4` and Release 471397449. The new manuscript revision
+aligns the front matter and conclusion with the observed local
+admission effects and the phase-specific north arrival. Its
+evidence reconciliation is queued as V2740.
+
+V2736 reproduced the original full-arm refusal certificates and
+screened the same requests from the two measured stopped states.
+No archived proposal passed both the full brake and 0.005 m progress
+test after stopping. All reported actor coverage gaps were zero.
+Release 471398384 was read back. V2741 will query fresh native
+proposals from those same two measured roots after the preceding
+work closes. It records solver calls and zero vehicle steps.
+
+V2737 supplementary geometry has verified Release 471398740.
+V2738 recorded the six reset and complete-brake checks and is
+finishing archive readback before V2739 starts.
+
+V2738 closed with all six natural-reset, lidar and full-brake
+predictions admitted and zero new vehicle steps. Git `5a5602077`
+and Release 471402502 were read back. V2739 exited during source
+freeze on lock contention. Its scheduling claim, empty owner file
+and terminal exit remain in place. All six physical slots were
+unexecuted. V2742 has claimed the six unused stationary-reference
+slots under the original cutoff. It writes its own ownership ledger.
+
+V2740 verified the amended manuscript in Git `7048007c4` and
+Release 471402866. The manuscript reports local admission effects
+and the phase-specific north arrival. Overall superiority against
+strong baselines remains unresolved.
+
+V2741 exited before issuing a native proposal. Its saved-state
+entry could not import the frozen RP-CCR solver. Git `c1d198eea`
+and Release 471403578 contain the failed screen. V2743 is registered
+to bind the original solver import and continue the two unused
+saved-root queries within their original limit after V2742 releases
+CPU2. The V2743 CPU5 service is waiting on V2742. Its syntax, original
+solver identity and runner binding passed a zero-call preflight. The
+screen adds zero vehicle steps.
+
+V2744 is queued behind V2742 and V2743. It preassigns all six
+supplemental moving references and uses each layout's original
+qualification tape, the same physical 2,200-step prefix in both
+phases and the registered axis mapping. The tape, domain, axis and
+audit bindings passed preflight. Comparative method outcomes remain
+at zero for this wave.
+
+V2742 exited 0. All six stationary references completed and independently
+passed 2,200 measured steps each, with 13,200 exact replayed steps
+and zero bad contacts. The lowest measured clearance across them was
+0.714920 m. Git `0a0d6b275` and Release 471410358 verify the ledger.
+The six arm receipts and the ledger verify 416 archive members.
+
+V2743 exited 0 with 19 new native proposal calls and zero
+vehicle steps. On the positive east endpoint, only MPPI passed
+the standalone brake, candidate brake, coverage and progress checks.
+Its 80-step candidate had 0.006832 m predicted progress and 0.244450 m
+predicted actor clearance. None qualified at the negative endpoint.
+Git `d099179c9` and Release 471411305 verified 43 archived members,
+including the proposal and candidate logs. A physical attempt would
+require a separate bounded entry from the same measured state.
+
+V2744 froze its sources and started the positive south moving
+reference. Its recorded CPU2 child holds both Phase locks. The
+reference wave has not added any comparative method assignments.
+
+V2744 closed with one technical censor and five unexecuted moving
+references. The south positive reference recorded and exactly
+replayed 6,695 vehicle steps. The physical independent audit stopped
+because the capability summary omitted its minimum clearance field.
+Git `243226bcb` and Release 471413280 preserve the failed tape.
+Git `51288c404` and Release 471413914 verify the original ledger.
+V2745 is registered for one saved-tape audit, followed by the five
+unused slots after that audit and its readback pass. The original
+motion and safety rules and window stay fixed. The local source,
+recorded-clearance and unused-slot checks passed.
+
+V2745 recovered the positive south tape with zero new vehicle steps.
+Both independent audits passed and the recovered disposition was a
+safety refusal. Negative south ran 6,700 new steps and also closed as
+an audited safety refusal. Release 471416511 verifies the recovered
+audit and Release 471417808 verifies the new negative reference.
+The west positive arm is running in the original continuation.
+
+V2746 preassigns eight comparative method slots and two axis-only
+RP-CCR ablation slots on south, using the original budgets and
+exact stationary prefixes. CPU4 independently verified its shared
+57,600-cell public grid against both phase maps. The dispatcher
+waits for verified V2745 closure before opening any method slot.
+
+V2745 completed and independently audited both west moving references
+as safety refusals. Positive west recorded 6,645 steps with
+0.547043 m minimum clearance. Negative west recorded 6,610 steps
+with 0.272591 m minimum clearance. Git `3f108de70` and `75f79629b`
+and Releases 471419030 and 471420258 verify both tapes.
+
+V2747 preregisters the west layout's eight method and two axis-only
+RP-CCR slots. It binds the established fixed-world-x actor gate
+to the west public strip. It must wait for the V2746 ledger and
+its readback before claiming CPU2. The source and static bindings
+passed preflight and the common grid is being verified on CPU4.
+
+V2745 closed all six original moving-reference slots as audited
+safety refusals after the documented south audit recovery.
+The tapes contain 40,140 exactly replayed physical steps, of which
+33,445 are newly executed in V2745. No bad contact and no formal
+method outcome was added. The lowest measured clearance is
+0.263186 m. Git `ba7182bea` and Release 471423067 verify the ledger.
+V2746 has claimed its once-only marker and is freezing the south comparison.
+
+V2747's 57,600-cell west raster passed independently and its CPU5
+service waits behind V2746. V2748 preregisters eight method and two
+equal-budget ablation slots in the different north offset layout.
+Its original fixed-y input, both measured anchors and both audited
+moving tapes passed the binding preflight. CPU4 verified its shared
+57,600-cell raster. It waits behind V2747 and keeps the earlier V2719
+north experiment in its own scope.
+
+V2746 froze the south comparison in Git `f8b43cab3`. The
+positive full-RP-CCR slot owns CPU2 and both Phase locks and has
+entered the live decision log. V2747 and V2748 are queued in order.
+V2745's seven independently verified archives cover 292 members
+and reclaimed 39,325,696 bytes of exact verified transfer copies.
+
+V2746 positive full and axis-only RP-CCR both safely refused at
+6.041853 m. Their 6,100-step tapes, contacts and lidar are identical,
+with seven calls and 473 expansions each. Git `9b0cb4f3c` and
+`c1da6987f` and Releases 471425085 and 471426509 verify both slots.
+Negative full RP-CCR reached strict stopped arrival at 0.422074 m.
+All 13,260 recorded steps replayed exactly, with 0.665918 m minimum
+actual clearance and zero bad contacts. Git `e37d57a3f` and
+Release 471428780 verify this arm. Its ablation and the strong
+baseline comparators are still pending.
+
+V2749 is registered to reconcile all three supplemental ledgers
+for the paper evidence review. The archive reader, mixed-status
+denominator handling and six-panel figure passed offline preflight.
+The readout waits for all three original queues to close.
+
+Negative south axis-only RP-CCR also reached strict stopped arrival
+at 0.422074 m. The negative pair shares all 13,260 recorded steps,
+contacts and lidar, six native calls and 293 expansions each. At
+step 3,800, the same accepted 160-step request gave predicted
+actor lower bounds of 0.326861 m with full history and 0.286352 m
+with axis-only history. Both passed and their controls stayed
+identical. Git `7facb3ed4` and Release 471430999 verify the ablation.
+The four RP-CCR-family slots on south are archived, with two strict
+arrivals and two safety refusals. The positive RPP arm is running.
+V2749's CPU5 service is queued behind the three comparison ledgers.
+
+V2746 positive RPP safely refused at 6.050515 m. Negative RPP
+reached strict stopped arrival at 0.326386 m after 7,500 new
+motion steps, five solver calls and exact replay of all 11,900
+recorded steps. Full RP-CCR in the same negative phase arrived
+at 0.422074 m after 8,860 new motion steps and six calls.
+The recorded forward requests were 0.10 m/s for RPP and
+0.08 m/s for RP-CCR within the shared domain. Git `49d5c82f3`
+and `71f163bfc` and Releases 471432206 and 471433964 verify both
+RPP arms. The southern negative arrival is shared with a strong
+baseline. Six slots are archived with three strict arrivals and
+three safety refusals. DWA and MPPI continue in protocol order.
+
+Both V2746 DWA phases safely refused at 6.083123 m after the
+complete brake. Each recorded and exactly replayed 8,600 steps
+and passed both independent audits. Git `9e89152a5` and
+`4e4b71a3e` and Releases 471435452 and 471437010 verify the
+two slots. Eight south slots are archived, with three strict
+arrivals and five safety refusals. MPPI is the remaining baseline.
+
+V2746 closed all ten south assignments with three strict arrivals
+and seven safety refusals. Both MPPI phases safely refused at
+6.043087 m and 6.077131 m. All 107,560 recorded steps replayed
+exactly and passed both independent audits, with zero bad contacts.
+Git `91e9cebeb` and Release 471442668 verify the ledger. Positive
+south had no strict arrival. Negative south had full RP-CCR,
+axis-only RP-CCR and RPP arrivals. V2747 froze in Git `ee57bdfdf`
+and started the positive west full-RP-CCR slot.
+
+V2750 is registered to integrate V2749's verified results and
+figure into a separate manuscript subsection, with the exact
+source and layout reproduction inventory. Its manuscript anchors,
+denominator rendering and original phase parameters passed offline
+preflight. It preserves the prior archive and only derives
+descriptive comparisons from completed ledgers.
+
+V2750's CPU5 service is active and waiting for V2749. No
+manuscript bytes were changed before the new evidence readback.
+
+V2747 positive full and axis-only RP-CCR both reached strict
+stopped arrival at 0.356508 m. Their 13,180-step tapes, controls,
+contacts and lidar are identical. Both used nine calls and
+365 expansions. Git `a7940087c` and `f497a815c` and Releases
+471445146 and 471447397 verify those arms. Negative full RP-CCR
+safely refused at 6.074929 m after 6,025 exactly replayed steps.
+Git `b9b8d4d17` and Release 471448830 verify the arm.
+
+V2751 is registered for a separate matched-candidate bound readout
+after the supplemental ledgers. It distinguishes measured prediction
+bound changes, admission differences and actual endpoint changes.
+Unused and divergent candidate keys stay outside the matched sample.
+An offline check on the south and west traces passed, with no new
+model, solver or vehicle work.
+
+Negative west axis-only RP-CCR also safely refused at 6.074929 m.
+The full and axis-only negative tapes agree across all 6,025 steps.
+Git `73c705ccd` and Release 471450235 verify the ablation. All four
+west RP-CCR-family assignments are archived. A preliminary
+same-input analysis of the four completed south and west ablation
+pairs found 115 common candidate evaluations. Full history raised
+the measured actor-clearance lower bound for 54 and left 61 equal.
+No matched candidate changed admission in those four pairs.
+V2751 is queued for the full verified calculation after V2750.
+
+V2747 positive RPP reached strict stopped arrival at 0.164899 m
+with 7,500 motion steps and five calls. Full RP-CCR in the
+same phase arrived at 0.356508 m with 8,780 motion steps and
+nine calls. Negative RPP safely refused at 6.067119 m.
+Git `f4a9cdb93` and `5868683b9` and Releases 471452069 and
+471453599 verify both. Positive DWA safely refused at 6.076434 m.
+Negative DWA closed as a bounded nonarrival at 6.071752 m.
+Git `9d1f9aa46` and `f01776557` and Releases 471455232 and
+471456979 verify the DWA tapes. Eight west slots now comprise
+three strict arrivals, four safety refusals and one bounded
+nonarrival. The two MPPI slots continue.
+
+V2752 is registered to vary request speed at the same first
+measured root, duration and curvature for the original south
+and west RP-CCR and RPP proposals. It includes both phases,
+preserves the original decisions and reproduces the original
+brake certificates before screening 0.08 and 0.10 m/s.
+The eight pinned first requests and input hashes passed the
+zero-call preflight. The diagnostic adds no plant steps.
+Its CPU5 service is queued behind the comparison and manuscript readouts.
+
+V2747 closed all ten west slots with three strict arrivals,
+six safety refusals and one bounded nonarrival. Both MPPI phases
+safely refused, at 6.087207 and 6.100229 m. All 106,295 recorded
+steps replayed exactly, with zero bad contacts and 0.308638 m
+minimum measured clearance. Git `fe55728ac` and Release 471462717
+verify the ledger. Eleven archives verified 766 members and
+reclaimed 95,408,128 bytes of exact transfer copies.
+
+V2748 froze the north offset comparison in Git `64fe0a833`. Its
+positive full-RP-CCR child holds CPU2 and both original locks.
+For context, the four closed development layouts so far provide
+eight within-layout phases per method. Strict arrivals are
+3 full RP-CCR, 2 axis-only RP-CCR, 2 RPP, 0 DWA and 0 MPPI.
+The only full-RP-CCR arrival absent from both its ablation and
+the three baselines is the earlier phase-specific north outcome.
+These counts are descriptive and the north offset outcome is pending.
+
+V2748 positive full RP-CCR completed a safety refusal at 6.015580 m.
+All 6,115 recorded steps replayed exactly, with minimum measured
+clearance 0.346267 m and zero bad contacts. Git `f0698a7b9` and
+Release 471464509 verify the first slot. Positive axis-only RP-CCR
+has taken over CPU2 under the same pair contract.
+
+V2748 positive axis-only RP-CCR also safely refused at 6.015580 m.
+Both positive tapes are identical across 6,115 steps with ten
+calls and 649 expansions each. Git `b35734d78` and Release
+471465901 verify the ablation. In the negative phase, full
+RP-CCR reached strict stopped arrival at 0.352020 m and axis-only
+safely refused at 6.011799 m. All 13,260 and 6,120 recorded
+steps replayed exactly and passed both independent audits.
+Git `892574288` and `1d77a26d0` and Releases 471467945 and
+471469336 verify the pair.
+
+At negative step 3,800, full and axis-only RP-CCR used the same
+measured input and 160-step native request. Predicted poses and
+controls match. Full history certified 0.305151 m and the axis-only
+bound was 0.221693 m. Full accepted 160 steps and axis-only accepted
+80 steps. The first realized control difference was at step 3,881.
+This is an arrival contrast with the equal-budget ablation on a
+second layout. Its baseline slots remain pending.
+
+V2748 negative RPP also reached strict stopped arrival. It
+finished 0.238243 m from the goal after 7,500 new motion steps
+and five calls, compared with full RP-CCR at 0.352020 m after
+8,860 steps and six calls. Positive RPP safely refused.
+Git `61346b3f4` and `40b5754d7` and Releases 471472621 and
+471470635 verify both. Both DWA phases safely refused.
+Positive MPPI closed as a bounded nonarrival. Nine slots
+are archived with two strict arrivals, six safety refusals and
+one bounded nonarrival. Negative MPPI is the final slot.
+
+V2753 is registered to check whether each of the three observed
+matched admission differences persists at 0.10 m/s on the
+same saved root, curvature and duration. The six archive-backed
+inputs and the verified crossing requests passed preflight.
+It follows V2752 on CPU2 under the original brakes and safety
+gates and adds zero plant steps and native proposal calls.
+
+V2748 closed all ten north offset slots with two strict
+arrivals, six safety refusals and two bounded nonarrivals,
+with no technical censors or unexecuted slots. All 79,615
+steps replayed exactly and passed both audits, with zero bad
+contacts and minimum physical clearance 0.308614 m. Git
+`6216d6950` and Release 471478717 verify the ledger. Its 11 archives
+verified 756 members and reclaimed 83,025,920 exact temporary bytes.
+
+The three supplemental ledgers record 8 strict arrivals, 19 safety
+refusals and 3 bounded nonarrivals across 30 assignments. Across all
+five comparable development layouts, the strict arrival counts are
+4/10 full RP-CCR, 2/10 axis-only, 3/10 RPP, 0/10 DWA and 0/10 MPPI.
+Full RP-CCR out-arrived its equal-budget ablation in two phases on
+different layouts. Three RPP arrivals shared the phase with full
+RP-CCR and had smaller terminal distance and fewer motion steps.
+The difference supports a phase-specific mechanism and does not
+establish general system superiority. V2749 has entered the
+verified readout for manuscript integration.
+
+V2749 and V2750 both exited 0. Git `c6d1b8867` and
+Release 471479959 verify the 30-slot supplemental readout
+and six-panel stopped-distance figure. Git `ea7f82619`
+and Release 471480384 verify the manuscript section 6.10,
+updated abstract and conclusion, figure 12 and reproducibility
+inventory. The evidence remains a development comparison.
+V2751 verified the 186 same-input supplemental candidate pairs.
+Full history raised 90 lower bounds, left 96 equal and crossed
+the admission gate once. Git `8547baa2e` and Release 471480645
+verify the report.
+
+V2752 exited 1 before the once-only marker during JSONL input
+verification. No solver or plant worker was dispatched. V2754
+retains that entry failure and queues the original unused screen
+after V2753. It verifies the same JSONL logs as bytes before
+the unchanged worker reads them. Its outer deadline remains
+the conservative original V2752 cutoff.
+
+V2753 exited 1 before any candidate prediction because it
+compared absolute wall-clock stamps across the command logs.
+All five physical command fields match through each original
+witness, and the complete simulation clock, native states,
+contacts and lidar match. Git `2e9092992` and Release 471481683
+verify the failed entry. V2755 retains the failure and waits
+behind V2754 to run the three unused calculations under the
+original worker cap and cutoff.
+
+V2754 and V2755 both closed with zero new native calls or
+vehicle steps. V2754 reproduced the original first-root
+certificates and screened 56 matched-duration speed pairs.
+Raising the request from 0.08 to 0.10 m/s lost six admissible
+1,600-step candidates, with no gained admission. In three
+of the four layout phases, both native proposals reduced their
+longest qualifying tested duration from 1,600 to 800 steps.
+Git `adae464f5` and Release 471483326 verify the result.
+
+V2755 reproduced the three decisive admission crossings.
+At 0.10 m/s, both arms refused the original north 400-step
+request. The full-history admission persisted on the east
+five-step and north offset 160-step requests, while their
+axis-only versions still refused. Git `f60ceb35a` and
+Release 471484609 verify the result.
+
+V2756 is registered to screen 0.10 m/s at every previously
+admitted full RP-CCR segment across the six supplemental phases.
+It uses the original saved roots, requests and individual
+certificates, with no new native calls or vehicle steps. All
+42 admitted segment bindings and 392 source hashes passed
+the offline preflight. The aim is to qualify a separate
+speed-selection development pilot without widening the safety gates.
+
+V2757 preregisters a conditional four-slot physical development
+pilot on the two north offset phases. Full and axis-only RP-CCR
+share the frozen native proposer and work limits. Each already
+admitted nominal segment may receive one faster proof with
+the same duration and curvature, original safety floors and
+complete brake. The original admitted request remains available.
+Entry requires a verified V2756 faster-segment witness. The
+selector, fallback, original-goal guard and error logging
+passed the offline policy preflight.
+
+V2756 exited 0. It reproduced all 42 original admitted segment
+proofs. At 0.10 m/s, 33 complete-brake predictions were admitted
+and 19 met the additional progress and terminal-pose criteria.
+Six eligible witnesses came from north offset, including the
+negative crossing and later segments. Git `453eca737` and
+Release 471487993 verify the saved-screen result. V2757 has
+claimed its once-only marker and admitted the four paired
+development slots.
+
+V2757 froze the pilot in Git `f38d230e9`. The positive
+full-RP-CCR slot holds CPU2 under both locks. Its live log
+selected a certified 0.10 m/s 80-step request at step 3,800.
+Its terminal result and independent replay are still pending.
+
+V2757 positive full and axis-only RP-CCR both completed safety
+refusals at 6.013833 m. Their 6,100-step tapes are identical,
+with seven native calls and six additional certificates each.
+Each executed one faster 80-step segment. Both replayed exactly
+and passed both independent audits with zero bad contacts.
+The first control difference from the original positive full
+RP-CCR tape occurs at step 3,801. Git `bf9eb73b2` and
+`adaed1ff1` and Releases 471489667 and 471490980 verify the
+results. Negative full RP-CCR has taken over CPU2.
+
+V2758 is registered to test fresh original native proposals at
+the positive full-RP-CCR pilot stopping state, using the one
+audited root across all four methods and the shared RP-CCR
+ablation reply. Its syntax, native module identity and archived
+stop checks passed offline. It adds zero vehicle steps and waits
+for pilot closure before beginning.
+
+V2757 negative full RP-CCR retained strict arrival at 0.267566 m.
+It executed four certified faster segments with five native
+calls and five additional certificate attempts. It used 7,560
+motion steps, 1,300 fewer than original full RP-CCR. The earlier
+RPP arm used 7,500 motion steps and stopped at 0.238243 m.
+Replay of the new 11,960-step tape was exact and both audits
+passed, with 0.663747 m minimum clearance and zero bad contacts.
+Git `7bb2a2061` and Release 471492872 verify this arm.
+
+V2759 and V2760 preregister the unchanged speed selection for
+the two south and then the two west phases. Both variants have
+the same original proposer and one extra certificate per
+admitted nominal segment. The four-slot registrations, frozen
+selector binding and V2756 eligibility passed preflight for
+each layout. Entry requires the preceding archived pilot or
+transfer to have no technical censor. Prior result denominators
+and the original paper claims remain separate.
+
+V2757 closed all four pilot slots with one strict arrival
+and three safety refusals, with no technical censors or
+unexecuted slots. The adaptive negative axis-only arm safely
+refused at 6.013833 m. The pilot's 30,260 recorded steps all
+replayed exactly. Git `5e384ebbb` and Release 471494490
+verify the ledger. The saved positive-stop screen V2758 has
+claimed its once-only marker. V2759 and V2760 are queued
+behind the preceding archived scopes.
+
+V2758 exited 0. At the shared positive stopped root (native
+step 6,100), the original standalone 2,200-step brake passed
+under both forecasts with 0.248775 m predicted actor clearance.
+None of the 15 fresh native calls supplied an eligible forward
+request. DWA returned no admissible progress reply and the
+other tested candidates failed the progress certificate.
+Git `715a19924` and Release 471495239 verify the zero-step screen.
+V2761 preregisters a single certified stationary observation
+refresh at this same audited root. Its physical entry awaits
+the existing transfer waves and a newly bound worker.
+
+V2759 froze the south speed transfer in Git `dc4d7e431`. Its
+positive full-RP-CCR child owns both CPU2 locks. West waits
+for the south transfer's terminal ledger.
+
+V2759 positive full and axis-only RP-CCR both safely refused
+at 6.041853 m, matching the original south stopping result.
+Each recorded and exactly replayed 6,100 steps. Git `7318f09fa`
+and `67e0cbaae` and Releases 471496978 and 471498346 verify
+the two slots. The negative full arm holds CPU2.
+
+V2761's saved-root authority, exact prefix, independent sensor
+audit and native screen bindings passed preflight. Its single
+stationary observation refresh is registered behind the two
+certified-speed transfer waves and keeps the original thresholds.
+
+V2759 closed with two strict arrivals and two safety refusals.
+Both negative-phase arms reached 0.359786 m in 7,560 motion
+steps, used four faster segments from five extra brake checks,
+and replayed all 11,960 recorded steps per arm exactly. The
+original full arm used 8,860 motion steps and stopped at
+0.422074 m. Original RPP used 7,500 steps and stopped at
+0.326386 m. The registered south ledger has no censors or
+unexecuted slots. Git `84117e398`, `505819914`, and `8c4097f69`
+and Releases 471500158, 471502086, and 471502327 verify the
+negative arms and final ledger, respectively. V2760 took its
+once-only marker and started its first west arm under both locks.
+
+V2761 and V2762 both have CPU5 services within their registered
+57,000 and 59,000 s bounds. V2761 waits for the west transfer
+before the registered stationary refresh. V2762 waits for that
+refresh to release both locks. Its preflight reconciled the north
+offset and south arms and tested the rendering with explicit
+unexecuted dispositions. It will bind all twelve slots, add
+manuscript §6.11 and its reproduction inventory, and verify
+both in Git and Release. No paper or simulation output is added
+by this preflight.
+
+V2760 positive full RP-CCR reached strict arrival in 7,160
+motion steps with a 0.255812 m stopped distance. The original
+full arm used 8,780 steps at 0.356508 m. Original RPP used 7,500
+steps at 0.164899 m. This speed arm selected six faster segments
+from six additional brake checks and passed both audits with
+11,560 exact replay steps and zero bad contacts. Git `f99b95766`
+and Release 471504529 verify this arm. The positive axis-only
+arm reached the same result, in Git `0c51b074b` and Release
+471506330. The archived trace columns, contact histories and
+sensor packets agree within each of the west-positive and
+south-negative pairs. Command values agree after excluding
+collection timestamps. The west negative full arm now holds
+CPU2 in the registered sequence.
+
+V2760 closed with two strict arrivals and two safety refusals.
+Both negative arms stopped at 6.074929 m, selected none of their
+six faster alternatives and each replayed 6,025 steps exactly.
+Git `316f618f2`, `8dfa6bb82` and `18ba390f8` and Releases
+471507640, 471509009 and 471509251 verify both arms and the
+final ledger. West has no censors or unexecuted slots.
+
+V2761 recorded its entire 2,200-step stationary refresh. All
+8,300 recorded steps replayed exactly, the independent physical
+audit passed, and minimum physical clearance was 0.309677 m
+with zero bad contacts. An import collision in the subsequent
+causal audit left the planned native endpoint calls unexecuted.
+The original exit 1, recorded steps and failure are preserved in
+Git `5fb8878a6` and Release 471510363. V2764 has a new once-only
+recovery service for the archived tape audit and the unexecuted
+screen. Its scoped module binding passed preflight. No new
+vehicle integration is authorized in this recovery.
+
+V2762 closed and archived manuscript §6.11 and the speed
+reproduction inventory in Git `abe83a1d4`, Release 471511684.
+The twelve adaptive slots yielded five strict arrivals and
+seven safety refusals. Full and axis-only RP-CCR arrived in
+three and two of six phases. Full and original RPP arrived in
+the same three phases. V2763 matched 162 nominal requests and
+30 faster requests in the six paired tapes. The single nominal
+gate crossing was at step 3,800 on north offset negative, with
+0.305151 m for full and 0.221693 m for axis-only. The arms then
+selected 160 and 80 steps at 0.10 m/s and their first control
+difference was step 3,881. V2763's claim evidence is archived in
+Git `c0b0ef4f0`, Release 471512287. Neither readout adds new
+formal assignments.
+
+V2764 independently verified all 440 additional lidar packets
+and the original brake certificate. Actor coverage gap and
+actuator reconstruction error were zero. The remaining physical
+reserve was 0.098649 m and minimum clearance was 0.309677 m.
+The native startup then failed before any query because the
+frozen proposer module directory was absent from the import
+path. Both dispositions are archived under Git `e66f6688c` and
+Release 471512990. V2765 reuses the verified audit and binds
+the original V2758 proposer directory and hash before the
+first and only registered endpoint screening. Its CPU2 child
+has rebuilt the saved root without vehicle integration.
+
+V2765 exited 0 with seven native calls and zero new vehicle
+or physical replay steps. At the independently audited step
+8,300 root, full RP-CCR, RPP, DWA and MPPI have forward
+requests admitted with complete brakes. Axis-only RP-CCR
+rejected on the shared reply. Admitted motions are 80, 2,100,
+160 and 160 steps, respectively. Git `73daa6d4a` and Release
+471514578 verify the screen. This establishes renewed local
+admission. V2766 preregistered and launched the five full
+continuations from that exact common tape, with the sealed
+first replies and no change to the safety gates or previous
+denominators. The only new navigation is in that bounded
+development wave.
+
+V2766 claimed its once-only marker and froze source in Git
+`9e422d7eb`. The full arm owns the original CPU2 locks. It
+reproduced the 8,300-step root, executed the verified 80-step
+initial request, and admitted two subsequent 2,100-step
+segments from newly measured roots. Terminal replay and
+independent evidence remain pending for this arm.
+
+V2766 full RP-CCR reached strict arrival from the positive
+north offset refreshed root. It used 7,180 new motion steps
+and the complete 2,200-step final brake, and stopped at
+0.375611 m with a 0.020890 rad heading error. All 17,680
+recorded steps replayed exactly. Both audits passed with
+zero bad contacts and actor coverage gap and minimum physical
+clearance of 0.309677 m. One archived reply was reused and four
+later calls were live. Git `bd70a0a58` and Release 471519073
+verify this result. The equal-budget axis-only arm has taken
+the CPU2 lane. The remaining paired outcomes are open.
+
+The V2766 axis-only arm safely refused after four 500-step
+waits and no forward motion. It completed the 2,200-step
+brake at 6.014142 m with all 12,500 steps exactly replayed
+and both audits passed. Git `0799fdc87` and Release 471521099
+verify the arm. At the shared root the identical 80-step
+request and predicted pose/control certificates had actor
+bounds of 0.294877 m and 0.211561 m, respectively. The first
+realized control difference was step 8,301. RPP is active
+under the same five-arm registration.
+
+V2767 preflight verified the SVG, the matched request witness
+and paper accounting with explicit unexecuted slots. Its CPU5
+service waits for the verified five-slot V2766 ledger before
+generating manuscript §6.12, Figure 13 and the reproduction
+inventory within the registered 17,000-second bound.
+
+V2766 RPP recorded a bounded nonarrival at 0.648215 m after
+6,300 motion steps. Its successful native reply at step 14,600
+requested -0.05 m/s, outside the registered forward domain.
+The original standalone brake was admitted and 16,800 steps
+replayed exactly. Git `1227a4a2c` and Release 471523418 verify
+the outcome. DWA safely refused after 335 motion steps with a
+5.927191 m stopped distance and 10,835 exactly replayed steps,
+verified by Git `a3703a339` and Release 471525116. MPPI holds
+the original locks and is the final registered arm.
+
+V2768 is queued behind V2766 and V2767. It reconstructs the
+three accepted RPP decisions from the archived tape and checks
+the seven registered durations using each identical original
+native reply. It reports predicted pose, progress and complete
+brake outcomes under the unchanged forward domain. Its local
+receipts and exact original reply bindings passed preflight.
+
+V2766 closed all five slots. MPPI stopped at 6.005495 m
+after 160 motion steps and twelve zero replies at its next
+root. All 10,660 MPPI steps replayed exactly in Git `6d2739189`
+and Release 471526699. The final ledger has one strict
+arrival, two safety refusals, two bounded nonarrivals, zero
+technical censors and zero unexecuted slots. All 68,475
+recorded steps replayed exactly. The ledger was read back
+in Git `9547136bb` and Release 471526901. This completion
+contrast is conditional on the tested refreshed root and
+registered forward-domain interfaces.
+
+V2767 archived manuscript §6.12, Figure 13 and the trace
+inventory in Git `c8af1cae6` and Release 471527650. Visual
+review verified Figure 13 and the temporary preview was
+removed by exact hash under both locks. V2768 reproduced
+the original RPP forecasts and evaluated 21 durations on
+three archived roots. None reached both pose goals. The
+closest eligible prediction was 0.441561 m with 0.239396 rad
+heading error. Git `68ae879b8` and Release 471528423 verify
+the diagnostic. V2769 integrated the original reverse reply,
+MPPI's zero replies and the scope of the refresh in Git
+`15162a606` and Release 471529471. The original paper and
+experiment anchors remain intact.
+
+V2770 preregistered the original south-positive and
+west-negative refused roots and launched one bounded
+qualification service. It checks complete brake authority
+and the same four native interfaces on the two audited tapes.
+It adds no execution or physical replay and does not change
+the closed V2766 result.
+
+V2770 recorded south RP-CCR and RPP replies and the
+axis-only read of the shared reply. A source-list filter
+omitted the frozen DWA source under runs. The DWA entry
+stopped before a solver call, producing a south technical
+censor and unexecuted west slot. Git `04cf4af06` and Release
+471531592 preserve this exit 1 and partial evidence. V2771
+keeps those categories, binds the complete original source
+manifests and reuses the two recorded south replies. Its
+first pre-once transport attempt stopped because the partial
+files appeared in Release and were absent from the Git list.
+The original entry log, source and exit are retained. All
+six partial files match the independent Release index and
+enter the prelaunch Git readback. The correction is running
+within the original outer deadline. No new vehicle steps
+were taken in either entry.
+
+V2771 completed the south native replies but exited before
+the south summary because the reused RP-CCR reply did not
+import a live planner module. The five reply files and their
+candidate logs, including the axis-only view, were read back in Git
+`686b38789` and Release 471533976. West remains unexecuted.
+V2772 binds those files and explicitly loads the verified
+planner before reconstructing the south summary. Its only
+new native calls are for the original west root. The new
+source freeze is Git `e615cfec1`, with the isolated CPU2
+worker active under both locks.
+
+V2772 exited 0. The south-positive stop at step 6,100 has
+no eligible forward request, with 15 archived native calls
+reused. Both standalone brakes passed with a 0.247672 m
+actor bound. The west-negative stop at step 6,025 has an
+eligible 80-step MPPI request after seven new native calls.
+Its actor bound was 0.248301 m and predicted progress was
+0.006375 m. Both standalone brakes passed at 0.252568 m.
+Git `70706d9e9` and Release 471536839 verify these results.
+The qualification added no vehicle or physical replay steps.
+
+V2773 executed one 2,200-step stationary refresh on south.
+All 8,300 steps replayed exactly, independent physical audit
+passed, minimum clearance was 0.302933 m, and bad contacts
+were zero. The subsequent causal audit halted during import
+because the south dispatcher lacked the prior screen binding.
+Git `4b3dced6b` and Release 471538479 verify the original
+physical evidence and technical exit. The inherited audit
+method label names north offset. The phase, task and bound
+tape are the original south records.
+
+V2774 started the five-arm west continuation from step 6,025
+with the exact V2772 first replies. It uses its own development
+ledger and original stopping and causal checks. V2775 preflight
+loaded the independent auditor with the verified south bindings.
+Its queued worker will recover the sealed south audit and the
+unused endpoint proposals after west releases CPU2. No new
+model integration or physical replay is registered there.
+
+V2774 west-negative full RP-CCR reached strict arrival from
+the shared step-6,025 stop after three 500-step causal waits,
+7,100 new motion steps and the full 2,200-step terminal brake.
+It stopped at 0.440214 m and 0.044002 rad. All 16,825 steps
+replayed exactly with both independent audits passed and zero
+bad contacts or actor coverage gaps. Minimum measured
+clearance was 0.311969 m. Git `e90222fc2` and Release 471541154
+verify the result. Axis-only now holds CPU2 and the three
+native baseline continuations remain queued.
+
+V2774 axis-only safely refused after the same 1,500 wait
+steps and 80 motion steps. The complete terminal brake ended
+at 6.022118 m. All 9,805 steps replayed exactly and both
+audits passed. Git `c375b294d` and Release 471542780 verify
+the outcome. At shared step 7,525, the identical 400-step
+request had actor bounds of 0.289267 m and -0.030747 m.
+Only the full arm's bound admitted that duration. They
+share the first 7,605 recorded steps and first differ in
+realized control at step 7,606.
+
+V2774 RPP also reached strict arrival, using the same three
+500-step waits and 6,600 motion steps, with stopped distance
+0.340304 m and 16,325 exact replay steps. Git `6dfd3b2f1`
+and Release 471545045 verify this arm. RPP used 500 fewer
+motion steps than full RP-CCR and stopped 0.099910 m closer.
+DWA and MPPI retain their original slots. The comparison
+does not change any earlier north or west denominator.
+
+V2776 has a bounded CPU5 service waiting for the completed
+west ledger and south recovery. Its SVG and manuscript
+preflight passed. It will bind both archives and add §6.13,
+Figure 14 and the reproduction inventory. V2777 is queued
+after them to check the existing 0.10 m/s qualification on
+both west RP-CCR arms and disclose RPP's actual requested
+speeds, with zero new vehicle steps, physical replay or
+native queries.
+
+V2774 DWA safely refused after three waits and 7,880
+motion steps at 1.969711 m. All 17,605 samples replayed
+exactly and both audits passed. Git `842d0bdeb` and Release
+471547671 verify the result. Its final 80-step candidate
+failed the static prediction floor at about 0.2391 m, and
+the admitted five-step candidate failed the progress gate.
+Full RP-CCR, axis-only, RPP and DWA share every recorded
+state, sensor and contact sample through step 7,525. MPPI
+has the original last slot and started motion at step 6,025.
+
+V2774 exited 0 after MPPI safely refused at the root following
+its 80 motion steps. It stopped at 6.069955 m after 8,305 exact
+replay steps. All five slots closed with two strict arrivals,
+three safety refusals, zero bounded nonarrivals, technical
+censors and unexecuted slots. All 68,865 recorded steps
+replayed exactly and passed both audits. The final ledger is
+Git `e9532f4b0`, Release 471549258. The recorded MPPI result
+is Git `8956265f4`. V2778 prospectively tests only the MPPI
+proposal at the four other arms' exact step-7,525 wait root,
+without altering the original MPPI or five-arm outcomes.
+
+V2775 closed the south causal recovery and read back Git
+`f4d12a46e` and Release 471550294. All 440 added lidar packets
+reconstructed exactly, actor coverage and actuator error were
+zero, and the physical reserve was 0.097515 m. At step 8,300
+all five branches had eligible first requests in four native
+calls. Full and axis-only RP-CCR selected 400 and 160 steps.
+RPP, DWA and MPPI selected 2,100, 400 and 400. No new vehicle
+motion or physical replay was executed in the audit recovery.
+
+V2776 closed and verified manuscript §6.13, Figure 14 and
+the west and south reproduction inventory in Git `4ba5b9a8f`,
+Release 471551114. The matched audit examined 25 identical
+requests and found one admission change. Figure 14 was visually
+checked. V2779 is now registered and queued to run five
+complete south continuations from the precisely audited refreshed
+root after the earlier west diagnostics. The old technical and
+refusal records are preserved.
+
+V2777 read back Git `cdcc73561` and Release 471552386.
+All five full-arm recorded decisions met the already defined
+0.10 m/s speed qualification. The single axis-only decision
+did not. The original RPP requested 0.10 m/s for three blocks
+and 0.073795 m/s for one. This is a saved-input result. The
+equal-budget V2780 speed pair is queued after south. Its first
+dispatch-generation attempt stopped before the once marker.
+The saved entry log and the original deadline were preserved
+when the corrected dispatcher launched.
+
+V2778 confirmed the exact west departure state after three
+waits. One original-budget MPPI call produced an eligible
+800-step request with a 0.251669 m actor bound and predicted
+progress 0.069859 m. Git `411831488` and Release 471553505
+verify the zero-motion screen. V2781 is queued to run one
+separate MPPI continuation from that exact shared prefix,
+retaining the original V2774 MPPI safety refusal and the other
+four measured tails. V2779 froze source in Git `f601c5d05`.
+Its full south arm currently holds the original CPU2 locks.
+
+V2779 full RP-CCR reached strict arrival from the shared south
+refreshed root. It used 7,260 motion steps and the full 2,200-step
+stop, ending at 0.395901 m and 0.070738 rad. All 17,760 steps
+replayed exactly, both audits passed, minimum measured clearance
+was 0.302933 m and bad contacts and actor coverage gaps were zero.
+Git `c0a23ad8a` and Release 471556020 verify this result. The
+axis-only arm now owns CPU2 and the three baselines are queued.
+The visually reviewed Figure 14 scratch PNG remains a single
+exact cleanup candidate until both original locks are free.
+
+V2779 south axis-only also reached strict arrival. It used
+7,260 motion steps and stopped at 0.389587 m, with both audits
+and all 17,760 replay steps exact. Git `6a9553567` and Release
+471558413 verify the result. At step 8,300 the identical
+400-step request gave actor bounds of 0.296679 m for full
+RP-CCR and 0.006566 m for axis-only. The realized controls
+first differ at step 8,470, with 8,469 identical recorded
+samples and four exact-input requests. Both arms arrived.
+RPP holds CPU2, with DWA and MPPI still queued.
+
+V2782's CPU5 service waits for the complete south ledger and
+the two separately registered west continuations. Its preflight
+used real south traces and preserved all five assignment rows.
+The planned §6.14, Figure 15 and reproduction inventory will
+report these denominators and the two conditional west
+follow-ups separately. Exact Figure 14 preview cleanup is
+included after the original locks are free and its archive has
+been verified.
+
+V2779 south RPP is a bounded nonarrival. It used 6,300
+forward steps and executed the full 2,200-step brake after a
+native −0.05 m/s request at step 14,600 fell outside the
+registered forward domain. It stopped 0.601851 m from the
+goal with 0.230476 rad heading error. Both audits passed, with
+16,800 exact replay steps, 0 bad contacts and 0.302933 m
+minimum physical clearance. Git `76a376c94` and Release
+471560736 verified 47 members. The exact terminal record,
+replies and audit bytes were independently matched to Git and
+the downloaded Release index.
+
+V2783 registers the original seven RPP durations at the three
+measured south forward roots and independently checks the
+standalone brake at the reverse-reply root. The saved-input
+screen and a north/south paper supplement use distinct
+denominators and add zero vehicle steps, native calls or
+physical replays. Preflight matched the source, both archive
+indexes and the pose-gate report. V2783 waits for V2779–V2782
+and retains the first outcome.
+
+V2779 south DWA is also a bounded nonarrival. It used 5,890
+forward steps and requested −0.014727 m/s at step 14,190.
+The registered forward-domain run completed the standalone
+2,200-step brake at 2.179478 m from the goal, with 16,390
+exact replay steps, both audits passed, 0 bad contacts and
+0.266032 m minimum physical clearance. Git `632258628` and
+Release 471563129 verified 47 members. The last original
+south slot (MPPI) owns both CPU2 locks. V2783 remains queued
+within its 36,000-second service cap before the once-only gate.
+
+V2779 closed with exit 0. South MPPI used 800 motion steps.
+At step 9,100 all 12 successful native replies returned zero
+forward speed. It completed its 2,200-step brake 5.956644 m
+from the goal and is a bounded nonarrival. Git `c48e579fc`
+and Release 471564757 verified the 47-member arm archive.
+The south ledger has 2 strict arrivals, 3 bounded nonarrivals,
+0 safety refusals, 0 technical censors and 0 unexecuted slots.
+All five complete brakes and both audits passed across 80,010
+exact full-state replay steps, including shared prefixes.
+The minimum physical clearance was 0.266032 m with no bad
+contacts. Git `440e79235` and Release 471564990 verified the
+ledger. Full RP-CCR and axis-only tied on south arrival and
+motion count. The three south baseline outcomes contribute
+development evidence under the common forward domain.
+The west RPP arrival and shorter motion count preserve the
+observed baseline trade-off. Overall superiority remains open.
+
+V2780 claimed its original once-only gate after V2779 closed.
+V2781, V2782 and V2783 continue waiting in the registered order.
+
+V2780 closed with exit 0. With one added speed certificate
+available per admitted motion attempt, full RP-CCR selected
+all five 0.10 m/s candidates and reached the strict stopped
+goal after 5,800 motion steps and the same 1,500-step wait.
+The axis-only arm tested one speed certificate, selected none,
+and safely refused after its original 80-step continuation.
+Both completed the full 2,200-step brake and both audits, with
+25,330 exact full-state replay steps and 0 bad contacts. The
+pair has one strict arrival, one safety refusal, zero other
+nonarrivals, zero technical censors and zero unexecuted slots.
+Full used 1,300 fewer motion steps than its nominal west arm
+and 800 fewer than the archived RPP arm. RPP stopped 0.011627 m
+closer and used one fewer native proposal call. The full arm
+required five extra certificates. This fixed-stop speed result
+retains both original west outcomes and the separate pair.
+Git `b23ecff52` / Release 471567422 and Git `273825611` /
+Release 471568952 verify the two arm archives. Git `6c6178f83`
+and Release 471569151 verify the seven-member pair ledger.
+
+V2781 closed with exit 1 and zero physical steps. Its frozen
+first-root binder passed the planner hash check and failed on
+the intermediate `mppi` path component before opening the saved
+reply or constructing the vehicle. Git `352d90bd8` and Release
+471569653 verify the original technical censor and console.
+V2784 registers one repair for the unused physical continuation
+under V2781's original 2026-12-07 20:31:53 +0800 deadline. The
+original binder reproduced the same error on the archived path
+adapter and passed with byte-identical files in a real directory.
+Preflight bound the archived first reply, the 800-step request
+and complete stop with zero integration. V2781's once marker,
+technical disposition and archived controls are retained.
+
+V2782 closed with exit 0. Section 6.14, Figure 15, and the
+reproduction inventory were read back at Git `015baa5d5` and
+Release 471570475, 73 members. They include the closed south
+ledger and controlled west speed pair and record V2781's
+technical disposition. The verified Figure 14 scratch preview
+was deleted under both locks. V2783 also closed with exit 0.
+In the three saved south forward roots, 18 of 21 original
+duration candidates were eligible and zero met the strict pose
+goal. The closest eligible stop was 0.454953 m. Git `02cc7b63f`
+and Release 471571250 verify the 20-member ledger and note. This
+saved-input evidence adds zero physical steps, native calls,
+replays or formal assignments.
+
+V2784 closed with exit 1 after the path repair enabled physical
+entry at the exact west post-wait root. The sealed tape records
+1,520 motion steps, a 2,200-step stop and an observed safety
+refusal. All 11,245 native steps replayed exactly and the physical
+audit passed with 0.311969 m minimum clearance and zero bad
+contacts. The separate causal audit could not import the required
+analysis interface from the V2784 wrapper. This remains a
+technical censor in V2784. Git `e40e3aaf5` and Release 471573722
+verify the 47-member archive. V2785 registers one causal audit of
+that archived tape with the original V2781 analysis interface.
+Its source preflight passed. Zero new physical steps, native
+calls, replays or formal assignments are authorized by this audit.
+
+V2785 closed with exit 0. It reconstructed the west MPPI
+decision journal byte for byte, covering 2,250 lidar packets,
+five authority spans and the complete brake. Maximum actuator
+error and actor coverage gap were 0. The minimum physical reserve
+was 0.080549 m. The observed conditional safety refusal stopped
+5.922205 m from the goal. This saved-tape audit retains both
+technical censors in the earlier ledgers and adds no experimental
+assignment. Git `b469539f8` and Release 471576465 verify its
+20-member archive and new evidence note.
+
+V2786 integrated the completed conditional MPPI audit and saved
+south RPP duration screen into §6.14 and its reproduction inventory.
+It retains Figure 15 and both original five-arm denominators. Git
+`2812a7c01` and independent Release 471577688 verified the six-member
+manuscript update. Overall superiority remains unresolved across
+the measured development conditions.
+
+V2787 registers 16 static development assignments on the four
+V2726 offset openings in their original south, west, north and
+east order. All four V2729 static references strictly arrived.
+The original south technical censor remains in V2728. Each map
+uses V2727's exact measured reset and first noisy packet and
+the frozen V2678 four-method policies. The maps have prior
+dynamic development evidence. V2787 measures a separate static
+comparison of these fixed layouts. Preflight checked 749 inputs,
+12 Git and independent Release receipts, and all four capture
+and independent audit bindings. CPU4 builds the four common
+grids, then CPU2 runs serially under both original locks. The
+46,800-second service cap and the original per-arm gates apply.
+
+V2787 received its once marker and verified four 57,600-cell
+public grids. Source freeze `6843481b2` passed remote readback.
+On the first static south opening, RP-CCR strictly arrived with
+8,900 motion steps and a 2,200-step brake, stopping 0.397801 m
+from the goal at 0.021741 rad. RPP also used 8,900 motion steps,
+then requested −0.05 m/s outside the common forward domain and
+completed its brake at 0.511796 m and 0.410395 rad. RPP is a
+bounded nonarrival. Each trace replayed all 11,100 steps exactly,
+both independent audits passed and bad contacts were zero.
+Minimum physical clearance was 0.680247 m and 0.310794 m,
+respectively. Git `38558c7e6` / Release 471582802 and Git
+`a8742b8e9` / Release 471583779 verify both 33-member archives.
+South DWA owns both CPU2 locks. The other 13 registered slots
+are pending in their original order.
+
+V2787 stopped after the south DWA technical censor and archived
+its 16-slot ledger. The run recorded 12,385 motion steps and a
+complete 2,200-step brake. All 14,585 steps replayed exactly.
+The independent physical audit passed with 0.269743 m minimum
+clearance and zero bad contacts. The causal reserve was
+−0.0006613942466199563 m in the 2,100-step block at 10,200.
+The observed terminal refusal remains a technical censor under
+the original audit. The ledger contains one strict arrival,
+one bounded nonarrival, zero audited safety refusals, one
+technical censor and 13 unexecuted slots. Git `3a104e0af` and
+Release 471584876 verify the DWA tape. Git `6da3556c3` and
+Release 471585247 verify the 30-member ledger. V2788 registers
+one bounded saved-tape diagnosis of the time-aligned reserve
+and seven original durations at the failed root, with zero
+vehicle steps, native proposals or physical replays.
+
+V2788 closed with exit 0. The rebuilt DWA decision journal
+matched every byte. The original reserve first became negative
+at step 12,254 and reached −0.000661394 m at 12,264 across 15
+negative-reserve ticks in that one executed span. The same-reply
+1,600-step certificate gave a 0.604025 m predicted static lower
+bound with the complete brake, with 0.374148 m minimum reserve
+on its already measured motion prefix. Its earlier brake itself
+remains a prediction. Git `2225a1266` and Release 471587372
+verify the 19-member diagnosis. V2789 registers a new common
+1,600-step bank for all 16 four-layout static slots with both
+audits, matching reset and measurement inputs, and the original
+method-specific budgets. The original V2787 ledger stays frozen.
+
+V2789 froze Git `e5cfa9fbc` and exited at setup with zero owned
+children and all 16 shorter-bank slots unexecuted. Reusing the
+existing grids left the per-layout output directories absent at
+source-readback copy. V2790 registers an entry-only continuation
+for those unused slots within the original 2026-12-07 19:24:20
++0800 deadline. The original copy failed in the preflight and
+passed after creating each parent. Both native and RP-CCR
+selectors still use the same frozen 1,600-step bank. Preserve
+the V2789 once marker and original failure independently.
+
+V2790 verified the preserved V2789 setup snapshot at Git
+`ea22af904` and Release 471591720. Recovery source `5b0fb3700`
+passed Git readback and the four output copies were written.
+The first south RP-CCR arm owns the original CPU2 dual-lock
+lane. V2790 remains within the original absolute deadline and
+executes the previously unused shorter-bank assignments once.
+
+V2790 south shorter-bank RP-CCR strictly arrived after 8,960
+motion steps, stopping at 0.348750 m. RPP used 8,000 motion steps
+and stopped 0.681142 m away as a bounded nonarrival. DWA used
+9,605 motion steps and safely refused at 2.466267 m. The DWA
+causal audit passed with 0.084397 m minimum reserve, zero actuator
+error and 11,805 exact replay steps including the full brake.
+This is a different closed-loop trajectory under the shorter bank.
+The original V2787 DWA technical censor remains. The three arms
+used complete 2,200-step brakes, exact replay and passed both audits.
+Git `c279d5e7c`, `c700ad154` and `2dc16ffd3`, and Releases
+471592909, 471593884 and 471594969 verify their 33-member archives.
+South MPPI is running under the original CPU2 dual locks.
+
+V2791 is registered to read the closed V2787 and V2790 ledgers
+and update §6.15, Figure 16 and the reproduction inventory.
+Figure preflight retained pending slots and verified paired
+unavailable counts without inventing terminal distances. V2791
+adds zero physical steps or formal assignments.
+
+The V2790 south MPPI arm used its 24,000-motion-step cap and
+completed the full stop 5.081160 m from the goal. Its 26,200
+exact replay steps and both independent audits passed with
+0.326911 m minimum causal reserve and zero bad contacts. Git
+`0c203aa46` and Release 471596828 verify all 33 archive members.
+The first complete south shorter-bank pair set has one strict
+arrival, one safety refusal, two bounded nonarrivals, zero
+technical censors and zero unexecuted. The four arms replayed
+59,365 exact steps with minimum physical clearance 0.267589 m.
+West RP-CCR now owns both CPU2 locks. V2791's bounded CPU5
+service waits for the complete terminal ledger.
+
+V2790 west shorter-bank runs closed with two strict arrivals,
+one safety refusal, one bounded nonarrival, zero technical censors
+and zero unexecuted slots. RP-CCR stopped at 0.339458 m after
+8,800 motion steps. RPP stopped at 0.208207 m after 7,200, with
+one fewer native proposal call. Archived forward requests were
+0.08 m/s for RP-CCR and 0.10 m/s for RPP throughout their motion
+segments. DWA safely refused at 3.236928 m, and MPPI stopped
+6.989977 m away as a bounded nonarrival. All four 2,200-step
+brakes completed and 36,160 steps replayed exactly with both audits
+passed and zero bad contacts. The minimum physical clearance was
+0.290287 m. Git `5937dad87`, `cb18adec2`, `8102417be` and `df9c86f33`,
+and Releases 471597810, 471598674, 471599686 and 471600320 verified
+the four 33-member archives. North RP-CCR now owns both CPU2 locks.
+
+V2790 north completed all four shorter-bank arms. RP-CCR alone
+strictly arrived, stopping at 0.390478 m after 8,800 motion steps.
+RPP, DWA and MPPI were bounded nonarrivals. Each arm passed both
+audits with the complete stop and exact full-state replay. The
+north archives are Git `4a645905a`, `be32bb38a`, `1f94870b7` and
+`76ed42166` and Releases 471601342, 471602244, 471603265 and
+471604274. On east, RP-CCR stopped 0.262173 m from the goal with
+0.152812 rad measured heading error, outside the 0.15 rad gate.
+RPP stopped 0.087215 m away with 0.601406 rad heading error. Both
+remain bounded nonarrivals. V2792 registers the same existing
+twelve terminal arcs for every audited V2790 nonarrival within
+the 0.50 m analysis band. It waits for V2790 and V2791 to close and
+adds zero physical steps, queries or physical replays. The signed
+and common-forward candidates have separate readouts.
+
+V2790 closed with exit 0. All 16 shorter-bank static slots ran
+to their original terminal gates: four strict arrivals, two
+safety refusals, ten bounded nonarrivals, zero technical censors
+and zero unexecuted slots. RP-CCR arrived on south, west and
+north. RPP arrived on west, where it used fewer motion steps.
+Neither DWA nor MPPI arrived. East had four bounded nonarrivals.
+All 16 full brakes and exact full-state replay passed, with
+183,205 recorded steps, 0.255245 m minimum physical clearance
+and zero bad contacts. Git `bbee4e237` and Release 471608349
+verified the 48-member complete static ledger. The prior
+longer-bank and setup-failure records remain separate.
+
+V2791 closed and verified §6.15, Figure 16 and the static
+reproduction inventory at Git `bf2a9b573` and Release 471609627.
+The paired strict-arrival comparisons have zero unavailable pairs.
+Compared with RPP, RP-CCR arrived alone twice, both arrived once
+and neither arrived once. Figure 16 was visually checked and its
+temporary exact-hash preview was removed under both locks.
+
+V2792 closed with exit 0, Git `0345c96a9` and Release 471610311.
+The two eligible endpoints were the east RP-CCR and east RPP
+stops. All 12 RP-CCR alternatives met the modeled strict pose
+window and zero RPP alternatives did. The selected forward arc
+uses 160 steps at 0.06 m/s and predicts 0.254059 m terminal
+distance and 0.098842 rad heading error with a complete brake.
+V2793 registers one restricted physical continuation from the
+verified 11,240-step RP-CCR tape. The original 16-slot ledger,
+both east nonarrivals and the common terminal screen stay frozen.
+
+V2793 executed the qualified forward arc and its complete stop
+after exactly reproducing the 11,240-step east prefix. The
+13,600 recorded steps replayed exactly and the independent
+physical audit passed with 0.535226 m minimum clearance and zero
+bad contacts. The independent causal audit failed because the new
+fixture import shadowed the legacy `run` module. Original exit 1
+and technical disposition are archived at Git `c156eebeb` and
+Release 471613380. V2794 registers one saved-tape audit using a
+unique fixture import, preserving the earlier physical result and
+adding zero new physical steps, native queries or physical replays.
+
+V2794 closed with exit 0. The saved-tape causal audit reproduced
+the complete 13,600-step east forward correction journal and
+checked all 2,721 lidar packets and both full brakes. Minimum
+causal reserve was 0.336929 m with zero actuator reconstruction
+error. The audited observed endpoint meets the original strict
+gate at 0.253224 m and 0.102535 rad. This is a separate conditional
+continuation. V2790's east nonarrival and V2793's technical censor
+remain in their original denominators. Git `a9ccf62eb` and Release
+471615447 verify the 20-member audit. V2795 adds the correction
+evidence to §6.15 and its inventory, with unchanged plotted data.
+
+V2795 closed with exit 0. The revised §6.15 and reproduction
+inventory include the east shared screen, the preserved V2793
+censor and the audited strict arrival in the conditional correction.
+Figure 16 retains the 16 baseline endpoints with additional marker
+margin. Git `9b0ea6dae` and independent Release 471616683 verify
+the 16-member update. The V2790 comparison and paired counts stay
+frozen and the additional continuation supplies a conditional result.
+
+V2796 registers one east positive dynamic stationary refresh from
+the exact V2734 full RP-CCR stop at step 6,055. V2743 verifies both
+positive stationary envelopes, with 0.251694 m actor lower bound.
+Only MPPI had an eligible forward request at the original root.
+The negative root's 0.226662 m stationary bound failed admission and
+that earlier disposition stays closed. V2796 will reproduce the
+original positive tape, execute one 2,200-step stationary interval
+and independently audit the new measurements and exact full replay.
+The four original native frontends then screen the same measured
+step-8,255 root, with the original same-reply RP-CCR ablation.
+East axis, planner hash, authority and independent audit bindings
+passed preflight. This wave adds no forward movement or trial slot.
+
+V2796 completed the east positive stationary interval. All
+8,255 steps replayed exactly and the original independent
+physical and causal audits passed. The new interval contributed
+440 lidar packets, zero actor coverage and actuator errors,
+0.101442 m minimum reserve and 0.311489 m minimum measured
+clearance. The native screen stopped before the first proposal
+because its output directory was outside the active write guard.
+Original exit 1 is archived at Git `f7848af9b` and Release
+471621320. V2797 registers the unused endpoint screen under the
+original 07:55:16 +0800 cutoff, with outputs in its own drive.
+It reuses the sealed tape and adds zero physical steps or replays.
+
+V2797 exited 0. All four native frontends returned an eligible
+forward command at the measured step-8,255 east positive stop.
+The axis-only RP-CCR arm refused the same saved RP-CCR reply.
+Both stationary brake forecasts passed. The ten native queries
+included seven MPPI attempts and zero separate axis-only queries.
+Git `df2759f12` and independent Release 471623333 read back
+32 members. The screen adds no motion, replay or navigation slot.
+
+V2798 registers the five conditional continuations in the order
+full RP-CCR, axis-only RP-CCR, RPP, DWA and MPPI. The shared initial
+reply binds the RP-CCR pair to the same observation and route
+cursor. Each arm must reproduce the 8,255-step tape before
+any new physical motion. The protocol retains the original east
+commitment bank, 24-decision and 24,000-motion-step limits, all
+safety gates and the full 2,200-step stop. Preflight matched 557
+inherited files, the five saved inputs and both locks. The original
+east and north comparison denominators are preserved.
+
+V2798 full RP-CCR ended in audited bounded nonarrival after 7,340
+new motion steps and the full 2,200-step brake. It stopped 0.309433 m
+from the goal at 0.155160 rad heading error against the registered
+0.15 rad limit. All 17,795 steps replayed exactly. Independent
+causal audit found zero actor coverage gap and zero actuator error
+with 0.043218 m minimum reserve. Minimum measured clearance was
+0.311489 m with zero bad contacts. Git `ddc9d3fb6` and independent
+Release 471628620 read back 56 members. The axis-only arm has
+started under the same bounded queue.
+
+V2798 axis-only RP-CCR completed four 500-step waits, zero new
+motion and a final 2,200-step stop. Both independent audits
+passed and 12,455 steps replayed exactly. It safely refused at
+6.006105 m from the goal. On the identical 80-step root request,
+the actor lower bound was 0.271808 m for full RP-CCR and
+0.198523 m for axis-only, on opposite sides of the inherited
+0.243534 m prediction floor. This matched admission difference
+supports a local mechanism claim. Both arms missed strict arrival.
+Git `450565d96` and independent Release 471630324 read back
+56 members. RPP holds both CPU2 locks and the queue remains live.
+
+V2798 RPP reached the strict east goal after 7,100 new motion
+steps. It stopped at 0.396525 m and 0.027805 rad after the full
+brake, using 240 fewer motion steps than full RP-CCR. All 17,555
+steps replayed exactly with both audits passing. DWA safely
+refused after 160 motion steps at 5.979788 m, with all 10,615
+steps and both audits verified. Git `a293d029c` and `14e6957a6`
+and Releases 471632402 and 471633838 read back 56 members each.
+The fifth arm, MPPI, owns the CPU2 locks.
+
+V2799 registers a zero-integration manuscript readout after
+V2798 closes. It independently binds the five slots, keeps the
+original phase-pair denominators, and reports the local admission
+effect and east RPP counterexample alongside the north result.
+The replay plot and outcome table passed a saved-trace preflight.
+
+V2798 exited 0. MPPI moved 400 steps, then safely refused and
+stopped 5.978591 m from goal with 10,855 exact replay steps.
+The five arms recorded 1 strict arrival, 3 safety refusals,
+1 bounded nonarrival, 0 technical censors and 0 unexecuted slots.
+All five full brakes and both independent audits passed, with
+69,275 exactly replayed steps, 0.311489 m minimum clearance and
+zero bad contacts. Git `d4c60f8af` and Release 471635324 verify
+MPPI. Git `d6ab3311a` and Release 471635731 verify the 34-member
+ledger. The original review marker is restored and only the
+paper readout is active.
+
+V2799 paper readout exited 1 before claiming its once marker,
+rendering or editing the manuscript. It conflated the task's
+0.34 m reference stop radius with the frozen physical arrival
+limit of 0.45 m. V2800 archives that exit and binds the original
+physical classifier. The corrected readout preflight validates
+the five recorded categories and plots the 0.45 m classification
+limit. No navigation or audit is reexecuted.
+
+V2800 exited 0 after reading back the five V2798 arms and all
+recorded audit fields. Section 6.16, Figure 17, the discussion
+and the east reproduction inventory preserve the separate east
+and north denominators and the different strict-arrival outcomes.
+The figure uses the frozen 0.45 m classification threshold and
+passed visual review. Git `c87ca48fa` and Release 471637268
+preserve the original paper-entry failure. Git `24141c81f` and
+Release 471638161 verify the 75-member readout. V2801 copyedit
+and both artifact readbacks completed at Git `9d7d9dbd2` and
+Release 471638688, with zero added physical, replay or solver work.
+
+V2802 registers a saved-root terminal screen across the five
+sealed V2798 outcomes under the existing 0.50 m band. Full RP-CCR
+is the only eligible audited nonarrival. RPP's arrival and the
+three out-of-band safety refusals retain their original records.
+Run the eight forward members of the V2657 bank at the measured
+step-17,795 endpoint, each with the original complete brake
+and east causal actor hull. Bind all gates and verify coverage
+after causal ranking. Preflight checked 578 frozen files, the
+classified inputs and both locks. No new vehicle steps, native
+proposals, physical replay or trial slots.
+
+V2802 exited 0. The east dynamic RP-CCR endpoint admitted its
+standalone brake and seven of eight forward arcs met the predicted
+strict pose gate. Four also met the internal selection target.
+The selected 320-step forward arc plus the entire brake predicted
+0.264858 m distance and 0.092846 rad heading error. The minimum
+static and actor lower bounds were 0.840510 m and 4.317137 m,
+with zero actor coverage gap. Git `3b0b3f515` and independent
+Release 471642278 verified 22 members. All findings remain predictions.
+
+V2803 registers one measured test of that arc. An isolated saved
+preflight must reconstruct its exact proof, and the vehicle must
+reproduce the original 17,795-step full-state, control, contact
+and lidar tape before receiving any new motion command. Replay,
+physical and causal audit are independent of the original closed
+five-arm classifications. No added native or formal slots.
+
+V2803 claimed its once marker at source Git `dc880979a`.
+The isolated saved proof reconstruction passed with zero vehicle
+steps. The owned CPU2 capture now holds both original locks.
+
+V2803 exited 0 with a conditional strict arrival at 0.263761 m
+and 0.096733 rad. The original 17,795-step prefix, the 320-step
+arc and the full 2,200-step brake replayed exactly across all
+20,315 steps. Both independent audits passed, with zero actor
+coverage and actuator errors, 0.871545 m new-interval clearance,
+0.679489 m minimum causal reserve and zero bad contacts. Git
+`bff4beb32` and independent Release 471647237 verified 43
+members. V2804 registers the paper readout without reclassifying
+any original V2798 arm or adding a formal task.
+
+V2804 exited 0. Section 6.16 and its reproduction inventory
+now include the independently verified terminal correction.
+Figure 17 still displays the original five-arm comparison.
+Git `d30f1cf47` and independent Release 471648444 read back
+12 members. Qualified transport copies were removed under lock,
+and the source anchors and review marker remain present.
+
+V2805 registers four new staggered-opening maps with fixed
+starts, goals, lidar seeds and both axes and travel directions.
+The separator halves are longitudinally staggered and the opening
+offsets are reversed relative to the earlier same-direction cases.
+The original V2726 worker checks the fixed geometry at its 0.30 m
+continuous design floor and original search bounds. Admission and
+screening order depend only on the registered maps and poses.
+No new model, proposal, replay or formal outcome is assigned here.
+
+V2805 exited 0. The north staggered route qualified at 0.401000 m
+continuous clearance, with a 0.261622 m predicted position error
+and 0.040000 rad heading error. South, west and east were refused
+at the 0.30 m initial geometry floor, with initial clearances
+0.171000, 0.255000 and -0.166734 m, respectively. Git `1cdd49683`
+and independent Release 471651118 verify all 15 archived members.
+V2806 registers the sole geometry-qualified north route for
+the original native-zero and complete-reference prediction checks.
+The other three routes retain their geometry refusals and remain
+unexecuted in model qualification.
+
+V2806 recorded a passed native-zero model, geometry ray and
+lidar check on the new north map. The frozen predictor admitted
+11,500 forward steps and 2,200 brake steps with 0.403000 m minimum
+static lower bound, terminal distance 0.331076 m and heading error
+0.139707 rad. Those remain model predictions. V2807 registers a
+single measured reference contingent on verified V2806 closure.
+The other three designed layouts remain unexecuted physically.
+
+V2806 exited 0. Git `5b121e4da`, `7e19e4029` and `727b86eeb`
+and independent Releases 471652361, 471652652 and 471652898
+verify its zero-state, predicted schedule and complete ledger.
+V2807 claimed its once marker and verified source `282dc3741`.
+The isolated CPU2 physical reference now owns both locks.
+V2808 registers one fixed two-phase actor and a complete
+0–96 s geometry grid, conditional on a strict audited V2807
+reference. No witness delay will be executed in that geometry wave.
+
+V2807 exited 0. The new staggered north static reference made
+11,500 motion steps and strictly arrived at 0.345647 m and
+0.118659 rad after the full 2,200-step brake. All 13,700 steps
+replayed exactly and all independent audits passed, with minimum
+actual clearance 0.406970 m and zero bad contacts. Git `5997ef1d3`
+and `68ca760c6` and independent Releases 471654263 and 471654675
+verify the physical reference and full ledger.
+
+V2808 exited 0. Both opposite phases qualified on the full
+0–96 s grid. The earliest individual witnesses were 20 and 16 s
+with 0.267908 and 0.259852 m lower bounds. The earliest common
+delay was 20 s. The physical sweep lower bound was 0.169500 m.
+Git `ba3d80cbe` and independent Release 471655219 verified
+21 members. V2809 registers the two same-seed natural resets
+and the original public-strip full-brake prediction.
+
+Both V2809 dynamic resets independently reproduced the first
+noisy scan and admitted the original full-stop prediction.
+Each reset had 0.475000 m measured initial clearance, with
+0.405000 m static and 0.798000 m actor predicted brake bounds.
+Git `6807fcf7f` and `3a719b3eb` and independent Releases
+471656236 and 471656565 verified 41 members per phase. V2810
+registers one actual 2,200-step stationary history per phase,
+conditional on the complete V2809 ledger. No new formal slots.
+
+V2809 exited 0. Git `84e7d3604` and independent Release
+471656927 verified the 26-member two-phase reset ledger.
+V2810 recorded both stationary tapes under the isolated dual
+locks. Each completed 2,200 steps with exact replay, all 441
+lidar packets independently reproduced, 0.474989 m minimum
+measured clearance and zero actuator error. V2811 registers
+both fixed moving references using the same 11,500-step tape
+from the measured step-2,200 roots. The saved geometry shows
+0.192518 m positive-phase route lower bound at that departure.
+The isolated causal supervisor and full stop remain in force.
+
+V2810 exited 0. Git `b40a0e075`, `bac2c807f` and `fe05000bb`
+and Releases 471657734, 471658286 and 471658671 verify both
+individual stationary tapes and the joint ledger. V2811
+claimed its once marker at verified source Git `97708f7f3`.
+The positive phase owns the CPU2 locks. Both moving slots
+keep the measured stationary histories and the original brake.
+
+V2811 closed with one technical censor and one unexecuted slot.
+The positive phase recorded 1,485 forward steps after the 2,200-step
+matched prefix, completed the 2,200-step brake at cap refusal and
+replayed all 5,885 steps exactly. The original independent audit
+stopped at a missing minimum clearance field, leaving the original
+positive classification censored. The capture's measured trace has
+0.415353 m minimum clearance. V2812 registers a read-only positive
+audit view and then only the untouched negative slot, with the sole
+capture change adding the existing measured field. Keep 10:51:29
++0800 as a conservative cap within V2811's original window.
+
+V2812 reconstructed the sealed positive decisions byte for byte.
+Both independent audits passed, qualifying the recorded safety
+refusal at 6.317704 m from goal with 0.097257 m causal reserve.
+No positive integration or replay was repeated. Git `a75ed30c2`
+and Release 471661659 verify all 28 recovery members. The
+untouched negative slot independently completed 5,920 steps
+and safely refused at 6.300204 m. Its readback is in progress.
+
+V2813 registers both original phases at the earliest common
+geometry-qualified delay after the original full 22-second
+stationary interval. The two common geometry witnesses are
+20 and 68 seconds, so both phases use 68 seconds. The prediction
+bounds at that shared delay are 0.413398 m and 0.255535 m.
+Require both natural-reset audits and actual remote readback
+before the same measured-policy tests. Preserve the separate
+known-layout timing denominator and the original thresholds.
+
+V2812 exited 0 after recovering the positive safety refusal and
+completing the negative safety refusal. Git `c0be35ca8` and
+`8bfac9d7e` verify the negative trajectory and closing ledger.
+V2813 claimed its once marker at verified source `8b03a0e65`.
+Its positive common-delay reference owns the CPU2 locks.
+
+V2814 registers four static methods on the new north staggered
+layout. Use the same measured V2806 reset, noisy packet and
+route with the V2790 common 1,600-step commitment bank. Offline
+preflight matched 678 original source hashes and all four slot
+routes. Build one common grid on CPU4 and then serialize the
+four method arms under the original complete brakes and audits.
+Wait for the dynamic reference wave to release CPU2. The original
+three geometry refusals and all old comparisons stay closed.
+
+User stop requested at 2026-12-07 08:36 +0800. V2813 had
+completed both fixed-delay reference phases before shutdown.
+Both were audited safety refusals with full 2,200-step brakes,
+exact replay and no new method or formal assignments. V2813's
+summary and per-phase Git/Release readbacks remain intact.
+V2814 was prepared but never claimed a queue or started a method
+arm. All Phase services and dual locks were stopped and released.
+The Phase heartbeat automation was deleted. No further experiment
+is active.
