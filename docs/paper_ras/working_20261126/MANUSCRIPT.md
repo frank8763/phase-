@@ -98,6 +98,14 @@ The short-block wave offers commitment lengths of 800, 400, 160, 80 and 5 native
 
 RP-CCR queried once per decision with a ceiling of 300,000 expansions and 60 seconds per native search. RPP and DWA queried once. MPPI could query up to twelve times and used the first eligible proposal. The axis-only intervention removes the periodic-history intersection from the admission envelope and shares the RP-CCR proposal code and budgets. Compute caps are held fixed within that ablation and the realized query and expansion counts are reported separately.
 
+### 5.5 Six-layout development comparison at the 2,100-step commitment limit
+
+The extension uses six separately registered layouts and two actor phases per layout. The four controller systems and the RP-CCR forecast ablation each receive both phases, for ten assignments per layout. Within a phase, every arm reproduces the same 2,200-step stationary history, including measured state, applied controls, actor pose, contacts and seeded lidar. The logged actor pose supports independent audit. Online forecasts use the registered public strip and causal observations from each arm, which can differ after motion diverges. All arms within a layout share its public map and signed forward route.
+
+Each decision checks a standalone 2,200-step brake before evaluating motion. The common motion lengths are 2,100, 1,600, 800, 400, 160, 80 and 5 native steps. The protocol caps execution at 24 decisions and 24,000 new motion steps. A candidate must predict at least 0.005 m of goal progress and pass the original 0.24353421020226934 m clearance threshold with the complete braking tail. The execution audit checks the 0.15 m physical floor, contacts, full-state replay, causal lidar, actor coverage and reserve. Strict arrival uses the position, heading and rest gates in Section 5.4. An eligible initial stationary wait remains available under the frozen protocol.
+
+The full and axis-only RP-CCR arms use the same proposer and work ceilings. The ablation removes the periodic-history intersection from the actor envelope. The baseline adapters retain their specified proposal schedules. The forward domain admits baseline responses with successful native status, finite commands and a forward speed and yaw rate within the shared limits. Rejected standalone brakes and failed prediction certificates for progress-bearing motion supply safety refusals. Responses yielding no eligible motion without a progress-bearing certificate failure supply bounded nonarrivals. Evidence or execution errors are technically censored. A registered arm that never starts remains unexecuted. The two phase observations in a layout share geometry and are reported together. [Phase assignments and source ledger provenance](DYNAMIC_METHOD_DISPOSITIONS_20261207.md)
+
 ## 6. Results
 
 ### 6.1 Common comparison snapshot
@@ -620,7 +628,9 @@ Method columns count strict stopped arrivals. An arrival difference between full
 
 **Figure 21.** Each row shows the outcomes of the five methods in one registered phase. The two rows per layout share the same geometry. Across the 60 assignments, 11 were strict arrivals, 37 were safety refusals and 12 were bounded nonarrivals. Zero assignments were technically censored or unexecuted in this reconciled readout. [Method totals and source ledgers](DYNAMIC_METHOD_DISPOSITIONS_20261207.md)
 
-Across the twelve matched phases, the full and axis-only RP-CCR variants recorded 114 and 116 proposal calls, respectively. The per-phase full variant count was higher in three phases, lower in two and equal in seven. The two arrival gains occurred with 8 versus 6 calls and 6 versus 11 calls. These counts describe realized calls under common ceilings. Per-call work and timing differ across the adapted controller systems. [Proposal counts, movement steps and measured clearance](DYNAMIC_PROPOSAL_WORKLOAD_20261207.md)
+Across the twelve matched phases, the full and axis-only RP-CCR variants recorded 114 and 116 proposal calls, respectively. The per-phase full variant count was higher in three phases, lower in two and equal in seven. The two arrival gains occurred with 8 versus 6 calls and 6 versus 11 calls. These counts describe realized calls within the registered ceilings. Per-call computational cost and elapsed time remain open. [Proposal counts, movement steps and measured clearance](DYNAMIC_PROPOSAL_WORKLOAD_20261207.md)
+
+All twelve bounded nonarrivals stopped at a final decision that passed the standalone brake check and produced no motion candidate certificate. Nine arms returned zero commands, two returned reverse commands outside the common forward domain and one returned a nonzero native status without a command. These are outcomes of the evaluated adaptations and domain. Among the 37 safety refusals, eight ended at the standalone brake check and 29 ended after progress-bearing motion failed certification. [Terminal decision records](DYNAMIC_TERMINATION_EVIDENCE_20261207.md)
 
 ## 7. Discussion
 
