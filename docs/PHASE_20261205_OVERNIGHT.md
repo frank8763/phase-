@@ -1667,3 +1667,5 @@ corrected before G1. All 96 V2850 assignments remain unexecuted. No queue,
 vehicle, solver, proposal or replay work was started. Phase locks are free and
 Stage was not accessed. The full preparation review is in
 `docs/paper_ras/working_20261126/CONFIRMATION_GATE_REVIEW_20261207.md`.
+
+V2851 零积分准备审核及 V2850 原登记包共 25 个成员已通过 Git 8f6ccb701d 与独立 Release 472264813 实际字节回读。两份合格传输副本精确清理 835,584 分配字节，原锚点保留。最终检查点 runs/v2851_confirmation_preparation_audit/FINAL_CHECKPOINT.json；Phase 服务空闲、双锁可用，V2850 96 槽仍全未执行。十分钟心跳已接续 V2851 后的新设计准备，旧 3.5–6 天估计须在有效设计和 G1–G3 通过后重新计时，不能从原登记时间倒计时。
