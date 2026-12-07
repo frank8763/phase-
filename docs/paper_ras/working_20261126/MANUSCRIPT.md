@@ -548,6 +548,51 @@ The four static methods shared the measured reset, first noisy lidar packet, pub
 
 RP-CCR was the only strict arrival in this four-slot static development comparison. RPP stopped closer to the goal but exceeded the 0.15 rad heading limit. There were zero technical censors, zero unexecuted slots and zero new formal assignments. This comparison establishes the observed difference on the registered layout. [Four-method static outcome ledger](https://github.com/frank8763/phase-/releases/tag/phase-v2814-staggered-static-four-methods-summary-20261206)
 
+#### Four-method dynamic comparison and RP-CCR forecast ablation
+
+The two opposite actor phases on this staggered layout each supplied the same recorded 2,200-step stationary prefix to RP-CCR, RPP, DWA and MPPI, with one additional axis-only RP-CCR arm per phase. The arms within each phase shared the signed forward route, public geometry and motion bank. RP-CCR and its ablation used the same native proposer and work ceilings. The ablation removed the periodic-history intersection. The common limits were 24 decisions, 24,000 new motion steps, the 0.243534 m prediction floor, the 0.15 m measured-clearance floor and a 2,200-step brake.
+
+The eight four-method slots yielded 1 strict arrivals, 3 safety refusals, 4 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. The joined ten-slot ledger yielded 2 strict arrivals, 4 safety refusals, 4 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. It contains 2 available four-method phase comparisons and 2 available RP-CCR phase ablations. The original V2824 ledger retains one technical censor and nine unexecuted slots. V2825 audited the saved positive RP-CCR tape, establishing its safety refusal without a new run. V2826 used the original unused slots under the same cutoff. The geometry, reference and static experiment denominators are unchanged.
+
+| Phase | Method | Outcome | Motion steps | Stopped distance (m) | Minimum measured clearance (m) |
+|---|---|---|---:|---:|---:|
+| Positive | RP-CCR | Safety refusal | 1,095 | 6.343523 | 0.334766 |
+| Positive | RP-CCR (axis only) | Safety refusal | 1,090 | 6.348670 | 0.337128 |
+| Positive | RPP | Safety refusal | 865 | 6.359485 | 0.312779 |
+| Positive | DWA | Bounded nonarrival | 2,100 | 6.975448 | 0.423127 |
+| Positive | MPPI | Bounded nonarrival | 4,200 | 6.782689 | 0.424045 |
+| Negative | RP-CCR | Strict arrival | 8,620 | 0.349276 | 0.414227 |
+| Negative | RP-CCR (axis only) | Strict arrival | 8,625 | 0.346166 | 0.414227 |
+| Negative | RPP | Safety refusal | 905 | 6.323582 | 0.353379 |
+| Negative | DWA | Bounded nonarrival | 2,100 | 6.975448 | 0.423127 |
+| Negative | MPPI | Bounded nonarrival | 8,480 | 6.367535 | 0.316641 |
+
+For the 10 audited arms, the complete brakes and 82,080 replayed vehicle steps passed the physical and causal checks. Zero bad contacts, actor coverage gaps and actuator errors were recorded. These are development outcomes from two phases of one geometry.
+
+![Stopped outcomes in the two dynamic north staggered phases](figures/north_staggered_dynamic.svg)
+
+**Figure 20.** Stopped goal distances by phase and method. Circles mark strict arrivals, squares mark safety refusals and diamonds mark bounded nonarrivals. The dashed line marks the 0.45 m position component of the strict goal. Strict arrival also requires the original heading and rest gates.
+
+For the strict-arrival contrast with RPP, RP-CCR alone arrived in 1 phases, RPP alone arrived in 0, the methods had the same arrival status in 1, and 0 phases were unavailable.
+
+For the strict-arrival contrast with DWA, RP-CCR alone arrived in 1 phases, DWA alone arrived in 0, the methods had the same arrival status in 1, and 0 phases were unavailable.
+
+For the strict-arrival contrast with MPPI, RP-CCR alone arrived in 1 phases, MPPI alone arrived in 0, the methods had the same arrival status in 1, and 0 phases were unavailable.
+
+Positive phase. The full and axis-only arms share 3,290 exact vehicle steps, including state, controls, contacts and lidar. Of 91 matched requests, the actor bound was higher in the full arm for 45, higher in the axis-only arm for 0 and equal to within 10⁻¹² m for 46. The arms used 15 and 14 native calls and 993 and 931 expansions respectively under the same ceilings.
+
+At step 3,290, the same 5-step request and full brake gave actor bounds of 0.243744 and 0.242913 m. The full arm passed the prediction gate. The comparison at this root holds the measured history, native proposal, requested action and predicted vehicle poses and controls fixed.
+
+Negative phase. The full and axis-only arms share 3,275 exact vehicle steps, including state, controls, contacts and lidar. Of 13 matched requests, the actor bound was higher in the full arm for 7, higher in the axis-only arm for 0 and equal to within 10⁻¹² m for 6. The arms used 8 and 10 native calls and 363 and 493 expansions respectively under the same ceilings.
+
+At step 3,160, the same 160-step request and full brake gave actor bounds of 0.245382 and 0.217662 m. The full arm passed the prediction gate. The comparison at this root holds the measured history, native proposal, requested action and predicted vehicle poses and controls fixed.
+
+Positive phase. Full RP-CCR changed the strict-arrival indicator by +0 relative to axis-only, with a stopped goal-distance reduction by +0.005147 m.
+
+Negative phase. Full RP-CCR changed the strict-arrival indicator by +0 relative to axis-only, with a stopped goal-distance reduction by -0.003110 m.
+
+The matched clearance comparisons support phase-specific effects of the forecast intersection. The two phases share one development layout. The comparison supplies no population-level estimate of method superiority. [Reproduction inventory](NORTH_STAGGERED_REFERENCE_REPRODUCIBILITY_20261207.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.

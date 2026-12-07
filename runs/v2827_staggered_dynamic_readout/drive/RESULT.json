@@ -1,0 +1,502 @@
+{
+  "original_arms": {
+    "negative-dwa": {
+      "classification": "unexecuted",
+      "method": "DWA",
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit"
+    },
+    "negative-mppi": {
+      "classification": "unexecuted",
+      "method": "MPPI",
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit"
+    },
+    "negative-rp-ccr": {
+      "classification": "unexecuted",
+      "method": "RP-CCR",
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit"
+    },
+    "negative-rp-ccr-axis": {
+      "classification": "unexecuted",
+      "method": "RP-CCR-AXIS",
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit"
+    },
+    "negative-rpp": {
+      "classification": "unexecuted",
+      "method": "RPP",
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit"
+    },
+    "positive-dwa": {
+      "classification": "unexecuted",
+      "method": "DWA",
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit"
+    },
+    "positive-mppi": {
+      "classification": "unexecuted",
+      "method": "MPPI",
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit"
+    },
+    "positive-rp-ccr": {
+      "classification": "technical_censor",
+      "failure": {
+        "error": "CalledProcessError: Command '['/home/linghu/miniconda3/envs/mk_mujoco/bin/python', '-B', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2824_north_offset_dynamic_pair/audit.py', '/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v2824_north_offset_dynamic_pair/positive-rp-ccr/drive', 'north_staggered_opening_negative_offset_positive_axis_limit', 'RP-CCR']' returned non-zero exit status 1.",
+        "physical_steps": 5495
+      },
+      "method": "RP-CCR",
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit",
+      "release_id": 471773476
+    },
+    "positive-rp-ccr-axis": {
+      "classification": "unexecuted",
+      "method": "RP-CCR-AXIS",
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit"
+    },
+    "positive-rpp": {
+      "classification": "unexecuted",
+      "method": "RPP",
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit"
+    }
+  },
+  "arms": {
+    "positive-rp-ccr": {
+      "causal_wait_blocks": 0,
+      "classification": "safety_refusal",
+      "kind": "terminal",
+      "method": "RP-CCR",
+      "movement_native": 1095,
+      "new_native_proposals": 0,
+      "new_navigation_assignments": 0,
+      "new_physical_replay_steps": 0,
+      "new_vehicle_steps": 0,
+      "original_classification": "technical_censor",
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit",
+      "physical_steps": 5495,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.343522631356786,
+      "termination": "no_admitted_rpccr_profile",
+      "solver_calls": 15,
+      "minimum_clearance_m": 0.3347661402999349,
+      "minimum_causal_reserve_m": 0.09011011280119761,
+      "lidar_packets": 1100
+    },
+    "negative-rp-ccr": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "strict_arrival",
+      "matched_prefix_native": 2200,
+      "method": "RP-CCR",
+      "minimum_clearance_m": 0.4142273542666547,
+      "movement_native": 8620,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit",
+      "physical_steps": 13020,
+      "release_id": 471779257,
+      "replay_error": 0.0,
+      "solver_calls": 8,
+      "stop_native": 2200,
+      "terminal_distance_m": 0.3492763750216085,
+      "terminal_heading_error_rad": 0.13468095855357665,
+      "terminal_speed_m_s": 6.162727341729524e-06,
+      "termination": "predicted_goal_after_motion",
+      "minimum_causal_reserve_m": 0.047904885972354705,
+      "lidar_packets": 2605
+    },
+    "positive-rp-ccr-axis": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "safety_refusal",
+      "matched_prefix_native": 2200,
+      "method": "RP-CCR-AXIS",
+      "minimum_clearance_m": 0.3371280080831912,
+      "movement_native": 1090,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit",
+      "physical_steps": 5490,
+      "release_id": 471780432,
+      "replay_error": 0.0,
+      "solver_calls": 14,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.348669639301573,
+      "terminal_heading_error_rad": 0.02770348998462313,
+      "terminal_speed_m_s": 7.111235373194388e-06,
+      "termination": "no_admitted_rpccr_profile",
+      "minimum_causal_reserve_m": 0.09435018303306783,
+      "lidar_packets": 1099
+    },
+    "negative-rp-ccr-axis": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "strict_arrival",
+      "matched_prefix_native": 2200,
+      "method": "RP-CCR-AXIS",
+      "minimum_clearance_m": 0.4142273542666547,
+      "movement_native": 8625,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit",
+      "physical_steps": 13025,
+      "release_id": 471782445,
+      "replay_error": 0.0,
+      "solver_calls": 10,
+      "stop_native": 2200,
+      "terminal_distance_m": 0.346166376138548,
+      "terminal_heading_error_rad": 0.10377198245571284,
+      "terminal_speed_m_s": 6.134157674100894e-06,
+      "termination": "predicted_goal_after_motion",
+      "minimum_causal_reserve_m": 0.07665111534249372,
+      "lidar_packets": 2606
+    },
+    "positive-rpp": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "safety_refusal",
+      "matched_prefix_native": 2200,
+      "method": "RPP",
+      "minimum_clearance_m": 0.3127793585265156,
+      "movement_native": 865,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit",
+      "physical_steps": 5265,
+      "release_id": 471783637,
+      "replay_error": 0.0,
+      "solver_calls": 15,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.359485180004002,
+      "terminal_heading_error_rad": 0.007410695431695924,
+      "terminal_speed_m_s": 6.219222543050889e-06,
+      "termination": "no_admitted_native_progress",
+      "minimum_causal_reserve_m": 0.09589350008872326,
+      "lidar_packets": 1054
+    },
+    "negative-rpp": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "safety_refusal",
+      "matched_prefix_native": 2200,
+      "method": "RPP",
+      "minimum_clearance_m": 0.3533786366128713,
+      "movement_native": 905,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit",
+      "physical_steps": 5305,
+      "release_id": 471784648,
+      "replay_error": 0.0,
+      "solver_calls": 7,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.323582123103529,
+      "terminal_heading_error_rad": 0.027068820333740806,
+      "terminal_speed_m_s": 8.773707803346552e-06,
+      "termination": "standalone_brake_refused",
+      "minimum_causal_reserve_m": 0.08669128359709863,
+      "lidar_packets": 1062
+    },
+    "positive-dwa": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "other_nonarrival",
+      "matched_prefix_native": 2200,
+      "method": "DWA",
+      "minimum_clearance_m": 0.4231268660302918,
+      "movement_native": 2100,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit",
+      "physical_steps": 6500,
+      "release_id": 471785712,
+      "replay_error": 0.0,
+      "solver_calls": 2,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.9754482247199165,
+      "terminal_heading_error_rad": 0.03732333475649208,
+      "terminal_speed_m_s": 6.928696455013583e-06,
+      "termination": "no_forward_progress_reply",
+      "minimum_causal_reserve_m": 0.1943844583728137,
+      "lidar_packets": 1301
+    },
+    "negative-dwa": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "other_nonarrival",
+      "matched_prefix_native": 2200,
+      "method": "DWA",
+      "minimum_clearance_m": 0.4231268660302918,
+      "movement_native": 2100,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit",
+      "physical_steps": 6500,
+      "release_id": 471786778,
+      "replay_error": 0.0,
+      "solver_calls": 2,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.9754482247199165,
+      "terminal_heading_error_rad": 0.03732333475649208,
+      "terminal_speed_m_s": 6.928696455013583e-06,
+      "termination": "no_forward_progress_reply",
+      "minimum_causal_reserve_m": 0.1943844583728137,
+      "lidar_packets": 1301
+    },
+    "positive-mppi": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "other_nonarrival",
+      "matched_prefix_native": 2200,
+      "method": "MPPI",
+      "minimum_clearance_m": 0.42404544336597727,
+      "movement_native": 4200,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_positive_axis_limit",
+      "physical_steps": 8600,
+      "release_id": 471788035,
+      "replay_error": 0.0,
+      "solver_calls": 14,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.782689150629696,
+      "terminal_heading_error_rad": 0.07763329168387045,
+      "terminal_speed_m_s": 3.851967444956143e-06,
+      "termination": "no_forward_progress_reply",
+      "minimum_causal_reserve_m": 0.1955498642977927,
+      "lidar_packets": 1721
+    },
+    "negative-mppi": {
+      "bad_contacts": 0,
+      "causal_wait_blocks": 0,
+      "classification": "other_nonarrival",
+      "matched_prefix_native": 2200,
+      "method": "MPPI",
+      "minimum_clearance_m": 0.31664116390672836,
+      "movement_native": 8480,
+      "passed": true,
+      "phase": "north_staggered_opening_negative_offset_negative_axis_limit",
+      "physical_steps": 12880,
+      "release_id": 471789817,
+      "replay_error": 0.0,
+      "solver_calls": 26,
+      "stop_native": 2200,
+      "terminal_distance_m": 6.367535053835712,
+      "terminal_heading_error_rad": 0.01850380569988519,
+      "terminal_speed_m_s": 7.005929871735158e-06,
+      "termination": "no_forward_progress_reply",
+      "minimum_causal_reserve_m": 0.09777759579908227,
+      "lidar_packets": 2577
+    }
+  },
+  "counts": {
+    "strict_arrival": 2,
+    "safety_refusal": 4,
+    "other_nonarrival": 4,
+    "technical_censor": 0,
+    "unexecuted": 0
+  },
+  "four_method_counts": {
+    "strict_arrival": 1,
+    "safety_refusal": 3,
+    "other_nonarrival": 4,
+    "technical_censor": 0,
+    "unexecuted": 0
+  },
+  "paired": {
+    "positive": {
+      "four_methods_available": true,
+      "full_arrived": false,
+      "baseline_arrivals": 0,
+      "full_only_arrival": false,
+      "ablation_available": true,
+      "arrival_difference": 0,
+      "terminal_distance_reduction_m": 0.005147007944787063
+    },
+    "negative": {
+      "four_methods_available": true,
+      "full_arrived": true,
+      "baseline_arrivals": 0,
+      "full_only_arrival": true,
+      "ablation_available": true,
+      "arrival_difference": 0,
+      "terminal_distance_reduction_m": -0.0031099988830605163
+    }
+  },
+  "arrival_contrasts": {
+    "RPP": {
+      "positive": 0,
+      "negative": 1
+    },
+    "DWA": {
+      "positive": 0,
+      "negative": 1
+    },
+    "MPPI": {
+      "positive": 0,
+      "negative": 1
+    }
+  },
+  "mechanism": {
+    "positive": {
+      "exact_common_native": 3290,
+      "lengths_native": [
+        5495,
+        5490
+      ],
+      "first_realized_control_difference_native": 3291,
+      "tapes_identical": false,
+      "matched_candidates": 91,
+      "same_key_input_differences": 0,
+      "full_only_candidate_keys": 0,
+      "axis_only_candidate_keys": 0,
+      "full_bound_higher": 45,
+      "axis_bound_higher": 0,
+      "actor_bound_equal": 46,
+      "maximum_full_minus_axis": {
+        "native": 3000,
+        "attempt": 0,
+        "motion_native": 2100,
+        "actor_lower_m": [
+          -0.018434651094314213,
+          -0.28931857565905805
+        ],
+        "full_minus_axis_m": 0.27088392456474386,
+        "admitted": [
+          false,
+          false
+        ]
+      },
+      "minimum_full_minus_axis": {
+        "native": 2200,
+        "attempt": 0,
+        "motion_native": 1600,
+        "actor_lower_m": [
+          -0.18222874443360798,
+          -0.18222874443360798
+        ],
+        "full_minus_axis_m": 0.0,
+        "admitted": [
+          false,
+          false
+        ]
+      },
+      "different_admission": [
+        {
+          "native": 3290,
+          "attempt": 0,
+          "motion_native": 5,
+          "actor_lower_m": [
+            0.24374373219795456,
+            0.24291281497662934
+          ],
+          "full_minus_axis_m": 0.0008309172213252225,
+          "admitted": [
+            true,
+            false
+          ]
+        }
+      ],
+      "matched_admission_witness": {
+        "native": 3290,
+        "candidate_motion_native": 5,
+        "actor_lower_m": [
+          0.24374373219795456,
+          0.24291281497662934
+        ],
+        "admitted": [
+          true,
+          false
+        ],
+        "selected_motion_native": [
+          5,
+          0
+        ]
+      },
+      "proposal_calls": [
+        15,
+        14
+      ],
+      "expansions": [
+        993,
+        931
+      ]
+    },
+    "negative": {
+      "exact_common_native": 3275,
+      "lengths_native": [
+        13020,
+        13025
+      ],
+      "first_realized_control_difference_native": 3276,
+      "tapes_identical": false,
+      "matched_candidates": 13,
+      "same_key_input_differences": 0,
+      "full_only_candidate_keys": 0,
+      "axis_only_candidate_keys": 14,
+      "full_bound_higher": 7,
+      "axis_bound_higher": 0,
+      "actor_bound_equal": 6,
+      "maximum_full_minus_axis": {
+        "native": 3000,
+        "attempt": 0,
+        "motion_native": 160,
+        "actor_lower_m": [
+          0.3873640122185387,
+          0.34480416772317607
+        ],
+        "full_minus_axis_m": 0.04255984449536265,
+        "admitted": [
+          true,
+          true
+        ]
+      },
+      "minimum_full_minus_axis": {
+        "native": 2200,
+        "attempt": 0,
+        "motion_native": 800,
+        "actor_lower_m": [
+          0.44711847330431825,
+          0.44711847330431825
+        ],
+        "full_minus_axis_m": 0.0,
+        "admitted": [
+          true,
+          true
+        ]
+      },
+      "different_admission": [
+        {
+          "native": 3160,
+          "attempt": 0,
+          "motion_native": 160,
+          "actor_lower_m": [
+            0.2453822151821248,
+            0.2176622282606925
+          ],
+          "full_minus_axis_m": 0.027719986921432294,
+          "admitted": [
+            true,
+            false
+          ]
+        }
+      ],
+      "matched_admission_witness": {
+        "native": 3160,
+        "candidate_motion_native": 160,
+        "actor_lower_m": [
+          0.2453822151821248,
+          0.2176622282606925
+        ],
+        "admitted": [
+          true,
+          false
+        ],
+        "selected_motion_native": [
+          160,
+          80
+        ]
+      },
+      "proposal_calls": [
+        8,
+        10
+      ],
+      "expansions": [
+        363,
+        493
+      ]
+    }
+  },
+  "new_vehicle_steps": 0,
+  "new_solver_calls": 0,
+  "new_replay_steps": 0,
+  "new_formal_assignments": 0
+}

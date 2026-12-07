@@ -36,3 +36,25 @@ V2821's positive phase was technically censored at entry before any native call,
 V2823 verifies the saved actor's analytic motion against every recorded actor position in each V2813 tape. For each phase it evaluates the exact horizontal actor interval over the next 22 s and over the full sweep. A 4,097-point spatial grid supplies an upper bound on the minimum circle-to-rectangle distance. The half-spacing Lipschitz allowance supplies the lower bound. The body pose stays fixed throughout this evaluator-only check. [V2823 protocol](../../../experiments/v2823_staggered_frozen_pose_clearance/PROTOCOL.md)
 
 V2814's static summary contains four executed development slots on the same north layout. The source freeze at Git `0766e3ff5` binds 712 entries, including the common public grid and the two remote preclaim failures. The four method archives and summary have independent readback receipts. [V2814 protocol](../../../experiments/v2814_staggered_static_four_methods/PROTOCOL.md)
+
+## Four-method dynamic comparison and matched RP-CCR ablation
+
+Use the ten original V2824 assignments. Preserve the V2824 original records and dispositions, the V2825 audit of the positive RP-CCR tape and the V2826 continued dispositions in the derived ledger.
+
+| Record | Git | Independent Release |
+|---|---|---:|
+| V2824 original ledger | `a163c0484` | [471774272](https://github.com/frank8763/phase-/releases/tag/phase-v2824-north-offset-dynamic-pair-summary-20261206) |
+| V2824 positive RP-CCR tape | `935a72eff` | [471773476](https://github.com/frank8763/phase-/releases/tag/phase-v2824-north-offset-dynamic-pair-positive-rp-ccr-20261206) |
+| V2825 saved-tape audit | `6559e0d55` | [471776064](https://github.com/frank8763/phase-/releases/tag/phase-v2825-staggered-positive-audit-recovery-audit-20261206) |
+| V2826 continued ledger | `756120948` | [471790367](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-summary-20261206) |
+| V2826 negative-dwa | `e85c4b30a` | [471786778](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-negative-dwa-20261206) |
+| V2826 negative-mppi | `60798ba3d` | [471789817](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-negative-mppi-20261206) |
+| V2826 negative-rp-ccr | `1dc717b3c` | [471779257](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-negative-rp-ccr-20261206) |
+| V2826 negative-rp-ccr-axis | `3d3cb98f8` | [471782445](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-negative-rp-ccr-axis-20261206) |
+| V2826 negative-rpp | `f9bd36e83` | [471784648](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-negative-rpp-20261206) |
+| V2826 positive-dwa | `8ff0efa85` | [471785712](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-positive-dwa-20261206) |
+| V2826 positive-mppi | `35fd7d4c3` | [471788035](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-positive-mppi-20261206) |
+| V2826 positive-rp-ccr-axis | `3f30c50b6` | [471780432](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-positive-rp-ccr-axis-20261206) |
+| V2826 positive-rpp | `c6f2b69b9` | [471783637](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-positive-rpp-20261206) |
+
+Run the bound readout on Phase CPU6 using the saved archives. It compares exact state, control, contact and lidar prefixes and measures clearance only at identical candidate inputs. [Protocol and figure generator](../../../experiments/v2827_staggered_dynamic_readout/PROTOCOL.md)
