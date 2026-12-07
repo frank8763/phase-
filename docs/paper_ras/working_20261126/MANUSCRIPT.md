@@ -632,6 +632,8 @@ Across the twelve matched phases, the full and axis-only RP-CCR variants recorde
 
 All twelve bounded nonarrivals stopped at a final decision that passed the standalone brake check and produced no motion candidate certificate. Nine arms returned zero commands, two returned reverse commands outside the common forward domain and one returned a nonzero native status without a command. These are outcomes of the evaluated adaptations and domain. Among the 37 safety refusals, eight ended at the standalone brake check and 29 ended after progress-bearing motion failed certification. [Terminal decision records](DYNAMIC_TERMINATION_EVIDENCE_20261207.md)
 
+Of the eight rejected standalone brakes, seven fell below the predicted actor clearance floor. The remaining case was the west-phase DWA run in the shifted-west north layout, where the static clearance bound fell below the floor. Across the other 29 safety refusals, all 221 progress-bearing terminal motion candidates with full braking cleared the static and legality gates and fell below the predicted actor clearance floor. The bounds cover the full motion and brake. [Certificate gate breakdown](DYNAMIC_REFUSAL_GATE_EVIDENCE_20261207.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
