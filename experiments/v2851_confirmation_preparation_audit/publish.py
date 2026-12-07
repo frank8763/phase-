@@ -7,7 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / 'runs/v2851_confirmation_preparation_audit'
 HERE = Path(__file__).resolve().parent
-TAG = 'phase-v2851-confirmation-preparation-final-20261207'
+TAG = 'phase-v2851-confirmation-preparation-closure-20261207'
 
 
 def load(path):
@@ -40,7 +40,7 @@ def main():
         assert not record.transport.run(['git', 'diff', '--cached', '--name-only']).stdout
         head = record.transport.run(['git', 'rev-parse', 'HEAD']).stdout.decode().strip()
         remote = record.transport.run(['git', 'ls-remote', 'origin', record.REF], timeout=25).stdout.decode().split()
-        assert remote == ['8f6ccb701de649ec50a9280d086224a90738f681', record.REF]
+        assert remote == ['3d8f3b3c630a82501099d7ef866d3809d1c8658c', record.REF]
         record.transport.run(['git', 'merge-base', '--is-ancestor', remote[0], head])
         record.transport.run(['git', 'push', 'origin', head + ':' + record.REF], timeout=60)
         assert record.transport.run(['git', 'ls-remote', 'origin', record.REF], timeout=25).stdout.decode().split() == [head, record.REF]
