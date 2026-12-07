@@ -1673,3 +1673,5 @@ V2851 零积分准备审核及 V2850 原登记包共 25 个成员已通过 Git 8
 V2851 后续闭账以独立回执 `runs/phase-v2851-confirmation-preparation-closure2-20261207-transport/REMOTE_CLOSURE.json` 为准。V2852 按用户最新指示只做离线准备。八开发、四十留出、144 任务、672 未执行分配已冻结，48 图离线输入几何通过。G1 可继续做新适配器与实际依赖核验。车辆、模型、原生求解、物理重放和 CPU2 资格工作待用户恢复车辆授权。Phase CPU4／5／6 可并行处理几何、档案和论文，Stage 完全隔离。最新检查点见 `runs/v2852_confirmation_redesign/CHECKPOINT.json`，可执行计划见 `docs/paper_ras/working_20261126/CONFIRMATION_PLAN_V2852_20261207.md`。
 
 V2852 Git `6743b249d1fcd541f9ac3a3e46558c0f4c8c1b0d` 和独立 Release 已完成字节回读。当前仍无车辆队列、模型、求解或重放。
+
+V2853 完成只读源与接口离线审计。1,093 个历史源文件全部匹配，4 个原生库仅读取动态标签。新增设计的三矩形布局、演员锚点距离、双轴方向、传感时钟、DWA 前向配置和决策预算均记录为 G1 待办。车辆和 CPU2 仍未启动，V2850/V2852 分母保持未执行。归档回执见 `runs/phase-v2853-confirmation-source-contract-audit-20261207-transport/REMOTE_CLOSURE.json`。
