@@ -40,7 +40,7 @@ def main():
         assert not record.transport.run(['git', 'diff', '--cached', '--name-only']).stdout
         head = record.transport.run(['git', 'rev-parse', 'HEAD']).stdout.decode().strip()
         remote = record.transport.run(['git', 'ls-remote', 'origin', record.REF], timeout=25).stdout.decode().split()
-        assert remote == ['3d8f3b3c630a82501099d7ef866d3809d1c8658c', record.REF]
+        assert remote == ['3acd29fc68d6fb981b7c9783e8577efc4aa735ef', record.REF]
         record.transport.run(['git', 'merge-base', '--is-ancestor', remote[0], head])
         record.transport.run(['git', 'push', 'origin', head + ':' + record.REF], timeout=60)
         assert record.transport.run(['git', 'ls-remote', 'origin', record.REF], timeout=25).stdout.decode().split() == [head, record.REF]
