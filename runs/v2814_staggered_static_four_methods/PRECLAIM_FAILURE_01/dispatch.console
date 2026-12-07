@@ -1,0 +1,23 @@
+2026-12-07T09:47:03+08:00 linghu-Legion-R9000P-ADR10 python[14907]: Running as unit: phase-v2814-staggered-static-four-methods-grids.service; invocation ID: ea0396f7b9aa4edf9b22dc416cc36731
+2026-12-07T09:47:13+08:00 linghu-Legion-R9000P-ADR10 python[14902]: Retrying read repos/frank8763/phase-/releases/471190991
+2026-12-07T09:47:25+08:00 linghu-Legion-R9000P-ADR10 python[14902]: Retrying read repos/frank8763/phase-/releases/471190991
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]: Traceback (most recent call last):
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2814_staggered_static_four_methods/dispatch.py", line 214, in <module>
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     main()
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2814_staggered_static_four_methods/dispatch.py", line 155, in main
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     inherited, sources, verify = bind_inputs(base, helper, indexer, token)
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2814_staggered_static_four_methods/dispatch.py", line 98, in bind_inputs
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     bind(tag, [manifest, scope / "SUMMARY/drive/RESULT.json"])
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2814_staggered_static_four_methods/dispatch.py", line 90, in bind
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     for name, digest in verify(base, indexer, token, receipt, paths, release_only=raw).items():
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2783_south_rpp_terminal_bank/dispatch.py", line 60, in verify_members
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     index = indexer.indexed_members(base, receipt, token)
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2434_b_factorial_certificate/dispatch.py", line 34, in indexed_members
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     release = base.transport_api(f"{record.API}/releases/{proof['release_id']}")
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2323_global_static_pair/dispatch.py", line 34, in transport_api
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     return api(route, value=value)
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_four_lane/publish.py", line 67, in api
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     return json.loads(run(args, data=data, timeout=40).stdout)
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:   File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/manual_four_lane/publish.py", line 38, in run
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]:     raise RuntimeError(dict(command=args[:3], returncode=p.returncode, stderr=p.stderr.decode(errors='replace')[:2000]))
+2026-12-07T09:47:39+08:00 linghu-Legion-R9000P-ADR10 python[14902]: RuntimeError: {'command': ['/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/tools/phase_storage_20261107/vendor/gh', 'api', 'repos/frank8763/phase-/releases/471190991'], 'returncode': 1, 'stderr': 'Get "https://api.github.com/repos/frank8763/phase-/releases/471190991": net/http: TLS handshake timeout\n'}

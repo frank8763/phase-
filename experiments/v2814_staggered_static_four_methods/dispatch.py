@@ -1,4 +1,5 @@
 """Run four matched static arms on the new staggered north map."""
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import importlib
 import importlib.util
@@ -75,6 +76,7 @@ def grids(owner):
     console = SCOPE / "grid.console"
     with console.open("x") as stream:
         subprocess.run(["journalctl", "--user", "-u", unit, "--no-pager", "-o", "cat"], stdout=stream, check=True)
+    assert "Verified " in console.read_text(), console
     return [console, *(SCOPE / case / "grid/drive/PUBLIC_STATIC_GRID.json" for case in LAYOUTS)]
 
 
@@ -144,15 +146,56 @@ def main():
     record.transport.api = base.transport_api
     load(EXP / "v2727_new_layout_native_qualification/transport_recovery.py").retry_asset_upload(record)
     helper.OUT, helper.HERE, helper.WAVE = SCOPE, HERE, WAVE
-    token = record.transport.run([str(record.transport.GH), "auth", "token"]).stdout.decode().strip()
-    inherited, sources, verify = bind_inputs(base, helper, indexer, token)
     once, plan, owner, frozen = (SCOPE / n for n in ("QUEUE.once", "ASSIGNMENTS.json", "OWNED_CHILD", "SOURCE_READBACK.json"))
+    assert not once.exists(), once
+    recovery = SCOPE / "PRECLAIM_FAILURE_01"
+    if sys.argv[1:] == ["--resume-preclaim"]:
+        prior = base.read(recovery / "RESULT.json")
+        assert (recovery / "QUEUE_EXIT").read_text().strip() == "1"
+        assert prior["once_claimed"] is False and prior["physical_steps"] == prior["methods_started"] == 0
+        assert owner.is_file() and not plan.exists() and not frozen.exists()
+        remaining = (datetime.fromisoformat(prior["post_dependency_deadline"]) - datetime.now(timezone.utc)).total_seconds()
+        deadline = time.monotonic() + remaining
+        grid_sources = [SCOPE / name for name in prior["grid_sha256"]]
+        for path in grid_sources:
+            assert record.transport.sha(path.read_bytes()) == prior["grid_sha256"][str(path.relative_to(SCOPE))]
+        token = record.transport.run([str(record.transport.GH), "auth", "token"]).stdout.decode().strip()
+        for attempt in range(1, 6):
+            if time.monotonic() + 2800 > deadline:
+                raise TimeoutError("The original V2814 window cannot fit another arm")
+            try:
+                inherited, sources, verify = bind_inputs(base, helper, indexer, token)
+                break
+            except (RuntimeError, subprocess.TimeoutExpired) as error:
+                if isinstance(error, RuntimeError) and not any(message in str(error) for message in (
+                    "TLS handshake timeout", "Connection timed out", "connection timed out",
+                    "connection reset", "Failed to connect", "HTTP 502", "HTTP 503", "HTTP 504",
+                )):
+                    raise
+                if attempt == 5:
+                    raise
+                print(f"Preclaim remote input retry {attempt}/5", flush=True)
+                time.sleep(30)
+        sources.extend(sorted(recovery.iterdir()))
+        second_failure = SCOPE / "PRECLAIM_FAILURE_02"
+        if second_failure.is_dir():
+            sources.extend(sorted(second_failure.iterdir()))
+    else:
+        assert not sys.argv[1:]
+        owner.touch(exist_ok=False)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            grid = pool.submit(grids, owner)
+            token = record.transport.run([str(record.transport.GH), "auth", "token"]).stdout.decode().strip()
+            inherited, sources, verify = bind_inputs(base, helper, indexer, token)
+            grid_sources = grid.result()
+    for path in grid_sources:
+        assert path.is_file(), path
+    assert time.monotonic() + 2800 <= deadline
     with once.open("x") as marker:
         marker.write(datetime.now(timezone.utc).isoformat() + "\n")
-    owner.touch(exist_ok=False)
     record.save(plan, record.transport.encoded({"layouts": LAYOUTS, "methods": METHODS,
                                                 "assignments": list(SLOTS.items()), "static_development_slots": 4, "motion_durations": DURATIONS}))
-    sources += [once, plan, *(HERE / n for n in ("PROTOCOL.md", "dispatch.py", "run.py", "audit.py", "grid.py")), *grids(owner)]
+    sources += [once, plan, *(HERE / n for n in ("PROTOCOL.md", "dispatch.py", "run.py", "audit.py", "grid.py")), *grid_sources]
     freeze(base, record, sources, "Freeze the four static methods with the common 1,600-step bank on the new staggered north map", frozen, inherited)
     for case in LAYOUTS:
         record.save(SCOPE / case / "SOURCE_READBACK.json", frozen.read_bytes())

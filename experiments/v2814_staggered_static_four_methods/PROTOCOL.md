@@ -24,3 +24,15 @@ waits for V2813 to release CPU2 and independently verifies Git and
 Release, with up to 12,200 seconds after that dependency and an outer
 cap of 25,800 seconds. These are new static development outcomes
 on one geometry-qualified layout. Zero formal assignments.
+
+The 7 December restart overlaps the deterministic CPU4 raster with
+the CPU5 read-only input verification. Both must complete before the
+once marker and source freeze. CPU2 retains the serial arm order and
+per-arm archival gate. All services are confined to Phase cores.
+
+The first resumed entry completed the grid and exited before claiming
+the queue because GitHub API TLS negotiation repeatedly timed out.
+The retry reuses the exact recorded grid, keeps the 13:10:23 +0800
+execution cutoff, and allows at most five read-only input attempts.
+The original failure is recorded in the source freeze. Source
+readback still precedes all vehicle, solver, replay and audit work.
