@@ -48,6 +48,12 @@ Each dynamic arm reproduces the same 2,200-step stationary tape for its phase, i
 
 The forward baseline gate accepts finite replies with a successful native status and commands within the registered forward domain. DWA uses a pinned PythonRobotics adapter, and RPP and MPPI use declared Nav2 adapters. RPP and DWA query once per decision, MPPI can query up to twelve times, and the RP-CCR variants share their native proposer and ceilings. Model cost and elapsed time per query remain unmeasured. The locked common cohort also includes the declared TEB and SVG-MPPI integrations. Per-method identities, configurations, work counts and source receipts are provided in the full evidence manuscript and supplementary records.
 
+### 4.3 Prospective confirmation
+
+The V2852 protocol registers eight development and forty held-out layouts across four prespecified strata. Each layout has a static task and two dynamic phases. The protocol gives all four methods the same measured reset, public geometry and reference route, causal sensing contract, admissible command set and safety filter. A decision has a 60 s total budget. The protocol requires a predicted clearance of at least 0.24353421020226934 m, a measured clearance of at least 0.15 m, a full 2,200-step brake, exact state and control replay, and independent audits. The registration contains 112 development assignments, 160 held-out static assignments, 320 held-out primary dynamic assignments and 80 held-out axis-only assignments. All 672 assignments are unexecuted. [Registered confirmation protocol](CONFIRMATION_PLAN_V2852_20261207.md)
+
+The primary endpoint is audited strict stopped arrival in the two dynamic phases. We will average each method's two phase outcomes within each layout and compare RP-CCR against RPP, DWA and MPPI. Two-sided exact sign tests assess the directions of the paired layout differences, with Holm adjustment across the three contrasts. The mean difference includes ties. Confidence intervals use 20,000 stratified layout resamples shared across the three contrasts. An unexecuted or technically censored primary assignment suppresses the entire test family. In that case, the report gives descriptive estimates for complete layout pairs and bounds for the mean over all forty registered layouts. [Frozen analysis and rehearsal](CONFIRMATION_ANALYSIS_REHEARSAL_V2856.md)
+
 ## 5. Results
 
 ### 5.1 Locked common registry
@@ -119,7 +125,7 @@ RPP stopped within the position component of the goal and exceeded the heading l
 
 The six-layout study shows an observed strict stopped-arrival difference under shared braking and evaluation rules. At the common 2,100-step cap full RP-CCR arrived five times, compared with three for its forecast ablation and three for RPP. The four matched contrasts locate which segment of the candidate explains a change in admission on those histories. The two extra arrivals show how this local effect accompanies a different measured outcome in some phases. The staggered pair shows that a changed admission can also preserve the same final outcome.
 
-The results depend on registered route and map inputs, actor motion assumptions and the declared adaptations. Some adapted policies stop at the common forward command gate. A comparison of those systems includes their route, proposal and adaptation choices. Calls per phase quantify logged requests. They leave online latency and realized per-call work open. The measured samples share geometry within phase pairs and provide development comparisons at a fixed set of layouts. An independent confirmation would need prospective layouts, frozen comparators and a layout-level outcome analysis.
+The results depend on registered route and map inputs, actor motion assumptions and the declared adaptations. Some adapted policies stop at the common forward command gate. A comparison of those systems includes their route, proposal and adaptation choices. Calls per phase quantify logged requests. They leave online latency and realized per-call work open. The measured samples share geometry within phase pairs and provide development comparisons at a fixed set of layouts. Transfer to the registered holdout distribution remains untested.
 
 The motion and braking certificates rely on simulated state, actuator dynamics, sensing and declared obstacle behavior. Coverage on saved traces and physical-step replay support the recorded cases. Hardware operation and continuous-time safety remain open.
 
@@ -130,6 +136,8 @@ The tested RP-CCR system achieved audited strict stopped arrivals on registered 
 ## Data and implementation availability
 
 The full evidence manuscript and phase ledgers preserve the protocol versions, audit lineage and original outcome counts. The reproduction package rebuilds the 60-slot table from six independent Release archives with Python's standard library and verifies their indexes and member hashes. It was tested in a clean directory. A complete simulation restore on an independent host still needs the pinned runtime and original controller dependencies. [Full evidence manuscript](MANUSCRIPT.md) · [Matched braking evidence archive](https://github.com/frank8763/phase-/releases/tag/phase-v2848-matched-braking-manuscript-20261207) · [Six-layout reproduction package](https://github.com/frank8763/phase-/releases/tag/phase-v2838-dynamic-table-reproduction-20261207)
+
+The V2852 registration preserves the planned layout assignments and statistical rules. The V2856 archive preserves the analysis code, the readout of the unexecuted ledger and the checks on synthetic test cases. [V2852 registration archive](https://github.com/frank8763/phase-/releases/tag/phase-v2852-confirmation-redesign-20261207) · [V2856 analysis archive](https://github.com/frank8763/phase-/releases/tag/phase-v2856-confirmation-analysis-dry-run-20261208)
 
 ## References
 
