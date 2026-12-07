@@ -1,6 +1,6 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons are reported separately, including the dynamic comparisons in Sections 6.8–6.16. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons and reference tests appear separately in Sections 6.8–6.17. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
@@ -502,6 +502,39 @@ RPP reached the strict goal in 7,100 simulated motion steps. Full RP-CCR stopped
 The east comparison was registered after the stopped-root screen on a known layout. Stationary refresh advances actor time and changes the available observations together. The result supports a local admission contrast under an equal RP-CCR budget. Overall method ranking remains unresolved. [East reproduction inventory](EAST_DYNAMIC_REFRESH_REPRODUCIBILITY_20261207.md)
 
 A separate terminal follow-up applied the original 0.50 m screening band to all five outcomes. The full RP-CCR stop was the only eligible nonarrival. Seven of eight original forward arcs met the predicted strict pose gate with a complete brake. The selected 320-step arc at 0.06 m/s was tested once after exact reproduction of the 17,795-step prefix. It produced a conditional strict arrival at 0.264 m and 0.0967 rad after the full 2,200-step brake. All 20,315 steps replayed exactly and both independent audits passed. The original V2798 comparison retains RPP as the only strict arrival. The correction identifies a recoverable terminal-pose failure in this recorded run. [East terminal correction and audit](EAST_DYNAMIC_REFRESH_REPRODUCIBILITY_20261207.md#conditional-terminal-correction)
+
+### 6.17 Static and dynamic references in a new staggered opening
+
+Of four registered staggered-opening designs, the north layout passed the 0.30 m initial geometry screen and admitted a forward route with a 0.401 m continuous clearance lower bound. The three other designs were refused at the initial geometry screen. In the north layout the static reference executed 11,500 motion steps and a 2,200-step brake. It reached the strict stopped goal at 0.346 m and 0.119 rad.
+
+The dynamic geometry screen evaluated integer departure delays from 0 to 96 s in two opposite actor phases using the registered route and brake. Both phases passed the geometry screen at 20 and 68 s. The first common witness after the initial 22 s stationary interval was 68 s. At that delay the phase-specific geometry bounds were 0.413 and 0.256 m. The measured controller used causal inputs and evaluated the complete brake at each decision.
+
+| Reference | Phase | Terminal outcome | Stopped distance (m) | Minimum measured clearance (m) | Exactly replayed steps |
+|---|---|---|---:|---:|---:|
+| Static | No actor | Strict arrival | 0.345647 | 0.406970 | 13,700 |
+| Dynamic, 22 s | Positive | Safety refusal | 6.317704 | 0.415353 | 5,885 |
+| Dynamic, 22 s | Negative | Safety refusal | 6.300204 | 0.415353 | 5,920 |
+| Dynamic, 68 s | Positive | Safety refusal | 6.300689 | 0.415339 | 10,520 |
+| Dynamic, 68 s | Negative | Safety refusal | 6.315230 | 0.361464 | 10,490 |
+
+![Departure geometry and measured reference outcomes in the north staggered opening](figures/north_staggered_references.svg)
+
+**Figure 18.** The registered geometry screen found two common departure witnesses across the 97 tested delays. The measured 22 s and 68 s dynamic references in both phases completed full braking after a motion certificate refusal. The dashed line in panel (b) marks the positional component of strict arrival. [North staggered reference evidence and reproduction inventory](NORTH_STAGGERED_REFERENCE_REPRODUCIBILITY_20261207.md)
+
+The original 22 s wave retains one technical censor and one unexecuted slot. The follow-up independently audited the saved positive-phase tape and executed the unused negative-phase slot. The five audited references in the table add zero method outcomes and zero formal assignments. At 68 s the two eventual refusals occurred at native steps 8,320 and 8,290. The predicted actor clearance during the candidate brake fell short of the 0.243534 m floor by 0.359 mm and 1.937 mm in the positive and negative phases, respectively. The static and actor bounds during the proposed motion and the static bounds during the brake all exceeded the floor. Each controller completed its retained certified brake.
+
+#### Four-method static comparison
+
+The four static methods shared the measured reset, first noisy lidar packet, public map, forward route, footprint and motion bank of 1,600, 800, 400, 160, 80 and five steps. All four completed the full 2,200-step brake and passed exact full-state replay and independent physical, causal and trajectory audits. Across the four runs, 32,560 native steps replayed exactly, the minimum measured clearance was 0.272 m and no bad contacts were recorded.
+
+| Method | Outcome | Motion steps | Stopped distance (m) | Heading error (rad) |
+|---|---|---:|---:|---:|
+| RP-CCR | Strict arrival | 8,560 | 0.393303 | 0.137870 |
+| RPP | Bounded nonarrival | 7,360 | 0.167610 | 0.322032 |
+| DWA | Bounded nonarrival | 1,600 | 7.023082 | 0.031558 |
+| MPPI | Safety refusal | 6,240 | 6.536102 | 0.123432 |
+
+RP-CCR was the only strict arrival in this four-slot static development comparison. RPP stopped closer to the goal but exceeded the 0.15 rad heading limit. There were zero technical censors, zero unexecuted slots and zero new formal assignments. This comparison establishes the observed difference on the registered layout. [Four-method static outcome ledger](https://github.com/frank8763/phase-/releases/tag/phase-v2814-staggered-static-four-methods-summary-20261206)
 
 ## 7. Discussion
 

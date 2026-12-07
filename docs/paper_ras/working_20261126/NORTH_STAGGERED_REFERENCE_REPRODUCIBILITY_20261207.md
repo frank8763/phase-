@@ -1,0 +1,26 @@
+# North staggered opening reference evidence
+
+This local draft accompanies Section 6.17 and Figure 18. The figure uses saved geometry and outcome records. It requires zero new model steps, solver calls or physical replay.
+
+| Wave | Evidence | Git | Independent Release |
+|---|---|---|---:|
+| V2805 | Four fixed geometry designs and one admitted route | `1cdd49683` | 471651118 |
+| V2806 | Measured static reset and full reference prediction | `727b86eeb` | 471652898 |
+| V2807 | Static physical reference and summary | `5997ef1d3`, `68ca760c6` | 471654263, 471654675 |
+| V2808 | Both phases on the full 0–96 s geometry grid | `ba3d80cbe` | 471655219 |
+| V2809 | Dynamic natural reset and brake prediction ledger | `84e7d3604` | 471656927 |
+| V2810 | Both audited 2,200-step stationary histories | `fe05000bb` | 471658671 |
+| V2811 | Original 22 s record with one technical censor and one unused slot | `5956dfb5c` | 471659744 for the positive original |
+| V2812 | Saved positive audit and original unused negative execution | `a75ed30c2`, `c0be35ca8`, `8bfac9d7e` | 471661659, 471662617, 471662943 |
+| V2813 | Two common-delay physical references and local summary | `94393352a`, `d33bf740e`, `c9ec8fcf0` | 471664629, 471666424, 471666880 for the summary archive |
+| V2814 | Four-method static comparison and summary | `2075619a3e`, `cae618c5d3`, `1e1ccd47db`, `1c7e002505`, `018abe9bb8` | 471723783, 471724751, 471725385, 471726313, 471726937 |
+
+V2813's per-phase releases have independent readback receipts. Recovery of the summary Release uploaded its original separate index and read back the 54,813-byte archive and index. All 40 archive members and their Git blobs matched at the original summary tag. The user-stop marker records the dispatcher stop after both reference phases.
+
+The geometry curves use `runs/v2808_staggered_actor_geometry/drive/RESULT.json`. The measured endpoints and full-state replay counts come from the V2807, V2812 and V2813 `SUMMARY/drive/RESULT.json` files. The rendering code checks classification, full 2,200-step braking, zero replay error, zero bad contacts and the 0.15 m physical floor. [Figure generator](../../../experiments/v2815_staggered_reference_paper_readout/plot.py)
+
+The 22 s and 68 s experiments each preserve a two-phase reference denominator. The table uses V2812's recovered 22 s results and retains V2811's original classifications separately. These are phase-specific reference tests of the same route. Method ranking and any effect of a change in delay across independently sampled layouts remain open.
+
+For the V2813 refusals, the archived `REFERENCE_CERTIFICATES.jsonl` and `RECONSTRUCTED_CERTIFICATES.jsonl` match byte for byte in each phase. Read the last rejected motion certificate immediately before the terminal row. The positive-phase actor braking lower bound is 0.243175467 m at step 8,320. The negative-phase bound is 0.241597079 m at step 8,290. The previous motion certificate was admitted in each phase, and each retained brake ran all 2,200 steps. This readout used saved records and added zero model steps.
+
+V2814's static summary contains four executed development slots on the same north layout. The source freeze at Git `0766e3ff5` binds 712 entries, including the common public grid and the two remote preclaim failures. The four method archives and summary have independent readback receipts. [V2814 protocol](../../../experiments/v2814_staggered_static_four_methods/PROTOCOL.md)
