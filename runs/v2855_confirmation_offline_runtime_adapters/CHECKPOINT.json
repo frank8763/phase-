@@ -1,0 +1,203 @@
+{
+  "status": "G1_OFFLINE_ADAPTERS_VERIFIED_VEHICLE_HOLD",
+  "vehicle_execution_authorized": false,
+  "cpu_lanes": [
+    4,
+    5,
+    6
+  ],
+  "checks": {
+    "scene": {
+      "compiled_model_checked": false,
+      "dynamic_sweeps_in_public_support": 96,
+      "forecast_stub_cases": 12,
+      "historical_assembly_sha256": "fa9e987306b95cf51b4618cae88bcf04e5485e780b1121534e37c625c500bda5",
+      "registered_rectangle_bindings": 144,
+      "xml_tasks": 144
+    },
+    "interfaces": {
+      "dwa_min_speed": 0.0,
+      "dwa_mock_forward_calls": 1,
+      "lidar_packets": 720,
+      "same_pose_clock_seed_groups": 48,
+      "source_sha256": {
+        "experiments/v1676_dwa_bounded_proposal/reference.py": "a2b3c03abca9dcc937a636334991038abba89534b5af7a11f1f8c3598802b6fa",
+        "experiments/v2644_staggered_signed_native_entry/run.py": "0327d0883ea596a011cde372a41ace48d224cd97c840429c6723545ff636fd5d",
+        "experiments/v733_early_low_translation_scan/sensor_model.py": "8078c144ffe863debe5985357f348a547d0d8415998f4e46affc6190d1636a1c",
+        "runs/v2294_aligned_curvature/DWA_CONFIG.json": "a48c4f39ead23b2b65c18c23f0d6ddf8b31b629d64e8a90cde5e0542828367a0",
+        "runtime/home/mkmini_g11b_budget162_confirmatory_v1_1/g11b_budget162_confirmatory_v1.py": "ff849b08ec1db9346b95ea758ac5e88d8579536436e2b357ef69dd2205c0644c",
+        "runtime/mk-mini/training/phase14_lidar_depth_nav/envs/phase14_sensor_utils.py": "253afa968e364fc92493a1a3061ebefbcd875ffc8281657bfbaf995d6053aa5b"
+      }
+    },
+    "budget": {
+      "deadline_late_reply_discarded": true,
+      "full_brake_ticks": 2200,
+      "hard_worker_timeout_verified": true,
+      "mock_reply_accepted": true,
+      "physical_brake_executed": false,
+      "retained_ticks_after_500_tick_wait": 1700
+    },
+    "source_candidates": {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/SOURCE_CANDIDATES.json",
+      "no_elf_loaded": true
+    },
+    "loader_contract": {
+      "source_paths": {
+        "RP-CCR": [
+          "experiments/v2669_vertical_rpccr_production_entry/run.py",
+          "runs/v2653_staggered_rpccr_production_search/solvers/RPCCR_COMMON_ALLOCATOR_SEARCH.so"
+        ],
+        "RPP": [
+          "experiments/v2282_paired_long_horizon/route_pilot.py",
+          "runs/v2286_rpp_plan_retention/libphase_rpp_sync_retained_plan.so"
+        ],
+        "DWA": [
+          "experiments/v2678_prospective_static_four_methods/static_policy.py",
+          "experiments/v2644_staggered_signed_native_entry/run.py",
+          "experiments/v1676_dwa_bounded_proposal/reference.py",
+          "runs/v2294_aligned_curvature/DWA_CONFIG.json"
+        ],
+        "MPPI": [
+          "experiments/v2290_mppi_common_route/run.py",
+          "experiments/v2032_mppi_first_common_parallel/native_client.py",
+          "experiments/v2032_mppi_first_common_parallel/rng_binding.py",
+          "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so",
+          "runs/v1319_mppi_coherent_sampling/libcoherent.so"
+        ]
+      },
+      "source_sha256": {
+        "experiments/v2669_vertical_rpccr_production_entry/run.py": "91c7bb537d991d5c404128573685cfecbc51aa46b65b700eb4cf6134cc280b5a",
+        "runs/v2653_staggered_rpccr_production_search/solvers/RPCCR_COMMON_ALLOCATOR_SEARCH.so": "32718e3d2aaa023184270a4c691be02fd8b1d5cb0ab9f4e42a4e75aa2d32821c",
+        "experiments/v2282_paired_long_horizon/route_pilot.py": "f0afbb10348c11a21a56da6d88eb47f1d4051875cfcb332c85c18afc1ef1e771",
+        "runs/v2286_rpp_plan_retention/libphase_rpp_sync_retained_plan.so": "5de7536fdd4fcad7042e7899455fd73ec89abea015ca818df35b5c92fd398f1f",
+        "experiments/v2678_prospective_static_four_methods/static_policy.py": "5566b58195043846c46b786ab17eb72b6d5b49ff7d94fa3274dbd2a2447e5ba6",
+        "experiments/v2644_staggered_signed_native_entry/run.py": "0327d0883ea596a011cde372a41ace48d224cd97c840429c6723545ff636fd5d",
+        "experiments/v1676_dwa_bounded_proposal/reference.py": "a2b3c03abca9dcc937a636334991038abba89534b5af7a11f1f8c3598802b6fa",
+        "runs/v2294_aligned_curvature/DWA_CONFIG.json": "a48c4f39ead23b2b65c18c23f0d6ddf8b31b629d64e8a90cde5e0542828367a0",
+        "experiments/v2290_mppi_common_route/run.py": "8b5bd8ab57bb7c3c4936bf4b8baf29e272556179f242d200161ee19c61a3f6da",
+        "experiments/v2032_mppi_first_common_parallel/native_client.py": "2d8f62f4245f67fa5f667419ddae91a2dff1091baa665fd42d8d0ff34220db26",
+        "experiments/v2032_mppi_first_common_parallel/rng_binding.py": "1a79652ae49a759b95bcb66e588503f11b19e8719b184f725a6a45b11db397bb",
+        "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so": "f18863219dc40f43a1ea9bfaf5cdcd66acaaf96ab0de19a5557004c1a81a04d2",
+        "runs/v1319_mppi_coherent_sampling/libcoherent.so": "0679cc4e25cef0f4c8cc0b9a7358322e9ea6cd06709757c254baedaf79031dad"
+      },
+      "dwa_historical_signed_literal": true,
+      "dwa_required_new_forward_adapter": true,
+      "mppi_required_loader_contract": {
+        "coherent_preload": true,
+        "native_worker": true,
+        "ro_bind": true,
+        "seed_binding_module": true
+      },
+      "rpccr_ctypes_loader": true,
+      "rpp_bridge_loader": true,
+      "vehicle_loader_performed": false,
+      "native_call_performed": false
+    }
+  },
+  "counts": {
+    "old_v2850_unexecuted": 96,
+    "v2852_unexecuted": 672,
+    "new_vehicle_steps": 0,
+    "new_model_loads": 0,
+    "new_solver_calls": 0,
+    "new_replays": 0,
+    "queue_once": false
+  },
+  "pending_g1": [
+    "G2 actual loader and model arrays",
+    "G2 native sensor/control and full replay/audits",
+    "G2 timing and MPPI effective loader/sampler proof"
+  ],
+  "files": [
+    {
+      "path": "docs/paper_ras/working_20261126/CONFIRMATION_G1_OFFLINE_CLOSEOUT_20261207.md",
+      "bytes": 2213,
+      "sha256": "25de67dcc93c7aebc47b38101e17098a6be449ca521ed6febb472f96e0e5b043"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/PROTOCOL.md",
+      "bytes": 1136,
+      "sha256": "32ddf9db402a13048273e3ff7c7badeab46aa30f274d6b01cf9e1d9aa13ee62e"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/budget.py",
+      "bytes": 4519,
+      "sha256": "c6b64e96787407b2656121ba74738382dfe21ae6f5aa4d6cdde01f9cf5dabcf8"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/check.py",
+      "bytes": 14358,
+      "sha256": "3dd793e2dc23a022f1751280df058da1db261e1814516ea218c00a61b0787910"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/dwa.py",
+      "bytes": 1148,
+      "sha256": "eacbfb7056f3d5f13eec53c619fd5bcd8ad44fba6e5afe4f24981867978ce547"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/dwa_forward_adapter.py",
+      "bytes": 1366,
+      "sha256": "e1b3cf72b01f1cbfc461198479192198ab5f46aee11a4b4c3ad98b25401a8cdb"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/loader_contract.py",
+      "bytes": 4338,
+      "sha256": "cca7a603621de570cbf97c2051e6a48da5062e2f1061f65f6a48639c18c67b7a"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/mppi_seed.py",
+      "bytes": 2139,
+      "sha256": "9e6f9258ddfb3efc306c5d903bb57d7038b849e41b62c0602c25789936da8e14"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/observation.py",
+      "bytes": 1768,
+      "sha256": "f0a46f473696418785c34616ff9c4efc3ba779d4e3e612a41bddb5c78a5a83a6"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/scene.py",
+      "bytes": 2750,
+      "sha256": "d5745a444a54e65d184b678c95f97b1a868228c89a3817a24ce4d30bebbba1e3"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/source_check.py",
+      "bytes": 5116,
+      "sha256": "ca92aeaebd88476277354f00f01809af7cd73abbb88b3d1da00f7248e7d901f6"
+    },
+    {
+      "path": "experiments/v2855_confirmation_offline_runtime_adapters/tracking.py",
+      "bytes": 5883,
+      "sha256": "8ec1de03129b25451bd81c065a14e0fbd2ba8002b83aaed602a2f656f039bb4e"
+    },
+    {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/BUDGET.json",
+      "bytes": 391,
+      "sha256": "3d796d4934946e6b92e2e54f98b77aaa0e538ae8affcd105c6458ad76a57f43e"
+    },
+    {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/DWA_FORWARD_CONTRACT.json",
+      "bytes": 344,
+      "sha256": "76539f582aaf4528a82b6b8e53b9b6698a963f8ce48a9cf83c2d99f4b2cb948c"
+    },
+    {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/INTERFACES.json",
+      "bytes": 1106,
+      "sha256": "ad50d82b3fc22a70ee86e930464a83d40fbbf7282e76f63ed38797ab025f1ace"
+    },
+    {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/LOADER_CONTRACT.json",
+      "bytes": 3102,
+      "sha256": "9c51fda0378a17878d830d0ec8d982aeb9975fcb4328b0d3347673a06cfc86e4"
+    },
+    {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/SCENE.json",
+      "bytes": 434,
+      "sha256": "19f11ea1f470f2c54609654d342645b8ac03a7183a097a3263a38586ec761d3d"
+    },
+    {
+      "path": "runs/v2855_confirmation_offline_runtime_adapters/SOURCE_CANDIDATES.json",
+      "bytes": 33550,
+      "sha256": "45b84f824da742054cd6708e5e2c7f91d4d1e45b003c11e4f5932b33782c53a6"
+    }
+  ]
+}

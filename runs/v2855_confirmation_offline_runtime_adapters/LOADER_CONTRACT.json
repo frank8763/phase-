@@ -1,0 +1,52 @@
+{
+  "source_paths": {
+    "RP-CCR": [
+      "experiments/v2669_vertical_rpccr_production_entry/run.py",
+      "runs/v2653_staggered_rpccr_production_search/solvers/RPCCR_COMMON_ALLOCATOR_SEARCH.so"
+    ],
+    "RPP": [
+      "experiments/v2282_paired_long_horizon/route_pilot.py",
+      "runs/v2286_rpp_plan_retention/libphase_rpp_sync_retained_plan.so"
+    ],
+    "DWA": [
+      "experiments/v2678_prospective_static_four_methods/static_policy.py",
+      "experiments/v2644_staggered_signed_native_entry/run.py",
+      "experiments/v1676_dwa_bounded_proposal/reference.py",
+      "runs/v2294_aligned_curvature/DWA_CONFIG.json"
+    ],
+    "MPPI": [
+      "experiments/v2290_mppi_common_route/run.py",
+      "experiments/v2032_mppi_first_common_parallel/native_client.py",
+      "experiments/v2032_mppi_first_common_parallel/rng_binding.py",
+      "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so",
+      "runs/v1319_mppi_coherent_sampling/libcoherent.so"
+    ]
+  },
+  "source_sha256": {
+    "experiments/v2669_vertical_rpccr_production_entry/run.py": "91c7bb537d991d5c404128573685cfecbc51aa46b65b700eb4cf6134cc280b5a",
+    "runs/v2653_staggered_rpccr_production_search/solvers/RPCCR_COMMON_ALLOCATOR_SEARCH.so": "32718e3d2aaa023184270a4c691be02fd8b1d5cb0ab9f4e42a4e75aa2d32821c",
+    "experiments/v2282_paired_long_horizon/route_pilot.py": "f0afbb10348c11a21a56da6d88eb47f1d4051875cfcb332c85c18afc1ef1e771",
+    "runs/v2286_rpp_plan_retention/libphase_rpp_sync_retained_plan.so": "5de7536fdd4fcad7042e7899455fd73ec89abea015ca818df35b5c92fd398f1f",
+    "experiments/v2678_prospective_static_four_methods/static_policy.py": "5566b58195043846c46b786ab17eb72b6d5b49ff7d94fa3274dbd2a2447e5ba6",
+    "experiments/v2644_staggered_signed_native_entry/run.py": "0327d0883ea596a011cde372a41ace48d224cd97c840429c6723545ff636fd5d",
+    "experiments/v1676_dwa_bounded_proposal/reference.py": "a2b3c03abca9dcc937a636334991038abba89534b5af7a11f1f8c3598802b6fa",
+    "runs/v2294_aligned_curvature/DWA_CONFIG.json": "a48c4f39ead23b2b65c18c23f0d6ddf8b31b629d64e8a90cde5e0542828367a0",
+    "experiments/v2290_mppi_common_route/run.py": "8b5bd8ab57bb7c3c4936bf4b8baf29e272556179f242d200161ee19c61a3f6da",
+    "experiments/v2032_mppi_first_common_parallel/native_client.py": "2d8f62f4245f67fa5f667419ddae91a2dff1091baa665fd42d8d0ff34220db26",
+    "experiments/v2032_mppi_first_common_parallel/rng_binding.py": "1a79652ae49a759b95bcb66e588503f11b19e8719b184f725a6a45b11db397bb",
+    "runs/v2281_strong_common_comparison/libphase_mppi_sync_v3.so": "f18863219dc40f43a1ea9bfaf5cdcd66acaaf96ab0de19a5557004c1a81a04d2",
+    "runs/v1319_mppi_coherent_sampling/libcoherent.so": "0679cc4e25cef0f4c8cc0b9a7358322e9ea6cd06709757c254baedaf79031dad"
+  },
+  "dwa_historical_signed_literal": true,
+  "dwa_required_new_forward_adapter": true,
+  "mppi_required_loader_contract": {
+    "coherent_preload": true,
+    "native_worker": true,
+    "ro_bind": true,
+    "seed_binding_module": true
+  },
+  "rpccr_ctypes_loader": true,
+  "rpp_bridge_loader": true,
+  "vehicle_loader_performed": false,
+  "native_call_performed": false
+}

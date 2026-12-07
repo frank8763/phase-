@@ -8768,3 +8768,5 @@ V2853 继续离线 G1 源与接口审计。CPU5 对 V2824 历史见证的 1,093 
 2026-12-07 晚恢复 Phase 的十分钟心跳和离线工作。V2853 的有效结果路径为 `runs/v2853_confirmation_source_contract_audit/drive/RESULT.json`，独立 Release 472412568 已回读 9 个成员。
 
 V2854 完成 G1 输入适配的首批离线检查。Phase CPU4／5／6 并行验证 48 张公共栅格和原后轴路径摘要、48 组三处矩形修改、144 个任务的评估器绑定，以及每图静态与双相位共享公开输入及噪声种子。DWA 前向配置字节匹配。新适配代码见 `experiments/v2854_confirmation_input_adapter/`，检查点见 `runs/v2854_confirmation_input_adapter/CHECKPOINT.json`。接下来绑定实际场景入口与跟踪双轴、传感噪声调用和 DWA 前向入口，再完善停车预算与完整依赖证据。车辆、模型、求解、重放和新车辆队列计数均为零，V2850 和 V2852 保持原未执行状态。
+
+V2855 完成 G1 离线运行边界验证。CPU4 核验 144 个场景绑定和两轴 XML/预测转换，CPU5 核验 720 份固定时钟测距、DWA `signed=False` 前向适配、MPPI 144 项任务种子和 33 项候选依赖，CPU6 核验 60 秒单调预算和超时后的 2,200 步停车权。加载器清单已静态检查，未加载 ELF、未初始化模型、未调用求解器。剩余工作是用户解除车辆暂停后进行 G2 实际依赖加载、原生接口、完整停车、重放和双独审。详见 `docs/paper_ras/working_20261126/CONFIRMATION_G1_OFFLINE_CLOSEOUT_20261207.md`。
