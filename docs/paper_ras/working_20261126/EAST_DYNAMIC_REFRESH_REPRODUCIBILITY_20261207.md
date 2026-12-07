@@ -32,3 +32,16 @@ V2796 retains the original screen write error and the audited stationary tape. V
 [Standard archive verifier](../../../experiments/v2725_north_reproduction_package/verify_archive.py)
 
 The original task uses a 0.34 m reference stop radius. The frozen physical classifier uses a 0.45 m stopped-distance threshold and a 0.15 rad heading threshold. Figure 17 marks the physical classification threshold. The original paper readout stopped before rendering when it expected the two distance values to coincide.
+
+## Conditional terminal correction
+
+The shared analysis band admitted only the original full RP-CCR nonarrival at step 17,795. Its measured position met the original strict distance gate and its heading missed the strict heading gate. The saved screen tested eight arcs, each with the original 2,200-step brake. It selected 0.06 m/s and 0.04545454545454545 rad/s for 320 steps.
+
+| Component | Predicted | Measured |
+|---|---:|---:|
+| Stopped distance (m) | 0.264858 | 0.263761 |
+| Stopped heading error (rad) | 0.092846 | 0.096733 |
+
+The correction interval had 0.871545 m minimum measured clearance and 0.679489 m minimum causal reserve. Both independent audits and 20,315-step exact replay passed, with actor coverage and actuator errors of zero. The original five-arm ledger and conditional continuation have separate denominators.
+
+[Saved candidate screen](https://github.com/frank8763/phase-/releases/tag/phase-v2802-east-dynamic-terminal-bank-readout-20261206) · [Measured continuation and audits](https://github.com/frank8763/phase-/releases/tag/phase-v2803-east-dynamic-forward-correction-readout-20261206)

@@ -501,6 +501,8 @@ RPP reached the strict goal in 7,100 simulated motion steps. Full RP-CCR stopped
 
 The east comparison was registered after the stopped-root screen on a known layout. Stationary refresh advances actor time and changes the available observations together. The result supports a local admission contrast under an equal RP-CCR budget. Overall method ranking remains unresolved. [East reproduction inventory](EAST_DYNAMIC_REFRESH_REPRODUCIBILITY_20261207.md)
 
+A separate terminal follow-up applied the original 0.50 m screening band to all five outcomes. The full RP-CCR stop was the only eligible nonarrival. Seven of eight original forward arcs met the predicted strict pose gate with a complete brake. The selected 320-step arc at 0.06 m/s was tested once after exact reproduction of the 17,795-step prefix. It produced a conditional strict arrival at 0.264 m and 0.0967 rad after the full 2,200-step brake. All 20,315 steps replayed exactly and both independent audits passed. The original V2798 comparison retains RPP as the only strict arrival. The correction identifies a recoverable terminal-pose failure in this recorded run. [East terminal correction and audit](EAST_DYNAMIC_REFRESH_REPRODUCIBILITY_20261207.md#conditional-terminal-correction)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
