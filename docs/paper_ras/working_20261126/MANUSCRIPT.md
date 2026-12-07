@@ -620,6 +620,8 @@ Method columns count strict stopped arrivals. An arrival difference between full
 
 **Figure 21.** Each row shows the outcomes of the five methods in one registered phase. The two rows per layout share the same geometry. Across the 60 assignments, 11 were strict arrivals, 37 were safety refusals and 12 were bounded nonarrivals. Zero assignments were technically censored or unexecuted in this reconciled readout. [Method totals and source ledgers](DYNAMIC_METHOD_DISPOSITIONS_20261207.md)
 
+Across the twelve matched phases, the full and axis-only RP-CCR variants recorded 114 and 116 proposal calls, respectively. The per-phase full variant count was higher in three phases, lower in two and equal in seven. The two arrival gains occurred with 8 versus 6 calls and 6 versus 11 calls. These counts describe realized calls under common ceilings. Per-call work and timing differ across the adapted controller systems. [Proposal counts, movement steps and measured clearance](DYNAMIC_PROPOSAL_WORKLOAD_20261207.md)
+
 ## 7. Discussion
 
 The strongest present result is that RP-CCR can complete a full dynamic recovery chain under its original simulation contract and can reproduce some complete executions exactly. The current common tasks also provide seven successful new-phase examples. The evidence infrastructure allows refusals and technical failures to remain visible rather than treating a successful process or a collision-free prefix as a navigation success.
