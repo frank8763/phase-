@@ -548,6 +548,19 @@ The four static methods shared the measured reset, first noisy lidar packet, pub
 
 RP-CCR was the only strict arrival in this four-slot static development comparison. RPP stopped closer to the goal but exceeded the 0.15 rad heading limit. There were zero technical censors, zero unexecuted slots and zero new formal assignments. This comparison establishes the observed difference on the registered layout. [Four-method static outcome ledger](https://github.com/frank8763/phase-/releases/tag/phase-v2814-staggered-static-four-methods-summary-20261206)
 
+#### Saved-root terminal screen
+
+The only V2814 nonarrival inside the registered 0.50 m terminal analysis band was the RPP stop at native step 9,560. The saved vehicle tape, controls, contacts, lidar and full audits were verified before prediction. A standalone brake was admitted with a predicted static lower bound of 0.308081 m. The twelve registered arcs then used the unchanged 0.243534 m prediction floor, the 0.45 m and 0.15 rad strict stopped-pose gate, and a complete 2,200-step brake.
+
+| Arc family | Candidate durations (native steps) | Admitted arcs | Predicted strict-pose arcs | Selected arc |
+|---|---:|---:|---:|---:|
+| Forward, +0.04 m/s | 160, 320, 480, 640 | 0/4 | 0/4 | — |
+| Reverse, −0.04 m/s | 160, 320, 480, 640 | 4/4 | 0/4 | — |
+| Forward, +0.06 m/s | 160, 320, 480, 640 | 0/4 | 0/4 | — |
+| Total | 12 | 4/12 | 0/12 | — |
+
+No candidate met both components of the predicted strict pose gate. The forward and signed selection sets were empty, so this saved-root screen produced no continuation recommendation. It adds zero vehicle integration steps, native queries, physical replay steps and formal assignments. The original RPP outcome remains a bounded nonarrival in the V2814 four-method denominator. [Saved-root screen and independent Release](https://github.com/frank8763/phase-/releases/tag/phase-v2834-staggered-terminal-readback-screen-readout-20261206)
+
 #### Four-method dynamic comparison and RP-CCR forecast ablation
 
 The two opposite actor phases on this staggered layout each supplied the same recorded 2,200-step stationary prefix to RP-CCR, RPP, DWA and MPPI, with one additional axis-only RP-CCR arm per phase. The arms within each phase shared the signed forward route, public geometry and motion bank. RP-CCR and its ablation used the same native proposer and work ceilings. The ablation removed the periodic-history intersection. The common limits were 24 decisions, 24,000 new motion steps, the 0.243534 m prediction floor, the 0.15 m measured-clearance floor and a 2,200-step brake.
@@ -601,6 +614,11 @@ The six comparisons below used two registered actor phases per layout and a 2,20
 | [North, staggered](https://github.com/frank8763/phase-/releases/tag/phase-v2827-staggered-dynamic-readout-20261206) | 1/2 | 1/2 | 0/2 | 0/2 | 0/2 | 4 | 4 | 0 | 0 |
 
 Method columns count strict stopped arrivals. An arrival difference between full and axis-only RP-CCR occurred in the east phase of the shifted-west north layout and in the negative phase of the north offset layout. Within each of those two ablation pairs, only full RP-CCR reached the strict goal. RPP also reached the strict goal in the affected north offset phase. Both RP-CCR configurations had the same arrival status in the ten other pairs. These observations describe the registered phases and layouts. Ranking on unseen environments remains open.
+
+
+![Strict arrivals, safety refusals and bounded nonarrivals by method and registered phase](figures/dynamic_matched_phase_dispositions.svg)
+
+**Figure 21.** Each row shows the outcomes of the five methods in one registered phase. The two rows per layout share the same geometry. Across the 60 assignments, 11 were strict arrivals, 37 were safety refusals and 12 were bounded nonarrivals. Zero assignments were technically censored or unexecuted in this reconciled readout. [Method totals and source ledgers](DYNAMIC_METHOD_DISPOSITIONS_20261207.md)
 
 ## 7. Discussion
 

@@ -37,6 +37,11 @@ V2823 verifies the saved actor's analytic motion against every recorded actor po
 
 V2814's static summary contains four executed development slots on the same north layout. The source freeze at Git `0766e3ff5` binds 712 entries, including the common public grid and the two remote preclaim failures. The four method archives and summary have independent readback receipts. [V2814 protocol](../../../experiments/v2814_staggered_static_four_methods/PROTOCOL.md)
 
+## V2834 saved-root terminal screen
+
+V2834 ran the previously unexecuted saved-root prediction after Git and Release readback recovered. The V2829 and V2833 windows remain sealed as unexecuted. The RPP root at native step 9,560 passed the standalone brake with a 0.308081 m static lower bound. Four reverse arcs were admitted, but none of the twelve arcs met the predicted strict pose gate. No arc was selected. The independent Release contains 26 verified members and records zero vehicle steps, native queries, physical replay steps and formal assignments. [V2834 Release](https://github.com/frank8763/phase-/releases/tag/phase-v2834-staggered-terminal-readback-screen-readout-20261206)
+
+
 ## Four-method dynamic comparison and matched RP-CCR ablation
 
 Use the ten original V2824 assignments. Preserve the V2824 original records and dispositions, the V2825 audit of the positive RP-CCR tape and the V2826 continued dispositions in the derived ledger.
