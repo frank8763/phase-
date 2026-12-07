@@ -58,3 +58,9 @@ Use the ten original V2824 assignments. Preserve the V2824 original records and 
 | V2826 positive-rpp | `c6f2b69b9` | [471783637](https://github.com/frank8763/phase-/releases/tag/phase-v2826-staggered-dynamic-unused-slots-positive-rpp-20261206) |
 
 Run the bound readout on Phase CPU6 using the saved archives. It compares exact state, control, contact and lidar prefixes and measures clearance only at identical candidate inputs. [Protocol and figure generator](../../../experiments/v2827_staggered_dynamic_readout/PROTOCOL.md)
+
+## Static terminal screen and comparison table
+
+The original V2828 claim report used the phrase “four baseline slots” for the negative dynamic phase. The four-system result contains RP-CCR and three baseline slots. The axis-only RP-CCR slot belongs to the forecast ablation. The checked V2827 ledger supplies both denominators.
+
+Section 6.18 takes each layout's two-phase results from the six ledgers linked in the table. The readout records each source Git commit, Release locator and ledger digest.

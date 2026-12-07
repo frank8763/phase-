@@ -1,10 +1,10 @@
 # RP-CCR: Measured-State Recovery for Ackermann Navigation under Partial Observation
 
-**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons and reference tests appear separately in Sections 6.8–6.17. Authors, affiliations and acknowledgements remain to be supplied.
+**Internal draft, updated 7 December 2026.** The locked common comparison in `runs/v2130_common_results_readout/RESULT.json` contains 72 assignments. Later development comparisons and reference tests appear separately in Sections 6.8–6.18. Authors, affiliations and acknowledgements remain to be supplied.
 
 ## Abstract
 
-We investigate RP-CCR, an Ackermann navigation system that combines recovery proposals, execution checks, retained stopping trajectories and replanning from measured handoff states under partial observation. In a locked simulation comparison of twelve tasks per method, RP-CCR produced seven audited arrivals, two functional refusals and three technical failures. Five declared baseline adaptations produced zero audited arrivals under their evaluated interfaces. In a separate mechanism study, each arm achieved two qualified whole-task completions across eight paired tasks. The comparable dynamic tranche included five layouts and two registered phases per layout. Periodic history changed admission under matched inputs in the earlier north and east studies. Only full RP-CCR reached strict arrival in the affected north phase. In the three supplemental layouts, full and axis-only RP-CCR had 3 and 2 strict arrivals in six registered slots each. The three baselines had 3, 0 and 0 strict arrivals in six slots each. The measured admission effect and task outcomes vary by phase. Ranking across unseen environments and online real-time performance remain open.
+We investigate RP-CCR, an Ackermann navigation system that combines recovery proposals, execution checks, retained stopping trajectories and replanning from measured handoff states under partial observation. In a locked simulation comparison of twelve tasks per method, RP-CCR produced seven audited arrivals, two functional refusals and three technical failures. Five declared baseline adaptations produced zero audited arrivals under their evaluated interfaces. In a separate mechanism study, each arm achieved two qualified whole-task completions across eight paired tasks. The earlier comparable dynamic tranche included five layouts and two registered phases per layout. Periodic history changed admission under matched inputs in the earlier north and east studies. Only full RP-CCR reached strict arrival in the affected north phase. In the three supplemental layouts, full and axis-only RP-CCR had 3 and 2 strict arrivals in six registered slots each. The three baselines had 3, 0 and 0 strict arrivals in six slots each. On a separately registered staggered north layout, both RP-CCR configurations achieved strict arrival in one of two phases and all three comparator systems had zero strict arrivals. Periodic history changed admission at one matched decision in each staggered phase and left the arrival outcomes equal within both pairs. Ranking across unseen environments and online real-time performance remain open.
 
 **Keywords:** Ackermann navigation; partial observation; recovery planning; predictive safety; reproducible evaluation.
 
@@ -14,13 +14,13 @@ Navigation through constrained environments requires a sequence of feasible deci
 
 Our research question is whether recovery proposals, checks of subsequent continuation, and replanning from the actual handoff state can improve task completion while retaining explicit execution constraints. RP-CCR implements these elements in a simulation pipeline with causal sensor inputs and a separate evidence evaluator. Proposed motions are not accepted solely because a geometric path exists. Their control requests, predicted physical response, stopping continuation and provenance are checked before execution. A subsequent segment is planned from measured state and control memory rather than an assumed exact arrival at the predicted endpoint.
 
-We describe the implemented recovery system and its assumptions, compare declared controller adaptations on locked common tasks and trace paired admission decisions and report controlled development comparisons across five dynamic layouts. The paired comparisons locate a periodic-history effect at matched measured states and show how its effect on task completion varies by phase. A general safety theorem and ranking across unseen environments remain open.
+We describe the implemented recovery system and its assumptions, compare declared controller adaptations on locked common tasks and trace paired admission decisions across five earlier dynamic development layouts and a separately registered staggered north layout. The paired comparisons locate a periodic-history effect at matched measured states and show how its effect on task completion varies by phase. A general safety theorem and ranking across unseen environments remain open.
 
 ## 2. Related work and comparison scope
 
 The dynamic window approach selects dynamically admissible local motion commands [1]. Timed elastic band methods optimize trajectories and can explore distinct topologies [2]. Regulated pure pursuit is a path-tracking controller [3], whereas information-theoretic MPPI and SVG-MPPI optimize distributions over control sequences [4,5]. PRIEST combines sampling with projection-based optimization [6]. These methods differ in their required inputs, motion representations and role in a navigation stack. A path follower supplied with a shared path is not, by itself, a complete competing recovery planner.
 
-Predictive safety filters already distinguish a nominal control proposal from the decision to apply or modify it [7]. Predictive control barrier functions introduce a recovery mechanism through an auxiliary soft-constrained predictive problem and terminal conditions [8]. We evaluate how the periodic-history intersection changes admission of the same recovery proposal and full brake at a measured state. The paired evidence establishes local admission effects and one observed arrival difference. The net task-level contribution across environments remains unresolved.
+Predictive safety filters already distinguish a nominal control proposal from the decision to apply or modify it [7]. Predictive control barrier functions introduce a recovery mechanism through an auxiliary soft-constrained predictive problem and terminal conditions [8]. We evaluate how the periodic-history intersection changes admission of the same recovery proposal and full brake at a measured state. The paired evidence establishes local admission effects and arrival differences in two registered phase pairs. The net task-level contribution across environments remains unresolved.
 
 Our measured baseline identities include engineering adaptations. We report them as such. Published performance numbers and theoretical guarantees are not transferred to these implementations. PSF and PCBF must also be evaluated with an explicitly fixed nominal controller, system model, uncertainty description and terminal conditions; they cannot be treated as ready-made independent navigation policies.
 
@@ -552,7 +552,7 @@ RP-CCR was the only strict arrival in this four-slot static development comparis
 
 The two opposite actor phases on this staggered layout each supplied the same recorded 2,200-step stationary prefix to RP-CCR, RPP, DWA and MPPI, with one additional axis-only RP-CCR arm per phase. The arms within each phase shared the signed forward route, public geometry and motion bank. RP-CCR and its ablation used the same native proposer and work ceilings. The ablation removed the periodic-history intersection. The common limits were 24 decisions, 24,000 new motion steps, the 0.243534 m prediction floor, the 0.15 m measured-clearance floor and a 2,200-step brake.
 
-The eight four-method slots yielded 1 strict arrivals, 3 safety refusals, 4 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. The joined ten-slot ledger yielded 2 strict arrivals, 4 safety refusals, 4 bounded nonarrivals, 0 technical censors and 0 unexecuted slots. It contains 2 available four-method phase comparisons and 2 available RP-CCR phase ablations. The original V2824 ledger retains one technical censor and nine unexecuted slots. V2825 audited the saved positive RP-CCR tape, establishing its safety refusal without a new run. V2826 used the original unused slots under the same cutoff. The geometry, reference and static experiment denominators are unchanged.
+The eight four-method slots yielded one strict arrival, three safety refusals and four bounded nonarrivals. The ten slots including the forecast ablation yielded two strict arrivals, four safety refusals and four bounded nonarrivals. Both phase comparisons and both ablation pairs are complete, with zero technical censors or unexecuted slots in the reconciled ledger. The original V2824 ledger retains one technical censor and nine unexecuted slots. V2825 audited the saved positive RP-CCR tape, establishing its safety refusal without a new run. V2826 used the original unused slots under the same cutoff. The geometry, reference and static experiment denominators are unchanged.
 
 | Phase | Method | Outcome | Motion steps | Stopped distance (m) | Minimum measured clearance (m) |
 |---|---|---|---:|---:|---:|
@@ -573,11 +573,7 @@ For the 10 audited arms, the complete brakes and 82,080 replayed vehicle steps p
 
 **Figure 20.** Stopped goal distances by phase and method. Circles mark strict arrivals, squares mark safety refusals and diamonds mark bounded nonarrivals. The dashed line marks the 0.45 m position component of the strict goal. Strict arrival also requires the original heading and rest gates.
 
-For the strict-arrival contrast with RPP, RP-CCR alone arrived in 1 phases, RPP alone arrived in 0, the methods had the same arrival status in 1, and 0 phases were unavailable.
-
-For the strict-arrival contrast with DWA, RP-CCR alone arrived in 1 phases, DWA alone arrived in 0, the methods had the same arrival status in 1, and 0 phases were unavailable.
-
-For the strict-arrival contrast with MPPI, RP-CCR alone arrived in 1 phases, MPPI alone arrived in 0, the methods had the same arrival status in 1, and 0 phases were unavailable.
+Among the four controller systems, RP-CCR was the only strict arrival in the negative phase. All four stopped short in the positive phase. The three baseline contrasts therefore share the same two phase observations.
 
 Positive phase. The full and axis-only arms share 3,290 exact vehicle steps, including state, controls, contacts and lidar. Of 91 matched requests, the actor bound was higher in the full arm for 45, higher in the axis-only arm for 0 and equal to within 10⁻¹² m for 46. The arms used 15 and 14 native calls and 993 and 931 expansions respectively under the same ceilings.
 
@@ -587,11 +583,24 @@ Negative phase. The full and axis-only arms share 3,275 exact vehicle steps, inc
 
 At step 3,160, the same 160-step request and full brake gave actor bounds of 0.245382 and 0.217662 m. The full arm passed the prediction gate. The comparison at this root holds the measured history, native proposal, requested action and predicted vehicle poses and controls fixed.
 
-Positive phase. Full RP-CCR changed the strict-arrival indicator by +0 relative to axis-only, with a stopped goal-distance reduction by +0.005147 m.
-
-Negative phase. Full RP-CCR changed the strict-arrival indicator by +0 relative to axis-only, with a stopped goal-distance reduction by -0.003110 m.
+Both RP-CCR configurations safely refused in the positive phase. The full configuration stopped 0.005147 m closer to the goal. Both reached strict arrival in the negative phase, where the axis-only configuration stopped 0.003110 m closer.
 
 The matched clearance comparisons support phase-specific effects of the forecast intersection. The two phases share one development layout. The comparison supplies no population-level estimate of method superiority. [Reproduction inventory](NORTH_STAGGERED_REFERENCE_REPRODUCIBILITY_20261207.md)
+
+### 6.18 Dynamic outcomes at the 2,100-step commitment limit
+
+The six comparisons below used two registered actor phases per layout and a 2,200-step stationary prefix. Each method was assigned both phases. The shared motion bank had a 2,100-step maximum and the original complete brake. Each row describes one registered layout and its own controller adaptations.
+
+| Layout | RP-CCR | Axis-only RP-CCR | RPP | DWA | MPPI | Safety refusals | Bounded nonarrivals | Technical censors | Unexecuted |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| [North, shifted west](https://github.com/frank8763/phase-/releases/tag/phase-v2723-north-commitment-continuation-paper-readout-20261206) | 1/2 | 0/2 | 0/2 | 0/2 | 0/2 | 7 | 2 | 0 | 0 |
+| [East](https://github.com/frank8763/phase-/releases/tag/phase-v2734-east-dynamic-paired-transfer-summary-20261206) | 0/2 | 0/2 | 0/2 | 0/2 | 0/2 | 7 | 3 | 0 | 0 |
+| [South](https://github.com/frank8763/phase-/releases/tag/phase-v2746-south-dynamic-paired-transfer-summary-20261206) | 1/2 | 1/2 | 1/2 | 0/2 | 0/2 | 7 | 0 | 0 | 0 |
+| [West](https://github.com/frank8763/phase-/releases/tag/phase-v2747-west-dynamic-paired-transfer-summary-20261206) | 1/2 | 1/2 | 1/2 | 0/2 | 0/2 | 6 | 1 | 0 | 0 |
+| [North, offset](https://github.com/frank8763/phase-/releases/tag/phase-v2748-north-offset-dynamic-paired-transfer-summary-20261206) | 1/2 | 0/2 | 1/2 | 0/2 | 0/2 | 6 | 2 | 0 | 0 |
+| [North, staggered](https://github.com/frank8763/phase-/releases/tag/phase-v2827-staggered-dynamic-readout-20261206) | 1/2 | 1/2 | 0/2 | 0/2 | 0/2 | 4 | 4 | 0 | 0 |
+
+Method columns count strict stopped arrivals. An arrival difference between full and axis-only RP-CCR occurred in the east phase of the shifted-west north layout and in the negative phase of the north offset layout. Within each of those two ablation pairs, only full RP-CCR reached the strict goal. RPP also reached the strict goal in the affected north offset phase. Both RP-CCR configurations had the same arrival status in the ten other pairs. These observations describe the registered phases and layouts. Ranking on unseen environments remains open.
 
 ## 7. Discussion
 
@@ -692,7 +701,7 @@ divergence to a complete measured outcome. Exact static witnesses are in
 
 ## 8. Conclusion
 
-RP-CCR integrates recovery proposals with measured-state execution and continuation checks. At the common 2,100-step limit, the periodic-history intersection changed admission of an identical candidate in the north layout's east phase and the east layout's negative phase. Only the full configuration reached the strict stopped goal in the affected north phase. Both configurations stopped short in the affected east phase. Negative-phase RPP achieved the closest stopped distance on the east layout under the registered interfaces. The supplemental comparisons retain the same brake and commitment contract and distinguish full-method performance from the periodic-history ablation. The measured outcomes support phase-specific statements about admission and strict arrival. Overall superiority remains unresolved.
+RP-CCR integrates recovery proposals with measured-state execution and continuation checks. At the common 2,100-step limit, the periodic-history intersection changed admission of an identical candidate in the north layout's east phase and the east layout's negative phase. Only the full configuration reached the strict stopped goal in the affected north phase. Both configurations stopped short in the affected east phase. Negative-phase RPP achieved the closest stopped distance on the east layout under the registered interfaces. The supplemental comparisons retain the same brake and commitment contract and distinguish full-method performance from the periodic-history ablation. On the separately registered staggered north layout, periodic history changed one matched admission per phase. Both forecast variants safely refused in the positive phase and strictly arrived in the negative phase. Overall superiority remains unresolved.
 
 ## Data and implementation availability — internal drafting note
 
