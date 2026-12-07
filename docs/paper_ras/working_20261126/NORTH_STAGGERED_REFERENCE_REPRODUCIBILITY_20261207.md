@@ -69,3 +69,9 @@ Run the bound readout on Phase CPU6 using the saved archives. It compares exact 
 The original V2828 claim report used the phrase “four baseline slots” for the negative dynamic phase. The four-system result contains RP-CCR and three baseline slots. The axis-only RP-CCR slot belongs to the forecast ablation. The checked V2827 ledger supplies both denominators.
 
 Section 6.18 takes each layout's two-phase results from the six ledgers linked in the table. The readout records each source Git commit, Release locator and ledger digest.
+
+## Reconstructing the six-layout outcome table from archived bytes
+
+The readout downloaded the six source Release archives and the V2835 manuscript archive. For each it verified the index, archive blocks and member hashes against the saved receipt. The required ledger bytes also matched the corresponding Git blobs. It reconstructed all 60 method assignments directly from those six downloaded ledgers and reproduced the archived V2830 rows, including each layout's strict-arrival phase labels, all five disposition counts and every paired RP-CCR forecast difference.
+
+The reconstruction reads saved evidence and uses no vehicle integration, native query or physical replay. To repeat the archive check, use the [archive verifier](../../../experiments/v2725_north_reproduction_package/verify_archive.py) with each source receipt, ROUND.INDEX.json and ROUND.tar.gz. The [reconstruction record](../../../runs/v2836_paper_archive_reconstruction/drive/RESULT.json) lists each source commit, Release and checked ledger digest. The finished [paper evidence snapshot](https://github.com/frank8763/phase-/releases/tag/phase-v2835-paper-evidence-readout-20261207) is a separate archive.
