@@ -1,0 +1,13 @@
+Started phase-v2821-staggered-stopped-native-screen-positive-capture.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUDA_VISIBLE_DEVICES= PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2821_staggered_stopped_native_screen/run.py positive capture.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2821_staggered_stopped_native_screen/run.py", line 79, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2821_staggered_stopped_native_screen/run.py", line 66, in main
+    result = screen(base, key, tick, manifest, drive)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2821_staggered_stopped_native_screen/run.py", line 44, in screen
+    result = native.screen(SimpleNamespace(read=read, record=base.record), pair, static, capture, worker,
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2758_pilot_positive_stopped_root_screen/run.py", line 17, in screen
+    public = {name: setup[name] for name in pair.reference.PUBLIC_KEYS}
+AttributeError: module 'phase_v2821_matched_native' has no attribute 'reference'
+phase-v2821-staggered-stopped-native-screen-positive-capture.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2821-staggered-stopped-native-screen-positive-capture.service: Failed with result 'exit-code'.
