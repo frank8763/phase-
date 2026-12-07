@@ -1669,3 +1669,5 @@ Stage was not accessed. The full preparation review is in
 `docs/paper_ras/working_20261126/CONFIRMATION_GATE_REVIEW_20261207.md`.
 
 V2851 零积分准备审核及 V2850 原登记包共 25 个成员已通过 Git 8f6ccb701d 与独立 Release 472264813 实际字节回读。两份合格传输副本精确清理 835,584 分配字节，原锚点保留。最终检查点 runs/v2851_confirmation_preparation_audit/FINAL_CHECKPOINT.json；Phase 服务空闲、双锁可用，V2850 96 槽仍全未执行。十分钟心跳已接续 V2851 后的新设计准备，旧 3.5–6 天估计须在有效设计和 G1–G3 通过后重新计时，不能从原登记时间倒计时。
+
+V2851 后续闭账以独立回执 `runs/phase-v2851-confirmation-preparation-closure2-20261207-transport/REMOTE_CLOSURE.json` 为准。V2852 按用户最新指示只做离线准备。八开发、四十留出、144 任务、672 未执行分配已冻结，48 图离线输入几何通过。G1 可继续做新适配器与实际依赖核验。车辆、模型、原生求解、物理重放和 CPU2 资格工作待用户恢复车辆授权。Phase CPU4／5／6 可并行处理几何、档案和论文，Stage 完全隔离。最新检查点见 `runs/v2852_confirmation_redesign/CHECKPOINT.json`，可执行计划见 `docs/paper_ras/working_20261126/CONFIRMATION_PLAN_V2852_20261207.md`。

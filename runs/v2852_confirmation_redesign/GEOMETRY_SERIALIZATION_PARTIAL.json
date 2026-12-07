@@ -1,0 +1,68 @@
+{
+  "scope": "input geometry only, no dynamic feasibility or physical qualification",
+  "numpy_version": "2.2.6",
+  "new_vehicle_steps": 0,
+  "summary": {
+    "layouts_checked": 48,
+    "layouts_passing_input_geometry": 48,
+    "rejected_layouts": [],
+    "minimum_actor_static_m": 0.30087765181085324,
+    "minimum_actor_portal_m": 0.24786699999999992,
+    "minimum_actor_historical_junction_m": 0.448472277312172,
+    "minimum_endpoint_neighborhood_m": 0.4718399037155662,
+    "minimum_continuous_route_m": 0.2996612023243804,
+    "maximum_curvature_upper_m_inv": 0.10012145538480939,
+    "maximum_nominal_body_center_to_actor_sweep_at_crossing_sample_m": 0.0017177267863826007
+  },
+  "layouts": [
+    {
+      "layout_id": "D101",
+      "split": "development",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.5618135996525118,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.5618135996525118,
+          "actor_center": [
+            1.429611,
+            -0.671635
+          ]
+        },
+        "sampled_minimum_m": 0.5618135996525118,
+        "sample_half_spacing_m": 6.124220000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5296109999999999
+      },
+      "actor_portal_lower_m": 0.530736,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0013192170350375676,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6859940017881394,
+          "nominal_actor_sweep_m": 4.4023460000000005,
+          "neighborhood_minimum_lower_m": 0.5570879037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.812998693757534,
+          "nominal_actor_sweep_m": 1.5611730000000001,
+          "neighborhood_minimum_lower_m": 0.6840925956849608
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "68deb9bcd715136440c5593473f0b0794b01313a3daa65ae132537fbec65c416",
+        "sample_minimum_m": 0.6007057760803298,
+        "nearest_sample_footprint_motion_bound_m": 0.0017832937876873763,
+        "continuous_clearance_lower_m": 0.5989224822926424,
+        "continuous_curvature_upper_m_inv": 0.014252036365783344
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": 

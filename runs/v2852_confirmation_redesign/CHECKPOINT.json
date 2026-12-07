@@ -1,0 +1,89 @@
+{
+  "wave": "V2852_confirmation_redesign",
+  "status": "DESIGN_ONLY_USER_NO_VEHICLES",
+  "recorded_at": "2026-12-07T21:20:00+08:00",
+  "authorization": "User requested redesigned confirmation set and executable plan, explicitly holding vehicle execution",
+  "execution": {
+    "new_vehicle_steps": 0,
+    "new_model_initializations": 0,
+    "new_native_queries": 0,
+    "new_solver_calls": 0,
+    "new_replay_steps": 0,
+    "queue_once_created": false,
+    "phase_services": [],
+    "stage_accessed": false
+  },
+  "input_design": {
+    "layouts": 48,
+    "development_layouts": 8,
+    "heldout_layouts": 40,
+    "tasks": 144,
+    "assignments": 672,
+    "heldout_primary_dynamic_arms": 320,
+    "old_v2850_assignments_verified_unexecuted": 96
+  },
+  "geometry": {
+    "layouts_checked": 48,
+    "layouts_passing": 48,
+    "rejected": [],
+    "minimum_actor_static_m": 0.30087765181085324,
+    "minimum_actor_portal_m": 0.24786699999999992,
+    "minimum_junction_m": 0.448472277312172,
+    "minimum_endpoint_neighborhood_m": 0.4718399037155662,
+    "minimum_route_continuous_m": 0.2996612023243804,
+    "maximum_curvature_upper_m_inv": 0.10012145538480939,
+    "serialization_repair": {
+      "failed_before_vehicle": true,
+      "partial_retained": true,
+      "adapter": "geometry_output.py"
+    }
+  },
+  "statistical_plan": {
+    "primary": "layout-clustered paired exact sign tests for RP-CCR vs RPP/DWA/MPPI",
+    "hol m_family_alpha": 0.05,
+    "layout_unit": 40,
+    "planning_case_power_per_contrast": 0.8223162037914985,
+    "power_is_sensitivity_only": true
+  },
+  "gates": {
+    "G0": "PASS offline design and geometry",
+    "G1": "PENDING actual adapter and dependency freeze",
+    "G2": "PENDING vehicle authorization and capability qualification",
+    "G3": "PENDING closed development blocks"
+  },
+  "estimate_after_vehicle_authorization": {
+    "G1_offline_adapter_days": "1-2",
+    "G2_days": "0.5-1",
+    "G3_and_confirmation_days": "3.5-6 under measured 8-15min arm forecast",
+    "hard_cap_vehicle_only_days": "18.7 plus evidence/paper"
+  },
+  "files": {
+    "experiments/v2852_confirmation_redesign/PROTOCOL.md": "e654bdf8e6ee2fb23d206864b7de516d6a0689961f0965ee45a3571ceeaa0bb4",
+    "experiments/v2852_confirmation_redesign/FAIR_COMPARISON.md": "63c2736ff0efa371b147ba7908cda7681be2f8365058a25ebc15e38e0dd57ec0",
+    "experiments/v2852_confirmation_redesign/ANALYSIS_PLAN.json": "2185e12e2e0bf35d86271ba451df860ed99c10f25fc64daedd1ea92592644253",
+    "experiments/v2852_confirmation_redesign/CPU_BATCH_PLAN.json": "a8ceefaa5bd6cec2e07da1688823dd17087df89343df39b3d4659457f4144b9c",
+    "experiments/v2852_confirmation_redesign/REGISTRATION.json": "250593fd1e6bbe19e99cbc20e6e3fc5a3ee710b821d370a91faa29766f7589ec",
+    "experiments/v2852_confirmation_redesign/TASKS.json": "aacfa456e79dec9699c5bb3a25ede35b65a2be627cc6d78c73fad3824dc716ab",
+    "experiments/v2852_confirmation_redesign/ASSIGNMENTS.json": "52f9ee6c04968507bc7eb9dde92c90f2c6f039fc3db227c7ff8f6a7583277a93",
+    "experiments/v2852_confirmation_redesign/SOURCE_BINDINGS.json": "b5f7affc8a9ffc7aef0f09465800712802496ba294fb56d957de6b3950ca68c6",
+    "experiments/v2852_confirmation_redesign/FREEZE_MANIFEST.json": "477fedc0c0b1610d8ebefb2e78a3d2c9b73c04a2a9f81e3b21876359b724f9d3",
+    "experiments/v2852_confirmation_redesign/build.py": "0cfa0991378e2e19fd3f41fb25e2393b631ab666f09eac8d3351c31c06e8bd03",
+    "experiments/v2852_confirmation_redesign/freeze.py": "e7c20aa7b3cb3b981a07d382ced224515dd53ace5ea507c97d2373fa56c05c4d",
+    "experiments/v2852_confirmation_redesign/geometry.py": "accb39ac53fab7f0f12dc218b1fcafe62d51c0279405bb648f5c39a0c9f1ffc8",
+    "experiments/v2852_confirmation_redesign/geometry_output.py": "b6801fc59fcc2773435e551521c9c890e67c609f73a878c4bcae5705bb34bdc3",
+    "experiments/v2852_confirmation_redesign/audit_ledger.py": "46c55dd3ad233a9efeae051c266afdc7368ba684875c14eefc6eae6ce995bf05",
+    "experiments/v855_renewal_worker/KNOWN_FIELD.json": "a2c27394f18509d828790f7550cb4ab8c11393a4440af7777c0e1a4ce6e9d418",
+    "experiments/v855_renewal_worker/exact_footprint.py": "c6f991d15546372ec3b3c2bae7b8b844f0f613c59c1403c0831002e337c9ce93",
+    "experiments/v2851_confirmation_preparation_audit/prepare.py": "f6f4a095ed7639da73983e3c1359b8e5b6392e948eb4e83448753d989ae251c3",
+    "runs/v2852_confirmation_redesign/ENTRY.json": "f4562267f0674f145de28dffa4ce673cec9cc062ef89b161719e75306b686b2c",
+    "runs/v2852_confirmation_redesign/GEOMETRY.json": "b28175cd45103a93f639fbe1b4b7698e626da2cbf784997868e167f86810d10e",
+    "runs/v2852_confirmation_redesign/LEDGER_AUDIT.json": "c296437812cab83b42f39beb9e8a05af5a4e2127dac51d8f813ca2e449194d3b",
+    "runs/v2852_confirmation_redesign/GEOMETRY_SERIALIZATION_FAILURE.json": "1af91c5353f406aabebdab1794d47cebe15644f331ce590dbf40569adce795ee",
+    "runs/v2852_confirmation_redesign/GEOMETRY_SERIALIZATION_PARTIAL.json": "54a8a73a7853c16b042dad5fa23d3fa2d8b8552bb66e5cc649ebfd2b7d6aa68e",
+    "runs/v2851_confirmation_preparation_audit/BLIND_LEDGER.json": "6d0dfb133502dbac68f6daf139cd7f75707a340eab7a3b7b102150a7ff64941f",
+    "runs/phase-v2851-confirmation-preparation-closure2-20261207-transport/REMOTE_CLOSURE.json": "4e283d4dd92ac2b20e00ec95f7e3e583e384ebd271a9e1cf959148a6ab38bcf8",
+    "docs/paper_ras/working_20261126/CONFIRMATION_PLAN_V2852_20261207.md": "ac42fbd2c981002caa89c6576e4526236563a4eb5b57262fc0d2d0b00d5aaca2"
+  },
+  "git_head_before_package": "02cea6a405ae892a28cf624a46fd4679f551be53",
+  "git_remote_branch": "refs/heads/phase-v2281-rpccr-followup-20261205"
+}

@@ -1,0 +1,41 @@
+{
+  "status": "FROZEN_BEFORE_METHOD_OUTCOMES",
+  "primary_endpoint": "audited strict stopped arrival in each of the two dynamic phases",
+  "cluster_unit": "separately seeded complete layout, shared by the two phase rows",
+  "target": "equal weighting of the four fixed generator strata, conditional on the declared field and interface",
+  "development_layouts": 8,
+  "primary_heldout_layouts": 40,
+  "heldout_layouts_per_stratum": 10,
+  "paired_primary_comparators": ["RPP", "DWA", "MPPI"],
+  "difference": "For each layout, take (RP-CCR_A + RP-CCR_B - comparator_A - comparator_B) / 2, where the outcomes are audited binary successes. Mean effect weights each layout equally.",
+  "distribution_free_primary_test": {
+    "name": "two-sided exact sign test, zero differences excluded only from the sign test",
+    "null": "Conditional on non-tie and generator stratum, each independent layout is equally likely to favor either method",
+    "estimand": "directions of the layout effects, not the mean gain or the phase-level success probability",
+    "family_alpha": 0.05,
+    "multiplicity": "Holm step-down over the fixed three contrasts",
+    "directional_claim": "Holm-adjusted p <= 0.05 and wins > losses for that contrast, with independent audits complete",
+    "practical_mean_gain_threshold": 0.15,
+    "practical_claim": "A point gain at or above the threshold is described as observed. A claim that the mean gain meets the threshold additionally needs the simultaneous lower confidence bound at or above 0.15.",
+    "effect_intervals": "Use percentile layout bootstrap within each stratum, 20000 fixed-seed resamples using seed 28521206. Use identical resampled layouts across contrasts. Report nominal 95% intervals and approximate Bonferroni 98.3333% intervals for the family; retain ties in all mean effects.",
+    "scope_of_claim": "An all-three claim requires all three directional results. Report each effect and interval. No sampling of phases as independent units, interim outcome-driven changes, extra seeds or optional extensions."
+  },
+  "power_sensitivity": {
+    "method": "Mix exact two-sided binomial power at alpha 0.05/3 over a binomial non-tie count, for one contrast under homogeneous hypothetical tie and conditional win rates",
+    "layout_counts": [24, 32, 40, 48, 60],
+    "tie_rates": [0, 0.25, 0.5],
+    "conditional_win_rates": [0.7, 0.75, 0.8],
+    "interpretation": "Scenarios, not Phase effect estimates or joint power. The conditional win probability does not by itself specify the mean strict-arrival gain."
+  },
+  "outcomes": ["strict_arrival", "safety_refusal", "bounded_nonarrival", "technical_censor", "unexecuted"],
+  "missing_rule": "When a technical censor or unexecuted outcome occurs among the 320 held-out primary dynamic arms, do not run the confirmatory tests. Report completeness and audited complete-pair estimates as descriptive. Bound the mean paired difference over all 40 layouts by substituting zero and one in the appropriate directions for every missing binary outcome. Retain geometry rejects in the unexecuted ledger with reasons.",
+  "secondary": {
+    "static": "Four-method paired descriptive results, 40 held-out static tasks; retain the eight development tasks separately",
+    "ablation": "On both actor phases of each held-out layout, match full RP-CCR to axis-only. Reuse full observations and count 80 axis assignments. Report paired layout gains and exact matched-input braking mechanisms descriptively",
+    "reporting": "Per-stratum outcomes including ties, stop causes, clearances, work measures and wall time; retain every unexecuted slot. Report all outcomes of the eight development layouts separately. Prior Phase results remain development evidence in their own tables."
+  },
+  "sources": [
+    "https://www.itl.nist.gov/div898/software/dataplot/refman1/auxillar/signtest.htm",
+    "https://search.r-project.org/R/refmans/stats/html/p.adjust.html"
+  ]
+}

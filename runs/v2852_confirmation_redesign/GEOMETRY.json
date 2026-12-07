@@ -1,0 +1,2659 @@
+{
+  "scope": "input geometry only, no dynamic feasibility or physical qualification",
+  "numpy_version": "2.2.6",
+  "new_vehicle_steps": 0,
+  "summary": {
+    "layouts_checked": 48,
+    "layouts_passing_input_geometry": 48,
+    "rejected_layouts": [],
+    "minimum_actor_static_m": 0.30087765181085324,
+    "minimum_actor_portal_m": 0.24786699999999992,
+    "minimum_actor_historical_junction_m": 0.448472277312172,
+    "minimum_endpoint_neighborhood_m": 0.4718399037155662,
+    "minimum_continuous_route_m": 0.2996612023243804,
+    "maximum_curvature_upper_m_inv": 0.10012145538480939,
+    "maximum_nominal_body_center_to_actor_sweep_at_crossing_sample_m": 0.0017177267863826007
+  },
+  "layouts": [
+    {
+      "layout_id": "D101",
+      "split": "development",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.5618135996525118,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.5618135996525118,
+          "actor_center": [
+            1.429611,
+            -0.671635
+          ]
+        },
+        "sampled_minimum_m": 0.5618135996525118,
+        "sample_half_spacing_m": 6.124220000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5296109999999999
+      },
+      "actor_portal_lower_m": 0.530736,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0013192170350375676,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6859940017881394,
+          "nominal_actor_sweep_m": 4.4023460000000005,
+          "neighborhood_minimum_lower_m": 0.5570879037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.812998693757534,
+          "nominal_actor_sweep_m": 1.5611730000000001,
+          "neighborhood_minimum_lower_m": 0.6840925956849608
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "68deb9bcd715136440c5593473f0b0794b01313a3daa65ae132537fbec65c416",
+        "sample_minimum_m": 0.6007057760803298,
+        "nearest_sample_footprint_motion_bound_m": 0.0017832937876873763,
+        "continuous_clearance_lower_m": 0.5989224822926424,
+        "continuous_curvature_upper_m_inv": 0.014252036365783344
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D201",
+      "split": "development",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.5820176937575341,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.5820176937575341,
+          "actor_center": [
+            1.897994,
+            -0.695787
+          ]
+        },
+        "sampled_minimum_m": 0.5820176937575342,
+        "sample_half_spacing_m": 6.23055e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.9979939999999999
+      },
+      "actor_portal_lower_m": 1.1494899999999997,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0009774807219060655,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7407936937575341,
+          "nominal_actor_sweep_m": 1.117462,
+          "neighborhood_minimum_lower_m": 0.611887595684961
+        },
+        "goal": {
+          "nominal_static_m": 0.7673420017881394,
+          "nominal_actor_sweep_m": 4.99505,
+          "neighborhood_minimum_lower_m": 0.6384359037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "e84bcdd19b1ddea8f4ae6405a8509e67ed431ee9d3e6acb4e7f36ad834e1c2eb",
+        "sample_minimum_m": 0.6144363010279901,
+        "nearest_sample_footprint_motion_bound_m": 0.0019397486336684957,
+        "continuous_clearance_lower_m": 0.6124965523943215,
+        "continuous_curvature_upper_m_inv": 0.08368653155784184
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D301",
+      "split": "development",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.38303300178813926,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.38303300178813926,
+          "actor_center": [
+            0.5630329999999999,
+            -1.50288
+          ]
+        },
+        "sampled_minimum_m": 0.38303300178813926,
+        "sample_half_spacing_m": 6.848950000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.60288
+      },
+      "actor_portal_lower_m": 0.651075,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0003165086981897769,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7330900017881394,
+          "nominal_actor_sweep_m": 1.5902580000000002,
+          "neighborhood_minimum_lower_m": 0.6041839037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.6415410017881393,
+          "nominal_actor_sweep_m": 4.538468000000001,
+          "neighborhood_minimum_lower_m": 0.5126349037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "e81f9c6ab69d2684f233bbd97b582c594db7cd89b37679123088c14441afdeb0",
+        "sample_minimum_m": 0.5426462820246006,
+        "nearest_sample_footprint_motion_bound_m": 0.0018550313881153385,
+        "continuous_clearance_lower_m": 0.5407912506364853,
+        "continuous_curvature_upper_m_inv": 0.03229510201212055
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D401",
+      "split": "development",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.4235620017881394,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4235620017881394,
+          "actor_center": [
+            0.603562,
+            -1.821015
+          ]
+        },
+        "sampled_minimum_m": 0.4235620017881394,
+        "sample_half_spacing_m": 5.70061e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.921015
+      },
+      "actor_portal_lower_m": 0.785403,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0017177267863826007,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6434970017881394,
+          "nominal_actor_sweep_m": 1.19725,
+          "neighborhood_minimum_lower_m": 0.5145909037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.6162640017881393,
+          "nominal_actor_sweep_m": 4.897322000000001,
+          "neighborhood_minimum_lower_m": 0.48735790371556614
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7872ef7a9d7d314be6b7f70b138f35104a43eb882a493c2832bbe9df717f3bc3",
+        "sample_minimum_m": 0.5247418843123254,
+        "nearest_sample_footprint_motion_bound_m": 0.001916207587659987,
+        "continuous_clearance_lower_m": 0.5228256767246654,
+        "continuous_curvature_upper_m_inv": 0.07360232919247586
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D102",
+      "split": "development",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.6012642521258448,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.6012642521258448,
+          "actor_center": [
+            1.353208,
+            -0.6991119999999998
+          ]
+        },
+        "sampled_minimum_m": 0.6012642521258449,
+        "sample_half_spacing_m": 6.6773e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.45320799999999994
+      },
+      "actor_portal_lower_m": 0.49978999999999996,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.001521338035681552,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7151960017881394,
+          "nominal_actor_sweep_m": 4.315915,
+          "neighborhood_minimum_lower_m": 0.5862899037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.8816510000000002,
+          "nominal_actor_sweep_m": 1.7851409999999999,
+          "neighborhood_minimum_lower_m": 0.752744901927427
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "d438bad3c04d393216f659314b2a8dfef49f6c2aabb9fcbcdea525326618a0a6",
+        "sample_minimum_m": 0.6604073333912684,
+        "nearest_sample_footprint_motion_bound_m": 0.0018447296201820164,
+        "continuous_clearance_lower_m": 0.6585626037710864,
+        "continuous_curvature_upper_m_inv": 0.030337371231177638
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D202",
+      "split": "development",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.637540693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.637540693757534,
+          "actor_center": [
+            1.822262,
+            -0.7513099999999999
+          ]
+        },
+        "sampled_minimum_m": 0.637540693757534,
+        "sample_half_spacing_m": 6.474100000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.922262
+      },
+      "actor_portal_lower_m": 0.872756,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0008001138895772364,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7725100017881394,
+          "nominal_actor_sweep_m": 4.959257,
+          "neighborhood_minimum_lower_m": 0.6436039037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.7672236937575341,
+          "nominal_actor_sweep_m": 1.274573,
+          "neighborhood_minimum_lower_m": 0.6383175956849609
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "f3d3d1573fa291625b2a46e2b9e607a10fc521bfa87a3e72b089e492493f39c2",
+        "sample_minimum_m": 0.5302034226242736,
+        "nearest_sample_footprint_motion_bound_m": 0.001976866602126845,
+        "continuous_clearance_lower_m": 0.5282265560221467,
+        "continuous_curvature_upper_m_inv": 0.08610463572089636
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D302",
+      "split": "development",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.37998700178813927,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.37998700178813927,
+          "actor_center": [
+            0.5599869999999999,
+            -1.538427
+          ]
+        },
+        "sampled_minimum_m": 0.37998700178813927,
+        "sample_half_spacing_m": 6.07865e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.638427
+      },
+      "actor_portal_lower_m": 0.47813399999999995,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0016912473991830268,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6170140017881394,
+          "nominal_actor_sweep_m": 4.656608,
+          "neighborhood_minimum_lower_m": 0.48810790371556617
+        },
+        "goal": {
+          "nominal_static_m": 0.7026810017881393,
+          "nominal_actor_sweep_m": 1.5747520000000002,
+          "neighborhood_minimum_lower_m": 0.5737749037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "b274ac032922db98549e230aceb32ae603fd56c04944f56d1bbc568bedff0037",
+        "sample_minimum_m": 0.5818286294779337,
+        "nearest_sample_footprint_motion_bound_m": 0.001855728503623676,
+        "continuous_clearance_lower_m": 0.57997290097431,
+        "continuous_curvature_upper_m_inv": 0.016985873646308963
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "D402",
+      "split": "development",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.41378400178813934,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.41378400178813934,
+          "actor_center": [
+            0.593784,
+            -1.988449
+          ]
+        },
+        "sampled_minimum_m": 0.41378400178813934,
+        "sample_half_spacing_m": 5.6396999999999996e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.0884489999999998
+      },
+      "actor_portal_lower_m": 1.080841,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0015473695712109325,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7309150017881394,
+          "nominal_actor_sweep_m": 1.042733,
+          "neighborhood_minimum_lower_m": 0.6020089037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.6937900017881393,
+          "nominal_actor_sweep_m": 5.104318,
+          "neighborhood_minimum_lower_m": 0.5648839037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "f6568586845f6603730c587a0f6e48b60dfa2e2d45aaed85b8b97ae7be729f08",
+        "sample_minimum_m": 0.36458493344187337,
+        "nearest_sample_footprint_motion_bound_m": 0.001976142241481182,
+        "continuous_clearance_lower_m": 0.3626087912003922,
+        "continuous_curvature_upper_m_inv": 0.09902987267264035
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H101",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.6327538619304712,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.6327538619304712,
+          "actor_center": [
+            1.401693,
+            -0.7396539999999999
+          ]
+        },
+        "sampled_minimum_m": 0.6327538619304711,
+        "sample_half_spacing_m": 6.156380000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5016930000000001
+      },
+      "actor_portal_lower_m": 0.50119,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0008571321265433696,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.8636236937575341,
+          "nominal_actor_sweep_m": 1.639531,
+          "neighborhood_minimum_lower_m": 0.734717595684961
+        },
+        "goal": {
+          "nominal_static_m": 0.6867110017881393,
+          "nominal_actor_sweep_m": 4.400577,
+          "neighborhood_minimum_lower_m": 0.5578049037155661
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "ae7345d509882d284da10d7428ed40d010aef75f42130f00483ee5ca57b45a5d",
+        "sample_minimum_m": 0.5918033582975688,
+        "nearest_sample_footprint_motion_bound_m": 0.0018057988752514071,
+        "continuous_clearance_lower_m": 0.5899975594223174,
+        "continuous_curvature_upper_m_inv": 0.016082044690122366
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H201",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.6801246937575341,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.6801246937575341,
+          "actor_center": [
+            1.774233,
+            -0.7938940000000001
+          ]
+        },
+        "sampled_minimum_m": 0.6801246937575341,
+        "sample_half_spacing_m": 5.80058e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.8742329999999999
+      },
+      "actor_portal_lower_m": 1.06506,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0011300500752471354,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7616840017881394,
+          "nominal_actor_sweep_m": 4.7625910000000005,
+          "neighborhood_minimum_lower_m": 0.6327779037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.778044693757534,
+          "nominal_actor_sweep_m": 1.335946,
+          "neighborhood_minimum_lower_m": 0.6491385956849609
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "b492659cda7bcd50d5748d823528389d1c97c64a16a981a9d005ce304751bdab",
+        "sample_minimum_m": 0.5516616660645444,
+        "nearest_sample_footprint_motion_bound_m": 0.0019253682280702868,
+        "continuous_clearance_lower_m": 0.549736297836474,
+        "continuous_curvature_upper_m_inv": 0.07804826949110209
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H301",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.34850666568565103,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.34850666568565103,
+          "actor_center": [
+            0.52836,
+            -1.488531
+          ]
+        },
+        "sampled_minimum_m": 0.34850666568565103,
+        "sample_half_spacing_m": 6.12686e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.588531
+      },
+      "actor_portal_lower_m": 0.5977210000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0007293142757625048,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6171220017881394,
+          "nominal_actor_sweep_m": 4.593203000000001,
+          "neighborhood_minimum_lower_m": 0.48821590371556617
+        },
+        "goal": {
+          "nominal_static_m": 0.6390360017881394,
+          "nominal_actor_sweep_m": 1.5915650000000001,
+          "neighborhood_minimum_lower_m": 0.5101299037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "83751a341af6a9d99e301010b7c115c7e43ef5da4df3d2b7785cd19e8a70e682",
+        "sample_minimum_m": 0.612505382188653,
+        "nearest_sample_footprint_motion_bound_m": 0.0018606277233619932,
+        "continuous_clearance_lower_m": 0.610644754465291,
+        "continuous_curvature_upper_m_inv": 0.027237115524602038
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H401",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.3280170017881393,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.3280170017881393,
+          "actor_center": [
+            0.5080169999999999,
+            -1.96499
+          ]
+        },
+        "sampled_minimum_m": 0.3280170017881393,
+        "sample_half_spacing_m": 6.4175e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.0649899999999999
+      },
+      "actor_portal_lower_m": 1.13592,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00020206917252973966,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6907130017881393,
+          "nominal_actor_sweep_m": 5.119476000000001,
+          "neighborhood_minimum_lower_m": 0.5618069037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6797270017881394,
+          "nominal_actor_sweep_m": 1.1757609999999998,
+          "neighborhood_minimum_lower_m": 0.5508209037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7cb3bcbd12d358e2cf433eb3605a70f65ade9259849a73779f3dd4ef0bf614ee",
+        "sample_minimum_m": 0.4770276028124746,
+        "nearest_sample_footprint_motion_bound_m": 0.0019513208576401294,
+        "continuous_clearance_lower_m": 0.4750762819548345,
+        "continuous_curvature_upper_m_inv": 0.06320399172383864
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H102",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.6087625568218294,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.6087625568218294,
+          "actor_center": [
+            1.493384,
+            -0.722482
+          ]
+        },
+        "sampled_minimum_m": 0.6087625568218293,
+        "sample_half_spacing_m": 6.981270000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.593384
+      },
+      "actor_portal_lower_m": 0.45695600000000003,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00039600971814035546,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7802070017881393,
+          "nominal_actor_sweep_m": 4.532991000000001,
+          "neighborhood_minimum_lower_m": 0.6513009037155661
+        },
+        "goal": {
+          "nominal_static_m": 0.751750693757534,
+          "nominal_actor_sweep_m": 1.558175,
+          "neighborhood_minimum_lower_m": 0.6228445956849609
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "df0c3efff76f8672ab379fd0d701537c511ccb187deecfd68ac025a574db73b8",
+        "sample_minimum_m": 0.5963701921561275,
+        "nearest_sample_footprint_motion_bound_m": 0.0018422191733832077,
+        "continuous_clearance_lower_m": 0.5945279729827443,
+        "continuous_curvature_upper_m_inv": 0.030397974368444717
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H202",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.609538693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.609538693757534,
+          "actor_center": [
+            1.807448,
+            -0.723308
+          ]
+        },
+        "sampled_minimum_m": 0.6095386937575339,
+        "sample_half_spacing_m": 6.98565e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.9074479999999999
+      },
+      "actor_portal_lower_m": 1.1057639999999997,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0007128787623122967,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.8049580017881393,
+          "nominal_actor_sweep_m": 4.861182,
+          "neighborhood_minimum_lower_m": 0.6760519037155661
+        },
+        "goal": {
+          "nominal_static_m": 0.809794693757534,
+          "nominal_actor_sweep_m": 1.2954050000000001,
+          "neighborhood_minimum_lower_m": 0.6808885956849609
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "3cdd1dbd8836a9c67dbf706b79cae34885983bec633254ba40ccf60a25813ef2",
+        "sample_minimum_m": 0.5170140017084307,
+        "nearest_sample_footprint_motion_bound_m": 0.00196258716418055,
+        "continuous_clearance_lower_m": 0.5150514145442502,
+        "continuous_curvature_upper_m_inv": 0.08993751120469129
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H302",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.30087765181085324,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.30087765181085324,
+          "actor_center": [
+            0.473533,
+            -1.423615
+          ]
+        },
+        "sampled_minimum_m": 0.30087765181085324,
+        "sample_half_spacing_m": 6.80823e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.523615
+      },
+      "actor_portal_lower_m": 0.7401860000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0010076488495880387,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6047420017881393,
+          "nominal_actor_sweep_m": 1.6748399999999999,
+          "neighborhood_minimum_lower_m": 0.4758359037155661
+        },
+        "goal": {
+          "nominal_static_m": 0.6140400017881393,
+          "nominal_actor_sweep_m": 4.386555,
+          "neighborhood_minimum_lower_m": 0.48513390371556614
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "0542c3921a5c43307c23208b15c091e932ea022dd3e815bc6b1ec2f5fe07abc3",
+        "sample_minimum_m": 0.6023436809479183,
+        "nearest_sample_footprint_motion_bound_m": 0.0017907661264942836,
+        "continuous_clearance_lower_m": 0.600552914821424,
+        "continuous_curvature_upper_m_inv": 0.0034432674790386237
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H402",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.45786700178813944,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.45786700178813944,
+          "actor_center": [
+            0.6378670000000001,
+            -1.880647
+          ]
+        },
+        "sampled_minimum_m": 0.45786700178813944,
+        "sample_half_spacing_m": 5.65376e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.9806469999999999
+      },
+      "actor_portal_lower_m": 0.9787359999999999,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.001587923291502813,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6755960017881393,
+          "nominal_actor_sweep_m": 4.867272000000001,
+          "neighborhood_minimum_lower_m": 0.5466899037155661
+        },
+        "goal": {
+          "nominal_static_m": 0.6460590017881394,
+          "nominal_actor_sweep_m": 1.2000279999999999,
+          "neighborhood_minimum_lower_m": 0.5171529037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "970b5cd53bf4428dcc16940259514a12899c1087bd3b8fe18e8e23548011ec43",
+        "sample_minimum_m": 0.5862063763457495,
+        "nearest_sample_footprint_motion_bound_m": 0.0019413948968309272,
+        "continuous_clearance_lower_m": 0.5842649814489186,
+        "continuous_curvature_upper_m_inv": 0.09201995727257643
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H103",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.7106067930138346,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.7106067930138346,
+          "actor_center": [
+            1.348386,
+            -0.8097280000000001
+          ]
+        },
+        "sampled_minimum_m": 0.7106067930138347,
+        "sample_half_spacing_m": 6.424029999999999e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.448472277312172
+      },
+      "actor_portal_lower_m": 0.5873870000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0009898268059660431,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.754274693757534,
+          "nominal_actor_sweep_m": 1.688348,
+          "neighborhood_minimum_lower_m": 0.6253685956849608
+        },
+        "goal": {
+          "nominal_static_m": 0.6746400017881393,
+          "nominal_actor_sweep_m": 4.3209230000000005,
+          "neighborhood_minimum_lower_m": 0.5457339037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "2612a78a6ccd62b9ad364c3ca3ff7c8ff5cdafba74b6b033946834ab6302f151",
+        "sample_minimum_m": 0.5732660011649325,
+        "nearest_sample_footprint_motion_bound_m": 0.0018404031770586817,
+        "continuous_clearance_lower_m": 0.5714255979878738,
+        "continuous_curvature_upper_m_inv": 0.042389472021085506
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H203",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.5212276937575342,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.5212276937575342,
+          "actor_center": [
+            1.846295,
+            -0.6349970000000001
+          ]
+        },
+        "sampled_minimum_m": 0.5212276937575343,
+        "sample_half_spacing_m": 6.79545e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.946295
+      },
+      "actor_portal_lower_m": 0.865795,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0003269856192018583,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.799939693757534,
+          "nominal_actor_sweep_m": 1.173156,
+          "neighborhood_minimum_lower_m": 0.6710335956849609
+        },
+        "goal": {
+          "nominal_static_m": 0.6898050017881394,
+          "nominal_actor_sweep_m": 4.813788000000001,
+          "neighborhood_minimum_lower_m": 0.5608989037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "73237b0277a1e3492810d7abfad68e8f4b849f56ff0988388b4d9e15ff7a5d31",
+        "sample_minimum_m": 0.536705234429158,
+        "nearest_sample_footprint_motion_bound_m": 0.001899677729043398,
+        "continuous_clearance_lower_m": 0.5348055567001145,
+        "continuous_curvature_upper_m_inv": 0.08065932391866402
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H303",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.4248459943019899,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4248459943019899,
+          "actor_center": [
+            0.595017,
+            -1.398902
+          ]
+        },
+        "sampled_minimum_m": 0.4248459943019899,
+        "sample_half_spacing_m": 5.91954e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.49890200000000007
+      },
+      "actor_portal_lower_m": 0.6121530000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0013409359250458053,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6486530017881393,
+          "nominal_actor_sweep_m": 1.6555559999999998,
+          "neighborhood_minimum_lower_m": 0.5197469037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6515920017881394,
+          "nominal_actor_sweep_m": 4.432485000000001,
+          "neighborhood_minimum_lower_m": 0.5226859037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "f09f9348ae19dbd809db505f8b7f6779f9f63292f69ac71bfbec42c72e2c0080",
+        "sample_minimum_m": 0.6317531965459088,
+        "nearest_sample_footprint_motion_bound_m": 0.001831931814305953,
+        "continuous_clearance_lower_m": 0.6299212647316028,
+        "continuous_curvature_upper_m_inv": 0.024902723332632996
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H403",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.3685630017881393,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.3685630017881393,
+          "actor_center": [
+            0.5485629999999999,
+            -1.957878
+          ]
+        },
+        "sampled_minimum_m": 0.3685630017881393,
+        "sample_half_spacing_m": 6.9337e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.0578779999999999
+      },
+      "actor_portal_lower_m": 1.0429809999999997,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00027041149504114514,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7210480017881393,
+          "nominal_actor_sweep_m": 1.031154,
+          "neighborhood_minimum_lower_m": 0.5921419037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.7251810017881393,
+          "nominal_actor_sweep_m": 5.1010100000000005,
+          "neighborhood_minimum_lower_m": 0.5962749037155661
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "4f57d0ce13ba705b0357b646200a3e290965696aa4ea33ede17c78d90910169a",
+        "sample_minimum_m": 0.5076711534034185,
+        "nearest_sample_footprint_motion_bound_m": 0.0019129628376528898,
+        "continuous_clearance_lower_m": 0.5057581905657657,
+        "continuous_curvature_upper_m_inv": 0.06612369091281435
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H104",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.7968573009615659,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.7968573009615659,
+          "actor_center": [
+            1.443927,
+            -0.908758
+          ]
+        },
+        "sampled_minimum_m": 0.7968573009615659,
+        "sample_half_spacing_m": 5.53091e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5530469231938849
+      },
+      "actor_portal_lower_m": 0.52867,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 2.3659719762481046e-05,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.887390693757534,
+          "nominal_actor_sweep_m": 1.6025969999999998,
+          "neighborhood_minimum_lower_m": 0.7584845956849608
+        },
+        "goal": {
+          "nominal_static_m": 0.8206300017881394,
+          "nominal_actor_sweep_m": 4.543703000000001,
+          "neighborhood_minimum_lower_m": 0.6917239037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "d1666085720b20836e4a0e1dd97c3afe865040a9a434a862ecae9d2734e32731",
+        "sample_minimum_m": 0.6723151002924908,
+        "nearest_sample_footprint_motion_bound_m": 0.0018254213506769398,
+        "continuous_clearance_lower_m": 0.6704896789418138,
+        "continuous_curvature_upper_m_inv": 0.011774899825010184
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H204",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.698560693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.698560693757534,
+          "actor_center": [
+            1.874278,
+            -0.81233
+          ]
+        },
+        "sampled_minimum_m": 0.698560693757534,
+        "sample_half_spacing_m": 5.7845999999999995e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.9743487563096075
+      },
+      "actor_portal_lower_m": 1.035909,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0005558658770543623,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7772606937575339,
+          "nominal_actor_sweep_m": 1.103636,
+          "neighborhood_minimum_lower_m": 0.6483545956849608
+        },
+        "goal": {
+          "nominal_static_m": 0.7989640017881394,
+          "nominal_actor_sweep_m": 5.0194,
+          "neighborhood_minimum_lower_m": 0.6700579037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7fdd9f953f589edf984449627d688bb0f8ae930d57a0f977ba79593798b56419",
+        "sample_minimum_m": 0.6016006057414154,
+        "nearest_sample_footprint_motion_bound_m": 0.001959281189379985,
+        "continuous_clearance_lower_m": 0.5996413245520354,
+        "continuous_curvature_upper_m_inv": 0.09297105477278302
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H304",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.34257002214746746,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.34257002214746746,
+          "actor_center": [
+            0.5113449999999999,
+            -1.400956
+          ]
+        },
+        "sampled_minimum_m": 0.34257002214746746,
+        "sample_half_spacing_m": 6.59961e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5009560000000001
+      },
+      "actor_portal_lower_m": 0.578469,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0014150395216088185,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6261640017881394,
+          "nominal_actor_sweep_m": 1.7333839999999998,
+          "neighborhood_minimum_lower_m": 0.49725790371556616
+        },
+        "goal": {
+          "nominal_static_m": 0.6054110017881393,
+          "nominal_actor_sweep_m": 4.362717000000001,
+          "neighborhood_minimum_lower_m": 0.47650490371556614
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "56b65b10208fd03aef734986eeff820582d2ce2f92212c3d325a204f0c117dd0",
+        "sample_minimum_m": 0.600863886875514,
+        "nearest_sample_footprint_motion_bound_m": 0.0018234733803527746,
+        "continuous_clearance_lower_m": 0.5990404134951611,
+        "continuous_curvature_upper_m_inv": 0.018402112315663983
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H404",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.36879400178813937,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.36879400178813937,
+          "actor_center": [
+            0.548794,
+            -1.913937
+          ]
+        },
+        "sampled_minimum_m": 0.36879400178813937,
+        "sample_half_spacing_m": 5.96287e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.0139369999999999
+      },
+      "actor_portal_lower_m": 1.070647,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0015159491590279739,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6461340017881394,
+          "nominal_actor_sweep_m": 1.1573870000000002,
+          "neighborhood_minimum_lower_m": 0.5172279037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.6849440017881394,
+          "nominal_actor_sweep_m": 5.042353,
+          "neighborhood_minimum_lower_m": 0.5560379037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "85921f57d880d85d684a3c9513e6b448dd6597cb1586e68f59529b9186092a46",
+        "sample_minimum_m": 0.5485634668172868,
+        "nearest_sample_footprint_motion_bound_m": 0.0019336194972840314,
+        "continuous_clearance_lower_m": 0.5466298473200029,
+        "continuous_curvature_upper_m_inv": 0.06740612660664479
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H105",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.6581955716611906,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.6581955716611906,
+          "actor_center": [
+            1.477139,
+            -0.771564
+          ]
+        },
+        "sampled_minimum_m": 0.6581955716611907,
+        "sample_half_spacing_m": 5.93136e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.577139
+      },
+      "actor_portal_lower_m": 0.6778609999999999,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00035041949559144747,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.8176120017881394,
+          "nominal_actor_sweep_m": 4.613103000000001,
+          "neighborhood_minimum_lower_m": 0.6887059037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.845862693757534,
+          "nominal_actor_sweep_m": 1.5136010000000002,
+          "neighborhood_minimum_lower_m": 0.7169565956849608
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7716bbe046f355f0d0ae68e49068200a79e5108ff49e5d222a27e00ddded0ffa",
+        "sample_minimum_m": 0.6149680636940924,
+        "nearest_sample_footprint_motion_bound_m": 0.001823115721953082,
+        "continuous_clearance_lower_m": 0.6131449479721394,
+        "continuous_curvature_upper_m_inv": 0.013362862588823908
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H205",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.612814693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.612814693757534,
+          "actor_center": [
+            1.79103,
+            -0.7265839999999999
+          ]
+        },
+        "sampled_minimum_m": 0.612814693757534,
+        "sample_half_spacing_m": 6.78126e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.8910299999999999
+      },
+      "actor_portal_lower_m": 0.9932609999999998,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0010861901993071132,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7595816937575339,
+          "nominal_actor_sweep_m": 1.3459160000000001,
+          "neighborhood_minimum_lower_m": 0.6306755956849608
+        },
+        "goal": {
+          "nominal_static_m": 0.7540580017881393,
+          "nominal_actor_sweep_m": 4.786482,
+          "neighborhood_minimum_lower_m": 0.6251519037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "f97e9c33743f2710bcd294fa9c6761f42efb48b0bed145badc1a68dcfa96f38c",
+        "sample_minimum_m": 0.5238815849282176,
+        "nearest_sample_footprint_motion_bound_m": 0.0019332264992501182,
+        "continuous_clearance_lower_m": 0.5219483584289675,
+        "continuous_curvature_upper_m_inv": 0.07724392629060971
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H305",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.418755627707215,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.418755627707215,
+          "actor_center": [
+            0.5813330000000001,
+            -1.366686
+          ]
+        },
+        "sampled_minimum_m": 0.418755627707215,
+        "sample_half_spacing_m": 6.29168e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.46668600000000005
+      },
+      "actor_portal_lower_m": 0.24786699999999992,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.000946926439318041,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6928160017881393,
+          "nominal_actor_sweep_m": 1.648886,
+          "neighborhood_minimum_lower_m": 0.5639099037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6612010017881393,
+          "nominal_actor_sweep_m": 4.340770000000001,
+          "neighborhood_minimum_lower_m": 0.5322949037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "8eabc382d69ba3cd43db0d5f4469cfd9b6826370811594cd11427a9bfddc21bf",
+        "sample_minimum_m": 0.6384596806140171,
+        "nearest_sample_footprint_motion_bound_m": 0.0018252749153166228,
+        "continuous_clearance_lower_m": 0.6366344056987006,
+        "continuous_curvature_upper_m_inv": 0.03621964788018811
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H405",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.4833510017881394,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4833510017881394,
+          "actor_center": [
+            0.663351,
+            -1.988328
+          ]
+        },
+        "sampled_minimum_m": 0.4833510017881394,
+        "sample_half_spacing_m": 5.6227e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.088328
+      },
+      "actor_portal_lower_m": 0.882183,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0006908899869790819,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6368870017881394,
+          "nominal_actor_sweep_m": 1.114661,
+          "neighborhood_minimum_lower_m": 0.5079809037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.6007460017881394,
+          "nominal_actor_sweep_m": 5.000799000000001,
+          "neighborhood_minimum_lower_m": 0.4718399037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "d54bbf1d4207c68d92f006203721707a38a7315db28132204c7cdb8a4bab7a26",
+        "sample_minimum_m": 0.5811920123606771,
+        "nearest_sample_footprint_motion_bound_m": 0.0019339525437685433,
+        "continuous_clearance_lower_m": 0.5792580598169086,
+        "continuous_curvature_upper_m_inv": 0.08041053859888048
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H106",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.7050300696602317,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.7050300696602317,
+          "actor_center": [
+            1.491376,
+            -0.818732
+          ]
+        },
+        "sampled_minimum_m": 0.7050300696602317,
+        "sample_half_spacing_m": 5.50832e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5916297139365833
+      },
+      "actor_portal_lower_m": 0.750116,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0005336616382300985,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6689870017881394,
+          "nominal_actor_sweep_m": 4.48371,
+          "neighborhood_minimum_lower_m": 0.5400809037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.8645620000000003,
+          "nominal_actor_sweep_m": 1.6640619999999997,
+          "neighborhood_minimum_lower_m": 0.7356559019274271
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "0fb054b4534ca8729b18d77bfce723fa4a909da96c197eec4bb851c9b7926b40",
+        "sample_minimum_m": 0.5247360358997643,
+        "nearest_sample_footprint_motion_bound_m": 0.0018394917168778227,
+        "continuous_clearance_lower_m": 0.5228965441828864,
+        "continuous_curvature_upper_m_inv": 0.01986856307368527
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H206",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.688669693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.688669693757534,
+          "actor_center": [
+            1.752252,
+            -0.8024389999999999
+          ]
+        },
+        "sampled_minimum_m": 0.688669693757534,
+        "sample_half_spacing_m": 5.88932e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.8522551234963243
+      },
+      "actor_portal_lower_m": 0.8036279999999999,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00044802611474392684,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.881900693757534,
+          "nominal_actor_sweep_m": 1.276456,
+          "neighborhood_minimum_lower_m": 0.7529945956849609
+        },
+        "goal": {
+          "nominal_static_m": 0.8157510017881393,
+          "nominal_actor_sweep_m": 4.871429000000001,
+          "neighborhood_minimum_lower_m": 0.6868449037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7ff56de4da06173d5b20b0c6e3d54e2abac4a48ff97ea1365b71e1ce08e1248e",
+        "sample_minimum_m": 0.4777158812143125,
+        "nearest_sample_footprint_motion_bound_m": 0.0019200912975355447,
+        "continuous_clearance_lower_m": 0.47579578991677696,
+        "continuous_curvature_upper_m_inv": 0.06782883491428875
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H306",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.4924410247419342,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4924410247419342,
+          "actor_center": [
+            0.6664400000000001,
+            -1.41589
+          ]
+        },
+        "sampled_minimum_m": 0.4924410247419342,
+        "sample_half_spacing_m": 5.7333199999999995e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5158900000000001
+      },
+      "actor_portal_lower_m": 0.4997410000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0012894236713267837,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6371260017881393,
+          "nominal_actor_sweep_m": 4.394652000000001,
+          "neighborhood_minimum_lower_m": 0.5082199037155661
+        },
+        "goal": {
+          "nominal_static_m": 0.6783240017881393,
+          "nominal_actor_sweep_m": 1.743283,
+          "neighborhood_minimum_lower_m": 0.5494179037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "8b0e04b2f1fed181bfefd8209c1a5616d5f918dcdefbcd7e080dec14d0ea7997",
+        "sample_minimum_m": 0.6108176687613324,
+        "nearest_sample_footprint_motion_bound_m": 0.001863144760127938,
+        "continuous_clearance_lower_m": 0.6089545240012044,
+        "continuous_curvature_upper_m_inv": 0.0359008328992914
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H406",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.3333910017881394,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.3333910017881394,
+          "actor_center": [
+            0.513391,
+            -1.90818
+          ]
+        },
+        "sampled_minimum_m": 0.3333910017881394,
+        "sample_half_spacing_m": 6.36087e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.0081799999999999
+      },
+      "actor_portal_lower_m": 1.1191589999999998,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0013075375490099184,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7317350017881394,
+          "nominal_actor_sweep_m": 1.0560979999999998,
+          "neighborhood_minimum_lower_m": 0.6028289037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.7139460017881394,
+          "nominal_actor_sweep_m": 4.937219000000001,
+          "neighborhood_minimum_lower_m": 0.5850399037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7a6d536c260fd3121537392ac5ed62db28100adbd40b681094e1be1953631e29",
+        "sample_minimum_m": 0.30156789189741123,
+        "nearest_sample_footprint_motion_bound_m": 0.0019066895730308188,
+        "continuous_clearance_lower_m": 0.2996612023243804,
+        "continuous_curvature_upper_m_inv": 0.08388848143282461
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H107",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.7039541723190705,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.7039541723190705,
+          "actor_center": [
+            1.485333,
+            -0.817555
+          ]
+        },
+        "sampled_minimum_m": 0.7039541723190705,
+        "sample_half_spacing_m": 5.80373e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5855578012932243
+      },
+      "actor_portal_lower_m": 0.634473,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0006895144008212117,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7712336937575339,
+          "nominal_actor_sweep_m": 1.53435,
+          "neighborhood_minimum_lower_m": 0.6423275956849608
+        },
+        "goal": {
+          "nominal_static_m": 0.8121430017881393,
+          "nominal_actor_sweep_m": 4.578836000000001,
+          "neighborhood_minimum_lower_m": 0.6832369037155661
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "5d0a62be2dc25c787d5815841c16f40887e0d1f8e873ef2681d782edfc830aa5",
+        "sample_minimum_m": 0.5673078084847244,
+        "nearest_sample_footprint_motion_bound_m": 0.001844535827673265,
+        "continuous_clearance_lower_m": 0.5654632726570511,
+        "continuous_curvature_upper_m_inv": 0.028344836527497818
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H207",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.521031693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.521031693757534,
+          "actor_center": [
+            1.736895,
+            -0.634801
+          ]
+        },
+        "sampled_minimum_m": 0.521031693757534,
+        "sample_half_spacing_m": 6.86499e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.8368950000000001
+      },
+      "actor_portal_lower_m": 0.777699,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0008222263681409991,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6866590017881393,
+          "nominal_actor_sweep_m": 4.731383000000001,
+          "neighborhood_minimum_lower_m": 0.5577529037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.8639000000000001,
+          "nominal_actor_sweep_m": 1.4192049999999998,
+          "neighborhood_minimum_lower_m": 0.734993901927427
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "4bab0f390c5f1838c3cee6d7554eba5c187548b4cfd46c2718dfd1d3c8447ce7",
+        "sample_minimum_m": 0.5643784590193002,
+        "nearest_sample_footprint_motion_bound_m": 0.0019563803902681305,
+        "continuous_clearance_lower_m": 0.562422078629032,
+        "continuous_curvature_upper_m_inv": 0.08683966437650537
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H307",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.4555040017881393,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4555040017881393,
+          "actor_center": [
+            0.635504,
+            -1.563384
+          ]
+        },
+        "sampled_minimum_m": 0.4555040017881393,
+        "sample_half_spacing_m": 5.65859e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.6633840000000001
+      },
+      "actor_portal_lower_m": 0.7204610000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0002980792737146132,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7316190017881394,
+          "nominal_actor_sweep_m": 4.659643000000001,
+          "neighborhood_minimum_lower_m": 0.6027129037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.7111120017881394,
+          "nominal_actor_sweep_m": 1.4080529999999998,
+          "neighborhood_minimum_lower_m": 0.5822059037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "ac2f9ca2505e2a8c609e9354e70b941d720424e7e5a58d6ffd00be59eb406801",
+        "sample_minimum_m": 0.6695236671618208,
+        "nearest_sample_footprint_motion_bound_m": 0.0018056809565843086,
+        "continuous_clearance_lower_m": 0.6677179862052365,
+        "continuous_curvature_upper_m_inv": 0.011825229234777449
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H407",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.4126650017881395,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4126650017881395,
+          "actor_center": [
+            0.5926650000000001,
+            -1.852754
+          ]
+        },
+        "sampled_minimum_m": 0.4126650017881395,
+        "sample_half_spacing_m": 5.5812399999999994e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.952754
+      },
+      "actor_portal_lower_m": 0.953286,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0010379497953003636,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6166250017881394,
+          "nominal_actor_sweep_m": 4.921900000000001,
+          "neighborhood_minimum_lower_m": 0.4877189037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6295090017881393,
+          "nominal_actor_sweep_m": 1.1851129999999999,
+          "neighborhood_minimum_lower_m": 0.5006029037155661
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "e242963c1cbc41bedfeb68ca0257e83b1fa85ba6da987eb50401e12efdb880ae",
+        "sample_minimum_m": 0.609756562024864,
+        "nearest_sample_footprint_motion_bound_m": 0.0019377374281553939,
+        "continuous_clearance_lower_m": 0.6078188245967086,
+        "continuous_curvature_upper_m_inv": 0.08400450667550345
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H108",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.5480955492245697,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.5480955492245697,
+          "actor_center": [
+            1.436385,
+            -0.658556
+          ]
+        },
+        "sampled_minimum_m": 0.5480955492245696,
+        "sample_half_spacing_m": 6.75707e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.536385
+      },
+      "actor_portal_lower_m": 0.41237100000000004,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00013366136185744004,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7856120017881394,
+          "nominal_actor_sweep_m": 4.493123000000001,
+          "neighborhood_minimum_lower_m": 0.6567059037155663
+        },
+        "goal": {
+          "nominal_static_m": 0.808461693757534,
+          "nominal_actor_sweep_m": 1.653406,
+          "neighborhood_minimum_lower_m": 0.6795555956849608
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "cdbe4697076292fe22fa2e40b2ab2cde0f351a0386faa2196e8f97e8699879bc",
+        "sample_minimum_m": 0.4372195611836909,
+        "nearest_sample_footprint_motion_bound_m": 0.0018436535867476112,
+        "continuous_clearance_lower_m": 0.4353759075969433,
+        "continuous_curvature_upper_m_inv": 0.022839230007554164
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H208",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.6138966937575341,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.6138966937575341,
+          "actor_center": [
+            1.762111,
+            -0.727666
+          ]
+        },
+        "sampled_minimum_m": 0.6138966937575342,
+        "sample_half_spacing_m": 6.1556e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.862111
+      },
+      "actor_portal_lower_m": 0.957216,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0010390450762483017,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.827924693757534,
+          "nominal_actor_sweep_m": 1.254944,
+          "neighborhood_minimum_lower_m": 0.6990185956849608
+        },
+        "goal": {
+          "nominal_static_m": 0.7543480017881394,
+          "nominal_actor_sweep_m": 4.91077,
+          "neighborhood_minimum_lower_m": 0.6254419037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "befa16fa9e23a01b935a255b5e68ce52bdc54daab10ece698202cf809adfbef2",
+        "sample_minimum_m": 0.47859451416648474,
+        "nearest_sample_footprint_motion_bound_m": 0.0019307745073300344,
+        "continuous_clearance_lower_m": 0.4766637396591547,
+        "continuous_curvature_upper_m_inv": 0.07115085327983176
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H308",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.4515012311185611,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4515012311185611,
+          "actor_center": [
+            0.622544,
+            -1.401007
+          ]
+        },
+        "sampled_minimum_m": 0.4515012311185611,
+        "sample_half_spacing_m": 6.14819e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5010069999999999
+      },
+      "actor_portal_lower_m": 0.5747439999999998,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0009114842310038451,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6084340017881393,
+          "nominal_actor_sweep_m": 4.526098,
+          "neighborhood_minimum_lower_m": 0.47952790371556614
+        },
+        "goal": {
+          "nominal_static_m": 0.6276310017881392,
+          "nominal_actor_sweep_m": 1.681969,
+          "neighborhood_minimum_lower_m": 0.49872490371556605
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "35b56fdd440fc4b980c8b9072778eca8c8461416e994e23272973886caa68b0f",
+        "sample_minimum_m": 0.5886940109565547,
+        "nearest_sample_footprint_motion_bound_m": 0.0018376713051338942,
+        "continuous_clearance_lower_m": 0.5868563396514208,
+        "continuous_curvature_upper_m_inv": 0.009692795584375946
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H408",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.32805700178813935,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.32805700178813935,
+          "actor_center": [
+            0.508057,
+            -1.950695
+          ]
+        },
+        "sampled_minimum_m": 0.32805700178813935,
+        "sample_half_spacing_m": 6.63872e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.050695
+      },
+      "actor_portal_lower_m": 0.831427,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0006123386996779168,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6227360017881394,
+          "nominal_actor_sweep_m": 5.0193140000000005,
+          "neighborhood_minimum_lower_m": 0.4938299037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6081620017881393,
+          "nominal_actor_sweep_m": 1.0843949999999998,
+          "neighborhood_minimum_lower_m": 0.4792559037155661
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "1a6888cba0b576dc9828a8cc7c7d0817c9087e9044c0ee46c563f017479e3031",
+        "sample_minimum_m": 0.5867249629381515,
+        "nearest_sample_footprint_motion_bound_m": 0.0019444862598777522,
+        "continuous_clearance_lower_m": 0.5847804766782737,
+        "continuous_curvature_upper_m_inv": 0.08828689451255609
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H109",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.650371346992232,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.650371346992232,
+          "actor_center": [
+            1.500801,
+            -0.7641399999999999
+          ]
+        },
+        "sampled_minimum_m": 0.6503713469922319,
+        "sample_half_spacing_m": 5.8833400000000005e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.600801
+      },
+      "actor_portal_lower_m": 0.633478,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0003898794502348313,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7811250017881393,
+          "nominal_actor_sweep_m": 4.5630500000000005,
+          "neighborhood_minimum_lower_m": 0.6522189037155661
+        },
+        "goal": {
+          "nominal_static_m": 0.7612156937575341,
+          "nominal_actor_sweep_m": 1.559028,
+          "neighborhood_minimum_lower_m": 0.6323095956849609
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "2e1404bc0966336dbf1955b196f7f2700b94a5fb940c971e7aa04ea989258d9d",
+        "sample_minimum_m": 0.5483368492942065,
+        "nearest_sample_footprint_motion_bound_m": 0.0018519095547200836,
+        "continuous_clearance_lower_m": 0.5464849397394864,
+        "continuous_curvature_upper_m_inv": 0.031470675290171
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H209",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.568915693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.568915693757534,
+          "actor_center": [
+            1.723958,
+            -0.682685
+          ]
+        },
+        "sampled_minimum_m": 0.568915693757534,
+        "sample_half_spacing_m": 6.485220000000001e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.8239580000000001
+      },
+      "actor_portal_lower_m": 0.641781,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0008857501941672563,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.841392693757534,
+          "nominal_actor_sweep_m": 1.272599,
+          "neighborhood_minimum_lower_m": 0.7124865956849609
+        },
+        "goal": {
+          "nominal_static_m": 0.7757630017881394,
+          "nominal_actor_sweep_m": 4.717954000000001,
+          "neighborhood_minimum_lower_m": 0.6468569037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "9d52f7eb295b4fb24d893e2fb06bf52b0561ade9a1e94b83a3b6a6f7b9728e86",
+        "sample_minimum_m": 0.47135920850575475,
+        "nearest_sample_footprint_motion_bound_m": 0.0019342401336397352,
+        "continuous_clearance_lower_m": 0.469424968372115,
+        "continuous_curvature_upper_m_inv": 0.10012145538480939
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H309",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.4307795248182631,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4307795248182631,
+          "actor_center": [
+            0.6074480000000001,
+            -1.440624
+          ]
+        },
+        "sampled_minimum_m": 0.4307795248182631,
+        "sample_half_spacing_m": 5.85706e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.5406239999999999
+      },
+      "actor_portal_lower_m": 0.5625899999999999,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0004167752810815273,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7327300017881393,
+          "nominal_actor_sweep_m": 1.5817970000000001,
+          "neighborhood_minimum_lower_m": 0.6038239037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6265650017881395,
+          "nominal_actor_sweep_m": 4.542294,
+          "neighborhood_minimum_lower_m": 0.49765890371556626
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "7e0add0aebd6181aee8957fad6803c637bd66d40dbe49b1ca6fc33cf701ee460",
+        "sample_minimum_m": 0.6096594160086317,
+        "nearest_sample_footprint_motion_bound_m": 0.0018513142329936708,
+        "continuous_clearance_lower_m": 0.607808101775638,
+        "continuous_curvature_upper_m_inv": 0.030733819106397123
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H409",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.38238700178813934,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.38238700178813934,
+          "actor_center": [
+            0.562387,
+            -1.847598
+          ]
+        },
+        "sampled_minimum_m": 0.38238700178813934,
+        "sample_half_spacing_m": 5.92403e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.947598
+      },
+      "actor_portal_lower_m": 0.772673,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0012003055468103874,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6257450017881394,
+          "nominal_actor_sweep_m": 4.9444040000000005,
+          "neighborhood_minimum_lower_m": 0.4968389037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6912110017881394,
+          "nominal_actor_sweep_m": 1.2519239999999998,
+          "neighborhood_minimum_lower_m": 0.5623049037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "3d614ea439a136b302c16fc817f1fd69865882d62b0497fd88a0c0234dcd1332",
+        "sample_minimum_m": 0.5823745211126198,
+        "nearest_sample_footprint_motion_bound_m": 0.0019503608648725713,
+        "continuous_clearance_lower_m": 0.5804241602477472,
+        "continuous_curvature_upper_m_inv": 0.07713874632732132
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H110",
+      "split": "held_out",
+      "family": "horizontal_opening",
+      "actor_sweep": {
+        "minimum_m": 0.5389475005631753,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.5389475005631753,
+          "actor_center": [
+            1.428013,
+            -0.648443
+          ]
+        },
+        "sampled_minimum_m": 0.5389475005631752,
+        "sample_half_spacing_m": 6.90004e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.528013
+      },
+      "actor_portal_lower_m": 0.31108499999999994,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0009441551619215893,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.754357693757534,
+          "nominal_actor_sweep_m": 1.5359949999999998,
+          "neighborhood_minimum_lower_m": 0.6254515956849609
+        },
+        "goal": {
+          "nominal_static_m": 0.7268520017881392,
+          "nominal_actor_sweep_m": 4.448448000000001,
+          "neighborhood_minimum_lower_m": 0.5979459037155661
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "50ceab54f5acbaae9b6158300d0588775513cfcfe5a4317f2f2a8d36944220d8",
+        "sample_minimum_m": 0.5153386101087333,
+        "nearest_sample_footprint_motion_bound_m": 0.0017934204259071305,
+        "continuous_clearance_lower_m": 0.5135451896828261,
+        "continuous_curvature_upper_m_inv": 0.017322010882358737
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H210",
+      "split": "held_out",
+      "family": "horizontal_approach",
+      "actor_sweep": {
+        "minimum_m": 0.686289693757534,
+        "witness": {
+          "obstacle": "rectangle_3",
+          "clearance_m": 0.686289693757534,
+          "actor_center": [
+            1.709832,
+            -0.800059
+          ]
+        },
+        "sampled_minimum_m": 0.6862896937575341,
+        "sample_half_spacing_m": 5.52226e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.8098320019129905
+      },
+      "actor_portal_lower_m": 0.7974019999999999,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.00091104920722751,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.7650966937575341,
+          "nominal_actor_sweep_m": 1.269978,
+          "neighborhood_minimum_lower_m": 0.636190595684961
+        },
+        "goal": {
+          "nominal_static_m": 0.6753420017881393,
+          "nominal_actor_sweep_m": 4.754194,
+          "neighborhood_minimum_lower_m": 0.5464359037155662
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "108426c054ae0522caf7af39ac1007ea76bec4542e61c0e467774b80945c01e1",
+        "sample_minimum_m": 0.5708531844485557,
+        "nearest_sample_footprint_motion_bound_m": 0.0018834490650292159,
+        "continuous_clearance_lower_m": 0.5689697353835265,
+        "continuous_curvature_upper_m_inv": 0.06558755865824566
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H310",
+      "split": "held_out",
+      "family": "vertical_opening",
+      "actor_sweep": {
+        "minimum_m": 0.3758840017881393,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.3758840017881393,
+          "actor_center": [
+            0.5558839999999999,
+            -1.562216
+          ]
+        },
+        "sampled_minimum_m": 0.3758840017881393,
+        "sample_half_spacing_m": 6.65382e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 0.662216
+      },
+      "actor_portal_lower_m": 0.8717290000000001,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 0.0009789204356625003,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6033390017881393,
+          "nominal_actor_sweep_m": 4.6208610000000006,
+          "neighborhood_minimum_lower_m": 0.47443290371556607
+        },
+        "goal": {
+          "nominal_static_m": 0.6537610017881395,
+          "nominal_actor_sweep_m": 1.597523,
+          "neighborhood_minimum_lower_m": 0.5248549037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "88b7080447d6e6c48bbef327438804fcbc9615119d794c6f4c09bc5e2c03481f",
+        "sample_minimum_m": 0.5454509233843831,
+        "nearest_sample_footprint_motion_bound_m": 0.0018540608243843278,
+        "continuous_clearance_lower_m": 0.5435968625599987,
+        "continuous_curvature_upper_m_inv": 0.018041989754443443
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    },
+    {
+      "layout_id": "H410",
+      "split": "held_out",
+      "family": "vertical_approach",
+      "actor_sweep": {
+        "minimum_m": 0.4442560017881394,
+        "witness": {
+          "obstacle": "rectangle_1",
+          "clearance_m": 0.4442560017881394,
+          "actor_center": [
+            0.624256,
+            -1.95932
+          ]
+        },
+        "sampled_minimum_m": 0.4442560017881394,
+        "sample_half_spacing_m": 5.53618e-05,
+        "analytic_sample_bracket_passed": true,
+        "no_static_overlap": true,
+        "clears_015m": true,
+        "historical_junction_square_diagnostic_m": 1.0593199999999998
+      },
+      "actor_portal_lower_m": 0.9162149999999999,
+      "body_center_to_actor_sweep_at_crossing_sample_m": 2.9070965692490347e-05,
+      "endpoints": {
+        "start": {
+          "nominal_static_m": 0.6924640017881394,
+          "nominal_actor_sweep_m": 1.136278,
+          "neighborhood_minimum_lower_m": 0.5635579037155662
+        },
+        "goal": {
+          "nominal_static_m": 0.6706580017881394,
+          "nominal_actor_sweep_m": 5.0937280000000005,
+          "neighborhood_minimum_lower_m": 0.5417519037155663
+        }
+      },
+      "reference": {
+        "coordinates": "rear_axle_xy_yaw_forward_gear",
+        "sample_count": 2001,
+        "path_sha256": "cbd270c92af99f65c96e07a6bd7df819c3c279a11d7588176ad02301d505f077",
+        "sample_minimum_m": 0.40030931343722376,
+        "nearest_sample_footprint_motion_bound_m": 0.0019774194246497652,
+        "continuous_clearance_lower_m": 0.398331894012574,
+        "continuous_curvature_upper_m_inv": 0.08736413583746744
+      },
+      "checks": {
+        "actor_static_and_boundary_sweep": true,
+        "actor_historical_junction": true,
+        "actor_actual_layout_portal": true,
+        "start_neighborhood": true,
+        "goal_neighborhood": true,
+        "reference_continuous_nominal_clearance": true,
+        "rear_axle_continuous_curvature": true
+      },
+      "geometry_passed": true
+    }
+  ]
+}
