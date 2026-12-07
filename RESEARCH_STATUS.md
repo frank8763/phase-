@@ -8760,3 +8760,5 @@ V2851 最终闭账 Release 472277747（26 成员）已实读回；检查点将�
 V2851 独立归档以后续实读回回执为准：Git `02cea6a405ae` 与 Release 472283519 的 26 个成员通过。原档与先前回执留存。现行回执见 `runs/phase-v2851-confirmation-preparation-closure2-20261207-transport/REMOTE_CLOSURE.json`。后续包使用独立传输回执，避免在归档内回填自己的 Release 编号。
 
 V2852 按用户要求完成离线确认集重设计。八个开发和四十个留出布局在四个独立取样场景层登记 144 个任务、672 个分配，均未执行。CPU4 的 48 张输入图均通过全周期演员扫掠、实际与历史通行口、两端车体邻域及连续参考线检查。演员/静态、演员/实际开口、参考线最低净空分别为 0.300878、0.247867 和 0.299661 m。CPU6 校验配对、相位反向方法顺序和统计计划，以布局为统计单位，三项双侧符号检验按 Holm 校正。四法和等预算轴向消融的公平协议、CPU 批次和预计时间见 `docs/paper_ras/working_20261126/CONFIRMATION_PLAN_V2852_20261207.md`。当前 G1 适配器和完整依赖冻结待办，G2 与实际运行等待用户恢复车辆工作。模型、车辆、提案、求解、重放和队列新增均为零，原 V2850 的 96 槽保持未执行。最新检查点 `runs/v2852_confirmation_redesign/CHECKPOINT.json`。
+
+V2852 离线设计包 Git 提交 `6743b249d1fcd541f9ac3a3e46558c0f4c8c1b0d` 已推送到 follow-up 分支。独立 Release `phase-v2852-confirmation-redesign-20261207` 的 24 个成员、压缩档和索引已下载并逐成员 SHA256 核验，临时传输副本已按存储规则清理。回执在 `runs/v2852_confirmation_redesign-transport/REMOTE_CLOSURE.json`。
