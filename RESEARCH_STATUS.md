@@ -8764,3 +8764,7 @@ V2852 按用户要求完成离线确认集重设计。八个开发和四十个�
 V2852 离线设计包 Git 提交 `6743b249d1fcd541f9ac3a3e46558c0f4c8c1b0d` 已推送到 follow-up 分支。独立 Release `phase-v2852-confirmation-redesign-20261207` 的 24 个成员、压缩档和索引已下载并逐成员 SHA256 核验，临时传输副本已按存储规则清理。回执在 `runs/v2852_confirmation_redesign-transport/REMOTE_CLOSURE.json`。
 
 V2853 继续离线 G1 源与接口审计。CPU5 对 V2824 历史见证的 1,093 个文件及 276,551,415 个字节完成 SHA256 核对，全部匹配。四份候选原生库仅读取 readelf 动态标签，没有加载库。离线比较定位了三处矩形变化、48 图中的 22 个旧演员锚点距离合同冲突、两种演员轴向、传感调用偏移、DWA 前向配置和 60 秒决策预算的适配工作。V2850 的 96 槽和 V2852 的 672 槽保持未执行，新增车辆、模型、原生求解、重放和队列仍为零。V2853 结果见 `runs/v2853_confirmation_source_contract_audit/RESULT.json` 和 `docs/paper_ras/working_20261126/CONFIRMATION_SOURCE_GATE_V2853_20261207.md`，当前 G1 运行绑定仍待完成。
+
+2026-12-07 晚恢复 Phase 的十分钟心跳和离线工作。V2853 的有效结果路径为 `runs/v2853_confirmation_source_contract_audit/drive/RESULT.json`，独立 Release 472412568 已回读 9 个成员。
+
+V2854 完成 G1 输入适配的首批离线检查。Phase CPU4／5／6 并行验证 48 张公共栅格和原后轴路径摘要、48 组三处矩形修改、144 个任务的评估器绑定，以及每图静态与双相位共享公开输入及噪声种子。DWA 前向配置字节匹配。新适配代码见 `experiments/v2854_confirmation_input_adapter/`，检查点见 `runs/v2854_confirmation_input_adapter/CHECKPOINT.json`。接下来绑定实际场景入口与跟踪双轴、传感噪声调用和 DWA 前向入口，再完善停车预算与完整依赖证据。车辆、模型、求解、重放和新车辆队列计数均为零，V2850 和 V2852 保持原未执行状态。

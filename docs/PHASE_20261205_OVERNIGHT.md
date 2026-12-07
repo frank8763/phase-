@@ -1675,3 +1675,5 @@ V2851 后续闭账以独立回执 `runs/phase-v2851-confirmation-preparation-clo
 V2852 Git `6743b249d1fcd541f9ac3a3e46558c0f4c8c1b0d` 和独立 Release 已完成字节回读。当前仍无车辆队列、模型、求解或重放。
 
 V2853 完成只读源与接口离线审计。1,093 个历史源文件全部匹配，4 个原生库仅读取动态标签。新增设计的三矩形布局、演员锚点距离、双轴方向、传感时钟、DWA 前向配置和决策预算均记录为 G1 待办。车辆和 CPU2 仍未启动，V2850/V2852 分母保持未执行。归档回执见 `runs/phase-v2853-confirmation-source-contract-audit-20261207-transport/REMOTE_CLOSURE.json`。
+
+12 月 7 日晚按用户要求恢复十分钟心跳，继续 G1 离线适配。V2854 的 CPU4、CPU5、CPU6 检查已完成，覆盖全部 48 图的公共栅格、后轴路线和三处矩形变化，以及 144 个任务的公共／评估器输入绑定。先读 `runs/v2854_confirmation_input_adapter/CHECKPOINT.json` 接续实际场景与双轴、传感、前向 DWA、决策预算及依赖绑定。车辆仍待明确恢复，CPU2 与 Stage 隔离。
