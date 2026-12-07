@@ -8444,3 +8444,309 @@ V2814 was prepared but never claimed a queue or started a method
 arm. All Phase services and dual locks were stopped and released.
 The Phase heartbeat automation was deleted. No further experiment
 is active.
+
+User resumed Phase on 2026-12-07 and requested faster execution with
+separate CPU use from Stage. V2814 remains the only newly authorized
+wave. Its bounded protocol now overlaps the deterministic CPU4 public
+grid with CPU5 read-only source and Release-input verification before
+claiming the once marker. CPU2 remains serial under both Phase locks
+for the four vehicle arms and their complete 2,200-step brakes. The
+Phase partition is CPU0-7, while the recorded Stage boundary is
+CPU8-15 and CPU24-31. No Stage service, process, source, model or
+output is used.
+
+V2814 CPU4 certified all 57,600 public grid cells. CPU5 timed out
+three times negotiating TLS for Release 471190991 and exited before
+the once marker, with four unexecuted slots and zero model work. The
+initial console, source and exit are preserved in PRECLAIM_FAILURE_01.
+The bounded CPU5 recovery reuses the verified grid and keeps the
+original 2026-12-07 13:10:23 +0800 cutoff. Physical work remains
+conditional on the actual Git and Release input readbacks.
+
+The V2813 summary Git tag was read back. The two per-phase releases
+have full readback receipts. The summary bundle matches all 40 local
+indexed members, and Release 471666880 exists in the local metadata.
+No summary archive readback receipt was present at restart.
+
+The V2814 recovery reached the Release index download, which failed
+all three byte-range requests. PRECLAIM_FAILURE_02 preserves that
+failure and the preclaim exit. A separate authenticated read of the
+same index timed out negotiating TLS, and the follow-up Git branch
+probe timed out. The queue is still unclaimed and both Phase locks
+are idle. The restored ten-minute heartbeat continues from this
+checkpoint. After the authenticated Release index matches its
+recorded SHA and Git is reachable, it can resume the unused V2814
+queue with the existing grid and original cutoff, only if time
+remains under the protocol. The previous exit and console stay
+archived and no physical arm may be duplicated.
+
+At 10:07 +0800, the configured Git branch and the previously
+unavailable Release index both read back, including the expected
+index SHA. V2814 resumed on CPU5 under the original cutoff, claimed
+its once marker at 10:07:39 and froze and read back 712 entries at
+Git `0766e3ff5`. The first RP-CCR arm used CPU2 and both locks.
+CPU6 prepared the zero-integration Section 6.17, Figure 18 and
+reproduction inventory for the five completed north references.
+V2813's remote summary archive bytes matched the local 54,813-byte
+bundle. Release 471666880 still lacks the separate index asset.
+
+V2814 exited 0 at 10:15 +0800. All four static slots closed:
+one strict arrival (RP-CCR), one safety refusal (MPPI), two
+bounded nonarrivals (RPP and DWA), zero technical censors and
+zero unexecuted. RP-CCR stopped at 0.393303 m and 0.137870 rad.
+RPP stopped at 0.167610 m with 0.322032 rad heading error. All
+four 2,200-step brakes, 32,560 exact replay steps and independent
+audits passed. Minimum measured clearance was 0.271711 m with
+zero bad contacts. The four method archives and 49-member
+summary read back, at summary Git `018abe9bb8` and Release
+471726937. No formal assignment was added. Section 6.17 includes
+the separate static table and Figure 18 records the earlier
+reference results. Both locks are idle.
+
+V2813 summary transport recovery uploaded its original index to
+the existing Release 471666880 and read back both assets and all
+40 Git blobs at the original tag. The two verified transport
+copies were cleaned. The stopped queue and physical references
+were preserved. A saved-certificate readout found that causal
+actor clearance during the proposed brake missed the unchanged
+gate by 0.359 mm (positive phase) and 1.937 mm (negative phase).
+The four motion and brake clearance components identify the
+actor brake bound as the limiting component in both records.
+The independent reconstructed records match byte for byte.
+Section 6.17 now reports these two decision witnesses.
+
+V2815 closed its zero-integration paper readout at Git `9f4cab7b23`
+and independent Release 471732203. All nine members read back,
+including the draft, Figure 18, its generator, the reproduction
+inventory and both input ledgers and receipts. The exact archive
+and index transport copies were cleaned. No new dynamic method or
+ablation slot was claimed. The 68 s refusal roots are identified
+for a future same-input certificate comparison with the original
+brake and clearance gates.
+
+V2816 prepared the two same-input certificate fixtures without
+dispatching prediction work. The independent V2813 Release
+indexes were read back on CPU5. CPU6 verified 13 local inputs
+per phase against them and bound each noisy lidar history exactly
+through its refusal root, with 1,665 packets at tick 8,320 and
+1,659 packets at tick 8,290. Both archived requests are identical
+and the source tapes retain the complete 2,200-step stop. See
+`runs/v2816_staggered_refusal_pair_inputs/INPUT_READINESS.json`.
+No model, prediction, solver, replay or new assignment was run.
+
+V2817 registers one isolated saved-input comparison on the two
+V2816 roots. The original axis-cell proof must reproduce exactly.
+Only the archived periodic-history contractor is added in the
+paired certificate. Reuse the same request, production trace,
+static gates and complete 2,200-step prediction. The independent
+profile and offline actor coverage are checked for the recorded
+conditions. CPU2 cap 900 s under both locks, CPU5 cap 1,800 s.
+This diagnostic adds no vehicle, replay, native-proposal, formal
+or navigation assignment.
+
+V2817 exited 0. Both original axis-cell certificates reproduced
+exactly. At positive tick 8,320 the actor brake bound changed
+from 0.243175467 to 0.302723619 m, admitting the shared candidate
+at the original gate. At negative tick 8,290 the bound remained
+0.241597079 m and both variants refused. The two matched vehicle
+profiles were identical within each pair and their independent
+Python reconstruction error was at most 6.94e-17. Actor coverage
+gaps were zero. Git `93e64ee327` and independent Release
+471745204 read back all 18 archive members. The four production
+and two independent predictions used no new vehicle steps,
+vehicle replay, proposals or navigation assignments. Updated
+paper §6.17 and the reproduction inventory locally. CPU2 and
+both Phase locks are idle.
+
+V2818 archived the matched certificate paragraph in §6.17 and
+its updated reproduction inventory (Git `bafc7312c5`, Release
+471749231, all five members read back). V2819 registers one
+supplementary positive-phase simulation reference contingent on
+the exact V2813 8,320-step measured prefix and V2817 first proof.
+The original reference request tape is capped after 1,600
+additional motion steps, with unchanged gates and a complete
+2,200-step brake. Its independent causal and physical audits
+remain required. The original negative and positive reference
+outcomes retain their own denominator.
+
+V2819 exited 0, exact at the archived step 8,320 state,
+control, lidar and contact prefix and all 313 prior certificate
+rows. The first changed certificate equalled V2817, and the
+periodic reference advanced 65 more motion steps before refusing
+at 8,385. After all 2,200 brake steps it stopped 6.259784 m from
+the goal, 0.040905 m closer than the archived positive reference.
+All 10,585 steps replayed exactly and independent audits passed,
+with 2,118 verified packets and zero actor coverage gap, actuator
+error or bad contacts. Archive readbacks passed at Git
+`22ed50eb9` / `e52247091` and Releases 471752899 / 471753330.
+The one supplementary safety refusal adds no formal or method
+assignment. §6.17 and its evidence inventory incorporate this
+result locally. Both Phase locks are idle.
+
+V2820 published §6.17 and Figure 19 at Git `0328b0723` and
+Release 471756849. All 14 members read back. Thirteen admitted
+five-step requests and the next refusal reconstruct byte for
+byte. The refused request's actor braking bound was 6.600 mm
+below the original prediction floor while the other three
+clearance bounds passed. This readout added zero model work.
+
+V2821 registers the two fully stopped endpoints of the original
+68 s V2813 reference pair for native entry screening, at steps
+10,520 and 10,490. Both phases use the same public V2814 grid,
+frozen 2,100-step candidate bank, full brakes and four native
+frontends. Reuse the same RP-CCR reply for its axis-only forecast.
+The two roots give ten screening slots and zero navigation or
+formal assignments. The archived original refusals and V2819's
+supplementary reference retain their denominators. CPU2 dual
+locks serialize bounded screening and CPU5 verifies the archives.
+
+V2821's positive entry had a missing reference-module field
+before any native query or certificate prediction. The positive
+technical censor and negative unexecuted state are preserved at
+Git `d0ced8732` / `da3cd0a64` and Releases 471759792 / 471760258.
+V2822 binds the expected public-key interface, verified by a
+zero-solver preflight. It uses only the unused V2821 query slots
+and the original 11:54:46 +0800 cutoff. All originals stay sealed.
+
+V2822 exited 0 and completed all ten stopped-root screening slots
+within the original window. Both the full and axis-only standalone
+brakes refused at 0.186564 m positive and 0.208372 m negative actor
+clearance, with the original prediction floor unchanged. All ten
+candidate screens refused, with zero eligibility, technical censors
+or unexecuted slots in V2822. The four frontends used 15 native calls
+per phase and the axis-only forecasts reused the RP-CCR reply.
+Actor coverage gap was zero in both phases. No vehicle, physical
+replay, formal or navigation steps or slots were added. Releases
+471762707, 471763413 and 471764054 read back at Git `d0fb448cb0`,
+`ca2d096a14` and `ffe2c35b51`. Section 6.17 and its inventory
+include this result locally. Both locks are idle.
+
+V2823 evaluated fixed-pose geometry over the next 22 s at both
+original V2813 endpoints. The minima were bracketed by
+0.231237–0.231405 m positive and 0.255318–0.255485 m negative.
+Even each upper endpoint minus the existing 0.042 m deduction
+is below the prediction floor. These evaluator-only bounds
+hold the vehicle pose fixed. The readout and §6.17 were archived
+at Git `431074db2` and Release 471767935, with 15 members read
+back and zero added model work.
+
+V2824 registers the two V2810 natural roots for the closed-loop
+four-method comparison and equal-budget RP-CCR ablation, ten
+development slots in one layout. The two certified stationary
+prefixes and the audited moving references supply the entry
+evidence. The failed later V2822 departures remain sealed. The
+first launcher exited before the once marker because its
+dispatcher file did not yet exist. Preserve that failure at
+`PRECLAIM_FAILURE_01` and the original 19:39:58 +0800 cutoff.
+
+V2824 verified the upstream Git and Release inputs and claimed
+its unique queue at 11:25:05 +0800. Source Git `5b38128de` read
+back and binds 1,093 entries. The positive RP-CCR capture began
+on CPU2 under both Phase locks. Read the worker identity and
+terminal ledger before counting each arm. The conservative
+phase-specific brake and archive gates remain in force.
+
+V2824 closed after its positive RP-CCR arm was technically
+censored by the causal audit's entry-module binding. The
+record contains 5,495 native steps, with 1,095 motion and
+2,200 brake steps. Physical replay and the independent physical
+audit passed. One technical censor and nine unexecuted slots
+are sealed at Git `935a72eff` / `a163c0484` and Release
+471773476 / 471774272. V2825 registers one isolated saved-tape
+causal audit of that sealed arm using the full module interface
+and the original gates. It repeats no vehicle or solver work.
+
+V2825 independently reconstructed the original positive RP-CCR
+decision log byte for byte. The measured stop was an audited
+safety refusal at 6.343523 m. Coverage and actuator errors were
+zero, and the minimum causal physical reserve was 0.090110 m
+across 15 authority spans. All 1,100 sensor packets were checked.
+Git `6559e0d55` and Release 471776064 verified 19 members.
+V2826 registers only the nine originally unused slots within
+the same 19:39:58 +0800 cutoff, with the full frozen auditor
+interface verified by import preflight. The original positive
+technical censor and its audit-only recovery are both retained
+in the continued ledger.
+
+V2826 claimed its once marker at verified source Git
+`8cb135fa9`. Negative RP-CCR is the first unused arm and has
+started isolated on CPU2 under both locks. Original cutoff
+19:39:58 +0800. Continue from the actual worker identity and
+arm readbacks. The recovered positive arm will not be repeated.
+
+V2826 的负相位 RP-CCR、正负相位轴向臂已完成完整停车、精确重放及双独审，Git `1dc717b3c`／`3f30c50b6`／`3d3cb98f8` 与 Release 471779257／471780432／471782445 已实读回。连同 V2825 原带补审，正相位两臂均安全拒绝，负相位两臂均严格到达。负相位完整／轴向实测终距 0.349276／0.346166 m，正相位 6.343523／6.348670 m。原 V2824 技术删失与 9 个未执行槽保持原账，V2826 接续账另记。CPU2 双锁已按原顺序接续基线。
+
+CPU6 已核等预算两相位的相同实测前缀、原生回复和预测姿态。正相位第 3,290 步同一五步请求，完整／轴向下界 0.243744／0.242913 m，完整臂多走 5 步。负相位第 3,160 步同一 160 步请求，下界 0.245382／0.217662 m，完整／轴向选择 160／80 步。两相位严格到达指标均无变化。实际调用和展开计数正相位 15／14 次、993／931 次，负相位 8／10 次、363／493 次。V2827 已准备零积分读出和图 20，在 V2826 终态及独立回读核验后汇总原十槽、四法分母及已配对的消融。当前仅支持相位内准入效应。
+
+V2827 只读整合服务已在 CPU5 有界等候 V2826 原调度完成，未领取读出一次门。其启动后的实际服务身份为 `phase-v2827-staggered-dynamic-readout.service`。先实读回原账、补审、终态和逐臂证据，再由 CPU6 写图 20、论文 6.17 节和复现清单，CPU5 执行 Git 和独立 Release 回读。已用真实正负配对和未完成基线的临时视图预验。不得在 V2826 未核验退出时领取 V2827 一次门。
+
+V2826 于 11:54 +0800 退出 0，九个原未执行槽全部双独审通过，总表 Git `756120948`／Release 471790367 的 24 成员实读回。合并 V2825 补审后的原十槽为 2 严格到达、4 安全拒绝、4 有界未到达、0 当前技术删失、0 未执行。八个四法槽为 1 严格到达、3 安全拒绝、4 有界未到达。正相位 RP-CCR 与 RPP 拒绝，DWA 与 MPPI 有界未到达。负相位 RP-CCR 严格到达，RPP 拒绝，DWA 与 MPPI 有界未到达。两相位的 RP-CCR 与轴向臂严格到达分类分别相同。十臂累计 82,080 步精确重放、十段完整停车，原 V2824 的 1 技术删失及 9 未执行仍保留在原封账。V2827 已进入源回读，图 20 用已核账本预览目检通过。
+
+V2827 退出 0。论文第 6.17 节、图 20、十槽读出及复现清单 Git `f794339a4`／Release 471791379 的 17 成员实读回。十臂最低实测净空 0.312779 m，坏接触、执行器误差和演员覆盖差均为零。四法的描述性优势限于负相位，正相位四法均未严格到达。相同预算的周期历史交集在两相位各有一项同输入准入翻转，闭环严格到达指标的配对差均为零。原始删失、分母与锚点仍可按证据清单追溯。两个合格运输副本已精确清理，Phase 双锁空闲，无新增模型步、求解、重放或正式槽。
+
+V2828 saved claim audit passed without new vehicle, replay or solver work. Git `0f3694350` and independent Release 471807836 verified eight members. The V2827 four-method comparison has three baselines per phase and a separate axis-only RP-CCR ablation. The archived V2828 report's phrase “four baseline slots” is a wording error. The primary ledger and denominators are correct.
+
+用户授权继续按 Phase 专用核心补齐对照、整理稿件并保持十分钟检查。V2829 对已封 V2814 全四臂应用 V2792 既定 0.50 m 筛查规则和 V2657 十二弧原库。静态 RPP 是唯一带内非到达。CPU5 开始核验源及双归档，CPU2 隔离双锁执行一次原截止及原门的保存根预测。旧四臂结局保持，零积分、原生提议、物理重放和正式槽。跟踪 `phase-v2829-staggered-static-terminal-screen.service` 的一次门、归属、终态和独立回读。
+
+V2829 的首次 Release 索引下载在一次门前退出。认证备用客户端实读回同一索引并通过原 SHA，恢复流程领原唯一一次资格，生成本地冻结提交 `990fbf67d`。Git 推送超时，尚无 SOURCE_READBACK、CPU2 子进程或 drive，零模型、车辆、求解或重放。原截止为 13:55:02 +0800。
+V2830 在 CPU6 已生成论文 §6.18 的六布局 2,100 步对照表，并修正北错列结果的摘要与讨论。六布局各保留两相位，完整 RP-CCR 相对轴向版的严格到达差为两对 +1、十对 0。RPP 在北向偏置图的同一受影响相位也到达。输入表逐项 Git 与独立 Release 读回已通过。本地稿件提交 `68e492678` 推送超时，独立 Release 未创建。V2829 的筛查结果尚未入稿。
+V2831 CPU5 有界回读恢复已启动，服务 `phase-v2831-phase-transport-recovery.service`。只沿已存在的 Phase 分支快进及既有提交恢复，先验证论文独立 Release，再在原截止与原一次资格内接 CPU2 已登记筛查。核对该服务、V2831 一次门、PAPER_READBACK、V2829 SOURCE_READBACK、归属、终态与逐项回执。原失败日志分别保存在 V2829 SOURCE_TRANSPORT_FAILURE 与 V2830 TRANSPORT_FAILURE。现有十分钟心跳已更新接续目标并保持启用。
+
+V2829 原窗于 13:55:02 +0800 结束，原唯一一次资格与未执行处置保留，CPU2 未启动。V2831 Git smart HTTPS 回读超时。V2832 经 GitHub 对象 API 原 SHA 快进既有 Phase 分支，V2830 纸稿 Git `68e492678` 和独立 Release 已完成逐成员归档回读。V2832 外层在重复 Git 查询时逾时退出，原已写成的归档回执通过本地字节复核。
+V2833 在新 1,800 秒窗只执行原从未启动的单个 V2829 保存根筛查。四个原结局、原银行、预测门、完整停车、两 CPU2 锁不变。CPU5 并行核已封输入的真实 Git 和独立 Release，并在 Phase 分支回读新源；CPU2 仅一次原筛查，CPU6 同时整理稿件。真实车辆、物理重放和正式槽皆为零。
+
+
+V2833 原截止为 2026-12-07 14:29:51.081154 +0800。首次 Release 索引 TLS 握手超时，第二次恢复遇到 V2829 下载器缩进错误。两次均在一次门前退出。原 V2829 源与 `990fbf67d` 逐字节一致，原一次门保留。V2833 为一个筛查未执行、零技术删失、零预测及零车辆、原生查询或重放，`TERMINAL.json` 记录双锁与实际终态。后续实读回 Git smart HTTPS 和对象 API。论文本身的 Release 471870408 压缩包、索引和 13 个成员均读回。筛查所需四个来源索引的 18 个本地成员核对通过。
+
+V2834 在新回读后登记独立 1,800 秒窗口，只允许原 V2814 第 9,560 步 RPP 保存根的一次筛查。旧窗口、V2814 四实测结局与分母保持。跟踪 `phase-v2834-staggered-terminal-readback-screen.service`、`DISPATCH.json`、`QUEUE.once`、`OWNED_CHILD`、`SOURCE_READBACK.json`、`QUEUE_EXIT` 与独立 Release。CPU5 两路输入回读并发，CPU2 仅原冻结预测并保留双锁与隔离。
+
+CPU6 完成第 6.18 节逐方法处置伴随表，共 60 项，11 严格到达、37 安全拒绝、12 有界未到达，零当前技术删失或未执行。原 V2824 记录保持。用 systemd 单调时钟复核 V2826，总计 1,259.81 秒，九个子臂服务内 849.65 秒，臂间 313.78 秒，首臂前 18.90 秒，末臂后 77.48 秒。这是执行与证据处理墙钟分解。
+
+V2834 于 14:35:22 +0800 启动调度，14:35:43 领取唯一一次资格，CPU5 先完成 4 个 Release 索引和 Git 绑定输入核验，14:36:11 启动一个 CPU2 保存根服务，14:36:13 完成。RPP 根为原 V2814 第 9,560 步，完整停车预测静态下界 0.308081 m。12 条弧全部评估，其中正向 +0.04 m/s 为 0/4、反向 −0.04 m/s 为 4/4、正向 +0.06 m/s 为 0/4 通过预测安全准入；严格终姿通过数为 0/12，forward 与 signed 均无选择。V2834 新增车辆积分、原生查询、物理重放和正式分配均为 0。完整结果、源回读、所有权和独立 Release 471898564 的 26 个成员均实读回。V2834 不是新的导航分母，V2814 原四法结果与 RPP 有界未到达保持。
+
+CPU6 已把 V2834 结果补入论文 6.17 节和北向复现清单，并生成六布局动态 60 项逐方法处置表及 figures/dynamic_matched_phase_dispositions.{pdf,svg}。六布局总计 RP-CCR 5/12、轴向 RP-CCR 3/12、RPP 3/12、DWA 0/12、MPPI 0/12 严格到达，合计 11 严格到达、37 安全拒绝、12 有界未到达，技术删失与未执行均为 0。这个汇总仍是注册开发布局的描述性结果，不支持总体优越性、未见布局泛化、相同实际计算或实时性能主张。
+
+
+V2835 退出 0。V2834 保存根筛查、六布局逐方法处置表、图 21 PDF/SVG、稿件和复现清单已作为论文证据包归档。Git 19820861e0、独立 Release 471912501 的 11 个成员均通过实读回。清理两份已核对的传输副本，四位作者邮箱留在本地私有文件。Phase 服务与两锁空闲。最新检查点为 runs/v2835_paper_evidence_readout/CHECKPOINT.json。
+
+V2834 单调时钟共 84.78 秒，CPU2 筛查服务 1.58 秒。两路远端输入核验和 CPU6 论文分析已并行。下一波优先提前准备独立几何和证据输入，以同段计时比较墙钟。保存根筛查已完成且无获选弧，接续证据缺口及稿件收尾时保持其独立分母。
+
+V2836 已完成。CPU5 下载六布局的独立 Release 和 V2835 论文归档，逐包核对压缩档、索引、分块、成员和相应 Git 字节。仅用六份远端记录重建 60 个分配，逐布局结局和相位配对差精确复现 V2830。CPU6 将六布局同门结果和原 120 项登记、72 关闭、48 未执行的范围对齐到摘要、引言和结论，并补入复现清单。Git 4adc015d71、独立 Release 471919961 共 4 个成员均实读回，合格临时传输副本已清理。零新增模型、车辆、重放或正式分配。Phase 双锁及服务空闲，最新检查点为 runs/v2836_paper_archive_reconstruction/CHECKPOINT.json。
+
+V2837 读取 V2836 已复核的六布局账本，补齐 60 项动态方法的实记原生提案调用数和运动步，并核对每项原 2,200 步共同静止前缀、2,200 步完整停车和最低实测净空。完整 RP-CCR／轴向版／RPP／DWA／MPPI 的调用总数为 114／116／103／54／336。完整 RP-CCR 在十二对中 3 对用更多调用、2 对用更少、7 对相同。两对额外严格到达的调用数分别为 8 对 6、6 对 11。已补论文第 6.18 节和逐方法工作量表。调用数支持同预算下实际查询计数比较，单次计算量和时延未测。新增车辆、原生提案、重放和正式分配均为零。Git e26a9df080、独立 Release 471926004 的 5 个成员实读回，只清理两份已核合格传输副本。Phase 服务与双锁空闲，检查点 runs/v2837_dynamic_proposal_accounting/CHECKPOINT.json。
+
+V2838 完成六布局动态结果的独立复现工具包。在空目录只保留六份原档案、回执及标准库脚本，重建 §6.18 全部 60 槽、逐相位严格到达和逐方法处置，与 V2830／V2836 完全一致；改动任一索引字节的检验样例当场拒绝。六份原 Release 无重复打包。Git 88d6ce3913、独立 Release 471936913 的 13 个成员均实读回，只清理两份已核合格传输副本。零新增车辆、原生调用、重放或正式分配。Phase 服务与双锁空闲。最新检查点 runs/v2838_dynamic_table_reproduction/CHECKPOINT.json。
+
+V2839 以十二原逐臂 Release 索引和冻结 Git 摘要核对最后一决策的 89 个原生回复。六布局 12 个有界未到达的终决策均通过独立停车预测，无运动候选证书；9 臂只返回零命令、2 臂返回倒车、1 臂返回原生 −3 状态且无命令。37 个安全拒绝中 8 个止于单独停车预测，另 29 个有推进的候选未通过运动加停车准入。原五类结局和分母保持。已补论文第 5.5 节共享比较方法、第 6.18 节终止原因及逐臂证据。Git 848310ef5e、独立 Release 471945647 的 6 个成员实读回，两份合格运输副本精确清理。零新增车辆、提案、重放和正式分配，两锁与 Phase 服务空闲。最新检查点 runs/v2839_dynamic_termination_readout/CHECKPOINT.json。
+
+V2840 核对六布局 37 个安全拒绝的终止证书和 38 个源 Release 索引，含原 V2824 正臂及 V2825 补审。8 个独立停车预测拒绝中 7 个受动态障碍预测净空限制，1 个受静态净空限制。其余 29 臂已通过独立停车预测，221 份有推进的终止候选及完整停车全部通过静态与控制合法性门，均低于同一动态障碍预测净空门。原实测 0.15 m 门、完整停车、原终止分类和分母保持。当前日志给出运动加停车的整体下界，分段归因仍待核。论文第 6.18 节和逐臂证书表已更新。Git fa81773796、独立 Release 471953137 的 6 个成员实读回，两份合格运输副本精确清理。零新增车辆、提案、重放和正式分配。Phase 双锁与服务空闲。检查点 runs/v2840_dynamic_refusal_gate_readout/CHECKPOINT.json。
+
+V2841 登记仅对错列北图原正相位完整 RP-CCR 与轴向版的保存带分解运动／停车预测净空。沿用原相同历史第 3,290 步及完整臂第 3,295 步终止根，逐带独审重构原日志，最多原 189 运动证书和 29 独立停车证书，只拆分原 14 终止运动证书与同根已准入的一个五步证书。完整保留两臂原安全拒绝、V2824 原技术删失、原预测门和 2,200 步停车。CPU5 外窗 1,800 秒回读及调度，CPU2 单一 900 秒隔离双锁服务。只消耗保存输入预测，无车辆、提案、实物重放或正式分配。
+
+V2841 退出 0，CPU2 于 15:52:37–15:53:38 在双锁下重构两原保存带。原 189 个运动及 29 个独立停车证书的日志和原独审逐项精确复现。原第 3,290 步相同五步请求的动态运动下界两臂均为 0.269369 m，完整停车下界为 0.243744／0.242913 m，准入翻转来自停车段。两原终止根共 14 份运动加停车证书按原门分为仅运动 2、仅停车 2、两段均不通过 10。原双臂安全拒绝与 V2824 技术删失仍在原账。未新增车辆、原生查询、重放或正式分配。源 Git cb03857cc，结果 Git c7d593718、独立 Release 471963137 的 18 个成员实读回，两合格传输副本已清理。V2842 已将结果补入论文第 6.18 节并独立归档，随实际 QUEUE_EXIT 和 Release 回执核验。
+
+V2842 退出 0。第 6.18 节新增分段归因及来源锚点，结果 Git 845b294aea、独立 Release 471965255 的 4 个成员全部实读回。仅清理两份合格传输副本。Phase 服务与双锁空闲。最新检查点 runs/v2842_segment_manuscript/CHECKPOINT.json。
+
+V2843 登记错列北图负相位第 3,160 步的 160 步同输入准入翻转复核。两原带原独审逐项重构，最多原 50 运动证书和 18 独立停车证书，仅拆分该原决策的 11 项。两臂原严格到达、原门及分母保持。CPU5 1,800 秒原锚输入核验和收口，单一 CPU2 900 秒隔离双锁执行。零新积分、原生调用、物理重放和正式分配。
+
+V2843 退出 0。两原带的 50 份运动、18 份停车证书和双独审精确重构。负相位原第 3,160 步匹配的 160 步请求运动演员下界两臂均为 0.317008 m，完整刹车为 0.245382／0.217662 m，准入差异由停车段引出。轴向版原选 80 步替代的运动／停车预测下界为 0.353500／0.271791 m，原两臂严格到达均保持。错列北图正负相位已观测的两个同输入准入差异均定位为停车段。源 Git 87ab8521e、结果 Git a8d90ec13，独立 Release 471974120 的 18 个成员实读回。零新增车辆、求解、物理重放、正式分配。V2844 将确证结果补进论文第 6.18 节和独立归档。
+
+V2844 退出 0，第 6.18 节已补负相位同输入分段证据。Git 9267c47d44、独立 Release 471975478 共 4 个成员实读回，精确清理两份合格传输副本。Phase 双锁与服务空闲。最新检查点 runs/v2844_negative_segment_manuscript/CHECKPOINT.json。
+
+V2845 登记偏置北图 V2748 负相位第 3,800 步的 160 步同输入准入翻转分段复核。完整臂原严格到达，轴向臂原安全拒绝。使用 V2751 同输入锚与原保存带，只拆分该决策原 11 份证书，原带证书重构上限为 82 运动及 17 独立停车。CPU2 单一 900 秒隔离双锁，CPU5 外窗 1,800 秒。门、完整停车和正式分母保持，零新增车辆、原生提案、物理重放和正式分配。
+
+V2845 退出 0。偏置北图负相位原两带和独审精确复现，共 82 运动及 17 独立停车证书。第 3,800 步同一 160 步请求的姿态和控制预测一致，完整版／轴向版的运动净空均通过，分别为 0.691191／0.685771 m。完整刹车净空 0.305151／0.221693 m，准入由停车段区分。轴向版改选原 80 步请求，其停车下界 0.262790 m。原完整版严格到达 0.352020 m，原轴向版安全拒绝 6.011799 m，RPP 同相位原到达保持。Git de5d9d4af9、独立 Release 471986432 的 17 个成员实读回，两份合格传输副本精确清理。零新增车辆、提案、物理重放或正式分配。V2846 将证据补入论文第 6.10 节，核实际出队和回执。
+
+V2846 退出 0，第 6.10 节已补偏置北图整程结局分化配对的停车段证据。Git 3eb1453842、独立 Release 471988146 的 4 个成员实读回，两份合格传输副本精确清理。Phase 双锁与服务空闲。最新检查点 runs/v2846_north_offset_segment_manuscript/CHECKPOINT.json。
+
+V2847 登记移西北图 V2719 东相位原第 4,300 步 400 步同输入准入翻转分段复核。以 V2723 的封账账本和原双臂记录锁定证据，原先调度失败和各分母保留。最多原 55 运动证书、14 独立停车证书，只拆分该决策的 9 项。CPU5 外窗 1,800 秒，CPU2 单一 900 秒隔离双锁服务。维持原门和完整停车，零新增车辆、提案、物理重放和正式分配。
+
+V2847 退出 0。移西北图东相位 V2719 原两带和双独审逐项精确复现，共 55 运动及 14 独立停车证书。原第 4,300 步同一 400 步请求的运动预测净空 1.138115／1.071941 m 均过门，完整刹车为 0.247432／0.180065 m，准入翻转定位于停车。轴向版改选原 160 步请求，停车下界 0.359450 m。原完整版严格到达 0.334548 m，原轴向版安全拒绝 5.976148 m；原调度失败和旧分母保留。Git cb077b4fd4、独立 Release 471994367 的 17 个成员实读回，两份合格运输副本精确清理。新增车辆、原生提案、物理重放、正式分配均为零。V2848 合并两实际到达分化对与两错列北图同结局对，核实际出队和 Release 回执。
+
+V2848 退出 0。论文第 6.8、6.18 节与配对分段证据表已整合，两次实测到达分化对和错列北图两相位同结局对的同输入准入差异均出在停车段。主张限于四个归档决策及原完整结局。Git d7a7011fe8、独立 Release 471996458 的 8 个成员全实读回，两份合格传输副本精确清理。Phase 双锁和服务空闲。最新检查点 runs/v2848_matched_braking_manuscript/CHECKPOINT.json。
+
+V2849 退出 0。CPU6 整合 2,795 词论文审阅稿 SUBMISSION_WORKING_DRAFT.md，保留原 120 槽、六布局动态 60 槽、静态四法与四项运动／停车同输入证据，各分母单列。核对八个本地引用及八份数据来源摘要，16,002 词全证据稿保留原字节。作者元数据待用户审阅。Git a73ceeb5c6、独立 Release 472005630 的 4 个成员实读回，精确清理两份传输副本。零新增车辆、原生提案、重放和正式分配。Phase 双锁与服务空闲，检查点 runs/v2849_compact_manuscript/CHECKPOINT.json。
+
+V2850 于 2026-12-07 登记独立确认准备包。六个新布局、每图两组起终位姿、每组两个事前固定演员相位形成 24 个任务身份，RP-CCR、RPP、DWA、MPPI 四法形成 96 个方法分配。C01–C03 是开发分割，C04–C06 是留出分割。登记明确 0.15 m 实测门、0.24353421020226934 m 预测门、完整 2,200 步停车、全状态／控制重放和接触、自体、根状态与因果独审。CPU4 只做六图几何筛查，CPU2 在 Phase 双锁下串行运行车辆与审计，CPU5 做调度、Git 和独立 Release 回读，CPU6 做盲分析与论文读出。V2850 仅准备和冻结，未创建 QUEUE.once，未启动车辆、原生查询、重放或正式分配。离线校验通过 6 图、24 任务、96 分配，冻结清单见 experiments/v2850_independent_confirmation_registration/FREEZE_MANIFEST.json，检查点为 runs/v2850_confirmation_registration/CHECKPOINT.json。预计 G1–G3 后 3.5–6 天完成证据闭账，投稿材料约 1–2 周完成，实际关键路径仍是 CPU2 串行批次和远端回读。
+
+V2851 于 2026-12-07 对 V2850 独立确认登记包执行零积分准备门审。CPU4 连续演员扫掠与 10,001 点密采样一致，六图演员/静态最小表面净空为 C01 0.470000、C02 0.490000、C03 0.250000、C04 0.290000、C05 -0.030000、C06 0.134094 m。C05 的登记几何存在演员与静态障碍重叠，C06 低于既有 0.15 m 演员筛查门；C03 终姿 P2、C04 终姿 P1 和 C06 起姿 P2 还触发名义足迹/坐标合同问题。CPU6 复核 24 任务、96 分配、方法顺序及盲账本，确认三图留出集的布局配对精确符号翻转检验最小单侧 p=0.125、双侧 p=0.25，不能支撑通常显著性优越性主张。21 个候选源绑定中 20 个匹配历史见证；DWA 登记路径错误，实际消费者读取 runs/v2294_aligned_curvature/DWA_CONFIG.json，需在新冻结前完成元数据纠正和传递依赖重审。V2850 的 96 个槽全部保持未执行，未创建 QUEUE.once，新增车辆步、原生查询、重放、正式分配均为零；Phase 服务空闲、双锁可用、Stage 未访问。V2851 结果见 experiments/v2851_confirmation_preparation_audit/、runs/v2851_confirmation_preparation_audit/ 和 docs/paper_ras/working_20261126/CONFIRMATION_GATE_REVIEW_20261207.md。V2850 提交 5a5d7655 已快进至 Phase follow-up 分支并完成 ref 回读；V2849 Git a73ceeb5c6/Release 472005630 仍独立实读回，尚无 V2850 Release。原 V2814、V2824–V2827、V2829、V2834、V2849 分母与主张保持封存。
