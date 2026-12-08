@@ -9038,3 +9038,7 @@ V2907 同源计时记录器软件验证新增 4 正例、6 异常例。用已独
 V2907 CPU0 完成 3 个真实保存传感帧到 186 维组装的离线绑定，逐字节输出误差 0，9 个未来／真值／形状／时钟／来源负例均拒绝。该回读仍未构造模型、演员、渲染器或车辆调用，实际 SCCR-CP 提案和端到端计时待公开资格。见 runs/v2907_sccr_direct_pair/OBSERVATION_CHECK.json。
 
 V2903 完成原 G3 开发分配 D302_dynamic_A__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_mppi/CHECKPOINT.json。留出保持未执行。
+
+V2903 D302 动态 A MPPI 完成仿真及独审后，归档的 Phase 跟进分支最终回查一度未返回预期提交。远端回查确认原提交 bb40a9292，逐文件字节相同；恢复保留原检查点和终态，完成原任务首次 Release 473484557 回读，17 分块／36 成员。第一次归档入口恢复因原检查点已存在而拒绝，原失败日志保留。未重跑或二次领槽，按原截止接续 D302 动态 A DWA。
+
+V2903 完成原 G3 开发分配 D302_dynamic_A__DWA，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_dwa/CHECKPOINT.json。留出保持未执行。
