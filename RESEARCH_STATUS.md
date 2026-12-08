@@ -8842,3 +8842,7 @@ V2888 已在 Phase 双锁下通过 G3 共用工作进程的 D101 静态保存根
 V2889 第一正式 G3 开发项 D101_static__RP-CCR 已出队，终态 strict_arrival，原始记录见 runs/v2889_confirmation_g3_development_entry/drive/RESULT.json。开发领取 1/112，留出未执行 560/560。下一项按注册顺序为 D101 静态 RPP。
 
 V2890 完成原 G3 开发分配 D101_static__RPP，终态 technical_censor，详情见 runs/v2890_confirmation_g3_d101_static_rpp/CHECKPOINT.json。留出保持未执行。
+
+V2890 原 D101 静态 RPP 在模型初始化后因求解器输出目录位于 Phase drive 写域之外被拦截，决策日志 0 字节，新增车辆积分、求解和重放均为 0。原槽技术删失、失败和 Release 独立回读保持。V2893 仅将求解器输出绑定到同一臂的 drive/PUBLIC_SOLVER，用原写保护验证 RPP/MPPI 输出目录，并对保存 D101 RPP 根完成一次原生查询，原 G2 指令、预测和完整停车证书精确复现。原 RPP 正式槽不再领取。完成回读后，V2894–V2895 另登记相同原截止下的两个未领取静态槽 MPPI、DWA，控制、种子、阈值和原 112/560 分母保持。
+
+V2894 完成原 G3 开发分配 D101_static__MPPI，终态 bounded_nonarrival，详情见 runs/v2894_confirmation_g3_d101_static_mppi_output_bound/CHECKPOINT.json。留出保持未执行。
