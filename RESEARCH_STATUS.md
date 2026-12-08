@@ -8852,3 +8852,5 @@ V2895 完成原 G3 开发分配 D101_static__DWA，终态 safety_refusal，详�
 V2897 完成原 G3 开发分配 D101_dynamic_A__RP-CCR，终态 safety_refusal，详情见 runs/v2897_confirmation_g3_d101_dynamic_first/CHECKPOINT.json。留出保持未执行。
 
 V2899 完成原 G3 开发分配 D101_dynamic_A__RPP，终态 safety_refusal，详情见 runs/v2899_confirmation_g3_d101_dynamic_a_rpp/CHECKPOINT.json。留出保持未执行。
+
+V2900 完成原 G3 开发分配 D101_dynamic_A__RP-CCR-AXIS，终态 safety_refusal，详情见 runs/v2900_confirmation_g3_d101_dynamic_a_rp_ccr_axis/CHECKPOINT.json。留出保持未执行。
