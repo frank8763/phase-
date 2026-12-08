@@ -9052,3 +9052,5 @@ V2907 CPU0／1／3／4／5／6 并行完成 SCCR 源码 AST、离线证据索引
 V2903 完成原 G3 开发分配 D302_dynamic_A__RPP，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_rpp/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D302_dynamic_A__RP-CCR，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_rp_ccr/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D302_static__MPPI，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d302_static_mppi/CHECKPOINT.json。留出保持未执行。
