@@ -8864,3 +8864,5 @@ V2902 完成原 G3 开发分配 D101_dynamic_A__MPPI，终态 safety_refusal，�
 D101 动态 A 的五个正式开发分配均闭账为 safety_refusal，完整停车、精确重放、物理与动态因果独审均过。V2904 对同根 RP-CCR 与轴向消融的 10 个匹配决策完成离线核对。其中 8 次分别用周期历史与轴向预测，记录的候选准入和实际请求一致，两臂都未到达。V2903 绑定原开发余项、生成并核对八个开发布局公共栅格，接续原截止内 D101 动态 B。在所有开发块独立回读前保持留出封存。
 
 V2903 完成原 G3 开发分配 D101_dynamic_B__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d101_dynamic_b_mppi/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D101_dynamic_B__DWA，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d101_dynamic_b_dwa/CHECKPOINT.json。留出保持未执行。
