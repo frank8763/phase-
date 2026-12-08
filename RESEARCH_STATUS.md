@@ -8906,3 +8906,5 @@ V2903 完成原 G3 开发分配 D201_static__RP-CCR，终态 strict_arrival，�
 V2903 完成原 G3 开发分配 D201_static__MPPI，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d201_static_mppi/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D301_static__DWA，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d301_static_dwa/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D301_static__MPPI，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d301_static_mppi/CHECKPOINT.json。留出保持未执行。
