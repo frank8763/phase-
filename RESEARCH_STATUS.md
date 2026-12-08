@@ -9004,3 +9004,5 @@ V2903 完成原 G3 开发分配 D202_dynamic_A__RP-CCR-AXIS，终态 safety_refu
 V2903 完成原 G3 开发分配 D202_dynamic_A__DWA，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d202_dynamic_a_dwa/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D202_dynamic_A__RP-CCR，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d202_dynamic_a_rp_ccr/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D202_dynamic_A__RPP，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d202_dynamic_a_rpp/CHECKPOINT.json。留出保持未执行。
