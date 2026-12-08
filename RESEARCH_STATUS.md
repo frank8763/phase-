@@ -9044,3 +9044,5 @@ V2903 D302 动态 A MPPI 完成仿真及独审后，归档的 Phase 跟进分支
 V2903 完成原 G3 开发分配 D302_dynamic_A__DWA，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_dwa/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D302_dynamic_A__DWA，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_dwa/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D302_dynamic_A__RP-CCR-AXIS，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_rp_ccr_axis/CHECKPOINT.json。留出保持未执行。
