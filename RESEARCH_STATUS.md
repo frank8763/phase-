@@ -9082,3 +9082,5 @@ V2903 完成原 G3 开发分配 D402_dynamic_A__DWA，终态 safety_refusal，�
 V2903 完成原 G3 开发分配 D402_dynamic_B__DWA，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d402_dynamic_b_dwa/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D402_dynamic_B__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d402_dynamic_b_mppi/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D402_dynamic_B__RPP，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d402_dynamic_b_rpp/CHECKPOINT.json。留出保持未执行。
