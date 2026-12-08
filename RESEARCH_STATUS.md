@@ -8822,3 +8822,5 @@ V2875 D101 动态 RP-CCR-AXIS G2 通过，累计 11/18。实际结果和边界�
 V2876 D101 动态 DWA G2 通过，累计 12/18。实际结果和边界见 runs/v2876_confirmation_g2_d101_dynamic_dwa/CHECKPOINT.json。正式 672 项未执行。
 
 V2877 D101 动态 MPPI G2 通过，累计 13/18。实际结果和边界见 runs/v2877_confirmation_g2_d101_dynamic_mppi/CHECKPOINT.json。正式 672 项未执行。
+
+V2878 D301 动态 RP-CCR-AXIS G2 通过，累计 14/18。实际结果和边界见 runs/v2878_confirmation_g2_d301_dynamic_axis/CHECKPOINT.json。正式 672 项未执行。
