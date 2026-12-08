@@ -1683,3 +1683,5 @@ V2855 的 G1 离线收口已完成。144 个场景、720 个传感包、DWA 前�
 V2856 已通过 V2852 确认分析的纯账本演练，包括配对、分层重抽样、Holm 校正和缺失停检。实际 672 槽仍全未执行。最新演练检查点 `runs/v2856_confirmation_analysis_dry_run/CHECKPOINT.json`，恢复车辆授权前继续保持 CPU2 及车辆暂停。
 
 V2857 已把冻结确认方案和复现入口补入短稿第 4.3 节及数据可用性说明。现有结果段逐字节核对通过，两个已有独立 Release 继续作为设计和分析演练来源。新检查点 `runs/v2857_confirmation_manuscript/CHECKPOINT.json`。车辆与 G2 保持暂停。
+
+12 月 8 日用户明确恢复 Phase 车辆仿真，继续 V2852 独立确认。V2858 首个编译检查发现历史 XML 与冻结公开圆柱位置不符，已保留原失败。V2859 绑定冻结圆柱后实际编译四个 G2 夹具并加载 RP-CCR 与 RPP 注册库。两轮没有求解调用、车辆步、重放或正式分配。接续先核 `runs/v2859_confirmation_g2_scene_binding/CHECKPOINT.json`，再做固定开发夹具的实际探针，过 G2 才进入原 112 开发项和 560 留出项。
