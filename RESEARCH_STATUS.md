@@ -8880,3 +8880,5 @@ V2903 完成原 G3 开发分配 D201_dynamic_B__RP-CCR，终态 safety_refusal�
 V2903 完成原 G3 开发分配 D201_dynamic_B__RP-CCR-AXIS，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d201_dynamic_b_rp_ccr_axis/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D201_dynamic_B__RPP，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d201_dynamic_b_rpp/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D201_dynamic_B__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d201_dynamic_b_mppi/CHECKPOINT.json。留出保持未执行。
