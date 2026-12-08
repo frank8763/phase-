@@ -8902,3 +8902,5 @@ V2903 完成原 G3 开发分配 D201_static__DWA，终态 bounded_nonarrival，�
 V2906 恢复 D201 静态 DWA 的原归档。GitHub TLS 中断日志保留，原终态、领取记录和 D201 截止保持。Release 473219047 的原压缩文件已独立下载，13 个分块、33 个成员、索引及 Git 记录均已核对，回执见 runs/phase-v2903-confirmation-g3-d201-static-dwa-20261208-transport/REMOTE_CLOSURE.json。开发累计 26/112 独立闭账，V2903 调度接续领取原 D201 静态 RP-CCR。V2905 协调器已恢复等待 G3 核验，留出领取 0/560。
 
 V2903 完成原 G3 开发分配 D201_static__RP-CCR，终态 strict_arrival，详情见 runs/v2903_confirmation_g3_d201_static_rp_ccr/CHECKPOINT.json。留出保持未执行。
+
+V2903 完成原 G3 开发分配 D201_static__MPPI，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d201_static_mppi/CHECKPOINT.json。留出保持未执行。
