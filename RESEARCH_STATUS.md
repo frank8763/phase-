@@ -8818,3 +8818,5 @@ V2872 首个动态资格 D101 RP-CCR 通过，G2 9/18。6,500 步含完整共同
 V2874 D101 动态 RPP G2 通过，累计 10/18。实际结果和边界见 runs/v2874_confirmation_g2_d101_dynamic_rpp/CHECKPOINT.json。正式 672 项未执行。
 
 V2875 D101 动态 RP-CCR-AXIS G2 通过，累计 11/18。实际结果和边界见 runs/v2875_confirmation_g2_d101_dynamic_axis/CHECKPOINT.json。正式 672 项未执行。
+
+V2876 D101 动态 DWA G2 通过，累计 12/18。实际结果和边界见 runs/v2876_confirmation_g2_d101_dynamic_dwa/CHECKPOINT.json。正式 672 项未执行。
