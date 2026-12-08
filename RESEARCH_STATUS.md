@@ -9028,3 +9028,13 @@ V2903 完成原 G3 开发分配 D302_dynamic_B__DWA，终态 bounded_nonarrival�
 2026-12-08 用户授权 G3 后接续 RP-CCR 与 SCCR 的同条件直接配对。V2907 登记 16 个新布局、48 对、96 臂和另列 8 个资格臂；保持 V2850 与 V2852 原分母。16 图几何通过，6 项合成反应与统计验证通过。首次 NumPy 写出故障保留，修复仅序列化，任务字节不变。现有 V2905 按原序接 G3，V2907 并行离线绑定真实 186 维、状态与时钟；在 V2905 队列收尾和双锁释放后取得实车模型资格。当前 V2907 车辆、模型、求解、重放和领槽全为零。原心跳已接续两批。协议见 experiments/v2907_sccr_direct_pair/PROTOCOL.md，接续点见 runs/v2907_sccr_direct_pair/PREPARATION_CHECKPOINT.json。
 
 V2903 完成原 G3 开发分配 D302_dynamic_B__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_b_mppi/CHECKPOINT.json。留出保持未执行。
+
+V2907 离线并行使用 Phase CPU0／1／3／4／5／6。SCCR 前缀／等候绑定用已独审的 D102 开发命令日志核对 2,200 步初始静止、500 步等候与 2,200 步完整停车，8 个异常输入正确拒绝。实际 SCCR 提案与完整控制适配仍待工作，CPU2 运行仍遵循原双锁。接续点 runs/v2907_sccr_direct_pair/STATIONARY_CHECKPOINT.json。RAS 以 12 月 14 日当周为投稿目标，新增本地投稿信、亮点和声明准备稿，正式比较仍待盲测闭账。
+
+V2903 D302 动态 B MPPI 的原仿真及独审完成后，归档分段读回失败。按 V2906 恢复从原 Release 473449499 独立下载并核验全部 16 分块和 36 成员，补齐缺失索引与 Git 读回。原截止和终态保持，未重复领取。G3 从下一原分配 D302_dynamic_A__MPPI 接续，V2905 协调器恢复待 G3 核验。
+
+V2907 同源计时记录器软件验证新增 4 正例、6 异常例。用已独审开发命令行验证等候后首个实际命令绑定，时钟值是软件夹具。未测在线延迟，未增加车辆、模型或留出结果读取。见 runs/v2907_sccr_direct_pair/TIMING_CHECK.json。
+
+V2907 CPU0 完成 3 个真实保存传感帧到 186 维组装的离线绑定，逐字节输出误差 0，9 个未来／真值／形状／时钟／来源负例均拒绝。该回读仍未构造模型、演员、渲染器或车辆调用，实际 SCCR-CP 提案和端到端计时待公开资格。见 runs/v2907_sccr_direct_pair/OBSERVATION_CHECK.json。
+
+V2903 完成原 G3 开发分配 D302_dynamic_A__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_a_mppi/CHECKPOINT.json。留出保持未执行。
