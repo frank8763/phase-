@@ -8858,3 +8858,5 @@ V2900 完成原 G3 开发分配 D101_dynamic_A__RP-CCR-AXIS，终态 safety_refu
 V2897 第一项 D101_dynamic_A__RP-CCR 正式开发已闭账，终态 safety_refusal。5,185 步前向运动后保留 2,200 步完整停车，总 9,585 步，最低实测净空 0.306318 m，坏接触 0，状态控制重放误差 0，动态因果审计通过。留出仍封存。D101 dynamic_A 后续四项按注册顺序继续。
 
 V2901 完成原 G3 开发分配 D101_dynamic_A__DWA，终态 safety_refusal，详情见 runs/v2901_confirmation_g3_d101_dynamic_a_dwa/CHECKPOINT.json。留出保持未执行。
+
+V2902 完成原 G3 开发分配 D101_dynamic_A__MPPI，终态 safety_refusal，详情见 runs/v2902_confirmation_g3_d101_dynamic_a_mppi/CHECKPOINT.json。留出保持未执行。
