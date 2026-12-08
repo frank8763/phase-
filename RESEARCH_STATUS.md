@@ -8848,3 +8848,5 @@ V2890 原 D101 静态 RPP 在模型初始化后因求解器输出目录位于 Ph
 V2894 完成原 G3 开发分配 D101_static__MPPI，终态 bounded_nonarrival，详情见 runs/v2894_confirmation_g3_d101_static_mppi_output_bound/CHECKPOINT.json。留出保持未执行。
 
 V2895 完成原 G3 开发分配 D101_static__DWA，终态 safety_refusal，详情见 runs/v2895_confirmation_g3_d101_static_dwa_output_bound/CHECKPOINT.json。留出保持未执行。
+
+V2897 完成原 G3 开发分配 D101_dynamic_A__RP-CCR，终态 safety_refusal，详情见 runs/v2897_confirmation_g3_d101_dynamic_first/CHECKPOINT.json。留出保持未执行。
