@@ -9024,3 +9024,7 @@ V2903 完成原 G3 开发分配 D302_dynamic_B__RPP，终态 safety_refusal，�
 V2903 完成原 G3 开发分配 D302_dynamic_B__RP-CCR-AXIS，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_b_rp_ccr_axis/CHECKPOINT.json。留出保持未执行。
 
 V2903 完成原 G3 开发分配 D302_dynamic_B__DWA，终态 bounded_nonarrival，详情见 runs/v2903_confirmation_g3_d302_dynamic_b_dwa/CHECKPOINT.json。留出保持未执行。
+
+2026-12-08 用户授权 G3 后接续 RP-CCR 与 SCCR 的同条件直接配对。V2907 登记 16 个新布局、48 对、96 臂和另列 8 个资格臂；保持 V2850 与 V2852 原分母。16 图几何通过，6 项合成反应与统计验证通过。首次 NumPy 写出故障保留，修复仅序列化，任务字节不变。现有 V2905 按原序接 G3，V2907 并行离线绑定真实 186 维、状态与时钟；在 V2905 队列收尾和双锁释放后取得实车模型资格。当前 V2907 车辆、模型、求解、重放和领槽全为零。原心跳已接续两批。协议见 experiments/v2907_sccr_direct_pair/PROTOCOL.md，接续点见 runs/v2907_sccr_direct_pair/PREPARATION_CHECKPOINT.json。
+
+V2903 完成原 G3 开发分配 D302_dynamic_B__MPPI，终态 safety_refusal，详情见 runs/v2903_confirmation_g3_d302_dynamic_b_mppi/CHECKPOINT.json。留出保持未执行。
