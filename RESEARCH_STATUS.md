@@ -8828,3 +8828,5 @@ V2878 D301 动态 RP-CCR-AXIS G2 通过，累计 14/18。实际结果和边界�
 V2879 D301 动态 RP-CCR G2 通过，累计 15/18。实际结果和边界见 runs/v2879_confirmation_g2_d301_dynamic_rpccr/CHECKPOINT.json。正式 672 项未执行。
 
 V2880 D301 动态 MPPI G2 通过，累计 16/18。实际结果和边界见 runs/v2880_confirmation_g2_d301_dynamic_mppi/CHECKPOINT.json。正式 672 项未执行。
+
+V2881 D301 动态 RPP G2 通过，累计 17/18。实际结果和边界见 runs/v2881_confirmation_g2_d301_dynamic_rpp/CHECKPOINT.json。正式 672 项未执行。
