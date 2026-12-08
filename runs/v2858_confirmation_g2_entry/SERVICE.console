@@ -1,0 +1,23 @@
+Started phase-v2858-confirmation-g2-model-entry.service - /usr/bin/env LD_LIBRARY_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy/lib:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/usr/lib/x86_64-linux-gnu:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install/lib AMENT_PREFIX_PATH=/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v931_deadband_consistent_mppi/install:/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/runs/v856_nav2_foundation/rootfs/opt/ros/jazzy RMW_IMPLEMENTATION=rmw_fastrtps_cpp ROS_LOGGING_DISABLE_FILE_LOGGING=1 PHASE_HOST_NET_INODE=4026531833 /usr/bin/aa-exec -p chatgpt -- /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/run_phase.sh /home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2858_confirmation_g2_entry/check.py.
+Traceback (most recent call last):
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2858_confirmation_g2_entry/check.py", line 150, in <module>
+    main()
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2858_confirmation_g2_entry/check.py", line 133, in main
+    partial["fixtures"] = compile_fixtures(mujoco, np, drive)
+  File "/home/linghu/Documents/Codex/2026-10-31/new-chat/phase-/experiments/v2858_confirmation_g2_entry/check.py", line 93, in compile_fixtures
+    np.testing.assert_array_equal([*geom.pos[:2], geom.size[0]], extents)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/numpy/_utils/__init__.py", line 86, in wrapper
+    return fun(*args, **kwargs)
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 1057, in assert_array_equal
+    assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
+  File "/home/linghu/miniconda3/envs/mk_mujoco/lib/python3.10/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
+    raise AssertionError(msg)
+AssertionError:
+Arrays are not equal
+Mismatched elements: 2 / 3 (66.7%)
+Max absolute difference among violations: 0.23538661
+Max relative difference among violations: 0.0695302
+ ACTUAL: array([3.15, 2.85, 0.22])
+ DESIRED: array([3.385387, 2.859665, 0.22    ])
+phase-v2858-confirmation-g2-model-entry.service: Main process exited, code=exited, status=1/FAILURE
+phase-v2858-confirmation-g2-model-entry.service: Failed with result 'exit-code'.
