@@ -1,0 +1,818 @@
+{
+ "summary": {
+  "full": {
+   "audited": 16,
+   "strict": 9,
+   "ticks": 199780,
+   "stoploss": 1,
+   "zero": 3,
+   "zero_recovered": 0,
+   "select": 3,
+   "braking_witness": 5,
+   "reverse": 0,
+   "reverse_success": 0,
+   "probes": 0,
+   "outlet_used": 0,
+   "other": 0
+  }
+ },
+ "rows": [
+  {
+   "case": "N408_B",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "no_admitted_motion",
+   "success": false,
+   "distance": 6.365628406404528,
+   "clearance": 0.28434991903725426,
+   "ticks": 6400,
+   "reverse": false,
+   "forward_handoffs": 2,
+   "zero": [
+    4200
+   ],
+   "after": [
+    "safety_refusal"
+   ],
+   "stoploss": [],
+   "selector": [],
+   "examples": [
+    {
+     "tick": 4200,
+     "previous": 3800,
+     "previous_stop_slack_mm": 4.400586475553803,
+     "hold_slack_mm": 25.606719981269954,
+     "count": 84,
+     "progress": 84,
+     "eligible": 0,
+     "one_brake_counterexample": null,
+     "n_brake": 0,
+     "best": {
+      "idx": 33,
+      "kind": "meter_ramp",
+      "ticks": 160,
+      "progress_m": 0.014782852758304266,
+      "static_mm": -0.6756817480786936,
+      "motion_mm": 414.80900654603954,
+      "brake_mm": 32.05858614290402,
+      "minimum_mm": -0.6756817480786936,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_long": {
+      "idx": 7,
+      "kind": "cross",
+      "ticks": 2100,
+      "progress_m": 2.076787312767867,
+      "static_mm": -19.952384688807946,
+      "motion_mm": 38.29653282800649,
+      "brake_mm": 287.8998858197149,
+      "minimum_mm": -19.952384688807946,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_short": {
+      "idx": 33,
+      "kind": "meter_ramp",
+      "ticks": 160,
+      "progress_m": 0.014782852758304266,
+      "static_mm": -0.6756817480786936,
+      "motion_mm": 414.80900654603954,
+      "brake_mm": 32.05858614290402,
+      "minimum_mm": -0.6756817480786936,
+      "track_veto": false,
+      "admitted": false
+     },
+     "selected": null,
+     "reason": "safety_refusal"
+    }
+   ],
+   "certificates": 119,
+   "selected": {
+    "stage": 1,
+    "meter_ramp": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N408_B_full/drive",
+   "decisions_sha": "105a9c393dfffc11c2c9d7ad68b10b2c5fd76292586ba50056be8f717adf065e"
+  },
+  {
+   "case": "N101_B",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "no_admitted_motion",
+   "success": false,
+   "distance": 5.957561031974266,
+   "clearance": 0.4485692281382807,
+   "ticks": 7040,
+   "reverse": false,
+   "forward_handoffs": 4,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [
+    4840
+   ],
+   "examples": [
+    {
+     "tick": 4840,
+     "previous": 4760,
+     "previous_stop_slack_mm": 12.680250784102288,
+     "hold_slack_mm": 11.584017101392119,
+     "count": 84,
+     "progress": 84,
+     "eligible": 3,
+     "one_brake_counterexample": {
+      "idx": 20,
+      "kind": "meter_ramp",
+      "ticks": 160,
+      "progress_m": 0.01531794701095901,
+      "static_mm": 224.6399195784588,
+      "motion_mm": 417.11368216132576,
+      "brake_mm": -12.334616317586839,
+      "minimum_mm": -12.334616317586839,
+      "track_veto": false,
+      "admitted": false
+     },
+     "n_brake": 60,
+     "best": {
+      "idx": 23,
+      "kind": "meter_ramp",
+      "ticks": 80,
+      "progress_m": 0.00898819759099112,
+      "static_mm": 229.56949323013393,
+      "motion_mm": 417.11368216132576,
+      "brake_mm": 5.825211154163873,
+      "minimum_mm": 5.825211154163873,
+      "track_veto": false,
+      "admitted": true
+     },
+     "best_long": {
+      "idx": 0,
+      "kind": "cross",
+      "ticks": 2100,
+      "progress_m": 1.9726053802152825,
+      "static_mm": -94.34279409445026,
+      "motion_mm": -105.77941443884214,
+      "brake_mm": 45.89299706040961,
+      "minimum_mm": -105.77941443884214,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_short": {
+      "idx": 23,
+      "kind": "meter_ramp",
+      "ticks": 80,
+      "progress_m": 0.00898819759099112,
+      "static_mm": 229.56949323013393,
+      "motion_mm": 417.11368216132576,
+      "brake_mm": 5.825211154163873,
+      "minimum_mm": 5.825211154163873,
+      "track_veto": false,
+      "admitted": true
+     },
+     "selected": null,
+     "reason": "safety_refusal"
+    }
+   ],
+   "certificates": 146,
+   "selected": {
+    "stage_prefix": 1,
+    "stage": 1,
+    "meter_ramp": 2
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N101_B_full/drive",
+   "decisions_sha": "0ce59beff49d61a6f5a8a122590122b8592a29f5565e80af806fb42c03815999"
+  },
+  {
+   "case": "N401_A",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "no_admitted_motion",
+   "success": false,
+   "distance": 2.6971247977292654,
+   "clearance": 0.48215617665281285,
+   "ticks": 11000,
+   "reverse": false,
+   "forward_handoffs": 4,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [
+    8800
+   ],
+   "examples": [
+    {
+     "tick": 8800,
+     "previous": 7200,
+     "previous_stop_slack_mm": 9.547644234786269,
+     "hold_slack_mm": 30.822239636812743,
+     "count": 84,
+     "progress": 84,
+     "eligible": 3,
+     "one_brake_counterexample": {
+      "idx": 31,
+      "kind": "meter_ramp",
+      "ticks": 160,
+      "progress_m": 0.06379618031062995,
+      "static_mm": 184.4950495698492,
+      "motion_mm": 203.56655777720457,
+      "brake_mm": -28.625635336297613,
+      "minimum_mm": -28.625635336297613,
+      "track_veto": false,
+      "admitted": false
+     },
+     "n_brake": 30,
+     "best": {
+      "idx": 35,
+      "kind": "meter_ramp",
+      "ticks": 80,
+      "progress_m": 0.04958838319068937,
+      "static_mm": 204.69866731845266,
+      "motion_mm": 204.1082709491614,
+      "brake_mm": 4.1441735951893435,
+      "minimum_mm": 4.1441735951893435,
+      "track_veto": false,
+      "admitted": true
+     },
+     "best_long": {
+      "idx": 19,
+      "kind": "cross_trim",
+      "ticks": 2100,
+      "progress_m": 2.013819337390128,
+      "static_mm": 8.651104327541292,
+      "motion_mm": -34.876396222305345,
+      "brake_mm": 285.44748665529215,
+      "minimum_mm": -34.876396222305345,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_short": {
+      "idx": 35,
+      "kind": "meter_ramp",
+      "ticks": 80,
+      "progress_m": 0.04958838319068937,
+      "static_mm": 204.69866731845266,
+      "motion_mm": 204.1082709491614,
+      "brake_mm": 4.1441735951893435,
+      "minimum_mm": 4.1441735951893435,
+      "track_veto": false,
+      "admitted": true
+     },
+     "selected": null,
+     "reason": "safety_refusal"
+    }
+   ],
+   "certificates": 99,
+   "selected": {
+    "standard": 2,
+    "observe": 1,
+    "stage": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N401_A_full/drive",
+   "decisions_sha": "6aa5cce14dcfec6b612a3b160aa2d21072ce2a669e4e6d7a59c6b1784cb91b0c"
+  },
+  {
+   "case": "N305_A",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "standalone_refused",
+   "success": false,
+   "distance": 1.338931923136775,
+   "clearance": 0.29058813372405057,
+   "ticks": 12300,
+   "reverse": false,
+   "forward_handoffs": 4,
+   "zero": [],
+   "after": [],
+   "stoploss": [
+    10100
+   ],
+   "selector": [],
+   "examples": [],
+   "certificates": 22,
+   "selected": {
+    "standard": 2,
+    "stage_prefix": 1,
+    "cross_trim": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N305_A_full/drive",
+   "decisions_sha": "0882d62decb4634d049a344b6b21a6a53a4e1184200f378826108303bfc1b860"
+  },
+  {
+   "case": "N403_A",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "no_admitted_motion",
+   "success": false,
+   "distance": 2.637660822326511,
+   "clearance": 0.4651830911762976,
+   "ticks": 11080,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [
+    8880
+   ],
+   "examples": [
+    {
+     "tick": 8880,
+     "previous": 8800,
+     "previous_stop_slack_mm": 23.319236379083506,
+     "hold_slack_mm": 24.485512087489614,
+     "count": 84,
+     "progress": 84,
+     "eligible": 3,
+     "one_brake_counterexample": {
+      "idx": 33,
+      "kind": "meter_ramp",
+      "ticks": 160,
+      "progress_m": 0.03419377919841171,
+      "static_mm": 157.85916935193333,
+      "motion_mm": 243.88360118817542,
+      "brake_mm": -19.274025310548588,
+      "minimum_mm": -19.274025310548588,
+      "track_veto": false,
+      "admitted": false
+     },
+     "n_brake": 32,
+     "best": {
+      "idx": 37,
+      "kind": "meter_ramp",
+      "ticks": 80,
+      "progress_m": 0.02449541565362301,
+      "static_mm": 170.11552206670916,
+      "motion_mm": 243.88360118817542,
+      "brake_mm": 2.1185837340653437,
+      "minimum_mm": 2.1185837340653437,
+      "track_veto": false,
+      "admitted": true
+     },
+     "best_long": {
+      "idx": 13,
+      "kind": "cross_trim",
+      "ticks": 2100,
+      "progress_m": 2.027835701571731,
+      "static_mm": 18.872447383432245,
+      "motion_mm": -9.163806524913804,
+      "brake_mm": 314.5624131072748,
+      "minimum_mm": -9.163806524913804,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_short": {
+      "idx": 37,
+      "kind": "meter_ramp",
+      "ticks": 80,
+      "progress_m": 0.02449541565362301,
+      "static_mm": 170.11552206670916,
+      "motion_mm": 243.88360118817542,
+      "brake_mm": 2.1185837340653437,
+      "minimum_mm": 2.1185837340653437,
+      "track_veto": false,
+      "admitted": true
+     },
+     "selected": null,
+     "reason": "safety_refusal"
+    }
+   ],
+   "certificates": 113,
+   "selected": {
+    "standard": 2,
+    "observe": 1,
+    "stage": 1,
+    "meter_ramp": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N403_A_full/drive",
+   "decisions_sha": "0272818431a5545d4cc1e7cf0c9c0c8e6ea8091335914e2eea7c653e4e077528"
+  },
+  {
+   "case": "N403_B",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.32482745301736854,
+   "clearance": 0.4356133309956157,
+   "ticks": 14400,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 18,
+   "selected": {
+    "standard": 2,
+    "stage": 1,
+    "cross": 1,
+    "exit": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N403_B_full/drive",
+   "decisions_sha": "3910f6c56d7f42e783f7370b44ce1311a90c3c4b8f308bef771a4cb4f9cf09d4"
+  },
+  {
+   "case": "N301_A",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.0986734076778291,
+   "clearance": 0.3042630236413221,
+   "ticks": 13900,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 23,
+   "selected": {
+    "standard": 2,
+    "stage_prefix": 1,
+    "cross_trim": 1,
+    "exit": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N301_A_full/drive",
+   "decisions_sha": "a14f555c3445fede4fd5c2f7fc7e76bc94219b51d726637b91fdd1702362b061"
+  },
+  {
+   "case": "N203_B",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "no_admitted_motion",
+   "success": false,
+   "distance": 6.304150436179004,
+   "clearance": 0.3497971968792417,
+   "ticks": 10560,
+   "reverse": false,
+   "forward_handoffs": 8,
+   "zero": [
+    8360
+   ],
+   "after": [
+    "safety_refusal"
+   ],
+   "stoploss": [],
+   "selector": [],
+   "examples": [
+    {
+     "tick": 8360,
+     "previous": 8200,
+     "previous_stop_slack_mm": 75.02527947613325,
+     "hold_slack_mm": 81.9672356600436,
+     "count": 72,
+     "progress": 72,
+     "eligible": 0,
+     "one_brake_counterexample": {
+      "idx": 71,
+      "kind": "refresh",
+      "ticks": 80,
+      "progress_m": 0.06483468589972752,
+      "static_mm": 281.8207723392773,
+      "motion_mm": 86.29189183119689,
+      "brake_mm": -0.8466639447414492,
+      "minimum_mm": -0.8466639447414492,
+      "track_veto": false,
+      "admitted": false
+     },
+     "n_brake": 24,
+     "best": {
+      "idx": 71,
+      "kind": "refresh",
+      "ticks": 80,
+      "progress_m": 0.06483468589972752,
+      "static_mm": 281.8207723392773,
+      "motion_mm": 86.29189183119689,
+      "brake_mm": -0.8466639447414492,
+      "minimum_mm": -0.8466639447414492,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_long": {
+      "idx": 10,
+      "kind": "cross",
+      "ticks": 2100,
+      "progress_m": 2.0327401549341975,
+      "static_mm": 189.1944572234459,
+      "motion_mm": -369.73573104270383,
+      "brake_mm": 230.7131684578797,
+      "minimum_mm": -369.73573104270383,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_short": {
+      "idx": 71,
+      "kind": "refresh",
+      "ticks": 80,
+      "progress_m": 0.06483468589972752,
+      "static_mm": 281.8207723392773,
+      "motion_mm": 86.29189183119689,
+      "brake_mm": -0.8466639447414492,
+      "minimum_mm": -0.8466639447414492,
+      "track_veto": false,
+      "admitted": false
+     },
+     "selected": null,
+     "reason": "safety_refusal"
+    }
+   ],
+   "certificates": 183,
+   "selected": {
+    "stage_prefix": 1,
+    "meter_ramp": 7
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N203_B_full/drive",
+   "decisions_sha": "099689d8ee1046bb2d92c9fa99f027bbef7e47c37f98ac35a1ab24c7c8e3b3c9"
+  },
+  {
+   "case": "N305_B",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.2649736501253987,
+   "clearance": 0.47089021023560207,
+   "ticks": 13900,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 13,
+   "selected": {
+    "standard": 2,
+    "stage_prefix": 1,
+    "cross": 1,
+    "exit": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N305_B_full/drive",
+   "decisions_sha": "7a9a577006b22268cce2f2e32410d1499a48021612e76e0d9de29b2e6c035e36"
+  },
+  {
+   "case": "N401_B",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.27162289699265846,
+   "clearance": 0.37649073943059164,
+   "ticks": 14400,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 10,
+   "selected": {
+    "standard": 2,
+    "stage": 1,
+    "cross": 1,
+    "exit": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N401_B_full/drive",
+   "decisions_sha": "73399dc853a71ab7c36e0cb51e0484bc0b9e25e29081c88e7c6331a5ebf7fc26"
+  },
+  {
+   "case": "N308_B",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.19314978658713652,
+   "clearance": 0.45680749603230375,
+   "ticks": 13900,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 8,
+   "selected": {
+    "standard": 2,
+    "stage_prefix": 1,
+    "cross": 1,
+    "exit": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N308_B_full/drive",
+   "decisions_sha": "91d172d841107e93dea0286797da8c36e2bf6054408ee3dc3a7e3188f4db594b"
+  },
+  {
+   "case": "N301_B",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.2637028062477338,
+   "clearance": 0.31018492735421427,
+   "ticks": 14400,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 22,
+   "selected": {
+    "standard": 2,
+    "stage_prefix": 1,
+    "cross": 1,
+    "exit": 1
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N301_B_full/drive",
+   "decisions_sha": "ef2b50321577993b06803c7c75e4e35408cc8a114600ba8a47200cae712671c1"
+  },
+  {
+   "case": "N101_A",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.10667746280066541,
+   "clearance": 0.3467976640100701,
+   "ticks": 13900,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 24,
+   "selected": {
+    "stage": 1,
+    "cross": 1,
+    "exit": 3
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N101_A_full/drive",
+   "decisions_sha": "bc762a19d412b8e8287fa80e1f39a9d9b96e6f2002650022623026af91b31665"
+  },
+  {
+   "case": "N308_A",
+   "arm": "full",
+   "status": "safety_refusal",
+   "termination": "no_admitted_motion",
+   "success": false,
+   "distance": 3.108122885362476,
+   "clearance": 0.346764544845648,
+   "ticks": 13800,
+   "reverse": false,
+   "forward_handoffs": 8,
+   "zero": [
+    11600
+   ],
+   "after": [
+    "safety_refusal"
+   ],
+   "stoploss": [],
+   "selector": [],
+   "examples": [
+    {
+     "tick": 11600,
+     "previous": 11200,
+     "previous_stop_slack_mm": 44.54253529000518,
+     "hold_slack_mm": 45.48709155522268,
+     "count": 72,
+     "progress": 72,
+     "eligible": 0,
+     "one_brake_counterexample": {
+      "idx": 68,
+      "kind": "refresh",
+      "ticks": 80,
+      "progress_m": 0.07275491477048623,
+      "static_mm": 336.0950928722905,
+      "motion_mm": 4.184418104182769,
+      "brake_mm": -5.460032858669944,
+      "minimum_mm": -5.460032858669944,
+      "track_veto": false,
+      "admitted": false
+     },
+     "n_brake": 4,
+     "best": {
+      "idx": 68,
+      "kind": "refresh",
+      "ticks": 80,
+      "progress_m": 0.07275491477048623,
+      "static_mm": 336.0950928722905,
+      "motion_mm": 4.184418104182769,
+      "brake_mm": -5.460032858669944,
+      "minimum_mm": -5.460032858669944,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_long": {
+      "idx": 0,
+      "kind": "cross",
+      "ticks": 2100,
+      "progress_m": 1.77278712906486,
+      "static_mm": 96.13979886685154,
+      "motion_mm": -524.025242545486,
+      "brake_mm": 182.92691745791677,
+      "minimum_mm": -524.025242545486,
+      "track_veto": false,
+      "admitted": false
+     },
+     "best_short": {
+      "idx": 68,
+      "kind": "refresh",
+      "ticks": 80,
+      "progress_m": 0.07275491477048623,
+      "static_mm": 336.0950928722905,
+      "motion_mm": 4.184418104182769,
+      "brake_mm": -5.460032858669944,
+      "minimum_mm": -5.460032858669944,
+      "track_veto": false,
+      "admitted": false
+     },
+     "selected": null,
+     "reason": "safety_refusal"
+    }
+   ],
+   "certificates": 177,
+   "selected": {
+    "standard": 2,
+    "stage_prefix": 1,
+    "meter_ramp": 5
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N308_A_full/drive",
+   "decisions_sha": "db22e898b7349d82f7228d96272cb0ebacd3f7c416cd80a726dd7b1b4319c292"
+  },
+  {
+   "case": "N203_A",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.008689081844224544,
+   "clearance": 0.5347290378227033,
+   "ticks": 14400,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 13,
+   "selected": {
+    "stage": 1,
+    "cross": 1,
+    "exit": 3
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N203_A_full/drive",
+   "decisions_sha": "013e8727fbab9106791cd29e2a395989222634954b9045738450fd09fc5e4532"
+  },
+  {
+   "case": "N408_A",
+   "arm": "full",
+   "status": "strict_arrival",
+   "termination": "predicted_terminal_pose",
+   "success": true,
+   "distance": 0.06649664184974804,
+   "clearance": 0.42972730968793,
+   "ticks": 14400,
+   "reverse": false,
+   "forward_handoffs": 5,
+   "zero": [],
+   "after": [],
+   "stoploss": [],
+   "selector": [],
+   "examples": [],
+   "certificates": 23,
+   "selected": {
+    "stage": 1,
+    "cross": 1,
+    "exit": 3
+   },
+   "probes": 0,
+   "source": "runs/q3_r6b_stage_prefix_dev/N408_A_full/drive",
+   "decisions_sha": "37b267181eba56f15da4f6e52effb5cceb4665f9f25ed1708168bbe0fbf0a773"
+  }
+ ],
+ "anomalies": []
+}

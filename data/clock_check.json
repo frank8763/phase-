@@ -1,0 +1,636 @@
+{
+ "sources": {
+  "q3_clock_aa32": {
+   "n": 384,
+   "readback": "993886bce05915f8b77ad5edee589ec311524a8b8117001cea064b17fcafed03",
+   "hashes": "dddbf08370cd7bcdde4cce4ce741290b23729e8fc42a7c0bd0aabb74fb890a1c"
+  },
+  "q3_clock_rt18c_verified": {
+   "n": 33,
+   "readback": "f6ab23ce00ef9de888c46a69c5f4398b8357bd7f3a4c545b357ef26ba47b93f1",
+   "hashes": "c79eb163d9c5469e9e2a9728e7f2dd904ce8ba63ce8cec929b678750cfd7415f"
+  },
+  "q3_clock_rt18d_factorial": {
+   "n": 33,
+   "readback": "2a3a1cd7d35927af1b52c436812261b7dc8de627edc2d860e056e36094072342",
+   "hashes": "1cef886b6c7dc43db6fc74bf4eb17989352f39ed6f5ce497f91caad8806677f4"
+  }
+ },
+ "pairs": [
+  {
+   "case": "S101_A",
+   "core": 0,
+   "R1": false,
+   "R2": true
+  },
+  {
+   "case": "S101_B",
+   "core": 1,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S102_A",
+   "core": 2,
+   "R1": false,
+   "R2": true
+  },
+  {
+   "case": "S102_B",
+   "core": 3,
+   "R1": false,
+   "R2": false
+  },
+  {
+   "case": "S201_A",
+   "core": 4,
+   "R1": false,
+   "R2": true
+  },
+  {
+   "case": "S201_B",
+   "core": 5,
+   "R1": false,
+   "R2": false
+  },
+  {
+   "case": "S202_A",
+   "core": 6,
+   "R1": true,
+   "R2": false
+  },
+  {
+   "case": "S202_B",
+   "core": 7,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S301_A",
+   "core": 16,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S301_B",
+   "core": 17,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S302_A",
+   "core": 18,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S302_B",
+   "core": 19,
+   "R1": true,
+   "R2": false
+  },
+  {
+   "case": "S401_A",
+   "core": 20,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S401_B",
+   "core": 21,
+   "R1": true,
+   "R2": true
+  },
+  {
+   "case": "S402_A",
+   "core": 22,
+   "R1": false,
+   "R2": true
+  },
+  {
+   "case": "S402_B",
+   "core": 23,
+   "R1": true,
+   "R2": true
+  }
+ ],
+ "trajectories": [
+  {
+   "key": "S101_A_R1_live_full",
+   "clearance_m": 0.2138961909130448,
+   "strict": false,
+   "termination": "standalone_refused",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 12.164181439930255,
+    "pose": 11.980340454075922,
+    "forecast": 83.09754620746024,
+    "both": 83.26469370922496
+   },
+   "brake_mm": 38.46579075854451,
+   "standalone_after": false
+  },
+  {
+   "key": "S101_A_R2_live_full",
+   "clearance_m": 0.3664626706688054,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 19.810117948767303,
+    "pose": 19.978640042661368,
+    "forecast": 42.67801358515555,
+    "both": 42.84851912137144
+   },
+   "brake_mm": 76.17745372164309,
+   "standalone_after": true
+  },
+  {
+   "key": "S101_B_R1_live_full",
+   "clearance_m": 0.37120406323844934,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 47.87484543515619,
+    "pose": 47.54544756318191,
+    "forecast": 81.91805779595474,
+    "both": 81.50420659118096
+   },
+   "brake_mm": 103.38514483110872,
+   "standalone_after": true
+  },
+  {
+   "key": "S101_B_R2_live_full",
+   "clearance_m": 0.4635871192604303,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 45.19442041498345,
+    "pose": 43.50911396080992,
+    "forecast": 44.97103619590304,
+    "both": 43.285674758379855
+   },
+   "brake_mm": 128.11031880692235,
+   "standalone_after": true
+  },
+  {
+   "key": "S102_A_R1_live_full",
+   "clearance_m": 0.5898865629780778,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": 5.416891077905412,
+    "pose": -1.806521953815171,
+    "forecast": 0.9113127095639884,
+    "both": -6.307977365705458
+   },
+   "brake_mm": 69.26293255191584,
+   "standalone_after": null
+  },
+  {
+   "key": "S102_A_R2_live_full",
+   "clearance_m": 0.44408232906170475,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 25.23976484408752,
+    "pose": 26.072422768649183,
+    "forecast": 79.30933851353761,
+    "both": 80.172391334978
+   },
+   "brake_mm": 179.5250921742092,
+   "standalone_after": true
+  },
+  {
+   "key": "S102_B_R1_live_full",
+   "clearance_m": 0.5054589535726545,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": 6.450903350504994,
+    "pose": 6.280536064293657,
+    "forecast": -18.46694490817327,
+    "both": -18.620484381143747
+   },
+   "brake_mm": 64.02653825229876,
+   "standalone_after": null
+  },
+  {
+   "key": "S102_B_R2_live_full",
+   "clearance_m": 0.5054699040649315,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": 36.70980987697436,
+    "pose": 35.09286054446259,
+    "forecast": -36.52487542719462,
+    "both": -38.21250078666366
+   },
+   "brake_mm": 123.98057724323553,
+   "standalone_after": null
+  },
+  {
+   "key": "S201_A_R1_live_full",
+   "clearance_m": 0.2642376977338513,
+   "strict": false,
+   "termination": "candidate_check_cap",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 21.32546963880033,
+    "pose": 22.785175604364216,
+    "forecast": 45.11269909443661,
+    "both": 46.55542706518712
+   },
+   "brake_mm": 65.95352784789787,
+   "standalone_after": true,
+   "max_progress_mm": -5.528223798497322,
+   "distance_m": 0.49290588948625413
+  },
+  {
+   "key": "S201_A_R2_live_full",
+   "clearance_m": 0.36521814408553777,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 9.595826016782993,
+    "pose": 10.937862699185729,
+    "forecast": 14.622766748555005,
+    "both": 15.95942057521038
+   },
+   "brake_mm": 93.56410197926724,
+   "standalone_after": true
+  },
+  {
+   "key": "S201_B_R1_live_full",
+   "clearance_m": 0.3984022096666625,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": 6.570357567441509,
+    "pose": 6.837141479080877,
+    "forecast": -12.946154905717849,
+    "both": -12.705868768526003
+   },
+   "brake_mm": 154.36785626586826,
+   "standalone_after": null
+  },
+  {
+   "key": "S201_B_R2_live_full",
+   "clearance_m": 0.39173702481570016,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": 37.13382984468983,
+    "pose": 37.542264693792404,
+    "forecast": -15.63451420144682,
+    "both": -15.243669142249866
+   },
+   "brake_mm": 220.76594473890455,
+   "standalone_after": null
+  },
+  {
+   "key": "S202_A_R1_live_full",
+   "clearance_m": 0.35354888653474514,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 0.16929586167932498,
+    "pose": 0.37472152875381304,
+    "forecast": 11.426859786111908,
+    "both": 11.593606993924643
+   },
+   "brake_mm": 51.1252335654393,
+   "standalone_after": true
+  },
+  {
+   "key": "S202_A_R2_live_full",
+   "clearance_m": 0.2943972432480487,
+   "strict": false,
+   "termination": "standalone_refused",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 17.897317409846014,
+    "pose": 17.62538199663044,
+    "forecast": 32.85834421263889,
+    "both": 32.544814724791095
+   },
+   "brake_mm": 18.891238050361192,
+   "standalone_after": false
+  },
+  {
+   "key": "S202_B_R1_live_full",
+   "clearance_m": 0.37153328234973093,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 3.7154528312575987,
+    "pose": 3.7468710647274586,
+    "forecast": 20.22008821279586,
+    "both": 20.211597261490354
+   },
+   "brake_mm": 108.74145763961162,
+   "standalone_after": true
+  },
+  {
+   "key": "S202_B_R2_live_full",
+   "clearance_m": 0.38104842087757684,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 11.97550895731203,
+    "pose": 11.988730556909077,
+    "forecast": 28.422160099412785,
+    "both": 28.39203501905352
+   },
+   "brake_mm": 109.9512254583701,
+   "standalone_after": true
+  },
+  {
+   "key": "S301_A_R1_live_full",
+   "clearance_m": 0.3615618352316232,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 17.392799866023935,
+    "pose": 16.329111007811427,
+    "forecast": 15.685756423861609,
+    "both": 14.621350570202196
+   },
+   "brake_mm": 252.59561145251442,
+   "standalone_after": true
+  },
+  {
+   "key": "S301_A_R2_live_full",
+   "clearance_m": 0.36602716663894447,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 67.49520798573549,
+    "pose": 68.0312002812593,
+    "forecast": 66.80000393997032,
+    "both": 67.33631846769438
+   },
+   "brake_mm": 216.89642078429839,
+   "standalone_after": true
+  },
+  {
+   "key": "S301_B_R1_live_full",
+   "clearance_m": 0.4039554902021383,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 38.29120123590324,
+    "pose": 38.67492019845753,
+    "forecast": 28.96567818844076,
+    "both": 29.345244966440198
+   },
+   "brake_mm": 215.02944978019002,
+   "standalone_after": true
+  },
+  {
+   "key": "S301_B_R2_live_full",
+   "clearance_m": 0.4091034600778811,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 52.798525511176805,
+    "pose": 52.25183771542552,
+    "forecast": 50.205998824837785,
+    "both": 49.6631612920897
+   },
+   "brake_mm": 96.25355224693133,
+   "standalone_after": true
+  },
+  {
+   "key": "S302_A_R1_live_full",
+   "clearance_m": 0.36651234656027704,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 7.981430882934681,
+    "pose": 7.300851925004848,
+    "forecast": 41.49194763759756,
+    "both": 40.77128434673061
+   },
+   "brake_mm": 116.78720101222517,
+   "standalone_after": true
+  },
+  {
+   "key": "S302_A_R2_live_full",
+   "clearance_m": 0.35379883404416834,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 18.770138672492443,
+    "pose": 18.2167864634738,
+    "forecast": 53.03970052518792,
+    "both": 52.420010889918764
+   },
+   "brake_mm": 45.44018414164708,
+   "standalone_after": true
+  },
+  {
+   "key": "S302_B_R1_live_full",
+   "clearance_m": 0.3767721421247998,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 47.68557118877625,
+    "pose": 48.24252960869091,
+    "forecast": 56.13666675955986,
+    "both": 56.69022681700764
+   },
+   "brake_mm": 246.23134972126127,
+   "standalone_after": true
+  },
+  {
+   "key": "S302_B_R2_live_full",
+   "clearance_m": 0.39617077594481886,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": -7.80217332162661,
+    "pose": -8.040471397560395,
+    "forecast": -7.97602457906002,
+    "both": -8.21406852910192
+   },
+   "brake_mm": 115.2922731363647,
+   "standalone_after": null
+  },
+  {
+   "key": "S401_A_R1_live_full",
+   "clearance_m": 0.31310464087130374,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 21.27062738108332,
+    "pose": 21.192671339530065,
+    "forecast": 20.89450830742767,
+    "both": 20.817211316354832
+   },
+   "brake_mm": 41.56169613873673,
+   "standalone_after": true
+  },
+  {
+   "key": "S401_A_R2_live_full",
+   "clearance_m": 0.42182822232111095,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 30.225805739981904,
+    "pose": 29.116796199816108,
+    "forecast": 27.818781493653244,
+    "both": 26.708589575459072
+   },
+   "brake_mm": 122.88171052792308,
+   "standalone_after": true
+  },
+  {
+   "key": "S401_B_R1_live_full",
+   "clearance_m": 0.4242882014197106,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 65.92099362723347,
+    "pose": 66.7368756476362,
+    "forecast": 64.98375884653673,
+    "both": 65.79933959318029
+   },
+   "brake_mm": 103.38001309236734,
+   "standalone_after": true
+  },
+  {
+   "key": "S401_B_R2_live_full",
+   "clearance_m": 0.4051949159293031,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 22.186159550891983,
+    "pose": 23.025637225419505,
+    "forecast": 40.77863911932378,
+    "both": 41.599379186085585
+   },
+   "brake_mm": 120.67123768670996,
+   "standalone_after": true
+  },
+  {
+   "key": "S402_A_R1_live_full",
+   "clearance_m": 0.3473428727909239,
+   "strict": false,
+   "termination": "review_dynamic",
+   "outcome": "review_dynamic",
+   "margin_mm": {
+    "old": 32.20927760031855,
+    "pose": 30.323133905492462,
+    "forecast": -12.450036951689475,
+    "both": -14.377992439026738
+   },
+   "brake_mm": 159.4264610702527,
+   "standalone_after": null
+  },
+  {
+   "key": "S402_A_R2_live_full",
+   "clearance_m": 0.3473624301495263,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 45.41627026288408,
+    "pose": 44.48748660867541,
+    "forecast": 19.44338640672838,
+    "both": 18.504244890121036
+   },
+   "brake_mm": 145.9240590972758,
+   "standalone_after": true
+  },
+  {
+   "key": "S402_B_R1_live_full",
+   "clearance_m": 0.3390063526998849,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 10.318751265871228,
+    "pose": 11.841368658223605,
+    "forecast": 30.8521481569326,
+    "both": 32.362311950160596
+   },
+   "brake_mm": 97.76816071433902,
+   "standalone_after": true
+  },
+  {
+   "key": "S402_B_R2_live_full",
+   "clearance_m": 0.3399507263152255,
+   "strict": true,
+   "termination": "strict",
+   "outcome": "release",
+   "margin_mm": {
+    "old": 15.418144110735055,
+    "pose": 16.91053482515692,
+    "forecast": 36.64536618008163,
+    "both": 38.12803152413269
+   },
+   "brake_mm": 107.606175847607,
+   "standalone_after": true
+  }
+ ],
+ "strict_by_round": [
+  10,
+  12
+ ],
+ "reversals": 6,
+ "failures": {
+  "standalone_refused": 2,
+  "review_dynamic": 7,
+  "candidate_check_cap": 1
+ },
+ "groups": {
+  "release": {
+   "n": 25,
+   "negative": {
+    "old": 0,
+    "pose": 0,
+    "forecast": 0,
+    "both": 0
+   }
+  },
+  "review_dynamic": {
+   "n": 7,
+   "negative": {
+    "old": 1,
+    "pose": 2,
+    "forecast": 6,
+    "both": 7
+   }
+  }
+ },
+ "newly_negative": {
+  "pose": 1,
+  "forecast": 5,
+  "both": 6
+ }
+}
