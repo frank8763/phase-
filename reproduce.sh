@@ -14,6 +14,7 @@ case "$mode" in
     "$PY" -B report/verify.py
     "$PY" -B check_study.py --all
     "$PY" -B check_history.py
+    "$PY" -B check_guard.py
     ;;
   build) "$PY" -B build.py ;;
   smoke)
