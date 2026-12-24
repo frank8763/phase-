@@ -14,10 +14,15 @@ def main():
     cpus=sorted(os.sched_getaffinity(0))
     if not 1<=args.jobs<=min(16,len(cpus)):parser.error('Insufficient allowed CPUs or invalid job count')
     idx=json.loads((ROOT/'records/index.json').read_bytes())
+    idx['Z']=json.loads((ROOT/'legacy/Z_index.json').read_bytes())
     groups=list(dict.fromkeys(SERIES.get(g,g) for g in args.batch))
     if any(g not in idx for g in groups):parser.error('Unknown series')
     if args.mode=='solve' and not set(groups)<=set(SERIES.values()):parser.error('Use replay for historical archives')
     tasks=[(g,key)for g in groups for key in sorted(idx[g])if not args.key or key in args.key]
+    if args.mode=='solve':
+        # Eight original J RP-CCR attempts were technically censored.
+        # Retain all attempts for replay, but replan their Jb replacements only.
+        tasks=[(g,k)for g,k in tasks if not (g==SERIES['J']and idx[g][k]['status']=='technical_censor')]
     if not tasks or args.key and set(args.key)-{key for _,key in tasks}:parser.error('Unknown case key')
     if args.out.exists():parser.error('Choose a new output directory')
     args.out.mkdir(parents=True)

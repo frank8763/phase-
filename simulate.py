@@ -24,7 +24,7 @@ from experiments.v2860_confirmation_g2_first_probe.plant import packet
 from experiments.v2855_confirmation_offline_runtime_adapters.scene import actor_position
 SERIES={'N':'q3_transit_fresh','F':'q3_review_shift','NG':'q3_n_whole_guard','NF':'q3_nf_guard_sensitivity',
         'R05':'q3_review5_components','S05':'q3_review_matched','S':'q3_clock_s_guard_b','S2':'q3_clock_s2_exit',
-        'Jb':'q3_r5c_fresh_jb','G':'q3_r4c_fresh','Gr':'q3_r4c_remainder'}
+        'J':'q3_r5c_fresh_j','Jb':'q3_r5c_fresh_jb','G':'q3_r4c_fresh','Gr':'q3_r4c_remainder'}
 def digest(buf):return hashlib.sha256(buf).hexdigest()
 def model(ident):
     with tempfile.TemporaryDirectory() as tmp,zipfile.ZipFile(RECORDS/'models.zip') as z:
@@ -36,6 +36,10 @@ def model(ident):
         path=Path(tmp)/'scene.mjb';path.write_bytes(raw)
         return mj.MjModel.from_binary_path(str(path))
 def read_case(group,key):
+    if group=='Z':
+        with zipfile.ZipFile(ROOT/'legacy/Z.zip')as z:
+            row=json.loads(z.read(key+'.json'))
+            return row,json.loads(z.read('tasks/'+row['task']+'.json'))
     if not group.startswith('q3_')or not group.replace('_','').isalnum():raise ValueError(group)
     with zipfile.ZipFile(RECORDS/(group+'.zip'))as z:
         row=json.loads(z.read(key+'.json'))
@@ -104,7 +108,12 @@ def solve(group,key,setup,initial,task,tmp):
     arm=key[7:];live=arm.startswith('live_')
     os.environ.update(PHASE_RECOURSE='fixed',PHASE_LOCAL_ARM='full',PHASE_FORECAST_ARM='full',PHASE_PROPOSAL_ARM=arm.removeprefix('live_'))
     if live:os.environ['PHASE_CLOCK']='live'
-    if group in [SERIES[x]for x in ('Jb','G','Gr')]:os.environ.update(Q3_REENTRY_ARM='tail',Q3_GROUP='reverse')
+    if group==SERIES['J']:
+        if arm!='shooting':
+            raise ValueError('The original J RP-CCR run was technically censored. Use Jb for the corrected attempt.')
+        # The eight valid J shooting cases used these same, byte-identical decision files.
+        folder=ROOT/'experiments'/SERIES['Jb']
+    if group in [SERIES[x]for x in ('J','Jb','G','Gr')]:os.environ.update(Q3_REENTRY_ARM='tail',Q3_GROUP='reverse')
     if group==SERIES['NF']:os.environ['Q3_COMPONENT']='all05' if key.startswith('N')and arm=='full'else 'normal'
     if group==SERIES['R05']:
         os.environ.update(Q3_COMPONENT=arm,PHASE_PROPOSAL_ARM='shooting' if arm=='lagS' else 'full',PHASE_FORECAST_ARM='periodic' if arm=='wide' else 'full')
@@ -127,7 +136,7 @@ def solve(group,key,setup,initial,task,tmp):
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('mode',choices=['replay','solve'])
-    ap.add_argument('batch',help='N F NG NF R05 S05 S S2 G Gr Jb or archive basename for replay')
+    ap.add_argument('batch',help='N F NG NF R05 S05 S S2 G Gr J Jb, Z (replay), or archive basename for replay')
     ap.add_argument('key',help='Example: N101_A_full or N101_A_shooting')
     ap.add_argument('--fast',action='store_true',help='Replay only. Omit recomputing the two footprint margins.')
     ap.add_argument('--output',type=Path,help='Nonexistent .npz for reconstructed arrays')
